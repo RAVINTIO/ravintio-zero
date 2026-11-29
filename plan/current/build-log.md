@@ -77,8 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:28:43Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | `{{filled when the phase completes}}` |
+| End | `2026-11-29T20:01:31Z` |
+| Wall clock | `33` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -94,6 +94,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: living docs (U-002) (docs, 2026-11-29T19:29:58Z), no executable check for this unit
 - GREEN: living docs (U-002) (docs, 2026-11-29T19:29:58Z), no executable check, the prose check passed on the docs
 - Done: living docs (U-002) (docs, primary, standard, 2026-11-29T19:29:58Z)
+- Baseline recorded: 3 known failures, none new (2026-11-29T20:01:31Z)
+- Tests run: full suite: left to CI per the chart decision, 18 impact suites and 1 new suite passed (2026-11-29T20:01:31Z)
+- Complete: P2 (2026-11-29T20:01:31Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:01:31Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | `{{filled when the phase completes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | full suite left to CI per the chart decision |
 
 ---
 
