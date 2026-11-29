@@ -70,3 +70,20 @@ Complete: P0 (2026-11-29T20:25:14Z)
 
 Complete: P1 (2026-11-29T20:25:34Z)
 ---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:25:39Z` |
+| End | `PENDING` |
+| Wall clock | 0 |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units U-1 and U-2 run inline and in sequence. Both are small text edits. |
+
+---
+- RED: U-1 (content, 2026-11-29T20:25:54Z)
