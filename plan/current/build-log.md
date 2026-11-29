@@ -1,0 +1,55 @@
+---
+title: "Build Log - 0000634-fast-baseline-command"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000634-fast-baseline-command
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000634-fast-baseline-command` |
+| Pipeline start | `2026-11-29T22:43:07Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:43:07Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Run mode: autonomous (2026-11-29T22:43:07Z, initiative step)
+- Baseline run started: 2026-11-29T22:43:07Z, output /tmp/claude-501/step21/baseline.txt
+- Adoption mode: standard-iterative (signal: plan/_archive/ beside src/)
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict exists at P0
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Version: last known 0.171.0, step bump minor, planned 0.172.0
+- Backlog pickup: 0000603 pulled into the brief, folder deleted (initiative step row)
+- Scope Lock (happy path): A repo names its command in `product.yml`. P0, P2, and P3 run it in under 5 minutes [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A repo with no `baselineCommand` key runs the pack suite as before [source: draft-accepted (initiative)]
+- Scope Lock (error path): A blank `baselineCommand` makes the script exit 1 with one line. P0 then runs the pack suite and notes it [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The command lives in a tracked file, so a resumed session reads the same value [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
