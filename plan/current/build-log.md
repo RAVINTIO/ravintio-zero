@@ -95,6 +95,7 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - Tests run: REQ-001, REQ-004: test-0000617-req-001-batched-markers.sh, test-0000617-req-004-clean-log-passes.sh, and the 11 suites that name the check (2026-11-29T09:09:54Z)
 - In progress: U-002 backdated RED (2026-11-29T09:10:05Z)
 - Tests run: REQ-002: test-0000617-req-002-backdated-red.sh and the suites that name the check (2026-11-29T09:10:32Z)
+- In progress: U-003 early Complete (2026-11-29T09:10:51Z)
 
 ---
 - RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
