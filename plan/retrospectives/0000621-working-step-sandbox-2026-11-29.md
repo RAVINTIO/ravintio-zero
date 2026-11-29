@@ -43,4 +43,4 @@ The step shipped an opt-in sandbox for step sessions, a probe script, and five s
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Run `RAVINTIO_PREFLIGHT_ONLY=1 bash ravintio-zero/tests/run-tests.sh` in P2 after a new file under `tests/` | pack maintainers | `ravintio-zero/skills/ravintio-implement/SKILL.md` | A suite that reads the skill text | `plan/backlog/0000666-implement-runs-test-preflight/entry.md`, from `plan/retrospectives/0000621-working-step-sandbox-2026-11-29.md` |
+| Run `RAVINTIO_PREFLIGHT_ONLY=1 bash ravintio-zero/tests/run-tests.sh` in P2 after a new file under `tests/` | pack maintainers | `ravintio-zero/skills/ravintio-implement/SKILL.md` | A suite that reads the skill text | `plan/backlog/0000667-implement-runs-test-preflight/entry.md`, from `plan/retrospectives/0000621-working-step-sandbox-2026-11-29.md` |

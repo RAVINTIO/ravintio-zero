@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000666 - P2 runs the test pre-flight after a new test file"
+title: "Backlog Entry: 0000667 - P2 runs the test pre-flight after a new test file"
 summary: "A new file under tests/ that is not a suite needs an entry in run-tests.sh, and nothing in P2 checks it before CI."
 status: "open"
 priority: "medium"
 theme: "pipeline"
 ---
-# Backlog Entry: 0000666 - P2 runs the test pre-flight after a new test file
+# Backlog Entry: 0000667 - P2 runs the test pre-flight after a new test file
 
 **Source feature:** 0000621-working-step-sandbox
 
