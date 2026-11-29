@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T21:38:04Z` |
 | End | `2026-11-29T21:38:19Z` |
-| Wall clock | 3 |
+| Wall clock | 0 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -39,7 +39,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Track: light (the chart accepts it for a fix to one module)
 - Decision applied (initiative chart): Pack edits. Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. A new test goes in both test trees.
 - Decision applied (initiative chart): A test pins text that the step edits. Update the pin in the same step and log a `Pin update:` or `Rework:` line.
-- Decision applied (initiative chart): A docs unit has no failing test. Log `RED:` and `GREEN:` lines that say so.
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. Log `RED:` and `GREEN:` lines that say so.
 - Decision applied (initiative chart): A full local suite run passes the tool time limit. Run the touched suites and leave the full run to CI.
 - Decision applied (initiative chart): When to write `ready`. Write it only after `gh pr checks` shows every check passed and ship archived `plan/current/`.
 - Decision applied (initiative chart): Known baseline failures. The three named suites fail in a clean clone and are not new failures.
@@ -60,7 +60,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T21:39:43Z` |
 | End | `2026-11-29T21:39:43Z` |
-| Wall clock | 2 |
+| Wall clock | 0 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -68,6 +68,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | One requirement, so no fan-out. No ADR: no ADR criterion holds. |
 
+- Complete: P1 (2026-11-29T21:41:33Z)
 - Gate accepted: P1 (autonomous, draft-accepted (initiative), 2026-11-29T21:39:43Z)
 
 ---
@@ -75,7 +76,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 ### P2: Implement
 
 | Field | Value |
-|-------|-------|
+|
+- Complete: P2 (2026-11-29T21:41:33Z)
+
+-------|-------|
 | Start | `2026-11-29T21:39:52Z` |
 | End | `2026-11-29T21:39:52Z` |
 | Wall clock | 0 |
@@ -93,6 +97,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-002 (docs, no executable check, 2026-11-29T21:41:11Z)
 - GREEN: U-002 (docs, prose-check on the commit hook passed, 2026-11-29T21:41:11Z)
 - Done: U-002 (docs, inline, none, 2026-11-29T21:41:11Z)
+
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T21:41:33Z` |
+| End | `2026-11-29T21:41:33Z` |
+| Wall clock | 0 |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Touched suites run locally. The full run is left to CI per the chart decision. |
 
 ---
 
