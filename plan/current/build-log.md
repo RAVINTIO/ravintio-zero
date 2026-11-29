@@ -59,6 +59,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:05:18Z` |
+| End | `2026-11-29T09:05:48Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The plan splits into two requirements, one test pair each, and one docs unit. No subagent: the units are too small to justify the overhead. |
+
+- Complete: P1 (2026-11-29T09:05:48Z)
+
+---
+
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})".
      Ship runs ravintio-zero/scripts/build-log-check.mjs, which fails a missing
      block that has no such line.
