@@ -79,8 +79,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:06:25Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T09:20:08Z` |
+| Wall clock | 12 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -103,3 +103,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 failed mktemp stops the suite (2026-11-29T09:19:51Z)
 - Done: U3 failed mktemp stops the suite (code, inline, none, 2026-11-29T09:19:52Z)
 - Tests run: REQ-005: test-0000614-req-005-failed-mktemp.sh, the 19 make_workspace suites, test-0000462-req-001-git-identity-isolation.sh (2026-11-29T09:19:52Z)
+- Decision applied (initiative chart): full local suite run passes the tool time limit. The agent ran the suites for the touched files. CI runs the full suite.
+- Complete: P2 (2026-11-29T09:20:08Z)
