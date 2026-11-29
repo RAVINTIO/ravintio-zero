@@ -11,7 +11,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 21
+**Position:** 22
 
 **Step CI fixes:** allowed
 
@@ -175,7 +175,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | 0.156.0 | merged | p0-text | 13 |
 | 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | 0.159.0 | merged | p0-text | 18 |
 | 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | 0.168.0 | merged | p0-text | 19 |
-| 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | | pending | p0-text | 20 |
+| 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | 0.175.0 | merged | p0-text | 20 |
 | 22 | 0000635-commit-p3-reports | Commit P3 reports as each one lands | 0000595 | minor | | pending | p0-text | 21 |
 | 23 | 0000636-ship-literal-add-paths | Ship archive writes literal git add paths | 0000589 | minor | 0.174.0 | merged | ship | |
 | 24 | 0000637-empty-input-criterion | Empty-input prompt in the requirement template | 0000602 | minor | 0.173.0 | merged | template | |
@@ -221,3 +221,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 12 | #286 | tag v0.172.0 | 0.172.0 | 2026-11-29T22:59:57Z |
 | 24 | #291 | tag v0.173.0 | 0.173.0 | 2026-11-29T23:33:58Z |
 | 23 | #290 | tag v0.174.0 | 0.174.0 | 2026-11-29T23:46:34Z |
+| 21 | #289 | tag v0.175.0 | 0.175.0 | 2026-11-29T23:59:53Z |
