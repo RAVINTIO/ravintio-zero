@@ -128,14 +128,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T10:59:35Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T11:20:19Z` |
+| Wall clock | `21` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Baseline: ended 2026-11-29T11:20:19Z with 510 passed and the 3 known failures. Recorded in plan/current/baseline-failures.md.
+- Tests run: impact suites in both trees: 17 suites passed, 0 failed (2026-11-29T11:20:19Z)
+- Full suite: left to CI per the chart's Decisions row. The agent ran the suites for the touched files.
+- OS gap: local macos, CI ubuntu, windows (from the baseline clean-clone run)
+- Docs edit pass: 1 cycle, 4 edits to the changelog, prose-check exit 0 (2026-11-29T11:20:19Z)
+- Verification: 5 of 5 criteria verified, 0 not-verifiable. Security: 0 critical, 0 high.
+- Complete: P3 (2026-11-29T11:20:19Z)
 
 ---
 
