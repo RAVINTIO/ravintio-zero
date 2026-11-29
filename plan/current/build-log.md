@@ -133,6 +133,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Complete: P4 (2026-11-29T23:14:42Z)
 
+- Merge note: a conflict on `docs/architecture-overview.md` and `plan/backlog/index.md` cleared by `shared-files.mjs` (2026-11-29T23:22:08Z)
+- CI duration: 355s (run 46322352178, 2026-11-29T23:22:08Z)
+
 ---
 
 ## Summary (filled at ship, P4)
