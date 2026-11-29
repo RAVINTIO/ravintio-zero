@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Last updated: 0000625-clean-clone-suite-gaps
+Last updated: 0000637-empty-input-criterion
 
 ## What this repo is
 
@@ -33,7 +33,7 @@ The pipeline runs five phases, numbered P0 to P4. There is one route: every chan
 
 ### Story map and Gherkin criteria
 
-P1 starts with a story mapping pass. It writes `plan/current/story-map.md` from `templates/story-map.template.md`, with the user's activities along the top and the stories under each one. A gap that the brief states or implies becomes a new story and a requirement. Any other gap goes to the out-of-scope list.
+P1 starts with a story mapping pass. It writes `plan/current/story-map.md` from `templates/story-map.template.md`, with the user's activities along the top and the stories under each one. A gap that the brief states or implies becomes a new story and a requirement. Any other gap goes to the out-of-scope list. `templates/requirement.template.md` asks the author for one criterion on the empty list of each list output (0000637).
 
 Each acceptance criterion is one checkbox line, `- [ ] AC-{n}: {name}`, with indented `Given`, `When`, and `Then` bullets under it. `And` and `But` continue the step above. The limit of three criteria counts checkbox lines.
 
