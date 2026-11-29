@@ -38,16 +38,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run mode: autonomous (2026-11-29T20:19:28Z).
 - Baseline run started 2026-11-29T20:19:28Z, output /tmp/claude-step3/baseline.out.
 - Migration: none pending.
-- Decision applied (initiative chart): Confirmation: setup rerun at each Setup: stop.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop.
 - Decision applied (initiative chart): The step PR conflicts after ship archived the run.
-- Decision applied (initiative chart): When to write ready.
+- Decision applied (initiative chart): When to write `ready`.
 - Decision applied (initiative chart): A test pins text that the step edits.
 - Decision applied (initiative chart): Pack edits.
 - Decision not applicable (initiative chart): Known baseline failures: they are baseline failures to compare against, not work for this step.
-- Decision applied (initiative chart): A docs unit has no failing test, so build-log-check.mjs finds no RED: or GREEN: for it.
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it.
 - Decision applied (initiative chart): A full local suite run passes the tool time limit.
-- Decision applied (initiative chart): mktemp fails or a suite workspace path is empty.
-- Decision applied (initiative chart): A conflict hunk is not a Last updated: line or rows that both sides added.
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty.
+- Decision applied (initiative chart): A conflict hunk is not a `Last updated:` line or rows that both sides added.
 - Queue: no plan/.initiative-queue/ items name step 3.
 - Backlog: pulled in 0000598 (queue resolves parallel doc conflicts).
 
