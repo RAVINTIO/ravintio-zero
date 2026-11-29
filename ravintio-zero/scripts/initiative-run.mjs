@@ -131,13 +131,10 @@
 //     applies when it does not. On a driver restart, ready queues the step with no new session.
 //     If ready is empty or invalid, the driver looks up the one open PR for feat/{feature-id} with gh,
 //     rewrites the file, and carries on. With no single PR it stops (0000442, ADR-0304).
-//     A running file without ready restarts the session in the existing worktree. Before it
-//     restarts, the driver fast-forwards that worktree onto the initiative ref if the step holds no
-//     commit of its own, and prints "I-C Run: Refreshed:". A refused fast-forward stops the run
-//     (0000599). When a session ends with no ready file, the driver looks up the open PR of the step
-//     branch. If its base is the initiative branch, every check passed, and no file sits under
-//     plan/current/, the driver writes ready, prints "I-C Run: Queued:", and queues the step with no
-//     resume (0000674, ADR-0362).
+//     A running file without ready restarts the session in the existing worktree, after a
+//     fast-forward onto the initiative ref if the step has no commit of its own ("Refreshed:",
+//     0000599). If a session ends with no ready file, the driver writes ready and prints "Queued:"
+//     for an open PR with a green, archived head into the initiative branch (0000674, ADR-0362).
 //   - Before the queue removes a step worktree, the driver lists the untracked files under
 //     plan/backlog/ in it. If it finds any, or git cannot list them, it keeps the worktree and stops
 //     the queue for the step with a line that names up to five files. The ready file stays, so a new
