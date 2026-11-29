@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:02:47Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T09:04:33Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -55,3 +55,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (cross-session continuity): The driver sets the variable on every start, so a resumed session sees it. [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
 - Pulled in backlog entry 0000608, deleted its folder, and regenerated the index.
+- Complete: P0 (2026-11-29T09:04:33Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:04:33Z` |
+| End | `2026-11-29T09:06:04Z` |
+| Wall clock | 4 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Inline work. The artifacts are small and share one design. ADR-0352 gets a revision, so no new ADR. |
+
+- Audit: not applicable, no dependency requirement.
+- Complete: P1 (2026-11-29T09:06:04Z)
