@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:31:08Z` |
-| End | `{{END}}` |
-| Wall clock | `{{WALL}}` |
+| End | `2026-11-29T19:34:10Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -93,6 +93,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | U-001 runs inline in batch 1, U-002 in batch 2 |
 
 - In progress: U-001 (2026-11-29T19:31:08Z)
+- Done: U-002 (docs, inline, none, 2026-11-29T19:34:10Z)
+- Tests run: REQ-001 docs: the 24 impact suites and the docs suites that read `docs/` (2026-11-29T19:34:10Z)
+- Full suite: left to CI by the chart decision. `test-0000031-req-001-rename.sh` fails locally because it greps the step's `.t` clone folder, which holds a baseline clone.
+- Complete: P2 (2026-11-29T19:34:10Z)
 
 ---
 
