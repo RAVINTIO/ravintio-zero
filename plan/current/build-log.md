@@ -104,12 +104,16 @@ Complete: P2 (2026-11-29T19:30:25Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:30:34Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T20:01:19Z` |
+| Wall clock | `35` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Autonomous initiative step. The full suite runs in CI per the chart decision. |
 
+- Docs edit pass: 1 cycle, the subagent found no change worth making (2026-11-29T20:01:19Z)
+- Baseline: the P0 clean-clone run ended with 3 failing suites, all inherited, recorded in `plan/current/baseline-failures.md` (2026-11-29T20:01:19Z)
+- OS gap: local macos, CI ubuntu, windows
+Complete: P3 (2026-11-29T20:01:19Z)
