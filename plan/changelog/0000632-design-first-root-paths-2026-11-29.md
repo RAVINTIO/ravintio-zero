@@ -7,7 +7,7 @@
 ## What changed
 
 - Rule `p0-start-sentinel` of Discovery Start Actions has two more sub-bullets. One says to write `design.md` in a call of its own before any write outside `plan/` and `docs/`. The other says to write each path from the repo root.
-- One suite covers the sub-bullets. ADR 0359 records the decision.
+- One suite covers the sub-bullets. ADR-0359 records the decision.
 
 ## Why
 
