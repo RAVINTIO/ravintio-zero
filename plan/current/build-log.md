@@ -106,8 +106,8 @@ Complete: P2 (2026-11-29T09:12:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:12:20Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T09:32:17Z` |
+| Wall clock | `20` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -119,6 +119,21 @@ Complete: P2 (2026-11-29T09:12:20Z)
 - Tests run: REQ-001 to REQ-004: 4 new suites and 11 suites that name the check, 0 failed (2026-11-29T09:13:19Z)
 - Self-corrections: 0
 - Baseline: the local run did not finish in 29 minutes under four concurrent steps, so the agent stopped it. baseline-failures.md lists the chart row failures. CI runs the full suite (2026-11-29T09:32:10Z)
+Complete: P3 (2026-11-29T09:32:17Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:32:17Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 - RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
