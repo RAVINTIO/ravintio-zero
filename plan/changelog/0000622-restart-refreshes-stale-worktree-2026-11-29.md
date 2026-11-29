@@ -2,7 +2,7 @@
 
 **Feature:** Restarted step refreshes a stale worktree
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 285
 
 ## What changed
 
