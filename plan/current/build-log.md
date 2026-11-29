@@ -95,6 +95,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:24:16Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | docs edit pass: one subagent, one cycle, one sentence split in docs/architecture-overview.md |
+
+- Archetype gates: none installed.
+- Docs edit pass: 1 cycle, `prose-check.mjs` exit 0.
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |

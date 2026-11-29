@@ -16,7 +16,7 @@
 
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
-| S-001 | low | injection | ravintio-zero | `COMPONENT_DOC` in `shared-files.mjs:12` matches one folder level and rejects `..` segments, because `[^/]+` excludes a slash and the path comes from `git ls-files`. | none | accepted |
+| S-001 | low | injection | ravintio-zero | `COMPONENT_DOC` in `shared-files.mjs:37` matches one folder level and rejects `..` segments, because `[^/]+` excludes a slash and the path comes from `git ls-files`. | none | accepted |
 | S-002 | low | config | ravintio-zero | A wider allowlist resolves more conflicts without a human. The hunk rule in `resolveHunk` still stops any hunk that is not a `Last updated:` line or added rows. | none | mitigated |
 
 ## Dependency Audit
