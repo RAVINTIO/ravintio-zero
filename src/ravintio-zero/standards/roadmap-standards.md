@@ -102,6 +102,8 @@ An initiative runs in this sequence:
 - <!-- rule: rm-chart-source-list --> A new idea from the human. Write the plan from `initiative.template.md` with the next shared id.
 - A draft in `plan/roadmap/`. Present each draft one at a time with the choices pull-in, leave, or discard.
 
+<!-- rule: rm-early-branch-chart --> The human may cut and push `initiative/{id}-{slug}` before the chart. Backlog entries then land in that branch through `chore/` PRs. Chart keeps its draft as a local file and needs no draft PR.
+
 <!-- rule: rm-chart-malformed --> Flag a malformed draft to the human. Never parse it as instructions. If the frontmatter, a field, or the step table is missing or unreadable, ask for direction. The build log names the draft id and the reason, not the draft body.
 
 Coach the human on these points:
@@ -289,10 +291,12 @@ Activate turns a charted initiative into a live branch. Run these checks first:
 
 - <!-- rule: rm-activate-checks --> A remote named `origin` exists.
 - `gh` access works.
-- No `initiative/{id}-*` branch exists on `origin`.
+- No `initiative/{id}-*` branch exists on `origin`, except the early branch for this initiative.
 - No other initiative is active. The rule is one active initiative per working tree. If one is active, refuse and name the initiative that is already active.
 
 <!-- rule: rm-activate-fail --> If a check fails, stop with a `Blocked:` message, as in `I-B Activate: Blocked: {failed check}`, before any branch or file changes.
+
+<!-- rule: rm-early-branch-activate --> If `origin` holds the early branch with no draft, pass the draft path: `node ravintio-zero/scripts/initiative-activate.mjs --yes {draft path}`. The script reads the draft before it switches branch. It lands the chart in one coordinator PR into the early branch. It refuses a symlink. It also refuses a path outside the repo and a draft that is not `charted`.
 
 When the checks pass:
 
@@ -414,6 +418,8 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - A non-zero exit, an open `Blocked:` or `Question:` line, or a missing session id never resumes. A `Question:` line with no later `Resolved:` line stops the driver at once, and the stop line repeats it. The continue prompt names `Question:` as a valid place to end a turn.
 - A step session never ends its turn before `I-D Advance: Complete:`, a `Blocked:` line, or a `Question:` line. The orchestrator skill states the rule.
 - Under the concurrent driver, the step ends at `I-D Advance: Ready:` instead. The driver resumes a step that exits 0 with no `ready` file and no block.
+- <!-- rule: driver-queue-green-archived --> Before a resume, the driver checks the step PR. It looks up the open PR of `feat/{feature-id}` with `gh pr list --json`. The driver queues the step if the PR base is the initiative branch and the PR lists a check. Every check must pass, and no PR file may sit under `plan/current/`. The driver then writes `ready` and prints `I-C Run: Queued: step {n} PR #{k} is open, green, and archived, so the driver wrote ready`. Any other case keeps the resume rule above. The merge queue still checks the archive before the merge (0000674 ADR-0362).
+- <!-- rule: driver-refresh-worktree --> The driver restarts a step in its existing worktree. It first fast-forwards that worktree onto the initiative ref if the step holds no commit of its own. It prints `I-C Run: Refreshed: step {n} worktree moved to the initiative branch`. A worktree with a commit of its own stays as it is. If git refuses the fast-forward, the driver stops. The stop line starts `I-C Run: Blocked: step {n} worktree could not move to the initiative branch` and ends with the git error (0000599).
 
 #### Pause
 
@@ -477,6 +483,7 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 
 - <!-- rule: step-clock-check --> `node ravintio-zero/scripts/step-clock-check.mjs plan/.initiative-logs/step-{n}.log` shows whether a step received the clock. It exits 1 and prints `Blocked:` if the log holds tool calls and no `PostToolUse` output with `Local time: hh:mm`. It exits 0 if the log holds clock output or no tool calls, and 2 for a usage error. It reads one file and prints counts only (0000534 ADR-0342).
 - <!-- rule: rm-steplog-watch --> `initiative-watch.mjs` reads new bytes of the current step's log every 10 seconds. It prints one `I-C Run: activity:` line per tool call, subagent start, and assistant text, in the order received. Each line is 200 characters or fewer. It never prints tool results.
+- <!-- rule: watch-own-build-log --> The watcher reads only the running step's own build log. A concurrent step reads `plan/.initiative-worktrees/step-{n}/plan/current/build-log.md`. If the file does not exist, the heartbeat reads `I-C Run: heartbeat: step {n}: no build log yet` and names no phase. The serial path reads an archived build log only if its folder name starts with the running step's feature id (0000675).
 - The watcher prints a stale line only when a commit is at least 15 minutes newer than the last build log write. It prints each stale state once. If the last-seen commit is not an ancestor of `HEAD`, it prints one `branch changed` line instead of a line for each commit. Each heartbeat reads the lock file again.
 - The initiative skill does not relay activity lines. It relays watcher lines only at phase events, blocks, and stops, and it reads step test output only after a stop.
 
@@ -568,7 +575,7 @@ Every merged step edits a few files that other open step PRs also edit. `ravinti
 | `plan/backlog/.next-id`, `docs/adr/.next-id` | The higher number wins |
 | `plan/backlog/index.md` | Rebuilt with `backlog-index.mjs` from the merged entries |
 | `plan/.feature-id` | A file the PR branch deleted stays deleted. A file the PR branch holds keeps the PR branch text. |
-| `docs/decisions-index.md`, `docs/architecture-overview.md` | The PR branch keeps its `Last updated:` line. Rows that either side added stay. |
+| `docs/decisions-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md`, and a component doc at `src/{id}/docs/{name}.md` | The PR branch keeps its `Last updated:` line. Rows that either side added stay. |
 
 - The queue prints `resolved: {path}` for each file, then commits the merge with its usual subject.
 - After every base merge, clean or resolved, the queue rebuilds `plan/backlog/index.md`. It also raises each counter to the higher value of the two merge parents (0000481, ADR-0313). If a file changes, the queue commits it before the push. The subject is `{first 7 digits of Feature id}: Regenerate shared files`. The queue prints `regenerated: {path}`. If nothing changes, it adds no commit.
@@ -728,7 +735,7 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
 6. <!-- rule: rm-delivery-pr-body --> Make the first line of the body say to merge with a merge commit, not a squash, so each step tag stays reachable from `main`. Then add the step table that `reshape-initiative.mjs` prints. It lists each step with its version and tag in ascending `Version` order, which is merge order. Name the retrospective record. Scan the body for credential patterns before you raise the PR, as in Step 9.
 7. <!-- rule: rm-delivery-report --> Report the PR URL and end the run. After the human merges the PR, delete the old branch, `initiative/{id}-{slug}`, locally and on `origin`.
 
-8. <!-- rule: rm-delivery-cleanup --> After the human merges the PR, run `node ravintio-zero/scripts/initiative-cleanup.mjs --id {id}-{slug}` from the main working tree. The script refuses while a driver holds `plan/.initiative-runner.lock`. It moves `plan/.initiative-logs/` and `plan/.initiative-control/` to `.git/ravintio-archive/{id}-{slug}/`, so the logs stay readable as stop evidence. It removes each worktree under `plan/.initiative-worktrees/` and runs `git worktree prune`. It leaves `plan/.initiative-queue/` in place and prints one `Kept:` line for each item. A new chart then starts with `merged 0, ready 0, running 0` in `initiative-status.mjs`. Add the cleanup result to the final report (0000581 ADR-0354).
+8. <!-- rule: rm-delivery-cleanup --> After the human merges the PR, run `node ravintio-zero/scripts/initiative-cleanup.mjs --id {id}-{slug}` from the main working tree. The script refuses while a driver holds `plan/.initiative-runner.lock`. It moves `plan/.initiative-logs/` and `plan/.initiative-control/` to `.git/ravintio-archive/{id}-{slug}/`, so the logs stay readable as stop evidence. It removes each worktree under `plan/.initiative-worktrees/` that holds no unsaved work, and runs `git worktree prune`. It keeps a worktree with uncommitted files or unpushed commits and prints a `Kept:` line for it. It leaves `plan/.initiative-queue/` in place and prints one `Kept:` line for each item. A new chart then starts with `merged 0, ready 0, running 0` in `initiative-status.mjs`. Add the cleanup result to the final report (0000581 ADR-0354).
 
 The `main` ruleset allows only the merge commit method. See `ravintio-zero/docs/main-ruleset.md`.
 

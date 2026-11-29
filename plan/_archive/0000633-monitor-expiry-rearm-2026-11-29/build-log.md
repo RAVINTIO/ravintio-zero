@@ -134,6 +134,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Merge note: a conflict on `plan/backlog/index.md` cleared by regenerating the index (2026-11-29T20:10:54Z)
 - CI duration: 430s (run 46304301728, 2026-11-29T20:10:54Z)
 - Complete: P4 (2026-11-29T20:10:54Z)
+- Resolved: merge queue stop on PR #280, conflicts in 5 files after merging origin/initiative/0000613-full-backlog (2026-11-29T21:37:52Z)
+- Rework: queue item step-20-conflict: merged the initiative branch, kept both architecture bullets, took the higher counters, regenerated the backlog index (2026-11-29T21:37:52Z)
+- Queue item step-20-conflict: destination docs/architecture-overview.md committed in the merge (2026-11-29T21:37:52Z)
 
 ---
 
