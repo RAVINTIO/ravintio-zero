@@ -39,4 +39,4 @@ The step added the `Renumbered list` scan cause and shipped it with a passing su
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Give check 13 the first-parent range of check 10 | a later step | `ravintio-zero/scripts/build-log-check.mjs` | a suite with a merged base fixture | `plan/backlog/0000679-check-13-merged-base-commit/entry.md`, from this retrospective |
+| Give check 13 the first-parent range of check 10 | a later step | `ravintio-zero/scripts/build-log-check.mjs` | a suite with a merged base fixture | `plan/backlog/0000680-check-13-merged-base-commit/entry.md`, from this retrospective |

@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000679 - Check 13 counts a merged base commit"
+title: "Backlog Entry: 0000680 - Check 13 counts a merged base commit"
 summary: "Check 13 of build-log-check.mjs lists added..HEAD without first-parent, so a merged base commit can trip it as check 10 did."
 status: "open"
 priority: "medium"
 theme: "build-log-check"
 ---
-# Backlog Entry: 0000679 - Check 13 counts a merged base commit
+# Backlog Entry: 0000680 - Check 13 counts a merged base commit
 
 **Source feature:** 0000628-scan-cause-renumbered-list
 

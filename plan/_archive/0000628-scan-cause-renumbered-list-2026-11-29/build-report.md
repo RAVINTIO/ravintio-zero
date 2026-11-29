@@ -22,7 +22,7 @@ Run speed: standard.
 
 ## Improvement suggestions
 
-- P4: check 13 uses a similar commit range. Backlog entry 0000679 files it.
+- P4: check 13 uses a similar commit range. Backlog entry 0000680 files it.
 
 ## Postmortems
 
