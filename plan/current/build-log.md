@@ -143,6 +143,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U-001 (content, 2026-11-29T19:31:22Z)
 - Done: U-001 (content, inline, none, 2026-11-29T19:32:04Z)
 - Tests run: REQ-001: test-0000629-req-001-pin-update-marker.sh and the 24 suites that `## Test impact` names (2026-11-29T19:32:04Z)
+- RED: U-002 (docs, 2026-11-29T19:33:52Z)
+- GREEN: U-002 (docs, 2026-11-29T19:33:52Z)
 
 ## Summary (filled at ship, P4)
 
