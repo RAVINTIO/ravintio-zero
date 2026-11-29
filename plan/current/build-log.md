@@ -88,6 +88,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: U1 check field order (2026-11-29T23:38:37Z)
 - In progress: U2 mark refuses unproven unit (2026-11-29T23:38:37Z)
 - In progress: U3 dispatch standard text (2026-11-29T23:38:37Z)
+- RED: U1 check field order (test, 2026-11-29T23:38:43Z)
 
 ---
 
