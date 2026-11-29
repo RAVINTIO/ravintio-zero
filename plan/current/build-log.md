@@ -108,7 +108,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T23:08:43Z` |
 | End | `2026-11-29T23:30:46Z` |
-| Wall clock | `21` |
+| Wall clock | `22` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -120,3 +120,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: impact and new suites in both shells: 0 failed (2026-11-29T23:30:46Z)
 - Skipped: docs edit pass subagent (three small edits, reviewed inline, prose-check exit 0)
 - Complete: P3 (2026-11-29T23:30:46Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:31:10Z` |
+| End | `2026-11-29T23:31:15Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, the merge queue sets the version |
+- Complete: P4 (2026-11-29T23:31:15Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `30` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |

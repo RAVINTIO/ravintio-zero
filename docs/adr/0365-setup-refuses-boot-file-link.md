@@ -1,7 +1,7 @@
 ---
 title: "ADR 0365: Setup refuses a link at the boot file path"
 summary: "Setup skips the boot file regenerate and the override append when the path is a link."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000638-refuse-boot-file-link"
