@@ -37,7 +37,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Decision applied (initiative chart): Pack edits. Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. A new test goes in both test trees.
 - Decision applied (initiative chart): A test pins text that the step edits. Update the pin in the same step and log a `Rework:` line.
-- Decision applied (initiative chart): A docs unit has no failing test. Log `RED:` and `GREEN:` lines that say so.
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. Units U-2 and U-3 log `RED:` and `GREEN:` lines at the real time, and a Note line names the check.
 - Decision applied (initiative chart): A full local suite run passes the tool time limit. Run the touched suites and leave the full run to CI.
 - Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: this step has no setup stop.
 - Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
@@ -76,7 +76,7 @@ Complete: P1 (2026-11-29T19:34:41Z)
 |-------|-------|
 | Start | `2026-11-29T19:35:08Z` |
 | End | `2026-11-29T19:38:06Z` |
-| Wall clock | 4 |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -126,11 +126,29 @@ Complete: P3 (2026-11-29T20:06:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:06:20Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T20:06:40Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | The End time marks the build-log check. The PR and CI wait follow in I-D Advance. |
+
+Complete: P4 (2026-11-29T20:06:40Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 35 |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
