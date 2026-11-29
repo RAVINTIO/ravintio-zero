@@ -143,6 +143,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 
 - Retrospective: plan/retrospectives/0000626-background-suite-timeout-2026-11-29.md
+- CI duration: 709s (run 46248848789, 2026-11-29T09:56:14Z)
 - Complete: P4 (2026-11-29T09:43:29Z)
 
 ---

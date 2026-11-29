@@ -1,7 +1,7 @@
 ---
 title: "ADR 0355: Background suite runs name a long timeout"
 summary: "The P0 baseline step and the P3 clean-clone rule name a background timeout of 7200000."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000626-background-suite-timeout"
