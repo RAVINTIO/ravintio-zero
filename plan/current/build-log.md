@@ -72,8 +72,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Audit: none, no advisory requirement
 - Complete: P1 (2026-11-29T10:50:03Z)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T10:50:22Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U-001 inline, U-002 docs, no subagent |
+
 
 ---
+- RED: U-001 (2026-11-29T10:50:29Z)
 
 ## Summary (filled at ship, P4)
 
