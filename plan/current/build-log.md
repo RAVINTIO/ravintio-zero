@@ -103,11 +103,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T13:18:45Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T13:19:12Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `1` |
 | Notes | full suite left to CI per the chart decision |
+- Docs edit pass: 1 cycle, 2 changes (code font for `design.md` in the index row, ADR-0359 form in the change log), `prose-check.mjs` exit 0 (2026-11-29T13:19:12Z)
+- Tests run: full suite: left to CI per the chart decision, 12 impact suites and 1 new suite passed (2026-11-29T13:19:12Z)
+- Self-corrections: 0
+- Complete: P3 (2026-11-29T13:19:12Z)
