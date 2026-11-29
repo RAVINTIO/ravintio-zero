@@ -21,6 +21,7 @@ On 2026-11-27 the queue merged PR #254 for step 36 of initiative 0000544 while t
 
 - The queue prints the stop text without the `I-D Advance: Blocked:` prefix, because the driver adds it. The requirements and the roadmap standards state this.
 - The fixture edits came after the check, not in the planned batch. The agent ran the queue suites first to observe the failures.
+- Units U3a, U3b, and U3c became one unit, U3 fixtures, because the step built them together. Queue item step-2-merge-fixture-units.
 - The agent ran every unit inline and dispatched no subagent for them, because each unit is one file or a small edit.
 
 ## Validation results
