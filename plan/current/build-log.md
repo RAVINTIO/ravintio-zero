@@ -55,3 +55,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | One requirement, so the agent writes the artifacts inline. |
 
 - Complete: P1 (2026-11-29T22:45:09Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:45:16Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Three inline units in three batches. The units depend on each other, so no batch holds two units. |
