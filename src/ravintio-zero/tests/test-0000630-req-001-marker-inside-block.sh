@@ -35,7 +35,7 @@ assert_equals "13" "$(wc -l < "$TMP/div.md" | tr -d " ")" "AC-1: the log gained 
 
 echo "=== AC-1: blank lines between the divider and the heading ==="
 printf '# Log\n\n### P2: Implement\n\n---\n\n\n## Summary\n' > "$TMP/gap.md"
-node "$MARK" Done U2 --class code --tier inline --effort none --log "$TMP/gap.md" > /dev/null
+node "$MARK" Done U2 --class code --tier primary --effort low --log "$TMP/gap.md" > /dev/null
 DONE=$(line_of '^- Done: U2' "$TMP/gap.md")
 DIV=$(line_of '^---$' "$TMP/gap.md")
 if [ "$DONE" -lt "$DIV" ]; then

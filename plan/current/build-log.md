@@ -93,6 +93,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 check field order (code, inline, none, 2026-11-29T23:39:00Z)
 - Tests run: REQ-001: test-0000653-req-001-002-check-field-order.sh, test-0000358-req-002-003-build-log-checks.sh, test-0000580-req-003-check-docs-unit.sh (2026-11-29T23:39:00Z)
 - Tests run: REQ-002: test-0000653-req-001-002-check-field-order.sh (2026-11-29T23:39:00Z)
+- RED: U2 mark refuses unproven unit (test, 2026-11-29T23:39:12Z)
+- GREEN: U2 mark refuses unproven unit (test, 2026-11-29T23:39:37Z)
+- Done: U2 mark refuses unproven unit (code, inline, none, 2026-11-29T23:39:37Z)
+- Pin update: ravintio-zero/tests/test-0000630-req-001-marker-inside-block.sh: the Done call uses tier primary, because tier inline now needs RED and GREEN lines (2026-11-29T23:39:37Z)
+- Tests run: REQ-003: test-0000653-req-003-mark-refuses-unproven.sh, test-0000575-req-001-marker-script.sh, test-0000630-req-001-marker-inside-block.sh (2026-11-29T23:39:37Z)
 
 ---
 
