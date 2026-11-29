@@ -88,3 +88,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - In progress: REQ-001 design-first-root-paths (U-001) (2026-11-29T12:53:24Z)
 - RED: REQ-001 design-first-root-paths (U-001) (code, 2026-11-29T12:52:53Z)
+- GREEN: REQ-001 design-first-root-paths (U-001) (code, 2026-11-29T12:53:24Z)
+- Tests run: REQ-001: test-0000632-req-001-design-first-root-paths.sh and 12 impact suites, all passed (2026-11-29T12:53:24Z)
+- Done: REQ-001 design-first-root-paths (U-001) (code, primary, standard, 2026-11-29T12:53:24Z)
