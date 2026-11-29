@@ -1,38 +1,28 @@
----
-title: "Iteration Log - 0000637-empty-input-criterion"
-summary: "Execution log for step 24 of initiative 0000613."
-status: "active"
-version: "0.1.0"
----
-# Iteration Log - 0000637-empty-input-criterion
+# Changelog (0000637-empty-input-criterion, 2026-11-29)
 
-> **Audience:** The ship phase's build assessment (P4) and post-run technical review.
+**Feature:** Empty-input prompt in the requirement template
+**Version:** set by the merge queue at merge
+**PR:** pending
 
-**Skill:** [implement](../../ravintio-zero/skills/ravintio-implement/SKILL.md)
-**Date:** 2026-11-29
+## What changed
 
-## Iteration Steps Completed
+- `requirement.template.md` has a new comment under `## Acceptance Criteria`. It asks the author for one criterion on the empty list of each list output. The rule anchor is `piv-template-empty-input`.
+- One suite, `test-0000637-req-001-empty-input-prompt.sh`, checks the prompt. `docs/architecture-overview.md` names it.
 
-| Phase | Status | Gate Result | Notes |
-|-------|--------|-------------|-------|
-| P0 - Discovery | pass | Design confirmed: yes (initiative chart) | 0 coaching rounds |
-| P1 - Plan | pass | All artifacts produced: yes | 0 ADRs |
-| P2 - Implement | pass | Implementation complete: yes | 1 deviation |
-| P3 - Validate and Accept | pending | pending | pending |
-| P4 - Ship | pending | pending | pending |
+## Why
 
-## Requirement Changes During Run
+In a consumer repo, `ccl restore` printed a blank first line for a job with no sessions. No criterion named the empty list, so no test ran that case. P3 found the defect. Backlog entry 0000602 filed the gap.
 
-None.
+## Deviations
 
-## Self-Correct Log
+- `gate-write` blocked a write to `.t/` while no design existed. The baseline run started after the design, and the design lists `.t/`.
+- The agent ran all three units inline and dispatched no subagent, because each unit is one small change.
 
-None.
+## Validation results
 
-## Quirks
+- The new suite and the 8 impact suites pass.
+- The base run passed 535 feature suites and failed 3. The 3 failures also fail on the base. The full suite on the change runs in CI.
 
-`gate-write` blocks a write to `.t/` while no design exists, and it reads a bare file name after `cd` as a path outside the design. The step wrote `.t/` into the design and used paths from the repo root.
-
-## Recommended Improvements
+## Skipped phases
 
 None.

@@ -99,3 +99,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 1 cycle, no change, prose-check exit 0
 - Tests run: full suite: left to CI, base run 535 passed and 3 inherited failures (2026-11-29T23:14:20Z)
 - Complete: P3 (2026-11-29T23:14:20Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:14:41Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step order: PR and CI first, then archive. |
