@@ -178,3 +178,7 @@ Complete: P4 (2026-11-29T09:43:30Z)
 | Phases skipped | none |
 
 09:49 I-D Advance: Blocked: CI failed on PR #270 in bash-suites shard 4, and the chart sets Step CI fixes to stop. Suite test-0000036-req-001-003-runner.sh reports `Undiscovered file: helpers/queue-archive.sh`. Fix: add the helper to the known-file list in `run-tests.sh` in both trees, log a Rework line, and push.
+
+Resolved: The human approved the CI fix for PR #270 and set `**Step CI fixes:**` to `allowed`. Queue item step-2-ci-fix carries the instruction. Step 2 merged the initiative branch. (2026-11-29T10:47:17Z)
+
+Rework: Added `helpers/queue-archive.sh` to the known-file list in `run-tests.sh` in `ravintio-zero/tests/` and `src/ravintio-zero/tests/`. Queue item step-2-ci-fix. (2026-11-29T10:47:17Z)
