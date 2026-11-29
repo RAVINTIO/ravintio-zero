@@ -78,6 +78,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T19:31:08Z` |
+| End | `{{END}}` |
+| Wall clock | `{{WALL}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U-001 runs inline in batch 1, U-002 in batch 2 |
+
+- In progress: U-001 (2026-11-29T19:31:08Z)
+
+---
+
 <!-- Copy and fill in this block at each phase boundary. Headings use the form
      "### P<n>: {Phase Name}" with n from 1 to 4 and the phase names
      P1: Plan, P2: Implement, P3: Validate and Accept, P4: Ship.
@@ -121,6 +139,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 -->
 
 ---
+- RED: U-001 (content, 2026-11-29T19:31:14Z)
+- GREEN: U-001 (content, 2026-11-29T19:31:22Z)
+- Done: U-001 (content, inline, none, 2026-11-29T19:32:04Z)
+- Tests run: REQ-001: test-0000629-req-001-pin-update-marker.sh and the 24 suites that `## Test impact` names (2026-11-29T19:32:04Z)
 
 ## Summary (filled at ship, P4)
 
