@@ -36,7 +36,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): Pack edits
 - Decision not applicable (initiative chart): Known baseline failures: step 24 is outside steps 1 to 11
 - Decision not applicable (initiative chart): Where the evaluation runner runs and who pays (0000174): names step 29
-- Decisions: other rows apply only if they arise
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step changed no setup file
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict after archive
+- Decision applied (initiative chart): When to write `ready`: only after CI passes and ship archives
+- Decision not applicable (initiative chart): A test pins text that the step edits: no suite pins the edited text
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it: U-3 logs class docs
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure
 - Deviation: `gate-write` blocks a write to `.t/` while no design exists, so the baseline run starts right after the design.
 - Complete: P0 (2026-11-29T22:44:02Z)
 
@@ -105,11 +110,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T23:14:41Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T23:14:59Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Initiative step order: PR and CI first, then archive. |
+- Complete: P4 (2026-11-29T23:14:59Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `32` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
