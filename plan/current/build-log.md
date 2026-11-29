@@ -86,3 +86,4 @@ Complete: P1 (2026-11-29T19:34:41Z)
 - RED: U-1 (code, 2026-11-29T19:35:57Z)
 - RED: U-2 (docs, 2026-11-29T19:35:58Z)
 - Departure from dispatch: units U-1 and U-2 run inline in one session. Each unit is small and the two share one test world.
+- GREEN: U-1 (code, 2026-11-29T19:36:33Z)
