@@ -72,7 +72,7 @@ flowchart LR
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U-001 | none | `build-log-mark.mjs` and `test-0000630-req-001-marker-inside-block.sh` in both trees | 1 | One small edit, no second unit to batch with | none |
-| U-002 | U-001 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0363-marker-inside-phase-block.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
+| U-002 | U-001 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0364-marker-inside-phase-block.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
 
 U-002 is the living docs unit. It has no executable check, so it logs `RED:` and `GREEN:` lines with class `docs`. Each line names the prose check.
 

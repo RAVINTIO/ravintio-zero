@@ -7,7 +7,7 @@
 ## What changed
 
 - `build-log-mark.mjs` inserts each marker above the `---` divider that precedes `## Summary`. A log with no divider keeps the old position.
-- One suite covers the divider, the blank-line gap, the no-divider case, and the no-heading case. ADR-0363 records the decision.
+- One suite covers the divider, the blank-line gap, the no-divider case, and the no-heading case. ADR-0364 records the decision.
 
 ## Why
 

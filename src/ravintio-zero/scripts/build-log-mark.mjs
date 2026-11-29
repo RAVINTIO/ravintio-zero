@@ -9,7 +9,7 @@
 //   Done         - Done: {unit} ({class}, {tier}, {effort}, {time}). The three flags are required.
 // The kind is not case sensitive. The default log is plan/current/build-log.md.
 // The line goes above the "---" divider that precedes a "## Summary" heading, so it stays inside
-// the newest phase block (0000630 ADR-0363). With no divider it goes before the heading.
+// the newest phase block (0000630 ADR-0364). With no divider it goes before the heading.
 // With no heading it goes at the end.
 // A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind,
 // a missing unit, a missing Done flag, a log that does not exist, or a symlinked log.

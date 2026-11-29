@@ -169,12 +169,12 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
 | 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | 0.161.0 | merged | scan | 7 |
-| 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | | pending | scan | 14 |
+| 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | 0.169.0 | merged | scan | 14 |
 | 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | 0.163.0 | merged | build-log | 4 |
 | 17 | 0000630-marker-insert-position | Marker script inserts inside the phase block | 0000593 | minor | | pending | build-log | 16 |
 | 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | 0.156.0 | merged | p0-text | 13 |
 | 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | 0.159.0 | merged | p0-text | 18 |
-| 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | | pending | p0-text | 19 |
+| 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | 0.168.0 | merged | p0-text | 19 |
 | 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | | pending | p0-text | 20 |
 | 22 | 0000635-commit-p3-reports | Commit P3 reports as each one lands | 0000595 | minor | | pending | p0-text | 21 |
 | 23 | 0000636-ship-literal-add-paths | Ship archive writes literal git add paths | 0000589 | minor | | pending | ship | |
@@ -214,3 +214,5 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 6 | #282 | tag v0.165.0 | 0.165.0 | 2026-11-29T20:43:00Z |
 | 3 | #283 | tag v0.166.0 | 0.166.0 | 2026-11-29T21:10:05Z |
 | 9 | #285 | tag v0.167.0 | 0.167.0 | 2026-11-29T21:29:04Z |
+| 20 | #280 | tag v0.168.0 | 0.168.0 | 2026-11-29T21:51:10Z |
+| 15 | #284 | tag v0.169.0 | 0.169.0 | 2026-11-29T22:05:40Z |
