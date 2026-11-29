@@ -111,8 +111,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:20:24Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T09:43:53Z` |
+| Wall clock | 23 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
@@ -120,3 +120,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Autonomous run. Evidence goes to acceptance-evidence.md. |
 
+- Tests run: full suite: left to CI per the chart decision row. Baseline recorded with 4 inherited failures (2026-11-29T09:43:53Z)
+- Skipped: docs edit pass second cycle (cycle 1 passed prose-check)
+- Complete: P3 (2026-11-29T09:43:53Z)
