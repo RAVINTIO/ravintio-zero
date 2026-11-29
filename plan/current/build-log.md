@@ -80,8 +80,8 @@ Complete: P1 (2026-11-29T09:07:59Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:07:59Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T09:12:20Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -97,6 +97,23 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - Tests run: REQ-002: test-0000617-req-002-backdated-red.sh and the suites that name the check (2026-11-29T09:10:32Z)
 - In progress: U-003 early Complete (2026-11-29T09:10:51Z)
 - Tests run: REQ-003: test-0000617-req-003-early-complete.sh, all four new suites, and the suites that name the check (2026-11-29T09:11:50Z)
+- Tests run: full suite: not run locally (chart decision row: a full run passes the tool time limit). CI runs it, and the P3 report says so (2026-11-29T09:12:20Z)
+- Deviation: none from the design. The units ran inline in one context, since U-001 to U-003 edit one script.
+Complete: P2 (2026-11-29T09:12:20Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:12:20Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 - RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
