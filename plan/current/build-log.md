@@ -107,11 +107,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T23:08:43Z` |
-| End | `{{end}}` |
-| Wall clock | `{{min}}` |
+| End | `2026-11-29T23:30:46Z` |
+| Wall clock | `21` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Full suite left to CI per the chart decision row. The baseline run was still running at P3 start. |
+- Baseline run ended with 535 passed and 3 failed. `baseline-failures.md` lists the 3 inherited suites.
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: impact and new suites in both shells: 0 failed (2026-11-29T23:30:46Z)
+- Skipped: docs edit pass subagent (three small edits, reviewed inline, prose-check exit 0)
+- Complete: P3 (2026-11-29T23:30:46Z)
