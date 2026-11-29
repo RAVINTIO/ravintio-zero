@@ -19,7 +19,7 @@ The script wrote its lines below the divider and outside the newest phase block.
 
 ## Validation results
 
-- The new suite and the six impact suites pass.
+- The new suite and the six impact suites pass. CI runs the full suite.
 - The P0 baseline run result is in the build report.
 
 ## Skipped phases
