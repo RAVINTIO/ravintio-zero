@@ -86,4 +86,7 @@ Complete: P1 (2026-11-29T19:28:27Z)
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units U-1 and U-2 run inline. U-1 is one script and two small tests with shared state, too small to justify subagents (custom-002). |
-
+- RED: U-1 (code, 2026-11-29T19:29:23Z)
+- GREEN: U-1 (code, 2026-11-29T19:29:44Z)
+- Done: U-1 (code, inline, none, 2026-11-29T19:29:45Z)
+- Tests run: REQ-001, REQ-002: test-0000618-req-001-keep-uncommitted-worktrees.sh, test-0000618-req-002-keep-unpushed-worktrees.sh, test-0000581-req-001-004-cleanup-script.sh (2026-11-29T19:29:48Z)

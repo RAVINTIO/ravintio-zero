@@ -15,12 +15,15 @@
 //   2. Moves plan/.initiative-logs/ and plan/.initiative-control/ to
 //      {git folder}/ravintio-archive/{id}/. If that folder exists, it adds a numeric suffix
 //      (-2, -3) and never overwrites.
-//   3. Removes each folder under plan/.initiative-worktrees/ with "git worktree remove --force",
-//      then runs "git worktree prune".
+//   3. Removes each folder under plan/.initiative-worktrees/ with "git worktree remove", then runs
+//      "git worktree prune". It keeps a worktree that holds unsaved work and prints a Kept line:
+//        - uncommitted or untracked files, other than ignored ones such as .t/
+//        - commits that origin lacks (skipped when the repo has no origin remote)
+//        - a git check that fails
 //   4. Leaves plan/.initiative-queue/ in place and prints one Kept line for each item.
 //
-// Output: every line starts with "I-E Delivery:". A missing folder, a failed removal, and each
-// queue item print "I-E Delivery: Kept: ...". A failed removal never stops the run.
+// Output: every line starts with "I-E Delivery:". A missing folder, a kept worktree, a failed
+// removal, and each queue item print "I-E Delivery: Kept: ...". A failed removal never stops the run.
 //
 // Safety: it removes no path outside the repository root and refuses a symlink at any path it
 // touches. It prints "I-E Delivery: Blocked: refused a symlinked path" and changes nothing.
@@ -31,7 +34,7 @@
 //
 // It has no dependencies beyond Node and git.
 
-import { existsSync, lstatSync, mkdirSync, readdirSync, renameSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, renameSync } from 'node:fs';
 import { join, resolve, isAbsolute } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -137,6 +140,26 @@ function moveFolders(root, id) {
   }
 }
 
+// Returns the text that follows the path in a Kept line, or '' when the worktree holds no unsaved work.
+// A failed git check keeps the worktree, so a failure never removes one.
+function unsavedWork(wt) {
+  const top = git(wt, ['rev-parse', '--show-toplevel']);
+  if (top.status !== 0 || realpathSync(lastLine(top.stdout)) !== realpathSync(wt)) {
+    return ': not a worktree git can read';
+  }
+  const status = git(wt, ['status', '--porcelain']);
+  if (status.status !== 0) return `: git status failed: ${lastLine(status.stderr)}`;
+  if (status.stdout.trim()) return ' has uncommitted files';
+  const remotes = git(wt, ['remote']);
+  if (remotes.status !== 0) return `: git remote failed: ${lastLine(remotes.stderr)}`;
+  if (!remotes.stdout.split('\n').includes('origin')) return '';
+  const upstream = git(wt, ['rev-parse', '--abbrev-ref', '@{upstream}']).status === 0;
+  const range = upstream ? ['@{upstream}..HEAD'] : ['HEAD', '--not', '--remotes=origin'];
+  const count = git(wt, ['rev-list', '--count', ...range]);
+  if (count.status !== 0) return `: git rev-list failed: ${lastLine(count.stderr)}`;
+  return Number(lastLine(count.stdout)) > 0 ? ' has unpushed commits' : '';
+}
+
 function removeWorktrees(root) {
   const dir = join(root, WORKTREES);
   refuseLinks(root, WORKTREES);
@@ -151,7 +174,12 @@ function removeWorktrees(root) {
       out(`I-E Delivery: Kept: ${rel}: a symlink`);
       continue;
     }
-    const r = git(root, ['worktree', 'remove', '--force', wt]);
+    const reason = unsavedWork(wt);
+    if (reason) {
+      out(`I-E Delivery: Kept: ${rel}${reason}`);
+      continue;
+    }
+    const r = git(root, ['worktree', 'remove', wt]);
     if (r.status === 0) out(`I-E Delivery: Removed: ${rel}`);
     else out(`I-E Delivery: Kept: ${rel}: ${lastLine(r.stderr) || 'git could not remove it'}`);
   }
