@@ -65,7 +65,8 @@ None
 ## Skill Map
 | Requirement | Best-fit Skill | Rationale |
 |-------------|----------------|-----------|
-| REQ-001 - anchor-edit-cause | ravintio-implement | Text edit with one regression test and cap raises |
+| REQ-001 - anchor-edit-cause | ravintio-implement | Text edit in a reference file |
+| REQ-002 - scan-pins | ravintio-implement | One regression test and seven cap raises |
 
 ## Repo Instructions
 None
