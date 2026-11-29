@@ -11,7 +11,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 12
+**Position:** 21
 
 **Step CI fixes:** allowed
 
@@ -166,7 +166,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 9 | 0000622-restart-refreshes-stale-worktree | Restarted step refreshes a stale worktree | 0000599 | minor | 0.167.0 | merged | driver | 8 |
 | 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | 0.170.0 | merged | queue | 3 |
 | 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | 0.160.0 | merged | setup | |
-| 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
+| 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | 0.172.0 | merged | suites | |
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
 | 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | 0.161.0 | merged | scan | 7 |
 | 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | 0.169.0 | merged | scan | 14 |
@@ -218,3 +218,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 15 | #284 | tag v0.169.0 | 0.169.0 | 2026-11-29T22:05:40Z |
 | 10 | #287 | tag v0.170.0 | 0.170.0 | 2026-11-29T22:22:28Z |
 | 17 | #288 | tag v0.171.0 | 0.171.0 | 2026-11-29T22:35:05Z |
+| 12 | #286 | tag v0.172.0 | 0.172.0 | 2026-11-29T22:59:57Z |
