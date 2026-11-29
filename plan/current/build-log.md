@@ -78,14 +78,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:24:23Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | {{filled}} |
+| End | `2026-11-29T20:43:49Z` |
+| Wall clock | 19 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | Units U-1 to U-4 ran inline, no subagents: each is one small change and U-1 and U-2 share one script. Batches: 4 in order U-1, U-3, U-2, U-4. The chart row says to leave the full local run to CI, so P2 ran the suites for the touched files. |
 - RED: REQ-001 (code, 2026-11-29T20:25:26Z)
 - GREEN: REQ-001 (code, 2026-11-29T20:30:38Z)
 - Done: REQ-001 (code, inline, none, 2026-11-29T20:30:38Z)
@@ -100,3 +100,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-002 (code, 2026-11-29T20:42:15Z)
 - Done: REQ-002 (code, inline, none, 2026-11-29T20:42:15Z)
 - Tests run: REQ-002: test-0000622-req-002-queue-green-archived-pr.sh, test-0000379-req-002-003-005-scheduler.sh, test-0000354-req-001-driver-resume.sh, test-0000442-req-002-driver-recovery.sh, test-0000503-req-001-003-restart-exit.sh, test-0000250-req-002-driver-restart-stop.sh (2026-11-29T20:42:15Z)
+- Tests run: impact suites: 32 roadmap-standards suites, 4 driver suites, 6 watcher suites pass apart from test-0000450-req-004-report-format.sh, a known baseline failure (2026-11-29T20:43:49Z)
+- Complete: P2 (2026-11-29T20:43:49Z)
+
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:43:49Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | {{filled}} |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
