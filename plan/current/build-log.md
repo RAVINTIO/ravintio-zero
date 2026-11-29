@@ -107,12 +107,30 @@ Complete: P2 (2026-11-29T19:38:06Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:38:06Z` |
+| End | `2026-11-29T20:06:20Z` |
+| Wall clock | 28 |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 1 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Baseline recorded: 3 inherited failures, no new failure. Full suite on the head runs in CI. Docs edit pass by one subagent. |
+- Docs edit pass: 1 cycle. The fresh-context subagent changed one sentence in `rm-early-branch-activate` in both trees, which split a three-item sentence. It left `docs/architecture-overview.md` unchanged. `prose-check.mjs check --files docs/architecture-overview.md` exits 0.
+
+
+Complete: P3 (2026-11-29T20:06:20Z)
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:06:20Z` |
 | End | |
 | Wall clock | |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
-- Docs edit pass: 1 cycle. The fresh-context subagent changed one sentence in `rm-early-branch-activate` in both trees, which split a three-item sentence. It left `docs/architecture-overview.md` unchanged. `prose-check.mjs check --files docs/architecture-overview.md` exits 0.
