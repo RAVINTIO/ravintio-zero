@@ -78,8 +78,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:44:48Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T23:13:07Z` |
+| Wall clock | `29` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -92,6 +92,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: living docs (U-002) (docs, 2026-11-29T22:45:27Z)
 - GREEN: living docs (U-002) (docs, 2026-11-29T22:45:27Z)
 - Done: living docs (U-002) (docs, primary, standard, 2026-11-29T22:45:27Z)
+
+- Tests run: REQ-001: test-0000636-req-001-literal-add-paths.sh and 12 impact suites, all passed (2026-11-29T23:13:07Z)
+- Baseline recorded: 3 known failures, none new (2026-11-29T23:13:07Z)
+- Tests run: full suite: left to CI per the chart decision, 13 suites passed (2026-11-29T23:13:07Z)
+- Complete: P2 (2026-11-29T23:13:07Z)
 
 ---
 
