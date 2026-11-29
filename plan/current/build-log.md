@@ -76,8 +76,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T23:38:22Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T23:40:51Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -105,6 +105,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U4 living docs (docs, 2026-11-29T23:40:14Z)
 - GREEN: U4 living docs (docs, 2026-11-29T23:40:14Z)
 - Done: U4 living docs (docs, inline, none, 2026-11-29T23:40:14Z)
+
+- Batches: U1, U2, U3 planned in batch 1 and ran in sequence inline, because each unit is one small change. U4 ran in batch 2.
+- Complete: P2 (2026-11-29T23:40:51Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:40:51Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
