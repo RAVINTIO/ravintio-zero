@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:24:02Z` |
-| End | `PENDING` |
-| Wall clock | 0 |
+| End | `2026-11-29T20:25:14Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -48,4 +48,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog pickup: entry 0000594 comes from the step 15 row of the initiative. The step pulls it in.
 - Version: last known 0.162.0, minor bump to 0.163.0.
 
+---
+
+Complete: P0 (2026-11-29T20:25:14Z)
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:25:14Z` |
+| End | `2026-11-29T20:25:34Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | One requirement, no ADR, no subagents: the work is one text edit, one line merge, and two tests. |
+
+
+Complete: P1 (2026-11-29T20:25:34Z)
 ---
