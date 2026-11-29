@@ -97,6 +97,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 - RED: U-001 anchor edit test (2026-11-29T10:51:30Z)
+- RED: U-002 anchor edit cause (content, 2026-11-29T10:51:43Z)
+- GREEN: U-002 anchor edit cause (content, 2026-11-29T10:51:43Z)
+- Done: U-002 anchor edit cause (content, inline, none, 2026-11-29T10:51:43Z)
 
 ## Summary (filled at ship, P4)
 
