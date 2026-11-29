@@ -124,3 +124,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: the agent reviewed the 4 changed docs inline and dispatched no subagent, because the change is two sentences and one table row. `prose-check.mjs check --files` exited 0.
 - Security: 0 critical, 0 high, 1 low accepted.
 - Complete: P3 (2026-11-29T23:14:01Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:14:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
