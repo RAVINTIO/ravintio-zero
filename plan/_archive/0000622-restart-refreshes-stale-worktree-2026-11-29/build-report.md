@@ -60,3 +60,4 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 |-------|------|-------|--------|
 | code | inline | 3 | 2 |
 | docs | inline | 1 | 0 |
+Retrospective: plan/retrospectives/0000622-restart-refreshes-stale-worktree-2026-11-29.md
