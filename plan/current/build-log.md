@@ -96,6 +96,7 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - In progress: U-002 backdated RED (2026-11-29T09:10:05Z)
 - Tests run: REQ-002: test-0000617-req-002-backdated-red.sh and the suites that name the check (2026-11-29T09:10:32Z)
 - In progress: U-003 early Complete (2026-11-29T09:10:51Z)
+- Tests run: REQ-003: test-0000617-req-003-early-complete.sh, all four new suites, and the suites that name the check (2026-11-29T09:11:50Z)
 
 ---
 - RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
@@ -104,6 +105,9 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - RED: U-002 backdated RED (2026-11-29T09:10:13Z)
 - GREEN: U-002 backdated RED (2026-11-29T09:10:32Z)
 - Done: U-002 backdated RED (code, inline, none, 2026-11-29T09:10:32Z)
+- RED: U-003 early Complete (2026-11-29T09:11:19Z)
+- GREEN: U-003 early Complete (2026-11-29T09:11:49Z)
+- Done: U-003 early Complete (code, inline, none, 2026-11-29T09:11:50Z)
 
 ## Summary (filled at ship, P4)
 
