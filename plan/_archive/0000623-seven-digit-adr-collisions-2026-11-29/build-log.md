@@ -133,6 +133,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Initiative step order: PR and CI first, then archive. |
 
 - Complete: P4 (2026-11-29T22:05:24Z)
+- CI duration: 401s (run 46315924750, 2026-11-29T22:14:00Z)
 
 ---
 
