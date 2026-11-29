@@ -62,8 +62,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:27:33Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T19:28:27Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -71,3 +71,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Two requirements, no ADR, no subagents. The work is one script edit, its tests, and doc lines. |
 
+Complete: P1 (2026-11-29T19:28:27Z)
