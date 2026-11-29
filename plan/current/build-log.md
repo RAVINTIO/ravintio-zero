@@ -97,3 +97,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: U2 wrote the probe script and its suite together, so no RED run exists for the unit. The suite passed on its first run.
 - Done: U2 (code, primary, medium, 2026-11-29T10:57:15Z)
 - Tests run: REQ-003: test-0000621-req-003-probe.sh (2026-11-29T10:57:15Z)
+- RED: U3 (docs, 2026-11-29T10:58:06Z)
+- GREEN: U3 (docs, 2026-11-29T10:58:06Z)
+- Done: U3 (docs, primary, low, 2026-11-29T10:58:06Z)
+- U3 has no executable check. The live probe run at 2026-11-29T10:57Z passed all four checks on Claude Code 2.1.332. The probe pushed and deleted its throwaway branch. A later `git ls-remote` listed no probe branch.
