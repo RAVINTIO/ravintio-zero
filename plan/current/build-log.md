@@ -96,7 +96,9 @@ Complete: P1 (2026-11-29T20:25:34Z)
 - Baseline: the P0 clean-clone run ended with 3 failing suites, all in the known baseline list, recorded in `plan/current/baseline-failures.md` (2026-11-29T20:59:21Z)
 
 - Resolved: check 10 block on the P2 Start. Check 10 now ignores merged base commits, and the P2 Start stays as logged (2026-11-29T21:38:12Z)
-- Rework: REQ-002: queue item step-15-check-10-base-merge, check 10 of `build-log-check.mjs` counted a base commit that arrived through a merge (2026-11-29T21:38:12Z)
+- Rework: queue item step-15-check-10-base-merge, check 10 of `build-log-check.mjs` counted a base commit that arrived through a merge (2026-11-29T21:38:12Z)
+- Postmortem: plan/postmortems/2026-11-29-check-10-counts-merged-base-commit.md (2026-11-29T21:38:35Z)
+- Postmortem: plan/postmortems/2026-11-29-check-10-counts-merged-base-commit.md (2026-11-29T21:38:35Z)
 
 Complete: P2 (2026-11-29T20:59:21Z)
 ---
