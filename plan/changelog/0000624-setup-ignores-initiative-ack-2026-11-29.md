@@ -2,7 +2,7 @@
 
 **Feature:** Setup ignores the initiative ack in consumers
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 277
 
 ## What changed
 
