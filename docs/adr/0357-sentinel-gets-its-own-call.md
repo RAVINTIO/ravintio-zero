@@ -1,7 +1,7 @@
 ---
 title: "ADR 0357: The sentinel gets its own call"
 summary: "The sentinel start action says to write the sentinel in a call of its own, before any plan artifact."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000631-sentinel-own-call"
