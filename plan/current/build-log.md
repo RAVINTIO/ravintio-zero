@@ -95,3 +95,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U-001 (2026-11-29T12:54:28Z)
 - Done: U-001 (code, inline, none, 2026-11-29T12:54:28Z)
 - Tests run: REQ-001: test-0000624-req-001-ignore-initiative-ack.sh, test-0000357-req-004, test-0000493-req-004, test-0000042-req-010, test-0000164-req-008, test-0000025-req-004, test-0000039-req-001-002, test-0000031-req-004 (2026-11-29T12:54:28Z)
+- RED: U-002 (docs, 2026-11-29T12:54:46Z)
+- GREEN: U-002 (docs, 2026-11-29T12:55:01Z)
+- Done: U-002 (docs, inline, none, 2026-11-29T12:55:01Z)
