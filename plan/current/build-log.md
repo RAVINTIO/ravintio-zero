@@ -98,6 +98,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: left to CI per the chart decision, 13 suites passed (2026-11-29T23:13:07Z)
 - Complete: P2 (2026-11-29T23:13:07Z)
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:13:52Z` |
+| End | `2026-11-29T23:14:30Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | full suite left to CI per the chart decision |
+
+- Docs edit pass: 1 cycle, 2 changes (changelog sentence split, pronoun fix in the architecture overview), `prose-check.mjs` exit 0 (2026-11-29T23:14:30Z)
+- Tests run: full suite: left to CI per the chart decision, 13 suites passed (2026-11-29T23:14:30Z)
+- Self-corrections: 0
+- Complete: P3 (2026-11-29T23:14:30Z)
+
 ---
 
 ## Summary (filled at ship, P4)

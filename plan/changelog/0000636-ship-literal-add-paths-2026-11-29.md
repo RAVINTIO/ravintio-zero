@@ -11,7 +11,7 @@
 
 ## Why
 
-The `block-forced-add` hook cannot read the flags behind a shell variable, so it blocks a `git add` call that uses one. A ship run lost a Bash call this way. Backlog entry 0000589 filed the gap.
+The `block-forced-add` hook cannot read the flags behind a shell variable. It blocks a `git add` call that uses one. A ship run lost a Bash call this way. Backlog entry 0000589 filed the gap.
 
 ## Deviations
 
