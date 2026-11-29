@@ -100,6 +100,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T19:34:20Z` |
+| End | `2026-11-29T20:02:30Z` |
+| Wall clock | `28` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The baseline run ended at 2026-11-29T20:02:30Z. The full suite on the final commit is left to CI. |
+
+- Baseline recorded: 3 inherited failures
+- Docs edit pass: 1 cycle, 2 edits, prose-check exit 0 (one subagent, primary tier)
+- Gate: autonomous, evidence in `plan/current/acceptance-evidence.md`
+- Complete: P3 (2026-11-29T20:02:30Z)
+
+---
+
 <!-- Copy and fill in this block at each phase boundary. Headings use the form
      "### P<n>: {Phase Name}" with n from 1 to 4 and the phase names
      P1: Plan, P2: Implement, P3: Validate and Accept, P4: Ship.
