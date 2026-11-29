@@ -93,8 +93,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, medium, 2026-11-29T10:56:05Z)
 - Tests run: REQ-001, REQ-002, REQ-004: test-0000621-req-001-sandbox-settings.sh, test-0000621-req-002-default-off.sh, test-0000621-req-004-blocked-line.sh (2026-11-29T10:56:05Z)
 - Departure from decomposition: U1 to U4 run inline, because each unit depends on the one before it (execution plan, Concurrency plan).
+- RED: U2 (code, 2026-11-29T11:19:48Z)
 - GREEN: U2 (code, 2026-11-29T10:57:14Z)
-- Note: U2 wrote the probe script and its suite together, so no RED run exists for the unit. The suite passed on its first run.
+- Note: U2 wrote the probe script and its suite together. The agent ran the RED check afterwards, with the suite against the initiative branch tree that has no probe script (11 of 16 checks failed). The RED line sits before GREEN in this log and carries the later time of that run.
 - Done: U2 (code, primary, medium, 2026-11-29T10:57:15Z)
 - Tests run: REQ-003: test-0000621-req-003-probe.sh (2026-11-29T10:57:15Z)
 - RED: U3 (docs, 2026-11-29T10:58:06Z)
@@ -120,10 +121,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Wall clock | `14` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator, ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
-| Notes | none |
+| Parallel task batches | `1` |
+| Notes | One subagent ran the docs edit pass while the agent wrote the security and verification reports. |
 - OS gap: local macos, CI ubuntu, windows
 - Baseline run ended at 2026-11-29T11:19:16Z with the 3 inherited failures: test-0000037-req-004-remove-old-folder.sh, test-0000318-req-004-merge-guard-pinned.sh, test-0000450-req-004-report-format.sh. Feature suites 510 passed, 3 failed. Regression suite 19 passed.
 - Docs edit pass: 1 cycle, 1 change in docs/architecture-overview.md, prose-check exit 0
@@ -135,11 +136,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T11:19:16Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T11:19:28Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator, ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Complete: P4 (2026-11-29T11:19:55Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `33` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
