@@ -2,7 +2,7 @@
 
 **Feature:** Plan lists both test trees for a new test
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 278
 
 ## What changed
 
