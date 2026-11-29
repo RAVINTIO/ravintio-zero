@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-REPO="$(cd "$ZERO_DIR/.." && pwd)"
+REPO="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 CHECK="$ZERO_DIR/scripts/build-log-check.mjs"
 ARCHIVED="$REPO/plan/_archive/0000583-step-temp-cleanup-after-merge-2026-11-26/build-log.md"
 
@@ -23,7 +23,9 @@ run_check() { OUT=$(node "$CHECK" "$1" 2>&1); CODE=$?; }
 echo ""
 echo "=== req-004 AC-1: an archived clean log has no new finding ==="
 cp "$ARCHIVED" "$TMP/clean.md"
+assert_equals "yes" "$([ -s "$TMP/clean.md" ] && echo yes || echo no)" "req-004 AC-1: the archived log was copied"
 run_check "$TMP/clean.md"
+assert_contains "build-log-check:" "$OUT" "req-004 AC-1: the check read the log"
 assert_not_contains "Batched markers" "$OUT" "req-004 AC-1: no batch finding"
 assert_not_contains "Backdated RED" "$OUT" "req-004 AC-1: no backdate finding"
 assert_not_contains "Early Complete" "$OUT" "req-004 AC-1: no early-complete finding"
