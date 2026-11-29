@@ -2,7 +2,7 @@
 
 **Feature:** Name the monitor expiry and re-arm
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 280
 
 ## What changed
 
