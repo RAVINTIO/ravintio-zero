@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:22:05Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T20:23:37Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -37,4 +37,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Baseline run started 2026-11-29T20:22:05Z, output at `$TMPDIR/step12/baseline.txt` (`plan/.initiative-worktrees/step-12/.t/step12/baseline.txt`)
 - Sentinel `plan/.orchestrator-active` written alone.
-- Decisions: `decision-rows.mjs list --step 12` printed 8 rows. The next lines log each one.
+- Run mode: autonomous (2026-11-29T20:23:37Z, initiative step)
+- Run speed: standard (2026-11-29T20:23:37Z, initiative step)
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step changes no skill, hook, or setup file
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision not applicable (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it: none
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Scope Lock (happy path): A clean clone runs the three suites. Each passes or skips with a named reason, and the baseline check reports no `new:` line. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A fresh clone has no `core.hooksPath`, no local branches, and no setup. The suites pass or skip with no setup step. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A suite meets a missing ref or an unset config. It skips that one check with a named reason and runs the rest. A real regression fails the suite. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The fixes live in committed test files, so a resumed session finds them. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Backlog 0000585 pulled in and its folder deleted with the index regenerated.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T20:23:37Z)
+- Complete: P0 (2026-11-29T20:23:37Z)
