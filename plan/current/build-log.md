@@ -108,6 +108,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:07:48Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | One fresh-context subagent runs the docs edit pass while the agent runs the checks. |
+
+---
+
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})".
      Ship runs ravintio-zero/scripts/build-log-check.mjs, which fails a missing
      block that has no such line.
