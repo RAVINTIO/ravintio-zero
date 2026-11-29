@@ -23,6 +23,8 @@ Perform in order, before coaching begins:
 
 6. <!-- rule: p0-start-sentinel --> **Write the sentinel**: `plan/.orchestrator-active` containing the feature-id (or `pending`). Update once confirmed. Include in the discovery commit.
    - Write the sentinel in a call of its own, before any `plan/` artifact. The `gate-write` hook checks the sentinel before a command runs, so it blocks a command that also writes an artifact.
+   - Write `design.md` in a call of its own before any write outside `plan/` and `docs/`. The `gate-write` hook blocks those writes while no design exists.
+   - Write each path from the repo root, never a bare name after `cd`. The hook resolves a bare name against the call's folder, so it reads the name as a path outside the design.
 
 7. <!-- rule: p0-start-build-log --> **Create the build log** from `ravintio-zero/templates/build-log.template.md`. Fill the header. On resume, append rather than overwrite. Append a `### P0: Discovery` block before any discovery work (Hard Limit 9). At ship, complete the summary table.
 
