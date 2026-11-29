@@ -54,6 +54,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T21:39:43Z` |
+| End | `2026-11-29T21:39:43Z` |
+| Wall clock | 2 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | One requirement, so no fan-out. No ADR: no ADR criterion holds. |
+
+- Gate accepted: P1 (autonomous, draft-accepted (initiative), 2026-11-29T21:39:43Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |

@@ -64,7 +64,7 @@ Base `origin/initiative/0000613-full-backlog`, read after `git fetch origin`.
 |------|-------------|------|
 | `ravintio-zero/scripts/id-collisions.mjs` and its `src/` copy | 46ae426b | U-001 |
 | `ravintio-zero/tests/test-0000485-req-001-id-collisions.sh` and its `src/` copy | 46ae426b | U-001 |
-| `ravintio-zero/tests/test-0000630-req-001-seven-digit-adr.sh` and its `src/` copy | new | U-001 |
+| `ravintio-zero/tests/test-0000623-req-001-seven-digit-adr.sh` and its `src/` copy | new | U-001 |
 | `ravintio-zero/standards/roadmap-standards.md` and its `src/` copy | cceefe7b | U-002 |
 | `docs/architecture-overview.md`, `docs/decisions-index.md` | cceefe7b | U-002 |
 
@@ -72,7 +72,7 @@ Base `origin/initiative/0000613-full-backlog`, read after `git fetch origin`.
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-001 | none | `id-collisions.mjs` and `test-0000630-req-001-seven-digit-adr.sh` in both trees | 1 | One script change with its test, no second unit to batch with | none |
+| U-001 | none | `id-collisions.mjs` and `test-0000623-req-001-seven-digit-adr.sh` in both trees | 1 | One script change with its test, no second unit to batch with | none |
 | U-002 | U-001 | `roadmap-standards.md` in both trees, `docs/architecture-overview.md`, `docs/decisions-index.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
 
 U-002 is the living docs unit. It has no executable check, so it logs `RED:` and `GREEN:` lines with class `docs`. Each line names the prose check.
@@ -81,7 +81,7 @@ U-002 is the living docs unit. It has no executable check, so it logs `RED:` and
 
 | ID | Assumption | Impact if Wrong |
 |----|-----------|----------------|
-| A-001 | The new test file name `test-0000630-req-001-seven-digit-adr.sh` is free. | The step picks the next free name. |
+| A-001 | The new test file name `test-0000623-req-001-seven-digit-adr.sh` is free. | The step picks the next free name. |
 
 ## Open Questions
 
