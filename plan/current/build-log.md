@@ -186,3 +186,5 @@ Rework: Added `helpers/queue-archive.sh` to the known-file list in `run-tests.sh
 Rework: The merge left `plan/backlog/index.md` stale, which failed validate-branch and one shard 3 suite. Regenerated it with `backlog-index.mjs`. (2026-11-29T10:57:48Z)
 
 Postmortem: plan/postmortems/2026-11-29-pr-270-known-file-list-and-stale-index.md (2026-11-29T11:05:01Z)
+Postmortem: plan/postmortems/2026-11-29-pr-270-known-file-list-and-stale-index.md (2026-11-29T11:05:06Z)
+Postmortem: plan/postmortems/2026-11-29-pr-270-known-file-list-and-stale-index.md (2026-11-29T11:05:06Z)
