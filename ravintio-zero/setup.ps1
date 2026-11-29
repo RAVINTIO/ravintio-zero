@@ -1196,7 +1196,27 @@ function Initialize-RavintioRepo {
             Write-Host "  + .gitignore (copied)"
         }
         else {
-            Write-Host "  - .gitignore (already exists at root, skipped)"
+            # Append the pack's required ignore lines that the consumer file lacks (0000624).
+            # The list must match required_ignore_lines in setup.sh.
+            $REQUIRED_IGNORE_LINES = @("plan/.initiative-ack", "plan/.prefix-misses.log")
+            $existingLines = @(Get-Content -Path $gitignoreDest)
+            $addedLines = @()
+            foreach ($ignoreLine in $REQUIRED_IGNORE_LINES) {
+                if ($existingLines -notcontains $ignoreLine) {
+                    $rawText = Get-Content -Path $gitignoreDest -Raw
+                    if ($rawText -and -not $rawText.EndsWith("`n")) {
+                        Add-Content -Path $gitignoreDest -Value ""
+                    }
+                    Add-Content -Path $gitignoreDest -Value $ignoreLine
+                    $addedLines += $ignoreLine
+                }
+            }
+            if ($addedLines.Count -gt 0) {
+                Write-Host "  + .gitignore (added required lines: $($addedLines -join ' '))"
+            }
+            else {
+                Write-Host "  - .gitignore (already holds the required lines)"
+            }
         }
     }
     else {

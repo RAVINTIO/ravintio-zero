@@ -1045,7 +1045,25 @@ initialize_repo() {
       cp "$gitignore_src" "$gitignore_dest"
       echo "  + .gitignore (copied)"
     else
-      echo "  - .gitignore (already exists at root, skipped)"
+      # Append the pack's required ignore lines that the consumer file lacks (0000624).
+      # The list must match REQUIRED_IGNORE_LINES in setup.ps1.
+      local required_ignore_lines=("plan/.initiative-ack" "plan/.prefix-misses.log")
+      local added_lines=() ignore_line
+      for ignore_line in "${required_ignore_lines[@]}"; do
+        if ! grep -qxF -- "$ignore_line" "$gitignore_dest"; then
+          # Start on a fresh line when the file has no final newline.
+          if [ -s "$gitignore_dest" ] && [ -n "$(tail -c 1 "$gitignore_dest")" ]; then
+            printf '\n' >> "$gitignore_dest"
+          fi
+          printf '%s\n' "$ignore_line" >> "$gitignore_dest"
+          added_lines+=("$ignore_line")
+        fi
+      done
+      if [ "${#added_lines[@]}" -gt 0 ]; then
+        echo "  + .gitignore (added required lines: ${added_lines[*]})"
+      else
+        echo "  - .gitignore (already holds the required lines)"
+      fi
     fi
   else
     echo "  ! Warning: .gitignore not found in the ravintio-zero directory ($gitignore_src)"

@@ -75,3 +75,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Complete: P1 (2026-11-29T12:52:46Z)
 
 ---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T12:52:56Z` |
+| End | `PENDING` |
+| Wall clock | `PENDING` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | PENDING |
+
+- Batches: 2 per the concurrency plan. U-001 and U-002 run inline, because each is one small unit with a dependency on the one before.
+- RED: U-001 (2026-11-29T12:53:09Z)
+- GREEN: U-001 (2026-11-29T12:54:28Z)
+- Done: U-001 (code, inline, none, 2026-11-29T12:54:28Z)
+- Tests run: REQ-001: test-0000624-req-001-ignore-initiative-ack.sh, test-0000357-req-004, test-0000493-req-004, test-0000042-req-010, test-0000164-req-008, test-0000025-req-004, test-0000039-req-001-002, test-0000031-req-004 (2026-11-29T12:54:28Z)
