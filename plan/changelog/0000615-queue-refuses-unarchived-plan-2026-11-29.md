@@ -2,7 +2,7 @@
 
 **Feature:** Queue refuses a step PR with plan/current
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 270
 
 ## What changed
 
