@@ -147,6 +147,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T11:20:24Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
