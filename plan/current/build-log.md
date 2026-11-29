@@ -87,3 +87,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- RED: U1 (code, 2026-11-29T10:56:05Z)
+- Note: the U1 RED run (REQ-001 and REQ-004 suites failed, REQ-002 passed as a regression pin) happened before the driver edit. The agent logged it afterwards, so its time is later than the run.
+- GREEN: U1 (code, 2026-11-29T10:56:05Z)
+- Done: U1 (code, primary, medium, 2026-11-29T10:56:05Z)
+- Tests run: REQ-001, REQ-002, REQ-004: test-0000621-req-001-sandbox-settings.sh, test-0000621-req-002-default-off.sh, test-0000621-req-004-blocked-line.sh (2026-11-29T10:56:05Z)
+- Departure from decomposition: U1 to U4 run inline, because each unit depends on the one before it (execution plan, Concurrency plan).
