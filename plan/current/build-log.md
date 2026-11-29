@@ -108,6 +108,9 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - RED: U-003 early Complete (2026-11-29T09:11:19Z)
 - GREEN: U-003 early Complete (2026-11-29T09:11:49Z)
 - Done: U-003 early Complete (code, inline, none, 2026-11-29T09:11:50Z)
+- RED: U-004 living docs (docs, 2026-11-29T09:12:06Z), the unit has no executable check
+- GREEN: U-004 living docs (docs, 2026-11-29T09:12:06Z), the unit has no executable check
+- Done: U-004 living docs (docs, inline, none, 2026-11-29T09:12:07Z)
 
 ## Summary (filled at ship, P4)
 
