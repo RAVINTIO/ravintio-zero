@@ -58,3 +58,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 | content | inline | 1 | 0 |
 | docs | inline | 1 | 0 |
 | unclassified | unclassified | 1 | 0 |
+
+Retrospective: plan/retrospectives/0000629-pin-update-marker-2026-11-29.md
