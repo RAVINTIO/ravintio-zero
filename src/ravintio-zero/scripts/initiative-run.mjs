@@ -131,7 +131,10 @@
 //     applies when it does not. On a driver restart, ready queues the step with no new session.
 //     If ready is empty or invalid, the driver looks up the one open PR for feat/{feature-id} with gh,
 //     rewrites the file, and carries on. With no single PR it stops (0000442, ADR-0304).
-//     A running file without ready restarts the session in the existing worktree.
+//     A running file without ready restarts the session in the existing worktree, after a
+//     fast-forward onto the initiative ref if the step has no commit of its own ("Refreshed:",
+//     0000599). If a session ends with no ready file, the driver writes ready and prints "Queued:"
+//     for an open PR with a green, archived head into the initiative branch (0000674, ADR-0362).
 //   - Before the queue removes a step worktree, the driver lists the untracked files under
 //     plan/backlog/ in it. If it finds any, or git cannot list them, it keeps the worktree and stops
 //     the queue for the step with a line that names up to five files. The ready file stays, so a new
@@ -1039,12 +1042,29 @@ function copySetup(root, wt, n) {
   }
 }
 
+// Moves a reused step worktree onto the initiative ref when the step holds no commits of its own,
+// so a restarted step sees chart edits that landed while it was stopped (0000622). A head that
+// already equals the ref, or that holds a commit the ref lacks, stays as it is. A fast-forward that
+// git refuses stops the run.
+function refreshWorktree(wt, n, ref) {
+  const head = refHead(wt, 'HEAD');
+  const tip = refHead(wt, ref);
+  if (!head || !tip || head === tip) return;
+  if (!ran0(gitIn(wt, ['merge-base', '--is-ancestor', head, tip]))) return;
+  const r = gitIn(wt, ['merge', '--ff-only', '--quiet', tip]);
+  if (!ran0(r)) {
+    throw new Stop(`I-C Run: Blocked: step ${n} worktree could not move to the initiative branch. ${lastLine(r.stderr || r.stdout).slice(0, MAX_LINE)}`);
+  }
+  out(`I-C Run: Refreshed: step ${n} worktree moved to the initiative branch`);
+}
+
 // Cuts or reuses the step worktree on branch feat/{featureId}. Returns its absolute path.
 function prepareWorktree(root, n, featureId, ref) {
   const rel = `${WORKTREES}/step-${n}`;
   const wt = areaPath(root, WORKTREES, `step-${n}`, worktreeRefusal);
   if (present(wt)) {
     checkWorktree(wt, rel);
+    refreshWorktree(wt, n, ref);
   } else {
     const branch = `feat/${featureId}`;
     const exists = ran0(gitIn(root, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`]));
@@ -1195,6 +1215,60 @@ function recoverPr(root, featureId) {
   if (!Array.isArray(list) || list.length !== 1) return '';
   const n = String(list[0]?.number);
   return PR.test(n) ? n : '';
+}
+
+// True when one entry of a PR's statusCheckRollup passed. A check run needs the status COMPLETED and
+// a conclusion of SUCCESS, NEUTRAL, or SKIPPED. A commit status needs the state SUCCESS.
+function checkPassed(c) {
+  if (c && typeof c === 'object' && 'status' in c) {
+    return c.status === 'COMPLETED' && ['SUCCESS', 'NEUTRAL', 'SKIPPED'].includes(c.conclusion);
+  }
+  return Boolean(c) && c.state === 'SUCCESS';
+}
+
+// Looks up the one open PR of the step branch and returns its number when the step may go to the
+// queue with no ready file (0000674, ADR-0362). It returns '' unless all of these hold. The PR base
+// is the initiative branch. The PR lists at least one check and every check passed. No PR file sits
+// under plan/current/. Any gh failure, other answer, or PR count but one returns ''. The branch goes to
+// gh as one argument and never to a shell.
+function greenArchivedPr(root, featureId, base) {
+  if (!FEATURE.test(featureId ?? '')) return '';
+  const gh = process.env.RAVINTIO_GH_BIN || 'gh';
+  const r = spawnSync(gh, ['pr', 'list', '--head', `feat/${featureId}`, '--state', 'open', '--json', 'number,baseRefName,statusCheckRollup,files'], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  if (r.error || r.status !== 0) return '';
+  let list;
+  try {
+    list = JSON.parse(r.stdout);
+  } catch {
+    return '';
+  }
+  if (!Array.isArray(list) || list.length !== 1) return '';
+  const pr = list[0] ?? {};
+  const n = String(pr.number);
+  if (!PR.test(n) || pr.baseRefName !== base) return '';
+  const checks = pr.statusCheckRollup;
+  if (!Array.isArray(checks) || checks.length === 0 || !checks.every(checkPassed)) return '';
+  const files = pr.files;
+  if (!Array.isArray(files) || files.some((f) => typeof f?.path !== 'string' || f.path.startsWith('plan/current/'))) return '';
+  return n;
+}
+
+// Writes the ready file of a step with the PR number. Refuses a symlink in the control area.
+function writeReady(root, n, pr) {
+  const dir = controlDir(root, n);
+  const file = join(dir, 'ready');
+  const tmp = join(dir, `.ready.${process.pid}.tmp`);
+  if (isLink(file)) throw controlRefusal();
+  try {
+    writeFileSync(tmp, `${pr}\n`, { mode: 0o600, flag: 'wx' });
+    renameSync(tmp, file);
+  } catch {
+    rmSync(tmp, { force: true });
+    throw new Stop(`I-C Run: Blocked: step ${n} could not write the ready file`);
+  }
 }
 
 // Reads a step's control folder. Returns the PR number in ready, or '', and whether running exists.
@@ -1545,6 +1619,12 @@ async function runScheduledStep(root, rec, cfg, rm) {
       if (block) throw new Stop(`I-C Run: Blocked: step ${position} stopped. ${block}`);
       const pr = readControl(root, n, rec.featureId).ready;
       if (pr) return pr;
+      const green = greenArchivedPr(root, rec.featureId, rm.branch);
+      if (green) {
+        writeReady(root, n, green);
+        out(`I-C Run: Queued: step ${position} PR #${green} is open, green, and archived, so the driver wrote ready`);
+        return green;
+      }
       if (!SESSION.test(session)) throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready`);
       if (resumes >= MAX_RESUMES) {
         throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready after ${MAX_RESUMES} resumes`);
