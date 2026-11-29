@@ -79,8 +79,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T10:51:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T11:06:14Z` |
+| Wall clock | `15` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator, ravintio-implement |
 | Agents spawned | `0` |
@@ -108,3 +108,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: touched-file suites: 0000621 (4), 0000583 (4), 0000354 (4), 0000379 (6), 0000493 req-004, 0000614 (5), 0000397 (4) all passed (2026-11-29T11:06:09Z)
 - Tests run: test-0000493-req-001-003-handoff.sh: 39 passed, 3 failed. The same 3 checks (REQ-002 AC-3) fail on the initiative branch tip, so the step did not cause them (2026-11-29T11:06:09Z)
 - Full local suite: not run as one pass. The Decisions row for a full run past the tool time limit applies. CI runs the full suite on the PR.
+
+- Complete: P2 (2026-11-29T11:06:14Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T11:06:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator, ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
