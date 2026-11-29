@@ -61,8 +61,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:45:16Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T22:46:09Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -78,3 +78,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-3 (docs, 2026-11-29T22:45:42Z)
 - GREEN: U-3 (docs, 2026-11-29T22:45:42Z)
 - Done: U-3 (docs, inline, none, 2026-11-29T22:45:42Z)
+- Tests run: REQ-001: test-0000637-req-001-empty-input-prompt.sh, test-0000170-req-002-gherkin-criteria.sh, test-0000010-pack-quality-improvements.sh (2026-11-29T22:46:09Z)
+- Tests run: full suite: not run locally, left to CI under the chart row for the tool time limit (2026-11-29T22:46:09Z)
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Complete: P2 (2026-11-29T22:46:09Z)
