@@ -90,6 +90,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: U-2 has no executable check. Its GREEN line rests on a grep that finds the 0000627 sentence in `docs/architecture-overview.md`.
 - Tests run: REQ-001: test-0000627-req-001-new-test-source-copy.sh and eleven impact suites (2026-11-29T12:52:56Z)
 - Note: A full local run passes the tool time limit. Per the chart decision, the step ran the touched suites and leaves the full run to CI.
+- Baseline: the P0 clean-clone run ended with 3 failing suites, recorded in `plan/current/baseline-failures.md` (2026-11-29T13:18:50Z)
 
 ## Summary (filled at ship, P4)
 
