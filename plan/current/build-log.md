@@ -111,6 +111,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Postmortem: plan/postmortems/2026-11-29-scan-size-cap-pins.md REQ-002 (2026-11-29T10:54:46Z)
 
+- In progress: U-004 living docs (2026-11-29T10:55:05Z)
+
+- RED: U-004 living docs (docs, 2026-11-29T10:55:15Z)
+- GREEN: U-004 living docs (docs, 2026-11-29T10:55:15Z)
+- Done: U-004 living docs (docs, inline, none, 2026-11-29T10:55:15Z)
+
 ---
 
 ## Summary (filled at ship, P4)
