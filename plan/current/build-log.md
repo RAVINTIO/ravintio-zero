@@ -107,6 +107,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Clean-clone suite run in the background. Output in the step scratch folder. |
 
 ---
+- Docs edit pass: 1 cycle, 1 change. The subagent split a 26-word sentence in `docs/architecture-overview.md`. `prose-check.mjs check` exits 0 (2026-11-29T13:19:26Z)
+- Agents spawned in P3: 1 (docs edit pass, primary tier)
 
 ## Summary (filled at ship, P4)
 
