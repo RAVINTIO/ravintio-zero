@@ -1,7 +1,7 @@
 ---
 title: "ADR 0363: Marker inside the phase block"
 summary: "build-log-mark.mjs inserts each marker above the divider that precedes the Summary heading."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000630-marker-insert-position"
