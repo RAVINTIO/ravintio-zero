@@ -68,7 +68,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | One requirement, so no fan-out. No ADR: no ADR criterion holds. |
 
-- Complete: P1 (2026-11-29T21:41:33Z)
+- Complete: P1 (2026-11-29T21:39:43Z)
 - Gate accepted: P1 (autonomous, draft-accepted (initiative), 2026-11-29T21:39:43Z)
 
 ---
@@ -76,13 +76,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 ### P2: Implement
 
 | Field | Value |
-|
-- Complete: P2 (2026-11-29T21:41:33Z)
-
--------|-------|
+|-------|-------|
 | Start | `2026-11-29T21:39:52Z` |
-| End | `2026-11-29T21:39:52Z` |
-| Wall clock | 0 |
+| End | `2026-11-29T21:41:33Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -97,28 +94,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-002 (docs, no executable check, 2026-11-29T21:41:11Z)
 - GREEN: U-002 (docs, prose-check on the commit hook passed, 2026-11-29T21:41:11Z)
 - Done: U-002 (docs, inline, none, 2026-11-29T21:41:11Z)
+- Complete: P2 (2026-11-29T21:41:33Z)
 
 ---
 
 ### P3: Validate and Accept
 
 | Field | Value |
-|
-
-- Baseline: 530 feature suites pass, 3 fail (the three known suites), regression 19 pass (2026-11-29T22:04:57Z)
-- Docs edit pass: reviewed inline by the agent, no subagent, because the edit adds two sentences. prose-check exit 0 (2026-11-29T22:04:57Z)
-- Complete: P3 (2026-11-29T22:04:57Z)
-
--------|-------|
+|-------|-------|
 | Start | `2026-11-29T21:41:33Z` |
-| End | `2026-11-29T21:41:33Z` |
-| Wall clock | 0 |
+| End | `2026-11-29T22:05:11Z` |
+| Wall clock | 24 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Touched suites run locally. The full run is left to CI per the chart decision. |
+
+- Baseline: 530 feature suites pass, 3 fail (the three known suites), regression 19 pass (2026-11-29T22:05:11Z)
+- Docs edit pass: reviewed inline by the agent, no subagent, because the edit adds two sentences. prose-check exit 0 (2026-11-29T22:05:11Z)
+- Complete: P3 (2026-11-29T22:05:11Z)
 
 ---
 
