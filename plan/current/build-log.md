@@ -39,3 +39,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decisions: other rows apply only if they arise
 - Deviation: `gate-write` blocks a write to `.t/` while no design exists, so the baseline run starts right after the design.
 - Complete: P0 (2026-11-29T22:44:02Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:44:29Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | One requirement, so the agent writes the artifacts inline. |
