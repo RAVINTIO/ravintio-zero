@@ -104,3 +104,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: impact suites: test-0000042-req-009, test-0000042-req-010, test-0000164-req-008, test-0000493-req-004, test-0000160-req-002 pass (2026-11-29T20:29:53Z)
 - Full local suite not run, per the chart decision on the tool time limit. CI runs it. The P0 baseline run is still in progress.
 - Complete: P2 (2026-11-29T20:29:57Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:30:06Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | clean-clone run of the six suites the step touches, full run left to CI per the chart decision |
+
