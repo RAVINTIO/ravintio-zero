@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:43:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T22:44:02Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -38,3 +38,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): Where the evaluation runner runs and who pays (0000174): names step 29
 - Decisions: other rows apply only if they arise
 - Deviation: `gate-write` blocks a write to `.t/` while no design exists, so the baseline run starts right after the design.
+- Complete: P0 (2026-11-29T22:44:02Z)
