@@ -105,3 +105,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-005: test-0000614-req-005-failed-mktemp.sh, the 19 make_workspace suites, test-0000462-req-001-git-identity-isolation.sh (2026-11-29T09:19:52Z)
 - Decision applied (initiative chart): full local suite run passes the tool time limit. The agent ran the suites for the touched files. CI runs the full suite.
 - Complete: P2 (2026-11-29T09:20:08Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:20:24Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Autonomous run. Evidence goes to acceptance-evidence.md. |
+
