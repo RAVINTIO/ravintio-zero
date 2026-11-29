@@ -76,8 +76,8 @@ Complete: P1 (2026-11-29T20:25:34Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:25:39Z` |
-| End | `PENDING` |
-| Wall clock | 0 |
+| End | `2026-11-29T20:59:21Z` |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -95,3 +95,23 @@ Complete: P1 (2026-11-29T20:25:34Z)
 - Note: U-2 has no executable check. Its RED and GREEN lines rest on a grep that finds the Renumbered list sentence in docs/architecture-overview.md.
 - Tests run: REQ-001: test-0000628-req-001-renumbered-list-cause.sh and eighteen impact suites, all passed (2026-11-29T20:27:01Z)
 - Note: A full local run passes the tool time limit. Per the chart decision, the step ran the touched suites and leaves the full run to CI.
+- Baseline: the P0 clean-clone run ended with 3 failing suites, all in the known baseline list, recorded in `plan/current/baseline-failures.md` (2026-11-29T20:59:21Z)
+
+Complete: P2 (2026-11-29T20:59:21Z)
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:59:21Z` |
+| End | `PENDING` |
+| Wall clock | 0 |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The full suite is left to CI per the chart decision. |
+
+---
