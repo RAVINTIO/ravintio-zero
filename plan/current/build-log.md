@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T21:51:54Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T21:52:56Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -45,6 +45,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: step 17 has no setup stop.
 - Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
 - Decision applied (initiative chart): When to write `ready`.
+- Complete: P0 (2026-11-29T21:52:56Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T21:52:56Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator, ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
