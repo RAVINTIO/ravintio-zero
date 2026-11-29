@@ -40,4 +40,4 @@ The step added `RAVINTIO_STEP_TMP`, a runner folder and git ceiling, and a works
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Add a test impact cause for the driver child environment | pipeline text | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a pin test on the cause text | backlog entry 0000663, from the retrospective `plan/retrospectives/0000614-step-temp-variable-2026-11-29.md` |
+| Add a test impact cause for the driver child environment | pipeline text | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a pin test on the cause text | backlog entry 0000665, from the retrospective `plan/retrospectives/0000614-step-temp-variable-2026-11-29.md` |

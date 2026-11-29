@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000663 - plan scan cause for the driver child environment"
+title: "Backlog Entry: 0000665 - plan scan cause for the driver child environment"
 summary: "The plan scan has no cause for a new variable in the driver's child environment, so a suite that diffs that environment fails first in CI."
 status: "open"
 priority: "medium"
 theme: "tests"
 ---
-# Backlog Entry: 0000663 - plan scan cause for the driver child environment
+# Backlog Entry: 0000665 - plan scan cause for the driver child environment
 
 **Source feature:** 0000614-step-temp-variable
 

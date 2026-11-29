@@ -24,7 +24,7 @@ None used. The four implement units share one tree and one build log, so the age
 
 ## Improvement suggestions
 
-- P1: add a test impact cause for the driver child environment. Filed as backlog entry 0000663.
+- P1: add a test impact cause for the driver child environment. Filed as backlog entry 0000665.
 - P3: the baseline run slows when four steps run at once. Start it with the other P0 work, as now, and expect a longer wait.
 
 Postmortems: `plan/postmortems/2026-11-29-driver-environment-pinned-again.md`
