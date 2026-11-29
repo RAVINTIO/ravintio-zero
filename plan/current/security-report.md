@@ -16,7 +16,7 @@
 
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
-| S-001 | informational | injection | ravintio-zero | `src/ravintio-zero/scripts/build-log-mark.mjs:60` reads the log and inserts one line. The change adds a `---` match on a trimmed line and no new input. The unit still refuses a line break and the `,()` characters in flags. | None | accepted |
+| S-001 | informational | injection | ravintio-zero | `src/ravintio-zero/scripts/build-log-mark.mjs:75` reads the log and inserts one line. The change adds a `---` match on a trimmed line and no new input. The unit still refuses a line break and the `,()` characters in flags. | None | accepted |
 
 ## Dependency Audit
 
