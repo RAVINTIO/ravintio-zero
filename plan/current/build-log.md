@@ -89,6 +89,10 @@ Complete: P1 (2026-11-29T09:07:59Z)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Units run in the orchestrator context, since U-001 to U-003 edit one script. U-001 and U-004 share a batch and share no write target.
+- In progress: U-001 batched markers and clean log (2026-11-29T09:08:46Z)
+- In progress: U-004 living docs (2026-11-29T09:08:46Z)
+
 ---
 
 ## Summary (filled at ship, P4)
