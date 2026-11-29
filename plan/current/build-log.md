@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T12:50:41Z` |
 | End | `2026-11-29T12:51:16Z` |
-| Wall clock | `3` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -62,7 +62,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T12:51:50Z` |
 | End | `2026-11-29T12:52:48Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-001 design-first-root-paths (U-001) (code, 2026-11-29T12:53:24Z)
 - Tests run: REQ-001: test-0000632-req-001-design-first-root-paths.sh and 12 impact suites, all passed (2026-11-29T12:53:24Z)
 - Done: REQ-001 design-first-root-paths (U-001) (code, primary, standard, 2026-11-29T12:53:24Z)
+- In progress: living docs (U-002) (2026-11-29T12:53:46Z)
+- RED: living docs (U-002) (docs, 2026-11-29T12:53:48Z), no executable check for this unit
+- GREEN: living docs (U-002) (docs, 2026-11-29T12:53:50Z), no executable check, the prose check passed on the docs
+- Done: living docs (U-002) (docs, primary, standard, 2026-11-29T12:53:50Z)
