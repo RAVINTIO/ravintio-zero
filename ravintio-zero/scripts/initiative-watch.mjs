@@ -22,8 +22,8 @@
 //   There is no --state flag. The script keeps its state in memory and writes no file.
 //
 // What it does:
-//   Every POLL_MS it reads plan/current/build-log.md (or the newest archived build log when
-//   the current one is gone) and `git log`. It prints one line per event, each starting with
+//   Every POLL_MS it reads plan/current/build-log.md (or the newest archived build log of the
+//   running step's own feature when the current one is gone) and `git log`. It prints one line per event, each starting with
 //   "I-C Run: event:". The events are:
 //     - a new "Complete:" line, such as "P1 Plan: Complete: ..."
 //     - a new "Blocked:" line
@@ -51,6 +51,8 @@
 //
 //   Waiting: with no plan/current/build-log.md, it prints "I-C Run: waiting for the build log" once
 //   per absence and skips the stale check, because a step has not written its log yet (0000354).
+//   With no build log to read, a heartbeat reads "step {n}: no build log yet" and names no phase
+//   (0000672). A concurrent step reads only plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
 //   The heartbeat and the activity lines name the running step from the newest
 //   plan/.initiative-logs/step-{n}.log by modification time, not from the chart position.
 //   Heartbeat: every HEARTBEAT_MS it prints "I-C Run: heartbeat: ..." with the step (the
@@ -194,14 +196,18 @@ function readText(root, rel) {
   return existsSync(file) ? readFileSync(file, 'utf8') : null;
 }
 
-// The newest archived build log by modification time, as a relative path, or ''.
-function newestArchived(root) {
+// The newest archived build log of one feature by modification time, as a relative path, or ''.
+// Only a folder whose name starts with the feature id counts, so another step's archive never
+// stands in for a running step (0000672). With no feature id it returns ''.
+function newestArchived(root, featureId) {
+  if (!featureId) return '';
   refuseLinks(root, ARCHIVE);
   const dir = join(root, ARCHIVE);
   if (!existsSync(dir)) return '';
   let best = '';
   let bestTime = -1;
   for (const name of readdirSync(dir)) {
+    if (!name.startsWith(`${featureId}-`)) continue;
     const rel = `${ARCHIVE}/${name}/build-log.md`;
     if (isLink(join(dir, name))) throw new Stop('I-C Run: Blocked: refused a symlinked plan path');
     const file = join(root, rel);
@@ -429,7 +435,10 @@ function pass(opts) {
   const conc = steps.length > 0;
   if (!conc && !hasCurrentLog && !state.waiting) out('I-C Run: waiting for the build log');
   state.waiting = !conc && !hasCurrentLog;
-  let rel = conc ? '' : hasCurrentLog ? BUILD_LOG : newestArchived(root);
+  const position = initText === null ? '' : field(initText, 'position');
+  const running = runningStep(root) || position;
+  const runningFeature = chart.find((c) => String(c.step) === running)?.featureId ?? '';
+  let rel = conc ? '' : hasCurrentLog ? BUILD_LOG : newestArchived(root, runningFeature);
   let logText = rel ? readText(root, rel) : null;
   if (logText === null) rel = '';
   const lines = logText === null ? [] : logText.split(/\r?\n/);
@@ -476,8 +485,6 @@ function pass(opts) {
   }
 
   // Step log activity.
-  const position = initText === null ? '' : field(initText, 'position');
-  const running = runningStep(root) || position;
   if (!conc && /^[0-9]{1,4}$/.test(running)) activity(opts, `${LOGS}/step-${running}.log`, state, '', merged);
 
   // Commit events. A last-seen commit that is not an ancestor of HEAD means the branch changed.
@@ -515,6 +522,10 @@ function pass(opts) {
           continue;
         }
         const { lines: sl, mtime: sm } = stepLines.get(s.n);
+        if (sm === null) {
+          out(`I-C Run: heartbeat: step ${s.n}: no build log yet, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
+          continue;
+        }
         let ph = 'none';
         for (const l of sl) {
           const m = l.match(/^###\s+(P[0-9]+):/);
@@ -526,6 +537,10 @@ function pass(opts) {
       return false;
     }
     const step = runningStep(root) || (initText === null ? 'none' : field(initText, 'position') || 'unknown');
+    if (logText === null) {
+      out(`I-C Run: heartbeat: step ${step}: no build log yet, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
+      return false;
+    }
     let phase = 'none';
     for (const l of lines) {
       const m = l.match(/^###\s+(P[0-9]+):/);

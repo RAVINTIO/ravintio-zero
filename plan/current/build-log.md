@@ -91,3 +91,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 (code, inline, none, 2026-11-29T20:30:38Z)
 - Tests run: REQ-001: test-0000622-req-001-refresh-stale-worktree.sh, test-0000379-req-002-003-005-scheduler.sh, test-0000442-req-002-driver-recovery.sh, test-0000501-req-001-004-sweep.sh, test-0000509-req-001-003-clear-ready.sh, test-0000583-req-001-private-step-temp.sh, test-0000497-req-001-002-keep-entries.sh, test-0000354-req-001-driver-resume.sh (2026-11-29T20:30:38Z)
 - Note: test-0000555-req-002-driver-pause.sh fails 11 checks in a clean clone of the P0 commit too. It predates this step.
+- RED: REQ-003 (code, 2026-11-29T20:31:22Z)
+- GREEN: REQ-003 (code, 2026-11-29T20:33:50Z)
+- Done: REQ-003 (code, inline, none, 2026-11-29T20:33:50Z)
+- Rework: REQ-003: three pins read `heartbeat: step N,` and the new no-log heartbeat reads `heartbeat: step N:`. The step updated `test-0000354-req-005-watcher-wait.sh` and `test-0000450-req-002-watcher-events.sh` in both trees (2026-11-29T20:33:50Z)
+- Tests run: REQ-003: test-0000622-req-003-watcher-own-build-log.sh, test-0000354-req-005-watcher-wait.sh, test-0000450-req-002-watcher-events.sh, test-0000379-req-006-watcher.sh, test-0000205-req-003-watch-script.sh, test-0000240-req-002-activity-lines.sh, test-0000241-req-001-watcher-false-events.sh (2026-11-29T20:33:50Z)
