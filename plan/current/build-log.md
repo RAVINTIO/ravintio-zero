@@ -92,6 +92,18 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - Units run in the orchestrator context, since U-001 to U-003 edit one script. U-001 and U-004 share a batch and share no write target.
 - In progress: U-001 batched markers and clean log (2026-11-29T09:08:46Z)
 - In progress: U-004 living docs (2026-11-29T09:08:46Z)
+- RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
+- GREEN: U-001 batched markers and clean log (2026-11-29T09:09:54Z)
+- Done: U-001 batched markers and clean log (code, inline, none, 2026-11-29T09:09:54Z)
+- RED: U-002 backdated RED (2026-11-29T09:10:13Z)
+- GREEN: U-002 backdated RED (2026-11-29T09:10:32Z)
+- Done: U-002 backdated RED (code, inline, none, 2026-11-29T09:10:32Z)
+- RED: U-003 early Complete (2026-11-29T09:11:19Z)
+- GREEN: U-003 early Complete (2026-11-29T09:11:49Z)
+- Done: U-003 early Complete (code, inline, none, 2026-11-29T09:11:50Z)
+- RED: U-004 living docs (docs, 2026-11-29T09:12:06Z), the unit has no executable check
+- GREEN: U-004 living docs (docs, 2026-11-29T09:12:06Z), the unit has no executable check
+- Done: U-004 living docs (docs, inline, none, 2026-11-29T09:12:07Z)
 - Tests run: REQ-001, REQ-004: test-0000617-req-001-batched-markers.sh, test-0000617-req-004-clean-log-passes.sh, and the 11 suites that name the check (2026-11-29T09:09:54Z)
 - In progress: U-002 backdated RED (2026-11-29T09:10:05Z)
 - Tests run: REQ-002: test-0000617-req-002-backdated-red.sh and the suites that name the check (2026-11-29T09:10:32Z)
@@ -110,10 +122,10 @@ Complete: P2 (2026-11-29T09:12:20Z)
 | Wall clock | `20` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | one sonnet subagent ran the docs edit pass |
 
 - Docs edit pass: 1 cycle, 1 sentence changed in docs/architecture-overview.md to state the one-minute tolerance. prose-check exit 0 (2026-11-29T09:13:19Z)
 - Tests run: REQ-001 to REQ-004: 4 new suites and 11 suites that name the check, 0 failed (2026-11-29T09:13:19Z)
@@ -126,8 +138,8 @@ Complete: P3 (2026-11-29T09:32:17Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:32:17Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T09:32:43Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -135,30 +147,20 @@ Complete: P3 (2026-11-29T09:32:17Z)
 | Parallel task batches | `0` |
 | Notes | none |
 
+Complete: P4 (2026-11-29T09:32:43Z)
+
 ---
-- RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
-- GREEN: U-001 batched markers and clean log (2026-11-29T09:09:54Z)
-- Done: U-001 batched markers and clean log (code, inline, none, 2026-11-29T09:09:54Z)
-- RED: U-002 backdated RED (2026-11-29T09:10:13Z)
-- GREEN: U-002 backdated RED (2026-11-29T09:10:32Z)
-- Done: U-002 backdated RED (code, inline, none, 2026-11-29T09:10:32Z)
-- RED: U-003 early Complete (2026-11-29T09:11:19Z)
-- GREEN: U-003 early Complete (2026-11-29T09:11:49Z)
-- Done: U-003 early Complete (code, inline, none, 2026-11-29T09:11:50Z)
-- RED: U-004 living docs (docs, 2026-11-29T09:12:06Z), the unit has no executable check
-- GREEN: U-004 living docs (docs, 2026-11-29T09:12:06Z), the unit has no executable check
-- Done: U-004 living docs (docs, inline, none, 2026-11-29T09:12:07Z)
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{{count}}` |
-| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
-| Total agents spawned | `{{count}}` |
-| Total MCP calls | `{{count}}` |
-| Phases using parallelism | `{{count}}` |
-| Primary tier agent calls | `{{count}}` |
-| Cheaper tier agent calls | `{{count}}` |
-| Self-corrections | `{{count}}` |
-| Phases skipped | `{{list or "none"}}` |
+| Total phases completed | `5` |
+| Total wall clock | `29` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
