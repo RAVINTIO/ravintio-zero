@@ -296,7 +296,7 @@ Activate turns a charted initiative into a live branch. Run these checks first:
 
 <!-- rule: rm-activate-fail --> If a check fails, stop with a `Blocked:` message, as in `I-B Activate: Blocked: {failed check}`, before any branch or file changes.
 
-<!-- rule: rm-early-branch-activate --> If `origin` holds the early branch with no draft, pass the draft path: `node ravintio-zero/scripts/initiative-activate.mjs --yes {draft path}`. The script reads the draft before it switches branch. It lands the chart in one coordinator PR into the early branch. It refuses a path outside the repo, a symlink, and a draft that is not `charted`.
+<!-- rule: rm-early-branch-activate --> If `origin` holds the early branch with no draft, pass the draft path: `node ravintio-zero/scripts/initiative-activate.mjs --yes {draft path}`. The script reads the draft before it switches branch. It lands the chart in one coordinator PR into the early branch. It refuses a symlink. It also refuses a path outside the repo and a draft that is not `charted`.
 
 When the checks pass:
 
