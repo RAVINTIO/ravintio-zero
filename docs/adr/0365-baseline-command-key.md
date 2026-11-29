@@ -1,7 +1,7 @@
 ---
 title: "ADR 0365: Baseline command key in product.yml"
 summary: "product.yml holds an optional baselineCommand key, and one script prints it for P0, P2, and P3."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000634-fast-baseline-command"
