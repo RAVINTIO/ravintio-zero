@@ -568,7 +568,7 @@ Every merged step edits a few files that other open step PRs also edit. `ravinti
 | `plan/backlog/.next-id`, `docs/adr/.next-id` | The higher number wins |
 | `plan/backlog/index.md` | Rebuilt with `backlog-index.mjs` from the merged entries |
 | `plan/.feature-id` | A file the PR branch deleted stays deleted. A file the PR branch holds keeps the PR branch text. |
-| `docs/decisions-index.md`, `docs/architecture-overview.md` | The PR branch keeps its `Last updated:` line. Rows that either side added stay. |
+| `docs/decisions-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md`, and a component doc at `src/{id}/docs/{name}.md` | The PR branch keeps its `Last updated:` line. Rows that either side added stay. |
 
 - The queue prints `resolved: {path}` for each file, then commits the merge with its usual subject.
 - After every base merge, clean or resolved, the queue rebuilds `plan/backlog/index.md`. It also raises each counter to the higher value of the two merge parents (0000481, ADR-0313). If a file changes, the queue commits it before the push. The subject is `{first 7 digits of Feature id}: Regenerate shared files`. The queue prints `regenerated: {path}`. If nothing changes, it adds no commit.

@@ -87,6 +87,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: ravintio-zero/tests/test-0000616-req-001-002-living-docs.sh, test-0000456-req-001-shared-files.sh, test-0000456-req-001-queue-resolves.sh, test-0000456-req-002-overlap-check.sh, test-0000481-req-001-regenerate.sh (2026-11-29T20:22:40Z)
 - Tests run: REQ-002: ravintio-zero/tests/test-0000616-req-001-002-living-docs.sh (2026-11-29T20:22:40Z)
 
+- RED: U2 (docs, 2026-11-29T20:23:05Z)
+- GREEN: U2 (docs, 2026-11-29T20:23:05Z)
+- Done: U2 (docs, inline, none, 2026-11-29T20:23:05Z)
+
 ---
 
 ## Summary (filled at ship, P4)
