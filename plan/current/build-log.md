@@ -116,10 +116,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T11:06:14Z` |
+| End | `2026-11-29T11:19:16Z` |
+| Wall clock | `14` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator, ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- OS gap: local macos, CI ubuntu, windows
+- Baseline run ended at 2026-11-29T11:19:16Z with the 3 inherited failures: test-0000037-req-004-remove-old-folder.sh, test-0000318-req-004-merge-guard-pinned.sh, test-0000450-req-004-report-format.sh. Feature suites 510 passed, 3 failed. Regression suite 19 passed.
+- Docs edit pass: 1 cycle, 1 change in docs/architecture-overview.md, prose-check exit 0
+- Full suite on HEAD: not run locally, per the Decisions row for a full run past the tool time limit. CI runs it on the PR.
+- Complete: P3 (2026-11-29T11:19:16Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T11:19:16Z` |
 | End | `` |
 | Wall clock | `` |
 | Model tier | primary |
-| Skills loaded | ravintio-orchestrator, ravintio-validate-and-accept |
+| Skills loaded | ravintio-orchestrator, ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
