@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:03:30Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T09:04:57Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -47,6 +47,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
 - Run mode: autonomous (2026-11-29T09:03:30Z)
 - Run speed: standard (2026-11-29T09:03:30Z)
+- Adoption mode: standard-iterative (signal: source beside archive, assumed)
+- Version: 0.152.0 last known, step bump minor to 0.153.0 (the merge queue sets the released version)
+- Scope Lock (happy path): the agent logs ordered markers at real times and the check exits 0 [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): a log with no `In progress:`, `RED:`, or `GREEN:` lines gains no finding [source: draft-accepted (initiative)]
+- Scope Lock (error path): each bad marker prints one finding with its unit or phase and line, and the check exits 1 [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the check reads the file only, so a resumed log with ordered markers passes [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative)
+Complete: P0 (2026-11-29T09:04:57Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:05:10Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
