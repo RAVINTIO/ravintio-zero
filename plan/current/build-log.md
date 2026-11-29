@@ -85,6 +85,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
+- In progress: U1 check field order (2026-11-29T23:38:37Z)
+- In progress: U2 mark refuses unproven unit (2026-11-29T23:38:37Z)
+- In progress: U3 dispatch standard text (2026-11-29T23:38:37Z)
+
 ---
 
 ## Summary (filled at ship, P4)
