@@ -81,14 +81,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T12:52:56Z` |
-| End | `PENDING` |
-| Wall clock | `PENDING` |
+| End | `2026-11-29T12:55:12Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | PENDING |
+| Notes | 2 units inline, 1 batch each, full suite left to CI per chart decision |
 
 - Batches: 2 per the concurrency plan. U-001 and U-002 run inline, because each is one small unit with a dependency on the one before.
 - RED: U-001 (2026-11-29T12:53:09Z)
@@ -98,3 +98,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-002 (docs, 2026-11-29T12:54:46Z)
 - GREEN: U-002 (docs, 2026-11-29T12:55:01Z)
 - Done: U-002 (docs, inline, none, 2026-11-29T12:55:01Z)
+- Tests run: full suite: left to CI per the chart decision row for a full local suite run (2026-11-29T12:55:12Z)
+- Complete: P2 (2026-11-29T12:55:12Z)
+
+---
