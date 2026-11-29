@@ -115,3 +115,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: left to CI per the chart decision, 12 impact suites and 1 new suite passed (2026-11-29T13:19:12Z)
 - Self-corrections: 0
 - Complete: P3 (2026-11-29T13:19:12Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T13:19:24Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR then CI wait then archive |
