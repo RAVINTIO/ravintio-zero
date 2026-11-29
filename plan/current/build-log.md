@@ -88,11 +88,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:46:21Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T23:14:20Z` |
+| Wall clock | `28` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Docs edit pass runs in a fresh-context subagent. Checks run while the baseline suite finishes. |
+- Docs edit pass: 1 cycle, no change, prose-check exit 0
+- Tests run: full suite: left to CI, base run 535 passed and 3 inherited failures (2026-11-29T23:14:20Z)
+- Complete: P3 (2026-11-29T23:14:20Z)
