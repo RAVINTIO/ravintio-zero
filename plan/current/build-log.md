@@ -128,6 +128,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:43:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-retrospective |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+---
+
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})".
      Ship runs ravintio-zero/scripts/build-log-check.mjs, which fails a missing
      block that has no such line.
