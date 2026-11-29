@@ -38,7 +38,9 @@
  *
  *  10. A phase Start is not later than the first commit of that phase's
  *      artifacts, with a one-minute margin (0000576). The commit counts only
- *      after the one that added the log. Without git or an artifact, it skips.
+ *      after the one that added the log. A commit that reaches the branch
+ *      through a merge never counts, and a merge commit never counts either.
+ *      Without git or an artifact, it skips.
  *
  *  11. Three or more units do not share one RED or GREEN time (0000617). The
  *      finding names each unit and its line numbers.
@@ -307,7 +309,7 @@ function commitTimes(path) {
 
 // Check 10: a phase Start is not later than the first commit of its artifacts (0000576).
 // The first artifact commit is the oldest commit after the one that added the log
-// that touches the phase's artifact paths. P2 counts any path outside plan/ and docs/.
+// that touches the phase's artifact paths, on the first-parent line without merges. P2 counts any path outside plan/ and docs/.
 // A phase with no such commit, a skipped phase, and a log outside git are skipped.
 {
   const PHASE_PATHS = {
@@ -328,7 +330,7 @@ function commitTimes(path) {
         if (body === undefined || skipped.has(Number(n))) continue;
         const start = field(body, "Start");
         if (blank(start) || !ISO.test(start)) continue;
-        const first = git(dir, ["log", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...paths]).split("\n")[0];
+        const first = git(dir, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...paths]).split("\n")[0];
         if (!first) continue;
         const firstMs = Number(first) * 1000;
         const startMs = Date.parse(start.length === 17 ? start.replace("Z", ":00Z") : start);
