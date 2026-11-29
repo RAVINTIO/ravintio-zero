@@ -123,6 +123,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: the full local suite is not rerun on HEAD, per the chart decision on the tool time limit. CI runs it, and the P3 report says so.
 - Docs edit pass: the agent reviewed the 4 changed docs inline and dispatched no subagent, because the change is two sentences and one table row. `prose-check.mjs check --files` exited 0.
 - Security: 0 critical, 0 high, 1 low accepted.
+- Rework: REQ-002: CI failed two suites that pin old skill wording. The agent restored the pinned phrases (2026-11-29T23:22:44Z)
+- Tests run: REQ-002: test-0000383-req-001-005-test-impact-causes.sh, test-0000519-req-002-p2-docs-timing.sh (2026-11-29T23:22:44Z)
 - Complete: P3 (2026-11-29T23:14:01Z)
 
 ### P4: Ship
