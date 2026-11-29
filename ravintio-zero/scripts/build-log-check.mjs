@@ -26,6 +26,8 @@
  *      (0000392). A "Postmortem:" line that names a REQ-nnn covers that
  *      requirement. Any other "Postmortem:" line covers one "Resolved:" line
  *      or one "Rework:" line that names no requirement.
+ *      A "Pin update: {suite}: ..." line needs no postmortem when the
+ *      execution-plan.md beside the log names the suite file (0000629).
  *
  *   9. Every Decisions row of the initiative chart that names this step has a
  *      "Decision applied (initiative chart): {fork}" line or a "Decision not
@@ -262,6 +264,17 @@ function commitTimes(path) {
   }
   for (const r of [...reworkReqs].sort()) {
     if (!covered.has(r)) findings.push(`Postmortem: ${r} has a "Rework:" line and no "Postmortem:" line that names it`);
+  }
+}
+
+// Check 8b: a planned pin update needs no postmortem when the plan names the suite (0000629).
+{
+  const planPath = join(dirname(file), "execution-plan.md");
+  const planText = existsSync(planPath) ? readFileSync(planPath, "utf-8") : "";
+  for (const m of text.matchAll(/^\s*(?:[-*]\s*)?Pin update:\s*([^\s:]+)/gm)) {
+    if (!planText.includes(m[1])) {
+      findings.push(`Pin update: ${m[1]} is not named in the plan (execution-plan.md)`);
+    }
   }
 }
 
