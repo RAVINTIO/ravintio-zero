@@ -1,7 +1,7 @@
 ---
 title: "ADR 0359: Setup appends required ignore lines"
 summary: "Setup appends the pack's required ignore lines to an existing root .gitignore instead of skipping the file."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000624-setup-ignores-initiative-ack"
