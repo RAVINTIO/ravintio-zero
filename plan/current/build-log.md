@@ -66,6 +66,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T12:52:28Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units U-1 and U-2 run inline and in sequence. Both are class content with no shared subagent need. |
+
+---
+- RED: U-1 (content, 2026-11-29T12:52:28Z)
+- GREEN: U-1 (content, 2026-11-29T12:52:39Z)
+- Done: U-1 (content, inline, none, 2026-11-29T12:52:39Z)
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
