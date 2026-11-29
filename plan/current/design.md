@@ -32,6 +32,7 @@
 ## Component Paths
 - plan/
 - docs/
+- .t/
 - src/ravintio-zero/templates/
 - src/ravintio-zero/tests/
 - ravintio-zero/templates/
