@@ -103,14 +103,33 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:01:31Z` |
+| End | `2026-11-29T20:02:14Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | full suite left to CI per the chart decision |
+
+- Docs edit pass: 1 cycle, 5 changes (ADR summary and decision text, decisions index row, changelog date), `prose-check.mjs` exit 0 (2026-11-29T20:02:14Z)
+- Tests run: full suite: left to CI per the chart decision, 18 impact suites and 1 new suite passed (2026-11-29T20:02:14Z)
+- Self-corrections: 0
+- Complete: P3 (2026-11-29T20:02:14Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:02:14Z` |
 | End | `{{filled when the phase completes}}` |
 | Wall clock | `{{filled when the phase completes}}` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | full suite left to CI per the chart decision |
+| Notes | initiative step, PR then CI wait then archive |
 
 ---
 

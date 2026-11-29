@@ -1,4 +1,4 @@
-# Changelog (0000633-monitor-expiry-rearm, 29 Nov 2026)
+# Changelog (0000633-monitor-expiry-rearm, 2026-11-29)
 
 **Feature:** Name the monitor expiry and re-arm
 **Version:** set by the merge queue at merge

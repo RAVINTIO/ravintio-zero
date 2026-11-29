@@ -1,6 +1,6 @@
 ---
 title: "ADR 0361: Monitor expiry and re-arm"
-summary: "The baseline and suite wait rules name the 10-minute Monitor expiry, the re-arm, and a background command wait."
+summary: "The baseline and suite wait rules name the background command wait and the re-arm after the 10-minute Monitor expiry."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
@@ -20,11 +20,11 @@ A step session waits for its suite with a Monitor on the end marker. A Monitor e
 
 ## Decision
 
-Add one sub-bullet under rule `p0-start-baseline` and one under rule `orc-p3-fast-suite-wait`. Each names the preferred wait and the fallback.
+Add two sub-bullets under rule `p0-start-baseline` and two under rule `orc-p3-fast-suite-wait`. They name the preferred wait and the fallback.
 
 - The preferred wait runs the suite as the background command itself, with a 7200000 timeout. The harness wakes the step when the command exits, so no Monitor can expire.
 - A step that uses a Monitor re-arms it on the same end marker after each 10-minute expiry, until the suite ends.
-- The suite runs as the background command itself. A subshell that the shell sends to the background makes the command exit at once.
+- Never run the suite in a subshell that you send to the background. The call then ends at once.
 
 ## Alternatives Considered
 
@@ -37,4 +37,4 @@ Add one sub-bullet under rule `p0-start-baseline` and one under rule `orc-p3-fas
 
 - Positive: a long suite costs no extra turns on the preferred wait.
 - Positive: a step that uses a Monitor knows to re-arm it.
-- Negative: two rules each grow by one sub-bullet, and the two texts must stay in step.
+- Negative: each of the two rules grows by two sub-bullets, and the two texts must stay in step.
