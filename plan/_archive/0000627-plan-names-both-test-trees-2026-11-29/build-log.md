@@ -140,6 +140,7 @@ Complete: P4 (2026-11-29T13:45:44Z)
 ---
 - CI duration: 307s (run 46269251933, 2026-11-29T13:52:09Z)
 - Merge note: the step merged the initiative branch into the PR once, for a conflict on `plan/backlog/index.md`, and rebuilt the index.
+- Merge note: after the archive, the PR conflicted again on the `Last updated:` line of `docs/architecture-overview.md` and on `plan/backlog/index.md`. The step kept its own `Last updated:` line, rebuilt the index, merged the initiative branch, and pushed (2026-11-29T13:53:59Z)
 
 ## Summary (filled at ship, P4)
 
