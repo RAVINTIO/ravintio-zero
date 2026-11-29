@@ -45,11 +45,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:44:29Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T22:45:09Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | One requirement, so the agent writes the artifacts inline. |
+
+- Complete: P1 (2026-11-29T22:45:09Z)
