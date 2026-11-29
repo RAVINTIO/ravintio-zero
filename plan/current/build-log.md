@@ -77,8 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T12:52:48Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T13:18:36Z` |
+| Wall clock | `13` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -95,3 +95,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: living docs (U-002) (docs, 2026-11-29T12:53:48Z), no executable check for this unit
 - GREEN: living docs (U-002) (docs, 2026-11-29T12:53:50Z), no executable check, the prose check passed on the docs
 - Done: living docs (U-002) (docs, primary, standard, 2026-11-29T12:53:50Z)
+- Baseline recorded: 3 known failures, none new (2026-11-29T13:18:36Z)
+- Complete: P2 (2026-11-29T13:18:36Z)
