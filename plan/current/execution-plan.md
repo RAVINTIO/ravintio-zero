@@ -52,7 +52,7 @@ flowchart LR
 | New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, `test-0000042-req-008-pack-prose.sh` | U1 |
 | Non-suite file | none found. The new file is a `test-*.sh` suite | U1 |
 | Output order | `test-0000483-req-001-queue-stops-on-conflict.sh`, `test-0000454-req-001-queue-failure-recovery.sh`, `test-0000450-req-003-driver-queue-line.sh` read queue output lines | U2 |
-| Queue fixture with no archive | `test-0000405-req-001`, `test-0000392-req-003`, `test-0000378-req-002-003`, `test-0000411-req-001`, `test-0000481-req-001`, `test-0000454-req-001`, `test-0000464-req-001-002`, `test-0000483-req-001`, `test-0000546-req-001`, `test-0000456-req-001`, `test-0000464-req-003`, `test-0000485-req-002`, `test-0000481-req-002` | U3a, U3b, U3c |
+| Queue fixture with no archive | `test-0000405-req-001`, `test-0000392-req-003`, `test-0000378-req-002-003`, `test-0000411-req-001`, `test-0000481-req-001`, `test-0000454-req-001`, `test-0000464-req-001-002`, `test-0000483-req-001`, `test-0000546-req-001`, `test-0000456-req-001`, `test-0000464-req-003`, `test-0000485-req-002`, `test-0000481-req-002` | U3 |
 | Prose rewrite | `test-0000043-req-005-roadmap-advance.sh` greps the Advance text of the roadmap standards | U4 |
 | Skill text budget | none found. No `SKILL.md` changes | none |
 | Fixture-pinned line | none found in `ravintio-zero/tests/fixtures/` | none |
@@ -69,19 +69,19 @@ flowchart LR
 | `docs/dependency-graph.md` | c45b1706 | U5 |
 | `ravintio-zero/tests/test-0000615-req-001-003-queue-refuses-unarchived.sh` | new | U1 |
 | `src/ravintio-zero/tests/test-0000615-req-001-003-queue-refuses-unarchived.sh` | new | U1 |
-| `ravintio-zero/tests/test-0000405-req-001-short-base-merge-subject.sh` | 7fe394b1 | U3a |
-| `ravintio-zero/tests/test-0000392-req-003-queue-waits-for-ci.sh` | 7fe394b1 | U3a |
-| `ravintio-zero/tests/test-0000378-req-002-003-merge-queue.sh` | 7fe394b1 | U3a |
-| `ravintio-zero/tests/test-0000411-req-001-queue-waits.sh` | 7fe394b1 | U3a |
-| `ravintio-zero/tests/test-0000481-req-001-queue-regenerates.sh` | da687860 | U3b |
-| `ravintio-zero/tests/test-0000481-req-002-renumber-then-regenerate.sh` | da687860 | U3b |
-| `ravintio-zero/tests/test-0000454-req-001-queue-failure-recovery.sh` | 1557a82d | U3b |
-| `ravintio-zero/tests/test-0000464-req-001-002-queue-branches.sh` | 46ae426b | U3b |
-| `ravintio-zero/tests/test-0000464-req-003-dash-guard.sh` | 46080ca1 | U3c |
-| `ravintio-zero/tests/test-0000483-req-001-queue-stops-on-conflict.sh` | 7ffeb7b6 | U3c |
-| `ravintio-zero/tests/test-0000546-req-001-restore-written-files.sh` | 1ef3b4ba | U3c |
-| `ravintio-zero/tests/test-0000456-req-001-queue-resolves.sh` | d9c3d62c | U3c |
-| `ravintio-zero/tests/test-0000485-req-002-queue-renumbers.sh` | 46ae426b | U3c |
+| `ravintio-zero/tests/test-0000405-req-001-short-base-merge-subject.sh` | 7fe394b1 | U3 |
+| `ravintio-zero/tests/test-0000392-req-003-queue-waits-for-ci.sh` | 7fe394b1 | U3 |
+| `ravintio-zero/tests/test-0000378-req-002-003-merge-queue.sh` | 7fe394b1 | U3 |
+| `ravintio-zero/tests/test-0000411-req-001-queue-waits.sh` | 7fe394b1 | U3 |
+| `ravintio-zero/tests/test-0000481-req-001-queue-regenerates.sh` | da687860 | U3 |
+| `ravintio-zero/tests/test-0000481-req-002-renumber-then-regenerate.sh` | da687860 | U3 |
+| `ravintio-zero/tests/test-0000454-req-001-queue-failure-recovery.sh` | 1557a82d | U3 |
+| `ravintio-zero/tests/test-0000464-req-001-002-queue-branches.sh` | 46ae426b | U3 |
+| `ravintio-zero/tests/test-0000464-req-003-dash-guard.sh` | 46080ca1 | U3 |
+| `ravintio-zero/tests/test-0000483-req-001-queue-stops-on-conflict.sh` | 7ffeb7b6 | U3 |
+| `ravintio-zero/tests/test-0000546-req-001-restore-written-files.sh` | 1ef3b4ba | U3 |
+| `ravintio-zero/tests/test-0000456-req-001-queue-resolves.sh` | d9c3d62c | U3 |
+| `ravintio-zero/tests/test-0000485-req-002-queue-renumbers.sh` | 46ae426b | U3 |
 
 Each suite listed for `ravintio-zero/tests/` has the same file under `src/ravintio-zero/tests/` at the same commit.
 
@@ -90,12 +90,10 @@ Each suite listed for `ravintio-zero/tests/` has the same file under `src/ravint
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | ravintio-zero/tests/test-0000615-req-001-003-queue-refuses-unarchived.sh, src/ravintio-zero/tests/test-0000615-req-001-003-queue-refuses-unarchived.sh | 1 | none | none |
-| U3a | none | ravintio-zero/tests/test-0000405-req-001-short-base-merge-subject.sh, src/ravintio-zero/tests/test-0000405-req-001-short-base-merge-subject.sh, ravintio-zero/tests/test-0000392-req-003-queue-waits-for-ci.sh, src/ravintio-zero/tests/test-0000392-req-003-queue-waits-for-ci.sh, ravintio-zero/tests/test-0000378-req-002-003-merge-queue.sh, src/ravintio-zero/tests/test-0000378-req-002-003-merge-queue.sh, ravintio-zero/tests/test-0000411-req-001-queue-waits.sh, src/ravintio-zero/tests/test-0000411-req-001-queue-waits.sh | 1 | none | none |
-| U3b | none | ravintio-zero/tests/test-0000481-req-001-queue-regenerates.sh, src/ravintio-zero/tests/test-0000481-req-001-queue-regenerates.sh, ravintio-zero/tests/test-0000481-req-002-renumber-then-regenerate.sh, src/ravintio-zero/tests/test-0000481-req-002-renumber-then-regenerate.sh, ravintio-zero/tests/test-0000454-req-001-queue-failure-recovery.sh, src/ravintio-zero/tests/test-0000454-req-001-queue-failure-recovery.sh, ravintio-zero/tests/test-0000464-req-001-002-queue-branches.sh, src/ravintio-zero/tests/test-0000464-req-001-002-queue-branches.sh | 1 | none | none |
-| U3c | none | ravintio-zero/tests/test-0000464-req-003-dash-guard.sh, src/ravintio-zero/tests/test-0000464-req-003-dash-guard.sh, ravintio-zero/tests/test-0000483-req-001-queue-stops-on-conflict.sh, src/ravintio-zero/tests/test-0000483-req-001-queue-stops-on-conflict.sh, ravintio-zero/tests/test-0000546-req-001-restore-written-files.sh, src/ravintio-zero/tests/test-0000546-req-001-restore-written-files.sh, ravintio-zero/tests/test-0000456-req-001-queue-resolves.sh, src/ravintio-zero/tests/test-0000456-req-001-queue-resolves.sh, ravintio-zero/tests/test-0000485-req-002-queue-renumbers.sh, src/ravintio-zero/tests/test-0000485-req-002-queue-renumbers.sh | 1 | none | none |
+| U3 | none | ravintio-zero/tests/test-0000405-req-001-short-base-merge-subject.sh, src/ravintio-zero/tests/test-0000405-req-001-short-base-merge-subject.sh, ravintio-zero/tests/test-0000392-req-003-queue-waits-for-ci.sh, src/ravintio-zero/tests/test-0000392-req-003-queue-waits-for-ci.sh, ravintio-zero/tests/test-0000378-req-002-003-merge-queue.sh, src/ravintio-zero/tests/test-0000378-req-002-003-merge-queue.sh, ravintio-zero/tests/test-0000411-req-001-queue-waits.sh, src/ravintio-zero/tests/test-0000411-req-001-queue-waits.sh, ravintio-zero/tests/test-0000481-req-001-queue-regenerates.sh, src/ravintio-zero/tests/test-0000481-req-001-queue-regenerates.sh, ravintio-zero/tests/test-0000481-req-002-renumber-then-regenerate.sh, src/ravintio-zero/tests/test-0000481-req-002-renumber-then-regenerate.sh, ravintio-zero/tests/test-0000454-req-001-queue-failure-recovery.sh, src/ravintio-zero/tests/test-0000454-req-001-queue-failure-recovery.sh, ravintio-zero/tests/test-0000464-req-001-002-queue-branches.sh, src/ravintio-zero/tests/test-0000464-req-001-002-queue-branches.sh, ravintio-zero/tests/test-0000464-req-003-dash-guard.sh, src/ravintio-zero/tests/test-0000464-req-003-dash-guard.sh, ravintio-zero/tests/test-0000483-req-001-queue-stops-on-conflict.sh, src/ravintio-zero/tests/test-0000483-req-001-queue-stops-on-conflict.sh, ravintio-zero/tests/test-0000546-req-001-restore-written-files.sh, src/ravintio-zero/tests/test-0000546-req-001-restore-written-files.sh, ravintio-zero/tests/test-0000456-req-001-queue-resolves.sh, src/ravintio-zero/tests/test-0000456-req-001-queue-resolves.sh, ravintio-zero/tests/test-0000485-req-002-queue-renumbers.sh, src/ravintio-zero/tests/test-0000485-req-002-queue-renumbers.sh | 1 | none | none |
 | U4 | none | ravintio-zero/standards/roadmap-standards.md, src/ravintio-zero/standards/roadmap-standards.md | 1 | none | none |
 | U5 | none | docs/dependency-graph.md | 1 | none | none |
-| U2 | U1, U3a, U3b, U3c | ravintio-zero/scripts/merge-queue.mjs, src/ravintio-zero/scripts/merge-queue.mjs | 2 | The check turns U1 green and breaks any suite that U3 has not fixed, so it runs after them | none |
+| U2 | U1, U3 | ravintio-zero/scripts/merge-queue.mjs, src/ravintio-zero/scripts/merge-queue.mjs | 2 | The check turns U1 green and breaks any suite that U3 has not fixed, so it runs after them | none |
 
 ## Assumptions
 
@@ -114,6 +112,6 @@ None.
 |------|------|
 | U1 | New test with three worlds |
 | U2 | Head-tree check in `merge-queue.mjs` |
-| U3a, U3b, U3c | Archive build report in the fixture step branches |
+| U3 | Archive build report in the fixture step branches (fixtures a, b, and c) |
 | U4 | Roadmap standards text |
 | U5 | Living docs in `docs/` |
