@@ -37,7 +37,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Run mode: autonomous (2026-11-29T20:21:03Z)
 - Resumed: an earlier session of this step filed the two queue entries and committed them as 79f07cdd. This session has no earlier build log and no archive. The step began P0 here.
-- Queue item driver-queues-green-archived-pr: reserved id 0000674 and committed `plan/backlog/0000674-driver-queues-green-archived-pr/entry.md` in 79f07cdd. Step 9 builds it.
+- - Rework: REQ-002: the PR conflicted after the closing push on the shared counter, index, and overview files. The step merged the initiative branch, took the higher counter, rebuilt the index, renumbered entry 0000673 to 0000678, and edited the archived copies in place instead of restoring them to plan/current (2026-11-29T21:21:47Z)
+- Postmortem: plan/postmortems/2026-11-29-base-merge-conflict-after-archive.md REQ-002 (2026-11-29T21:21:47Z)
+Queue item driver-queues-green-archived-pr: reserved id 0000674 and committed `plan/backlog/0000674-driver-queues-green-archived-pr/entry.md` in 79f07cdd. Step 9 builds it.
 - Queue item watcher-no-archived-phase: reserved id 0000675 and committed `plan/backlog/0000675-watcher-no-archived-phase/entry.md` in 79f07cdd. Step 9 builds it.
 - Queue item ready-reply-needs-ready-file: does not name step 9, so the step leaves it alone.
 - Decision applied (initiative chart): Pack edits. Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. A new test goes in both test trees.
