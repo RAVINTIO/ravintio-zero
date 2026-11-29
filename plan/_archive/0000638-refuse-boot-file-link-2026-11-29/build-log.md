@@ -151,3 +151,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | none |
+- Rework: REQ-001: PR 292 conflicted with the initiative branch on docs/architecture-overview.md, merged the branch (2026-11-29T23:34:00Z)
+- Postmortem: plan/postmortems/2026-11-29-step-pr-conflicted-on-last-updated.md REQ-001 (2026-11-29T23:34:29Z)
