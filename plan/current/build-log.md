@@ -105,7 +105,7 @@ Complete: P2 (2026-11-29T19:30:25Z)
 |-------|-------|
 | Start | `2026-11-29T19:30:34Z` |
 | End | `2026-11-29T20:01:19Z` |
-| Wall clock | `35` |
+| Wall clock | `31` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -123,8 +123,8 @@ Complete: P3 (2026-11-29T20:01:19Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:01:46Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T20:12:30Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -132,18 +132,21 @@ Complete: P3 (2026-11-29T20:01:19Z)
 | Parallel task batches | 0 |
 | Notes | Initiative step. The merge queue sets the version at merge. |
 
+- CI duration: 428s (run 46304472889, 2026-11-29T20:12:36Z)
+- Complete: P4 (2026-11-29T20:12:30Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `46` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
