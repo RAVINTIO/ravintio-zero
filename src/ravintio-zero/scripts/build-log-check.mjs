@@ -38,6 +38,14 @@
  *      artifacts, with a one-minute margin (0000576). The commit counts only
  *      after the one that added the log. Without git or an artifact, it skips.
  *
+ *  11. Three or more units do not share one RED or GREEN time (0000617). The
+ *      finding names each unit and its line numbers.
+ *
+ *  12. A RED line is not timed before the In progress line of its unit (0000617).
+ *
+ *  13. A Complete: P<n> line is not timed before the first commit of that
+ *      phase's artefacts. P4 uses plan/changelog (0000617).
+ *
  * Every finding names the phase or the unit. Exit codes: 0 = clean, 1 = findings.
  */
 
@@ -187,6 +195,50 @@ function commitTimes(path) {
   }
 }
 
+// Check 11: three or more units must not share one RED or GREEN time (0000617).
+// Lines inside a code fence are examples and never count.
+{
+  const byTime = new Map(); // time -> Map(unit -> line numbers)
+  let fence = null;
+  text.split("\n").forEach((row, i) => {
+    const f = /^\s*(```|~~~)/.exec(row);
+    if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+    if (fence !== null) return;
+    const m = /^\s*(?:[-*]\s*)?(?:RED|GREEN):\s*(.+?)\s+\(([^)]*)\)/.exec(row);
+    const time = m && /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z/.exec(m[2]);
+    if (!time) return;
+    if (!byTime.has(time[0])) byTime.set(time[0], new Map());
+    const units = byTime.get(time[0]);
+    units.set(m[1], [...(units.get(m[1]) ?? []), i + 1]);
+  });
+  for (const [time, units] of byTime) {
+    if (units.size < 3) continue;
+    const named = [...units].map(([unit, lines]) => `${unit} (line ${lines.join(", ")})`).join(", ");
+    findings.push(`Batched markers: ${units.size} units share the time ${time}: ${named}`);
+  }
+}
+
+// Check 12: a RED line is not timed before the In progress line of its unit (0000617).
+// A unit with no In progress line has no finding.
+{
+  const ISO_TIME = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z/;
+  const ms = (s) => Date.parse(s.length === 17 ? s.replace("Z", ":00Z") : s);
+  const started = new Map(); // unit -> ms of its In progress line
+  let fence = null;
+  text.split("\n").forEach((row, i) => {
+    const f = /^\s*(```|~~~)/.exec(row);
+    if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+    if (fence !== null) return;
+    const m = /^\s*(?:[-*]\s*)?(In progress|RED):\s*(.+?)\s+\(([^)]*)\)/.exec(row);
+    const time = m && ISO_TIME.exec(m[3]);
+    if (!time) return;
+    if (m[1] === "In progress") { if (!started.has(m[2])) started.set(m[2], ms(time[0])); return; }
+    if (started.has(m[2]) && ms(time[0]) < started.get(m[2])) {
+      findings.push(`Backdated RED: ${m[2]} (line ${i + 1}) is timed ${time[0]}, before its In progress line`);
+    }
+  });
+}
+
 // Check 8: every stop and every rework has a postmortem (0000392).
 {
   const lineRe = (word) => new RegExp(`^\\s*(?:[-*]\\s*)?${word}:(.*)$`, "gm");
@@ -271,6 +323,49 @@ function commitTimes(path) {
           findings.push(`P${n}: Start ${start} is later than the first artifact commit at ${new Date(firstMs).toISOString().replace(".000", "")}`);
         }
       }
+    }
+  } catch {
+    // A log outside git, or a git failure, skips the check.
+  }
+}
+
+// Check 13: a Complete: P<n> line is not timed before the first commit of that
+// phase's artefacts (0000617). P1 to P3 use the paths of check 10. P4 uses the
+// changelog, because ship writes it before this check and writes the archive after.
+// A phase with no such commit, a log outside git, and a git failure are skipped.
+{
+  const COMPLETE_PATHS = {
+    1: ["requirements", "scope.md", "execution-plan.md", "risk-register.md", "story-map.md", "domain-glossary.md"]
+      .map((p) => `:(top)plan/current/${p}`),
+    2: [":(top)", ":(top,exclude)plan", ":(top,exclude)docs"],
+    3: ["verification-report.md", "security-report.md", "acceptance-evidence.md"].map((p) => `:(top)plan/current/${p}`),
+    4: [":(top)plan/changelog"],
+  };
+  const git = (cwd, args) =>
+    execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  try {
+    const dir = dirname(file);
+    const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
+    if (added) {
+      const first = {};
+      let fence = null;
+      text.split("\n").forEach((row, i) => {
+        const f = /^\s*(```|~~~)/.exec(row);
+        if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+        if (fence !== null) return;
+        const m = /^\s*(?:[-*]\s*)?Complete:\s*P([1-4])\b[^\n]*?(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z)/.exec(row);
+        if (!m) return;
+        const n = Number(m[1]);
+        if (!(n in first)) {
+          first[n] = git(dir, ["log", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...COMPLETE_PATHS[n]]).split("\n")[0];
+        }
+        if (!first[n]) return;
+        const firstMs = Number(first[n]) * 1000;
+        const doneMs = Date.parse(m[2].length === 17 ? m[2].replace("Z", ":00Z") : m[2]);
+        if (doneMs + 60000 < firstMs) {
+          findings.push(`Early Complete: P${n} (line ${i + 1}) is timed ${m[2]}, before the first artefact commit at ${new Date(firstMs).toISOString().replace(".000", "")}`);
+        }
+      });
     }
   } catch {
     // A log outside git, or a git failure, skips the check.
