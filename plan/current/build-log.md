@@ -76,3 +76,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Test impact scan, branch-point reread, and consistency check done. Check clean.
 - Complete: P1 (2026-11-29T23:03:50Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:04:24Z` |
+| End | `{{end}}` |
+| Wall clock | `{{min}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U-001 and U-002 run inline in one context. Each changes one script and adds one test. No subagent split pays off. |
