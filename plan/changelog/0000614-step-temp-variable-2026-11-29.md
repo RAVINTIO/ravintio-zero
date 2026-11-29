@@ -1,39 +1,29 @@
----
-title: "Iteration Log - 0000614-step-temp-variable"
-summary: "Execution log for the agent session."
-status: "active"
-version: "0.153.0"
----
-# Iteration Log - 0000614-step-temp-variable
+# Changelog (0000614-step-temp-variable, 29 Nov 2026)
 
-> **Audience:** The ship phase's build assessment (P4) and post-run technical review.
+**Feature:** Step scratch uses RAVINTIO_STEP_TMP
+**Version:** set by the merge queue at merge
+**PR:** pending, updated at Step 9
 
-**Skill:** [implement](../skills/ravintio-implement/SKILL.md)
-**Date:** 2026-11-29
+## What changed
 
-## Iteration Steps Completed
+- The driver sets `RAVINTIO_STEP_TMP` to `{worktree}/.t` for each step session.
+- `run-tests.sh` makes its run folder under `$RAVINTIO_STEP_TMP` if it names an existing folder. It sets `GIT_CEILING_DIRECTORIES` to the run folder.
+- `require_workspace` in `helpers/assert.sh` stops a suite when `mktemp` returns nothing. `commit_workspace_pack`, 19 `make_workspace` helpers, and both copies of `test-0000034-req-001` call it.
+- The implement skill, the testing standards, the roadmap standards, ADR-0352, the decisions index, and the architecture overview name the variable.
+- Five new suites, `test-0000614-req-001` to `req-005`, in both test trees.
 
-| Phase | Status | Gate Result | Notes |
-|-------|--------|-------------|-------|
-| P0 - Discovery | pass | Design confirmed: draft-accepted (initiative) | 0 coaching rounds |
-| P1 - Plan | pass | All artifacts produced: yes | 0 new ADRs, one ADR-0352 revision |
-| P2 - Implement | pass | Implementation complete: yes | 1 deviation, the ADR revision moved into U4 |
-| P3 - Validate and Accept | pending | | |
-| P4 - Ship | pending | | |
+## Why
 
-## Requirement Changes During Run
+Claude Code's Bash tool replaces `TMPDIR`, so the private `.t` folder went unused. A failed `mktemp` on 2026-11-26 let suites commit fixtures into two step branches.
+
+## Deviations
+
+The ADR-0352 revision moved from unit U5 into U4, because the REQ-004 test checks it. The execution plan reflects this.
+
+## Validation results
+
+All five new suites and 37 related suites pass. The baseline holds 4 inherited failures. CI runs the full suite.
+
+## Skipped phases
 
 None.
-
-## Self-Correct Log
-
-- REQ-001 test: the first run lacked the `DRIVER` variable. The test now sets it.
-- REQ-002 test: macOS `mktemp -t` ignores the caller's `TMPDIR`. AC-2 now checks that the run folder sits outside `RAVINTIO_STEP_TMP`.
-
-## Quirks
-
-- macOS `mktemp -d -t` ignores `TMPDIR`. The runner keeps that call as its fallback, so behaviour without the variable does not change.
-
-## Recommended Improvements
-
-- The PowerShell runner has no run folder logic. The brief leaves it out of scope.

@@ -63,7 +63,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T09:04:33Z` |
 | End | `2026-11-29T09:06:04Z` |
-| Wall clock | 4 |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -80,7 +80,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T09:06:25Z` |
 | End | `2026-11-29T09:20:08Z` |
-| Wall clock | 12 |
+| Wall clock | 14 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -115,7 +115,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Wall clock | 23 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Autonomous run. Evidence goes to acceptance-evidence.md. |
@@ -123,3 +123,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: left to CI per the chart decision row. Baseline recorded with 4 inherited failures (2026-11-29T09:43:53Z)
 - Skipped: docs edit pass second cycle (cycle 1 passed prose-check)
 - Complete: P3 (2026-11-29T09:43:53Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:44:00Z` |
+| End | `2026-11-29T09:44:07Z` |
+| Wall clock | 0 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step order: PR and CI first, then archive. |
+
+- Complete: P4 (2026-11-29T09:44:07Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 44 |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 2 |
+| Phases skipped | none |
