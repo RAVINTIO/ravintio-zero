@@ -13,7 +13,9 @@
 #
 # The runner removes every RAVINTIO_ variable from the environment of each suite (0000315), so a
 # suite gives the same result in any session. The initiative driver sets RAVINTIO_INITIATIVE_STEP
-# in every step session, and the hooks read it. A suite that needs a variable sets it for its own
+# in every step session, and the hooks read it. The runner also unsets RAVINTIO_INITIATIVE_ROOT,
+# RAVINTIO_INITIATIVE_CONTROL, and RAVINTIO_INITIATIVE_QUEUE before any suite runs, so a fixture stub never writes
+# into the live control folder of the step that runs the tests (0000621). A suite that needs a variable sets it for its own
 # call. The runner sets RAVINTIO_TEMP_PATH_LIMIT=4096 for each suite, because fixture repos sit in a long
 # temp path (0000583). Three variables pass through: RAVINTIO_PWSH, RAVINTIO_TIMING_FILE, and RAVINTIO_TEST_QUIET. The
 # last one only changes how much a suite prints, and assert.sh reads it. A suite that starts a
@@ -23,7 +25,7 @@
 # If a suite changes one, the run fails and names the path. Ignored files are not compared.
 
 set -uo pipefail
-unset RAVINTIO_INITIATIVE_STEP
+unset RAVINTIO_INITIATIVE_STEP RAVINTIO_INITIATIVE_ROOT RAVINTIO_INITIATIVE_CONTROL RAVINTIO_INITIATIVE_QUEUE
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGRESSION_DIR="$SCRIPT_DIR/regression"
@@ -139,6 +141,7 @@ KNOWN_NON_SUITES=(
   "helpers/version.sh"                     # version comparison for the 0000160 req-004 and 0000164 req-011 suites
   "helpers/driver-args.sh"                 # claude arguments the driver passes, for the driver suites (0000354 REQ-004)
   "helpers/scheduler-fixture.sh"           # git repo and stub fixtures for the concurrent driver suites (0000379)
+  "helpers/sandbox-serial.sh"           # serial-driver fixture for the 0000621 step sandbox suites
   "helpers/unguarded-jobs.sh"              # lists workflow jobs with no guard and no marker (0000355 REQ-003)
   "helpers/assert.ps1"                     # PowerShell assert helpers (0000036 ADR-002)
   "helpers/setup-workspace.ps1"            # temporary projects for the setup.ps1 suites

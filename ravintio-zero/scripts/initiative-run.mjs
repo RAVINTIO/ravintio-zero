@@ -146,8 +146,8 @@
 //     pid sits in the step's running file, or when the removal fails, and prints "I-C Run: Kept: step
 //     {n} {reason}". It removes no other control file (0000509, ADR-0340).
 //   - The driver gives each step session a private temp folder, {worktree}/.t. It sets TMPDIR, RAVINTIO_STEP_TMP, and
-//     GIT_CEILING_DIRECTORIES to that folder. It passes no sandbox settings, because the sandbox blocked
-//     git push over SSH and mktemp in every step session. If the folder path leaves under 20 characters below the 104-character Unix socket limit, the driver stops with
+//     GIT_CEILING_DIRECTORIES to that folder. It passes no sandbox settings unless RAVINTIO_STEP_SANDBOX=1.
+//     With that value it passes --settings from step-sandbox-settings.mjs (0000621) and adds a Blocked: sentence to the prompts. If the folder path leaves under 20 characters below the 104-character Unix socket limit, the driver stops with
 //     "I-C Run: Blocked:". RAVINTIO_TEMP_PATH_LIMIT replaces the limit. After the queue merges a step, the driver removes its worktree, which removes
 //     the .t folder, and runs "git worktree prune". It deletes nothing outside the repo (0000583, ADR-0352).
 //   - The queue takes one ready step at a time, in ready order. It removes the step worktree and
@@ -230,6 +230,7 @@ import { parseChart, readySteps } from './initiative-chart.mjs';
 import { withInitiativeLabels } from './initiative-labels.mjs';
 import { namedItems } from './initiative-queue.mjs';
 import { findSetupCommand } from './setup-command.mjs';
+import { sandboxEnabled, sandboxSettings, withSandboxPrompt } from './step-sandbox-settings.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -666,6 +667,13 @@ function privateTemp(cwd) {
   return { dir, env: { TMPDIR: dir, GIT_CEILING_DIRECTORIES: dir, RAVINTIO_STEP_TMP: dir } };
 }
 
+// Lists the folders a sandboxed step session may write: its working folder, the git folder it commits
+// to, the folders the caller names, and the private temp folder (0000621, ADR-0352).
+function sandboxDirs(cwd, tempDir, extra = []) {
+  const common = gitIn(cwd, ['rev-parse', '--path-format=absolute', '--git-common-dir']);
+  return [resolve(cwd), ...(ran0(common) ? [common.stdout.trim()] : []), ...extra, tempDir];
+}
+
 // Runs one claude -p session for the step. With a session id it adds --resume and the continue
 // prompt. Returns the exit status and the last session_id the child printed, or '' if none.
 // The concurrent driver passes opts.cwd, the step worktree, and opts.env, the extra variables.
@@ -674,10 +682,12 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
     const bin = process.env.CLAUDE_BIN || 'claude';
     const args = ['-p', '--output-format', 'stream-json', '--verbose', '--include-hook-events', '--permission-mode', 'auto', '--append-system-prompt', WRITING_LINE, '--model', cfg.model];
     const priv = privateTemp(opts.cwd ?? root);
+    const sandbox = sandboxEnabled();
+    if (sandbox) args.push('--settings', sandboxSettings(sandboxDirs(opts.cwd ?? root, priv.dir, opts.writeDirs)));
     if (cfg.turns) args.push('--max-turns', cfg.turns);
     const queue = queueSentence(opts.queueRoot ?? root, position);
-    if (resumeId) args.push('--resume', resumeId, CONTINUE_PROMPT(position, logLine(opts.cwd ?? root, opts.featureId), queue));
-    else args.push(queue ? `Run initiative step ${position}.${queue}` : `Run initiative step ${position}`);
+    if (resumeId) args.push('--resume', resumeId, withSandboxPrompt(CONTINUE_PROMPT(position, logLine(opts.cwd ?? root, opts.featureId), queue), sandbox));
+    else args.push(withSandboxPrompt(queue ? `Run initiative step ${position}.${queue}` : `Run initiative step ${position}`, sandbox));
     const child = spawn(bin, args, {
       cwd: opts.cwd ?? root,
       env: { ...process.env, CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: process.env.CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS ?? '0', RAVINTIO_INITIATIVE_STEP: '1', OTEL_RESOURCE_ATTRIBUTES: withInitiativeLabels(process.env.OTEL_RESOURCE_ATTRIBUTES, labels.id, labels.slug, position), ...priv.env, ...(opts.env ?? {}) },
@@ -1511,6 +1521,7 @@ async function runScheduledStep(root, rec, cfg, rm) {
       cwd: wt,
       queueRoot: root,
       featureId: rec.featureId,
+      writeDirs: [ctl],
       env: { RAVINTIO_INITIATIVE_QUEUE: '1', RAVINTIO_INITIATIVE_ROOT: root, RAVINTIO_INITIATIVE_CONTROL: ctl },
       onChild: (c) => {
         rec.child = c;
