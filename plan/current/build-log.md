@@ -108,6 +108,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 -->
 
 ---
+- RED: U-003 (docs, 2026-11-29T09:07:04Z)
+- GREEN: U-003 (docs, 2026-11-29T09:07:09Z)
+- Done: U-003 (docs, inline, none, 2026-11-29T09:07:09Z)
 
 ## Summary (filled at ship, P4)
 

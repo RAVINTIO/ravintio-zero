@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000581-delivery-cleans-up-driver-state
+Last updated: 0000626-background-suite-timeout
 
 ---
 
@@ -373,3 +373,4 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0352](adr/0352-step-sessions-use-a-private-temp-folder.md) | Step sessions use a private temp folder | accepted | Each step session gets a temp folder in its worktree and runs in the sandbox. The driver deletes nothing outside the repo. | 0000583-step-temp-cleanup-after-merge |
 | [ADR-0354](adr/0354-delivery-archives-driver-state-in-the-git-folder.md) | Delivery archives driver state in the git folder | proposed | I-E Delivery moves the driver logs and control files to `.git/ravintio-archive/` and removes the step worktrees. | 0000581-delivery-cleans-up-driver-state |
 | [ADR-0353](adr/0353-docs-class-for-units-with-no-test.md) | Docs class for units with no test | proposed | A unit with no executable check logs class docs. It still logs RED and GREEN lines that carry the class. | 0000580-log-non-tdd-units |
+| [ADR-0355](adr/0355-background-suite-runs-name-a-long-timeout.md) | Background suite runs name a long timeout | proposed | The P0 baseline step and the P3 clean-clone rule name a background `timeout` of 7200000. | 0000626-background-suite-timeout |
