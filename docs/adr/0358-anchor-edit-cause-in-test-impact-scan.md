@@ -1,7 +1,7 @@
 ---
 title: "ADR 0358: Anchor edit cause in the test impact scan"
 summary: "The plan scan gets an Anchor edit cause, and seven suites raise the scan size cap from 21 to 22 lines."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000620-scan-cause-anchor-edits"

@@ -32,3 +32,7 @@ Add the cap to `helpers/assert.sh` or a new helper. Replace the seven literals w
 ## Why Deferred
 
 The change rewrites seven suites and adds a guard test. It needs its own plan and test.
+
+## Source retrospective
+
+`plan/retrospectives/0000620-scan-cause-anchor-edits-2026-11-29.md` lists this entry under Actions.
