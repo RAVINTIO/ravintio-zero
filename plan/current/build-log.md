@@ -61,11 +61,29 @@ Complete: P0 (2026-11-29T09:04:57Z)
 
 | Field | Value |
 |-------|-------|
-| Start | `2026-11-29T09:05:10Z` |
+| Start | `2026-11-29T09:05:20Z` |
+| End | `2026-11-29T09:07:59Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Gate revised: P0 (P1 added US-004 and REQ-004 for the fourth acceptance criterion, and set a phase with no artefact commit to no finding)
+- Audit: no advisory or dependency requirement, so no audit re-run
+Complete: P1 (2026-11-29T09:07:59Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:07:59Z` |
 | End | `{{timestamp, filled when the phase completes}}` |
 | Wall clock | `{{whole minutes from Start to End}}` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |

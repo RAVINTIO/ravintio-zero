@@ -11,7 +11,8 @@
   - US-001: As the ship gate, I fail a log that batches three units at one time, so that batched markers do not pass.
   - US-002: As the ship gate, I fail a `RED:` line timed before its unit's `In progress:` line, so that a RED cannot predate its unit.
   - US-003: As the ship gate, I fail a `Complete: P{n}` line before the phase artefacts, so that a phase cannot close early.
-- Acceptance criteria confirmed: 4
+  - US-004: As the ship gate, I pass a log with ordered markers, so that a clean step ships with no false finding.
+- Acceptance criteria confirmed: 4 (P1 added US-004 for the fourth criterion)
 - Constraints: Node only, no new dependency. The check reads the log and git history only. Each finding names the unit or phase and the line number. The check stays clean on the archived logs of clean steps.
 - Integrations: `ravintio-ship` Step 3 runs the check before the archive.
 
@@ -33,7 +34,7 @@
 - Method:
   - Check 11 groups the `RED:` and `GREEN:` lines outside code fences by their timestamp. A timestamp that three or more distinct units share on a RED and GREEN line is a finding that names each unit and line.
   - Check 12 finds the `In progress: {unit}` line of each unit. A `RED:` line for that unit timed before that line is a finding. A unit with no `In progress:` line has no finding.
-  - Check 13 reads each `Complete: P{n}` line. The phase artefacts match check 10, with the changelog folder for P4. A `Complete:` time before the first artefact commit is a finding. A phase with no artefact commit after the log commit is also a finding. A log outside git skips the check. P1 confirms the P4 artefact against the archived logs.
+  - Check 13 reads each `Complete: P{n}` line. The phase artefacts match check 10, with the changelog folder for P4. A `Complete:` time before the first artefact commit is a finding. A phase with no artefact commit has no finding, because a docs-only step has no P2 code commit. A log outside git skips the check. P1 confirms the P4 artefact against the archived logs.
 
 ## Component Paths
 - src/ravintio-zero/
@@ -70,6 +71,7 @@ None
 | US-001 - batched markers | ravintio-implement | Node change with a bash test |
 | US-002 - backdated RED | ravintio-implement | Node change with a bash test |
 | US-003 - early Complete | ravintio-implement | Node change with a bash test |
+| US-004 - clean log passes | ravintio-implement | Bash test on an archived log |
 
 ## Repo Instructions
 Repo instructions come from `ravintio-overrides/instructions/`.
