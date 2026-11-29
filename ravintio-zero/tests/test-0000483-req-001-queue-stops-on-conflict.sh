@@ -7,6 +7,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/queue-archive.sh"
 
 TOOL="${MQ_TOOL:-$SCRIPT_DIR/../scripts/merge-queue.mjs}"
 WORK="$(mktemp -d)"
@@ -88,6 +89,7 @@ CHART
     git add -A && git commit -q -m "base" && git push -q origin "$BASE"
     git checkout -q -b "$HEAD_BR"
     echo "step 1" > step-1.txt
+    add_step_archive 1
     git add -A && git commit -q -m "feat: step 1" && git push -q origin "$HEAD_BR"
     git checkout -q "$BASE"
   ) >/dev/null 2>&1

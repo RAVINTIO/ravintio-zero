@@ -78,3 +78,32 @@ Complete: P0 (2026-11-29T09:04:30Z)
 - Human settings check: none (2026-11-29T09:06:58Z)
 
 Complete: P1 (2026-11-29T09:06:58Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:06:58Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Units run inline in the step session. Each unit is one file or one small change, and the units share one test world. |
+
+- Departure from the concurrency plan: no parallel dispatch, because each unit is one file or a small edit and the units share one fixture world.
+- RED: U1 new test (test, 2026-11-29T09:08:37Z)
+- GREEN: U1 new test (test, 2026-11-29T09:09:11Z)
+- Done: U1 new test (test, inline, none, 2026-11-29T09:09:11Z)
+- Done: U2 queue check (code, inline, none, 2026-11-29T09:09:11Z)
+- RED: U3a fixtures a (test, 2026-11-29T09:10:58Z)
+- GREEN: U3a fixtures a (test, 2026-11-29T09:10:58Z)
+- Done: U3a fixtures a (test, inline, none, 2026-11-29T09:10:58Z)
+- RED: U3b fixtures b (test, 2026-11-29T09:10:58Z)
+- GREEN: U3b fixtures b (test, 2026-11-29T09:10:58Z)
+- Done: U3b fixtures b (test, inline, none, 2026-11-29T09:10:58Z)
+- RED: U3c fixtures c (test, 2026-11-29T09:10:58Z)
+- GREEN: U3c fixtures c (test, 2026-11-29T09:10:58Z)
+- Done: U3c fixtures c (test, inline, none, 2026-11-29T09:10:59Z)
