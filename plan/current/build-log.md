@@ -117,3 +117,33 @@ Complete: P2 (2026-11-29T19:30:25Z)
 - Baseline: the P0 clean-clone run ended with 3 failing suites, all inherited, recorded in `plan/current/baseline-failures.md` (2026-11-29T20:01:19Z)
 - OS gap: local macos, CI ubuntu, windows
 Complete: P3 (2026-11-29T20:01:19Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:01:46Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The merge queue sets the version at merge. |
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
