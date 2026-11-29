@@ -2,7 +2,7 @@
 
 **Feature:** ID collisions accept seven-digit ADR ids
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 287
 
 ## What changed
 
