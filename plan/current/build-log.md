@@ -110,16 +110,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:43:49Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | {{filled}} |
+| End | `2026-11-29T21:00:24Z` |
+| Wall clock | 17 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | One docs edit subagent, no changes. The chart rule leaves the full suite to CI. The touched suites pass in a clean clone. The baseline run of the P2 start commit lists three inherited failures. |
 - RED: U-4 (docs, 2026-11-29T20:47:11Z)
 - GREEN: U-4 (docs, 2026-11-29T20:47:11Z)
 - Done: U-4 (docs, inline, none, 2026-11-29T20:47:11Z)
 - Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. Unit U-4 has no executable check and writes the standards and the architecture overview. The agent wrote its RED and GREEN lines after the edit. The GREEN check was the 32 roadmap-standards suites and `prose-check.mjs`.
 - Postmortem: plan/postmortems/2026-11-29-heartbeat-pins-in-watcher-suites.md REQ-003 (2026-11-29T20:47:11Z)
+- Tests run: touched suites in a clean clone of HEAD: 12 suite groups pass (2026-11-29T21:00:24Z)
+- Complete: P3 (2026-11-29T21:00:24Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T21:00:24Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | {{filled}} |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
