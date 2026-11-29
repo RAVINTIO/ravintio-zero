@@ -17,6 +17,8 @@ After the human acts, the run resumes in the same mode from `plan/.run-mode`.
 
 <!-- rule: stops-postmortem-rework --> A `Rework:` line is a self-correction, so it needs a postmortem too. Before ship, run `ravintio-postmortem` for the rework. One record may cover several requirements. Append `Postmortem: {path} REQ-{nnn}, REQ-{nnn} ({ISO-8601 timestamp})`, and name every requirement the record covers. A `Rework:` line that names no requirement needs a `Postmortem:` line with no `REQ-` id.
 
+<!-- rule: stops-pin-update --> A planned pin update is not a rework. If `## Test impact` in the plan names the pinned suite, append `Pin update: {suite file}: {reason} ({ISO-8601 timestamp})` and write no postmortem. If the plan does not name the suite, the check fails and the step logs a `Rework:` line.
+
 <!-- rule: stops-postmortem-ship-check --> Ship runs `build-log-check.mjs`, which fails a `Resolved:` line or a reworked requirement that has no `Postmortem:` line. It also runs `postmortem-check.mjs` on each record. Write the missing record. Never edit the log to hide the gap.
 
 | Exception | Message |
