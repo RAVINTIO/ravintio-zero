@@ -159,3 +159,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Resolved: P4 Ship block on check 10. The merge of `origin/initiative/0000613-full-backlog` brought in step 15's fix from PR #284, and `build-log-check.mjs` now reports clean. (2026-11-29T22:42:31Z)
 - Deviation: queue item `step-12-check-10-after-step-15` merged the initiative branch after step 15 fixed check 10. The P2 start stays 2026-11-29T20:26:16Z, and this step leaves check 10 as it is. No phase reran. (2026-11-29T22:42:31Z)
 - Deviation: CI `validate-branch` failed on duplicate backlog id 0000679. The initiative branch filed `0000679-rebalance-windows-shard-2` first, so this step renumbered its entry to 0000681 and updated the postmortem row and `.next-id`. (2026-11-29T22:44:18Z)
+CI duration: 371s (run 46319453968, 2026-11-29T22:51:25Z)
