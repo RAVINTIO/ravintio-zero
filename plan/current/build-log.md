@@ -93,6 +93,7 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - In progress: U-001 batched markers and clean log (2026-11-29T09:08:46Z)
 - In progress: U-004 living docs (2026-11-29T09:08:46Z)
 - Tests run: REQ-001, REQ-004: test-0000617-req-001-batched-markers.sh, test-0000617-req-004-clean-log-passes.sh, and the 11 suites that name the check (2026-11-29T09:09:54Z)
+- In progress: U-002 backdated RED (2026-11-29T09:10:05Z)
 
 ---
 - RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
