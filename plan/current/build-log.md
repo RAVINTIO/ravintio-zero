@@ -78,7 +78,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T12:52:48Z` |
 | End | `2026-11-29T13:18:36Z` |
-| Wall clock | `13` |
+| Wall clock | `25` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -97,3 +97,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: living docs (U-002) (docs, primary, standard, 2026-11-29T12:53:50Z)
 - Baseline recorded: 3 known failures, none new (2026-11-29T13:18:36Z)
 - Complete: P2 (2026-11-29T13:18:36Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T13:18:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | full suite left to CI per the chart decision |
