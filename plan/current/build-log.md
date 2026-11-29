@@ -77,8 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:26:16Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T20:29:57Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -97,3 +97,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: test-0000625-req-001-hooks-path-skip.sh, test-0000037-req-004-remove-old-folder.sh (2026-11-29T20:29:27Z)
 - Tests run: REQ-002: test-0000625-req-002-merge-guard-pin.sh, test-0000318-req-004-merge-guard-pinned.sh (2026-11-29T20:29:27Z)
 - Tests run: REQ-003: test-0000625-req-003-repo-root.sh, test-0000450-req-004-report-format.sh (2026-11-29T20:29:27Z)
+- RED: U-004 (docs, 2026-11-29T20:29:44Z)
+- GREEN: U-004 (docs, 2026-11-29T20:29:53Z)
+- Done: U-004 (docs, inline, none, 2026-11-29T20:29:53Z)
+- U-004 has no executable check. The pre-commit prose check passed on `docs/architecture-overview.md` and the changelog file.
+- Tests run: impact suites: test-0000042-req-009, test-0000042-req-010, test-0000164-req-008, test-0000493-req-004, test-0000160-req-002 pass (2026-11-29T20:29:53Z)
+- Full local suite not run, per the chart decision on the tool time limit. CI runs it. The P0 baseline run is still in progress.
+- Complete: P2 (2026-11-29T20:29:57Z)
