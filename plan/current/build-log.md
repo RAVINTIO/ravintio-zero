@@ -1,0 +1,65 @@
+---
+title: "Build Log - 0000627-plan-names-both-test-trees"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000627-plan-names-both-test-trees
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000627-plan-names-both-test-trees` |
+| Pipeline start | `2026-11-29T12:50:32Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T12:50:32Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000613 step 14. Baseline started 2026-11-29T12:50:32Z, output in the step scratch folder `.t/baseline.out`. |
+
+- Decision applied (initiative chart): Pack edits. Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. A new test goes in both test trees.
+- Decision applied (initiative chart): A test pins text that the step edits. Update the pin in the same step and log a `Rework:` line.
+- Decision applied (initiative chart): A docs unit has no failing test. Log `RED:` and `GREEN:` lines that say so.
+- Decision applied (initiative chart): A full local suite run passes the tool time limit. Run the touched suites and leave the full run to CI.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: this step has no setup stop.
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
+- Decision not applicable (initiative chart): When to write `ready`: applies at I-D, after ship.
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
+- Decision not applicable (initiative chart): Known baseline failures: the rule covers steps 1 to 11 only.
+- Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`).
+- Backlog pickup: entries 0000590 and 0000596 come from the step 14 row of the initiative. The step pulls in both.
+- Version: last known 0.158.0, minor bump to 0.159.0.
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | |
+| Total wall clock | |
+| Total agents spawned | |
+| Total MCP calls | |
+| Phases using parallelism | |
+| Primary tier agent calls | |
+| Cheaper tier agent calls | |
+| Self-corrections | |
+| Phases skipped | |
