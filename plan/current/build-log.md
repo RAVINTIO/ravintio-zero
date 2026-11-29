@@ -93,3 +93,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, medium, 2026-11-29T10:56:05Z)
 - Tests run: REQ-001, REQ-002, REQ-004: test-0000621-req-001-sandbox-settings.sh, test-0000621-req-002-default-off.sh, test-0000621-req-004-blocked-line.sh (2026-11-29T10:56:05Z)
 - Departure from decomposition: U1 to U4 run inline, because each unit depends on the one before it (execution plan, Concurrency plan).
+- GREEN: U2 (code, 2026-11-29T10:57:14Z)
+- Note: U2 wrote the probe script and its suite together, so no RED run exists for the unit. The suite passed on its first run.
+- Done: U2 (code, primary, medium, 2026-11-29T10:57:15Z)
+- Tests run: REQ-003: test-0000621-req-003-probe.sh (2026-11-29T10:57:15Z)
