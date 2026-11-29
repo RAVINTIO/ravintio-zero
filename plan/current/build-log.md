@@ -116,3 +116,19 @@ Complete: P2 (2026-11-29T20:59:21Z)
 
 Complete: P3 (2026-11-29T21:00:14Z)
 ---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T21:00:38Z` |
+| End | `PENDING` |
+| Wall clock | 0 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The step raises the PR first and archives after green CI, per I-D Advance. |
+
+---
