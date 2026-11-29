@@ -109,6 +109,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: test-0000620-req-001-002-anchor-edit-cause.sh (2026-11-29T10:54:24Z)
 - Tests run: REQ-002: test-0000383-req-001-005, test-0000567 to test-0000571, test-0000577, test-0000620 (2026-11-29T10:54:24Z)
 
+- Postmortem: plan/postmortems/2026-11-29-scan-size-cap-pins.md REQ-002 (2026-11-29T10:54:46Z)
+
 ---
 
 ## Summary (filled at ship, P4)
