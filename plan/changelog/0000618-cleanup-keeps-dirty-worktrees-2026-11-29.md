@@ -2,7 +2,7 @@
 
 **Feature:** Cleanup keeps worktrees with unsaved work
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 279
 
 ## What changed
 
