@@ -2,7 +2,7 @@
 
 **Feature:** Named fast baseline command
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 289
 
 ## What changed
 
