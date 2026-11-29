@@ -1,0 +1,68 @@
+---
+title: "Build Log - 0000636-ship-literal-add-paths"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000636-ship-literal-add-paths
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000636-ship-literal-add-paths` |
+| Pipeline start | `2026-11-29T22:42:32Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:42:32Z` |
+| End | `2026-11-29T22:43:36Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000613 step 23, entry 0000589 |
+
+- Run mode: autonomous (2026-11-29T22:42:32Z, initiative step)
+- Run speed: standard (2026-11-29T22:42:32Z, initiative step)
+- Baseline run started 2026-11-29T22:42:32Z, output at `$RAVINTIO_STEP_TMP/base/out.txt` (`plan/.initiative-worktrees/step-23/.t/base/out.txt`)
+- Sentinel `plan/.orchestrator-active` written alone.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Queue: no item names step 23.
+- Scope Lock (happy path): The ship skill says each `git add` path is a literal, and the archive commit runs with no blocked call. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A consumer repo with no prior run reads the same sentence. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A variable path reaches `git add`, the guard blocks it, and the agent rewrites the call with the literal path. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The rule holds no state, so a resumed session reads the same text. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Backlog 0000589 pulled in and its folder deleted with the index regenerated.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T22:43:36Z)
+- Complete: P0 (2026-11-29T22:43:36Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
