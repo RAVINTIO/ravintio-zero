@@ -1,7 +1,7 @@
 ---
 title: "ADR 0361: Monitor expiry and re-arm"
 summary: "The baseline and suite wait rules name the background command wait and the re-arm after the 10-minute Monitor expiry."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000633-monitor-expiry-rearm"
