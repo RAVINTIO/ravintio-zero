@@ -72,8 +72,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:21:53Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T20:23:24Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,6 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: ravintio-zero/tests/test-0000616-req-001-002-living-docs.sh, test-0000456-req-001-shared-files.sh, test-0000456-req-001-queue-resolves.sh, test-0000456-req-002-overlap-check.sh, test-0000481-req-001-regenerate.sh (2026-11-29T20:22:40Z)
 - Tests run: REQ-002: ravintio-zero/tests/test-0000616-req-001-002-living-docs.sh (2026-11-29T20:22:40Z)
 
+- Tests run: U2: test-0000042-req-008-pack-prose.sh, test-0000042-req-010-pack-wording-allowlist.sh, test-0000031-req-006-present-docs.sh, test-0000043-req-005-roadmap-advance.sh (2026-11-29T20:23:24Z)
+- Full suite: left to CI, per the chart decision row for a run past the tool time limit
 - RED: U2 (docs, 2026-11-29T20:23:05Z)
 - GREEN: U2 (docs, 2026-11-29T20:23:05Z)
 - Done: U2 (docs, inline, none, 2026-11-29T20:23:05Z)
