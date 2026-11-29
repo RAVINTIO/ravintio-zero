@@ -87,4 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units U1 to U4 are small edits that share one tree and one build log. The agent runs each inline instead of dispatching subagents, because the overhead outweighs the gain. |
-
+- RED: U1 driver sets RAVINTIO_STEP_TMP (2026-11-29T09:07:11Z)
+- GREEN: U1 driver sets RAVINTIO_STEP_TMP (2026-11-29T09:07:29Z)
+- Done: U1 driver sets RAVINTIO_STEP_TMP (code, inline, none, 2026-11-29T09:07:29Z)
+- Tests run: REQ-001: test-0000614-req-001-driver-step-tmp.sh, test-0000583-req-001-private-step-temp.sh (2026-11-29T09:07:29Z)
