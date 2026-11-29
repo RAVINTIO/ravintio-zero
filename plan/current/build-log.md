@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T09:02:46Z` |
 | End | `2026-11-29T09:04:20Z` |
-| Wall clock | `3` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -82,8 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:06:05Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T09:07:24Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -99,6 +99,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U-002 (content, inline, none, 2026-11-29T09:06:39Z)
 - Tests run: REQ-001: test-0000626-req-001-baseline-timeout.sh, test-0000557-req-001-safe-suite-wait.sh, test-0000559-req-001-baseline-first.sh, test-0000321-req-004-pickup-text.sh, test-0000352-req-003-005-skill-rules.sh, test-0000151-req-011-orchestrator-references-split.sh (2026-11-29T09:06:39Z)
 - Tests run: REQ-002: test-0000626-req-002-clean-clone-timeout.sh, test-0000493-req-004-handoff-text.sh, test-0000042-req-010-pack-wording-allowlist.sh (2026-11-29T09:06:39Z)
+- RED: U-003 (docs, 2026-11-29T09:07:04Z)
+- GREEN: U-003 (docs, 2026-11-29T09:07:09Z)
+- Done: U-003 (docs, inline, none, 2026-11-29T09:07:09Z)
+- Rework: none
+- Full suite: left to the P3 clean-clone run and to CI, per the chart row for long runs (2026-11-29T09:07:24Z)
+- Complete: P2 (2026-11-29T09:07:24Z)
 
 ---
 
@@ -108,9 +114,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 -->
 
 ---
-- RED: U-003 (docs, 2026-11-29T09:07:04Z)
-- GREEN: U-003 (docs, 2026-11-29T09:07:09Z)
-- Done: U-003 (docs, inline, none, 2026-11-29T09:07:09Z)
 
 ## Summary (filled at ship, P4)
 
