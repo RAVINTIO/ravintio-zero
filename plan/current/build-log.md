@@ -142,7 +142,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Rework: REQ-001: CI shard 4 failed test-0000151-req-013, which diffs the child environment. Pin update for RAVINTIO_STEP_TMP (2026-11-29T10:00:20Z)
 - Postmortem: plan/postmortems/2026-11-29-driver-environment-pinned-again.md REQ-001 (2026-11-29T10:00:20Z)
-- CI duration: not recorded before the fix (2026-11-29T10:00:20Z)
 
 ---
 
