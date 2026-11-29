@@ -72,7 +72,7 @@ Base `origin/initiative/0000613-full-backlog` at 37fd7950, read after `git fetch
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U-001 | none | `setup.sh`, `setup.ps1`, `.gitignore`, and `test-0000624-req-001-ignore-initiative-ack.sh`, each in both trees | 1 | One small change with one test, no second unit to batch with | none |
-| U-002 | U-001 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0359-setup-appends-required-ignore-lines.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
+| U-002 | U-001 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0360-setup-appends-required-ignore-lines.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
 
 U-002 is the living docs unit. It has no executable check, so it logs `RED:` and `GREEN:` lines with class `docs`. Each line names the prose check.
 

@@ -6,12 +6,12 @@ component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000624-setup-ignores-initiative-ack"
 ---
-# ADR-0359 - Setup appends required ignore lines
+# ADR-0360 - Setup appends required ignore lines
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000624-setup-ignores-initiative-ack
 **Component:** ravintio-zero
-**File:** `docs/adr/0359-setup-appends-required-ignore-lines.md`
+**File:** `docs/adr/0360-setup-appends-required-ignore-lines.md`
 **Date:** 2026-11-29T12:52:00Z
 
 ## Context
