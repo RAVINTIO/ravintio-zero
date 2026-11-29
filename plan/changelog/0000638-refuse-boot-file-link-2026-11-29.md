@@ -2,7 +2,7 @@
 
 **Feature:** Setup refuses a link at a boot file path
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 292
 
 ## What changed
 
