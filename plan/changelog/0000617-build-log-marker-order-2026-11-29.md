@@ -2,7 +2,7 @@
 
 **Feature:** Build log check rejects out-of-order markers
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 268
 
 ## What changed
 
