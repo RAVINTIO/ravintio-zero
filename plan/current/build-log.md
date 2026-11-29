@@ -85,3 +85,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | U-001 inline, U-002 docs |
+
+- In progress: REQ-001 design-first-root-paths (U-001) (2026-11-29T12:53:24Z)
+- RED: REQ-001 design-first-root-paths (U-001) (code, 2026-11-29T12:52:53Z)
