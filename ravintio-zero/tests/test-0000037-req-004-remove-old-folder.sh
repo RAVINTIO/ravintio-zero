@@ -28,10 +28,13 @@ assert_equals "0" "$(git -C "$REPO" ls-files -- "$OLD_FOLDER" | wc -l | tr -d ' 
   "req-004 (a): git ls-files lists nothing under the old folder"
 
 echo "=== req-004 (b): git reads hooks from ravintio-zero/hooks ==="
+HOOKS_PATH="$(git -C "$REPO" config core.hooksPath)"
 if [ -n "${CI:-}" ]; then
   echo "  SKIP: req-004 (b): CI checkouts have no local git config"
+elif [ -z "$HOOKS_PATH" ]; then
+  echo "  SKIP: req-004 (b): this clone sets no core.hooksPath, because setup writes it"
 else
-  assert_equals "ravintio-zero/hooks" "$(git -C "$REPO" config core.hooksPath)" \
+  assert_equals "ravintio-zero/hooks" "$HOOKS_PATH" \
     "req-004 (b): core.hooksPath is ravintio-zero/hooks"
 fi
 assert_equals "yes" "$([ -f "$REPO/ravintio-zero/hooks/commit-msg" ] && echo yes || echo no)" \

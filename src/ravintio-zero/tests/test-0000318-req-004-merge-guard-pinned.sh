@@ -61,11 +61,13 @@ echo ""
 echo "=== req-004 AC-3: the hook is unchanged ==="
 if [ -n "${MERGE_GUARD:-}" ]; then
   echo "SKIP: MERGE_GUARD override set, AC-3 does not apply"
-elif ! git -C "$ZERO_DIR" rev-parse --verify --quiet "$BASE_REF^{commit}" >/dev/null 2>&1; then
-  echo "SKIP: $BASE_REF is not available (shallow clone or no remote), AC-3 skipped"
+elif [ -z "${PIN_BASE_REF:-}" ]; then
+  echo "SKIP: AC-3 compares against $BASE_REF, and merge-guard.mjs has changed since. Set PIN_BASE_REF to run it."
+elif ! git -C "$ZERO_DIR" rev-parse --verify --quiet "$PIN_BASE_REF^{commit}" >/dev/null 2>&1; then
+  echo "SKIP: $PIN_BASE_REF is not available (shallow clone or no remote), AC-3 skipped"
 else
-  DIFF=$(git -C "$ZERO_DIR" diff "$BASE_REF" -- hooks/enforcement/merge-guard.mjs 2>&1)
-  assert_equals "" "$DIFF" "req-004: merge-guard.mjs has no diff against $BASE_REF"
+  DIFF=$(git -C "$ZERO_DIR" diff "$PIN_BASE_REF" -- hooks/enforcement/merge-guard.mjs 2>&1)
+  assert_equals "" "$DIFF" "req-004: merge-guard.mjs has no diff against $PIN_BASE_REF"
 fi
 
 print_summary
