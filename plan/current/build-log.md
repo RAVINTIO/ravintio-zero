@@ -184,3 +184,5 @@ Resolved: The human approved the CI fix for PR #270 and set `**Step CI fixes:**`
 Rework: Added `helpers/queue-archive.sh` to the known-file list in `run-tests.sh` in `ravintio-zero/tests/` and `src/ravintio-zero/tests/`. Queue item step-2-ci-fix. (2026-11-29T10:47:17Z)
 
 Rework: The merge left `plan/backlog/index.md` stale, which failed validate-branch and one shard 3 suite. Regenerated it with `backlog-index.mjs`. (2026-11-29T10:57:48Z)
+
+Postmortem: plan/postmortems/2026-11-29-pr-270-known-file-list-and-stale-index.md (2026-11-29T11:05:01Z)
