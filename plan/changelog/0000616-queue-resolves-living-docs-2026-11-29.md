@@ -2,7 +2,7 @@
 
 **Feature:** Queue resolves living doc conflicts
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 283
 
 ## What changed
 
