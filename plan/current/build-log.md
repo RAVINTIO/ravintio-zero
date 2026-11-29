@@ -1,0 +1,73 @@
+---
+title: "Build Log - 0000633-monitor-expiry-rearm"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000633-monitor-expiry-rearm
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000633-monitor-expiry-rearm` |
+| Pipeline start | `2026-11-29T19:25:58Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T19:25:58Z` |
+| End | `2026-11-29T19:27:12Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000613 step 20, entry 0000591 |
+
+- Run mode: autonomous (2026-11-29T19:26:36Z, initiative step)
+- Run speed: standard (2026-11-29T19:26:36Z, initiative step)
+- Baseline run started 2026-11-29T19:25:58Z, output at `$RAVINTIO_STEP_TMP/baseline.out` (`plan/.initiative-worktrees/step-20/.t/baseline.out`)
+- Sentinel `plan/.orchestrator-active` written alone.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Scope Lock (happy path): A step runs the suite as the background command with a 7200000 timeout and waits for its exit notification. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A consumer repo with no prior run reads the same rules and takes the same form. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A Monitor on the end marker expires after 10 minutes. The step re-arms it on the same marker. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The output file holds the end marker, so a resumed session reads the file and re-arms or reads the result. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Backlog 0000591 pulled in and its folder deleted with the index regenerated.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T19:27:12Z)
+- Complete: P0 (2026-11-29T19:27:12Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `{{count}}` |
+| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
+| Total agents spawned | `{{count}}` |
+| Total MCP calls | `{{count}}` |
+| Phases using parallelism | `{{count}}` |
+| Primary tier agent calls | `{{count}}` |
+| Cheaper tier agent calls | `{{count}}` |
+| Self-corrections | `{{count}}` |
+| Phases skipped | `{{list or "none"}}` |
