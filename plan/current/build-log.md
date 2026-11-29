@@ -51,6 +51,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue: no plan/.initiative-queue/ items name step 3.
 - Backlog: pulled in 0000598 (queue resolves parallel doc conflicts).
 
+- Complete: P0 (2026-11-29T20:21:32Z)
+
 ---
 
 ### P1: Plan
@@ -93,6 +95,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (docs, 2026-11-29T20:23:05Z)
 - Done: U2 (docs, inline, none, 2026-11-29T20:23:05Z)
 
+- Complete: P2 (2026-11-29T20:23:24Z)
+
 ---
 
 ### P3: Validate and Accept
@@ -101,7 +105,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T20:24:16Z` |
 | End | `2026-11-29T20:54:07Z` |
-| Wall clock | `31` |
+| Wall clock | `30` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -114,18 +118,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: 521 feature suites and 19 regression suites passed. 3 inherited failures, all named in the chart decision row. Started 2026-11-29T20:19:28Z, output /tmp/claude-step3/baseline.out.
 - Acceptance: autonomous, evidence in `plan/current/acceptance-evidence.md`.
 
+- Complete: P3 (2026-11-29T20:54:07Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:54:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step: PR, CI wait, then archive and ready |
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `35` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
