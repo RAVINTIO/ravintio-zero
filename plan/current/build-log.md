@@ -91,6 +91,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | U-001 and U-002 are inline content units in batch 1 and run in this context, because each edits one file pair. U-003 is the docs unit in batch 2. |
 
+- RED: U-001 (2026-11-29T09:06:11Z)
+- RED: U-002 (2026-11-29T09:06:11Z)
+- GREEN: U-001 (2026-11-29T09:06:39Z)
+- GREEN: U-002 (2026-11-29T09:06:39Z)
+- Done: U-001 (content, inline, none, 2026-11-29T09:06:39Z)
+- Done: U-002 (content, inline, none, 2026-11-29T09:06:39Z)
+- Tests run: REQ-001: test-0000626-req-001-baseline-timeout.sh, test-0000557-req-001-safe-suite-wait.sh, test-0000559-req-001-baseline-first.sh, test-0000321-req-004-pickup-text.sh, test-0000352-req-003-005-skill-rules.sh, test-0000151-req-011-orchestrator-references-split.sh (2026-11-29T09:06:39Z)
+- Tests run: REQ-002: test-0000626-req-002-clean-clone-timeout.sh, test-0000493-req-004-handoff-text.sh, test-0000042-req-010-pack-wording-allowlist.sh (2026-11-29T09:06:39Z)
+
 ---
 
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})".
