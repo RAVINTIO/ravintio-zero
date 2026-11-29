@@ -166,7 +166,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | | pending | queue | 3 |
 | 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | | pending | setup | |
 | 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
-| 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | | pending | p0-text | |
+| 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
 | 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | | pending | scan | 7 |
 | 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | | pending | scan | 14 |
 | 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | | pending | build-log | 4 |
@@ -199,3 +199,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
 | 4 | #268 | tag v0.153.0 | 0.153.0 | 2026-11-29T09:57:54Z |
+| 13 | #269 | tag v0.154.0 | 0.154.0 | 2026-11-29T10:10:15Z |
