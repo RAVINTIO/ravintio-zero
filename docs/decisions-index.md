@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000630-marker-insert-position
+Last updated: 0000653-rule-7-done-field-order
 
 ---
 

@@ -102,6 +102,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 dispatch standard text (test, 2026-11-29T23:39:51Z)
 - Done: U3 dispatch standard text (content, inline, none, 2026-11-29T23:39:51Z)
 - Tests run: REQ-004: test-0000653-req-004-dispatch-text.sh, test-0000386-req-002-unit-class-tier-effort.sh, test-0000493-req-004-handoff-text.sh (2026-11-29T23:39:57Z)
+- RED: U4 living docs (docs, 2026-11-29T23:40:14Z)
+- GREEN: U4 living docs (docs, 2026-11-29T23:40:14Z)
+- Done: U4 living docs (docs, inline, none, 2026-11-29T23:40:14Z)
 
 ---
 
