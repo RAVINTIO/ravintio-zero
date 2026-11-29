@@ -62,3 +62,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 | code | inline | 1 | 0 |
 | docs | inline | 2 | 0 |
 | test | inline | 2 | 0 |
+
+Retrospective: plan/retrospectives/0000615-queue-refuses-unarchived-plan-2026-11-29.md
