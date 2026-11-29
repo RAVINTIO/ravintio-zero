@@ -11,7 +11,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 10
+**Position:** 12
 
 **Step CI fixes:** allowed
 
@@ -164,7 +164,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | 0.157.0 | merged | scan | |
 | 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | 0.158.0 | merged | driver | 1 |
 | 9 | 0000622-restart-refreshes-stale-worktree | Restarted step refreshes a stale worktree | 0000599 | minor | 0.167.0 | merged | driver | 8 |
-| 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | | pending | queue | 3 |
+| 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | 0.170.0 | merged | queue | 3 |
 | 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | 0.160.0 | merged | setup | |
 | 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
@@ -216,3 +216,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 9 | #285 | tag v0.167.0 | 0.167.0 | 2026-11-29T21:29:04Z |
 | 20 | #280 | tag v0.168.0 | 0.168.0 | 2026-11-29T21:51:10Z |
 | 15 | #284 | tag v0.169.0 | 0.169.0 | 2026-11-29T22:05:40Z |
+| 10 | #287 | tag v0.170.0 | 0.170.0 | 2026-11-29T22:22:28Z |

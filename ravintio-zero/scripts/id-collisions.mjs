@@ -19,7 +19,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ADR_FILE = /^docs\/adr\/(\d{4})-([^/]+)\.md$/;
+const ADR_FILE = /^docs\/adr\/(\d{4,7})-([^/]+)\.md$/;
 const BACKLOG_FILE = /^plan\/backlog\/(\d{7})-([^/]+)\/.+$/;
 const ADR_COUNTER = 'docs/adr/.next-id';
 const BACKLOG_COUNTER = 'plan/backlog/.next-id';
@@ -123,20 +123,23 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
   const touched = new Set();
 
   const adrCounter = readCounter(root, ADR_COUNTER);
-  const adrWidth = adrCounter ? adrCounter.length : 4;
+  const adrCounterWidth = adrCounter ? adrCounter.length : 0;
+  let adrWidth = adrCounterWidth;
   const adrCollisions = findCollisions(tree, added, ADR_FILE);
   if (adrCollisions.length > 0) {
     let next = Math.max(adrCounter ? Number(adrCounter) : 0, ...tree.map((f) => (ADR_FILE.exec(f) ? Number(ADR_FILE.exec(f)[1]) + 1 : 0)));
     for (const entry of adrCollisions) {
       const from = entry.id;
-      const to = String(next++).padStart(adrWidth, '0');
+      const to = String(next++).padStart(from.length, '0');
+      adrWidth = Math.max(adrWidth, to.length);
       const oldFile = entry.files[0];
       const newFile = `docs/adr/${to}-${entry.slug}.md`;
       git(root, ['mv', '--', oldFile, newFile]);
       const slugOld = new RegExp(`(?<!\\d)${from}-${escapeRe(entry.slug)}`, 'g');
       const numRef = new RegExp(`ADR-${from}(?!\\d)`, 'g');
-      const title = new RegExp(`^(title: "ADR )${Number(from)}(:)`);
-      const replace = (line) => line.replace(slugOld, `${to}-${entry.slug}`).replace(numRef, `ADR-${to}`).replace(title, `$1${Number(to)}$2`);
+      const title = new RegExp(`^(title: "ADR )(0*)${Number(from)}(:)`);
+      const titleId = (pad) => (pad === '' ? String(Number(to)) : to);
+      const replace = (line) => line.replace(slugOld, `${to}-${entry.slug}`).replace(numRef, `ADR-${to}`).replace(title, (_m, head, pad, tail) => `${head}${titleId(pad)}${tail}`);
       rewrite(root, newFile, null, replace);
       touched.add(newFile);
       for (const file of changed) {
