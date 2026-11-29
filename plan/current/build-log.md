@@ -100,3 +100,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 scratch rule names RAVINTIO_STEP_TMP (2026-11-29T09:15:34Z)
 - Done: U4 scratch rule names RAVINTIO_STEP_TMP (content, inline, none, 2026-11-29T09:15:34Z)
 - Deviation: the ADR-0352 revision moved from U5 into U4, because the REQ-004 test checks it. The execution plan holds units U1 to U4 (2026-11-29T09:15:34Z).
+- GREEN: U3 failed mktemp stops the suite (2026-11-29T09:19:51Z)
+- Done: U3 failed mktemp stops the suite (code, inline, none, 2026-11-29T09:19:52Z)
+- Tests run: REQ-005: test-0000614-req-005-failed-mktemp.sh, the 19 make_workspace suites, test-0000462-req-001-git-identity-isolation.sh (2026-11-29T09:19:52Z)
