@@ -89,3 +89,9 @@ Complete: P1 (2026-11-29T20:25:34Z)
 - RED: U-1 (content, 2026-11-29T20:25:54Z)
 - GREEN: U-1 (content, 2026-11-29T20:27:00Z)
 - Done: U-1 (content, inline, none, 2026-11-29T20:27:00Z)
+- RED: U-2 (docs, 2026-11-29T20:27:01Z)
+- GREEN: U-2 (docs, 2026-11-29T20:27:01Z)
+- Done: U-2 (docs, inline, none, 2026-11-29T20:27:01Z)
+- Note: U-2 has no executable check. Its RED and GREEN lines rest on a grep that finds the Renumbered list sentence in docs/architecture-overview.md.
+- Tests run: REQ-001: test-0000628-req-001-renumbered-list-cause.sh and eighteen impact suites, all passed (2026-11-29T20:27:01Z)
+- Note: A full local run passes the tool time limit. Per the chart decision, the step ran the touched suites and leaves the full run to CI.
