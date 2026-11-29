@@ -12,7 +12,7 @@ feature: "0000624-setup-ignores-initiative-ack"
 **Feature:** 0000624-setup-ignores-initiative-ack
 **Component:** ravintio-zero
 **File:** `docs/adr/0359-setup-appends-required-ignore-lines.md`
-**Date:** 2026-11-29T12:55:00Z
+**Date:** 2026-11-29T12:52:00Z
 
 ## Context
 
