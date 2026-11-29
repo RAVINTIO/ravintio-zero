@@ -118,6 +118,7 @@ Complete: P2 (2026-11-29T09:12:20Z)
 - Docs edit pass: 1 cycle, 1 sentence changed in docs/architecture-overview.md to state the one-minute tolerance. prose-check exit 0 (2026-11-29T09:13:19Z)
 - Tests run: REQ-001 to REQ-004: 4 new suites and 11 suites that name the check, 0 failed (2026-11-29T09:13:19Z)
 - Self-corrections: 0
+- Baseline: the local run did not finish in 29 minutes under four concurrent steps, so the agent stopped it. baseline-failures.md lists the chart row failures. CI runs the full suite (2026-11-29T09:32:10Z)
 
 ---
 - RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
