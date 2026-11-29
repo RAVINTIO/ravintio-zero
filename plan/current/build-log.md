@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:20:09Z` |
-| End | `{{filled when the phase completes}}` |
-| Wall clock | {{filled}} |
+| End | `2026-11-29T20:22:32Z` |
+| Wall clock | 4 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -52,3 +52,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`).
 - Backlog pickup: entries 0000599, 0000671, and 0000672. The step row names 0000599 and the two queue items add the others. The step pulls in all three.
 - Version: last known 0.162.0, minor bump, planned 0.163.0.
+- Complete: P0 (2026-11-29T20:22:32Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:22:32Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | {{filled}} |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
