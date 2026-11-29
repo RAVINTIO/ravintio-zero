@@ -13,7 +13,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Position:** 2
 
-**Step CI fixes:** stop
+**Step CI fixes:** allowed
 
 **Concurrency:** 4
 
@@ -26,6 +26,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 - Entries 0000590 and 0000596 ask for the same plan change, so step 14 builds both.
 - The confirmation approves the guard widening for 0000586 in `## Decisions`.
 - On 2026-11-28 the human added steps 31 and 32 for governed living docs. The human chose to keep ADRs in `docs/adr/` under a `decision record` manifest.
+- On 2026-11-29 the human changed `**Step CI fixes:**` from `stop` to `allowed`, after step 2 stopped on a CI failure inside its own scope.
 - On 2026-11-29 the human added steps 33 to 37 for entries 0000648 to 0000652, and approved the `gate-write` widening in 0000649.
 - The confirmation approves the sharpened outcome for 0000174 below. It is now the `## Wanted outcome` section of that entry.
 
@@ -36,7 +37,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 ## Stop conditions
 
 - A step prints `Blocked:` or `Question:`, or exits without merging after its resumes.
-- CI fails on a step PR. `**Step CI fixes:**` is `stop`.
+- CI fails twice on one step PR after the step's own fix, or the fix needs a change outside the step's scope.
 - A planned human stop in step 27 or step 30.
 - A replay conflict at delivery that no admin fold clears.
 
