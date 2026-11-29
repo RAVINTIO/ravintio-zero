@@ -68,8 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T21:53:58Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T21:55:14Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -84,6 +84,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-002 living docs (docs, 2026-11-29T21:55:00Z)
 - GREEN: U-002 living docs (docs, 2026-11-29T21:55:02Z)
 - Done: U-002 living docs (docs, inline, none, 2026-11-29T21:55:03Z)
+- Note: U-002 has no executable check. `consistency-check.mjs` and the prose check passed.
+- Tests run: full suite: not run locally, left to CI under the chart decision for a full local run (2026-11-29T21:55:14Z)
+
+- Complete: P2 (2026-11-29T21:55:14Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T21:55:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
