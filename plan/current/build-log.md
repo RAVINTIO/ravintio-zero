@@ -77,8 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T10:50:22Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T10:52:22Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -91,6 +91,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U-001 (content, inline, none, 2026-11-29T10:51:44Z)
 - Tests run: REQ-001: ravintio-zero/tests/test-0000631-req-001-sentinel-own-call.sh (2026-11-29T10:51:43Z)
 - Deviation: the edit began as a sentence inside the rule line. test-0000151-req-011 freezes that line, so the sentence became a sub-bullet. The ADR names the sub-bullet.
+- RED: U-002 (docs, 2026-11-29T10:52:08Z)
+- GREEN: U-002 (docs, 2026-11-29T10:52:13Z)
+- Done: U-002 (docs, inline, none, 2026-11-29T10:52:14Z)
+- Tests run: impact suites: 9 suites, 0 failed (2026-11-29T10:52:18Z). The full suite stays with CI, per the chart Decisions row.
+- Complete: P2 (2026-11-29T10:52:22Z)
 
 ---
 

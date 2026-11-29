@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000614-step-temp-variable
+Last updated: 0000631-sentinel-own-call
 
 ---
 
@@ -375,3 +375,4 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0354](adr/0354-delivery-archives-driver-state-in-the-git-folder.md) | Delivery archives driver state in the git folder | proposed | I-E Delivery moves the driver logs and control files to `.git/ravintio-archive/` and removes the step worktrees. | 0000581-delivery-cleans-up-driver-state |
 | [ADR-0353](adr/0353-docs-class-for-units-with-no-test.md) | Docs class for units with no test | proposed | A unit with no executable check logs class docs. It still logs RED and GREEN lines that carry the class. | 0000580-log-non-tdd-units |
 | [ADR-0356](adr/0356-background-suite-runs-name-a-long-timeout.md) | Background suite runs name a long timeout | accepted | The P0 baseline step and the P3 clean-clone rule name a background `timeout` of 7200000. | 0000626-background-suite-timeout |
+| [ADR-0357](adr/0357-sentinel-gets-its-own-call.md) | The sentinel gets its own call | proposed | The sentinel start action says to write the sentinel in a call of its own, before any plan artifact. | 0000631-sentinel-own-call |
