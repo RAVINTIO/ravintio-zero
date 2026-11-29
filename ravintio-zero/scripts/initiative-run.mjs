@@ -1039,12 +1039,29 @@ function copySetup(root, wt, n) {
   }
 }
 
+// Moves a reused step worktree onto the initiative ref when the step holds no commits of its own,
+// so a restarted step sees chart edits that landed while it was stopped (0000622). A head that
+// already equals the ref, or that holds a commit the ref lacks, stays as it is. A fast-forward that
+// git refuses stops the run.
+function refreshWorktree(wt, n, ref) {
+  const head = refHead(wt, 'HEAD');
+  const tip = refHead(wt, ref);
+  if (!head || !tip || head === tip) return;
+  if (!ran0(gitIn(wt, ['merge-base', '--is-ancestor', head, tip]))) return;
+  const r = gitIn(wt, ['merge', '--ff-only', '--quiet', tip]);
+  if (!ran0(r)) {
+    throw new Stop(`I-C Run: Blocked: step ${n} worktree could not move to the initiative branch. ${lastLine(r.stderr || r.stdout).slice(0, MAX_LINE)}`);
+  }
+  out(`I-C Run: Refreshed: step ${n} worktree moved to the initiative branch`);
+}
+
 // Cuts or reuses the step worktree on branch feat/{featureId}. Returns its absolute path.
 function prepareWorktree(root, n, featureId, ref) {
   const rel = `${WORKTREES}/step-${n}`;
   const wt = areaPath(root, WORKTREES, `step-${n}`, worktreeRefusal);
   if (present(wt)) {
     checkWorktree(wt, rel);
+    refreshWorktree(wt, n, ref);
   } else {
     const branch = `feat/${featureId}`;
     const exists = ran0(gitIn(root, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`]));

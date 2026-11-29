@@ -86,4 +86,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
-
+- RED: REQ-001 (code, 2026-11-29T20:25:26Z)
+- GREEN: REQ-001 (code, 2026-11-29T20:30:38Z)
+- Done: REQ-001 (code, inline, none, 2026-11-29T20:30:38Z)
+- Tests run: REQ-001: test-0000622-req-001-refresh-stale-worktree.sh, test-0000379-req-002-003-005-scheduler.sh, test-0000442-req-002-driver-recovery.sh, test-0000501-req-001-004-sweep.sh, test-0000509-req-001-003-clear-ready.sh, test-0000583-req-001-private-step-temp.sh, test-0000497-req-001-002-keep-entries.sh, test-0000354-req-001-driver-resume.sh (2026-11-29T20:30:38Z)
+- Note: test-0000555-req-002-driver-pause.sh fails 11 checks in a clean clone of the P0 commit too. It predates this step.
