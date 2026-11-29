@@ -82,3 +82,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: not run locally, left to CI under the chart row for the tool time limit (2026-11-29T22:46:09Z)
 - Decision applied (initiative chart): A full local suite run passes the tool time limit
 - Complete: P2 (2026-11-29T22:46:09Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:46:21Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Docs edit pass runs in a fresh-context subagent. Checks run while the baseline suite finishes. |
