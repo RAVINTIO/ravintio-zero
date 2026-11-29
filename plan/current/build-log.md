@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T12:50:32Z` |
 | End | `2026-11-29T12:51:17Z` |
-| Wall clock | 1 minute |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -44,10 +44,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): When to write `ready`: applies at I-D, after ship.
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
 - Decision not applicable (initiative chart): Known baseline failures: the rule covers steps 1 to 11 only.
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. Unit U-2 logs `RED:` and `GREEN:` lines at the real time, and the Note line names the grep check.
 - Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`).
 - Backlog pickup: entries 0000590 and 0000596 come from the step 14 row of the initiative. The step pulls in both.
 - Version: last known 0.158.0, minor bump to 0.159.0.
 
+
+Complete: P0 (2026-11-29T13:45:30Z)
 ---
 
 ### P1: Plan
@@ -56,7 +59,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T12:51:58Z` |
 | End | `2026-11-29T12:52:17Z` |
-| Wall clock | 1 minute |
+| Wall clock | 0 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -64,6 +67,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | One requirement, no ADR, no subagents: the work is one text edit and two tests. |
 
+
+Complete: P1 (2026-11-29T13:45:30Z)
 ---
 
 ### P2: Implement
@@ -72,7 +77,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T12:52:28Z` |
 | End | `2026-11-29T12:53:00Z` |
-| Wall clock | 1 minute |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -80,6 +85,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Units U-1 and U-2 run inline and in sequence. Both are class content with no shared subagent need. |
 
+
+Complete: P2 (2026-11-29T13:45:30Z)
 ---
 - RED: U-1 (content, 2026-11-29T12:52:28Z)
 - GREEN: U-1 (content, 2026-11-29T12:52:39Z)
@@ -97,8 +104,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T13:19:02Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T13:45:10Z` |
+| Wall clock | 26 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
@@ -106,9 +113,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Clean-clone suite run in the background. Output in the step scratch folder. |
 
+
+Complete: P3 (2026-11-29T13:45:30Z)
 ---
 - Docs edit pass: 1 cycle, 1 change. The subagent split a 26-word sentence in `docs/architecture-overview.md`. `prose-check.mjs check` exits 0 (2026-11-29T13:19:26Z)
 - Agents spawned in P3: 1 (docs edit pass, primary tier)
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: clean clone of HEAD c821d1bb, only the 3 inherited baseline suites failed (2026-11-29T13:45:10Z)
 
 ## Summary (filled at ship, P4)
 
