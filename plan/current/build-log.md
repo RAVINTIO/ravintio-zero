@@ -57,11 +57,15 @@ Complete: P0 (2026-11-29T19:33:25Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:33:40Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-29T19:34:41Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | Autonomous run, no plan gate stop. No ADR: the change is a single-component detail. |
+
+
+Complete: P1 (2026-11-29T19:34:41Z)
+---
