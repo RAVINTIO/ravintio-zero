@@ -2,7 +2,7 @@
 
 **Feature:** Background suite runs pass a long timeout
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 269
 
 ## What changed
 
