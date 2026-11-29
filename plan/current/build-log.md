@@ -73,3 +73,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Audit: not applicable, no dependency requirement.
 - Complete: P1 (2026-11-29T09:06:04Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:06:25Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units U1 to U4 are small edits that share one tree and one build log. The agent runs each inline instead of dispatching subagents, because the overhead outweighs the gain. |
+
