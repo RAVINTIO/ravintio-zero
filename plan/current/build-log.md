@@ -101,3 +101,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (docs, 2026-11-29T10:58:06Z)
 - Done: U3 (docs, primary, low, 2026-11-29T10:58:06Z)
 - U3 has no executable check. The live probe run at 2026-11-29T10:57Z passed all four checks on Claude Code 2.1.332. The probe pushed and deleted its throwaway branch. A later `git ls-remote` listed no probe branch.
+- RED: U4 (docs, 2026-11-29T10:58:34Z)
+- GREEN: U4 (docs, 2026-11-29T10:58:34Z)
+- Done: U4 (docs, primary, low, 2026-11-29T10:58:34Z)
+- U4 has no executable check. Its GREEN line names the pins that passed: test-0000493-req-004-handoff-text.sh and the 0000621 suites.
