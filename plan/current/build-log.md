@@ -119,3 +119,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `1` |
 | Notes | clean-clone run of the six suites the step touches, full run left to CI per the chart decision |
 
+- Docs edit pass: a fresh-context subagent reviewed `docs/architecture-overview.md` and the changelog file, found nothing to change, and `prose-check.mjs check` exited 0 (1 cycle).
+- Clean clone: the six suites the step touches pass in a clean clone of `HEAD`. An `OS gap: local macos, CI ubuntu, windows` line printed.
