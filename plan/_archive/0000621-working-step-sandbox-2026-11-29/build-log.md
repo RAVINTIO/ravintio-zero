@@ -158,6 +158,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-005: test-0000621-req-005-no-live-control-writes.sh, and the 0000621 REQ-001 and REQ-003 suites (2026-11-29T11:22:37Z)
 - CI failed on bash-suites shard 3 with an undiscovered helper file. The step CI fix adds helpers/sandbox-serial.sh to KNOWN_NON_SUITES in run-tests.sh, commit 15d94e6b (2026-11-29T11:28:57Z)
 - Postmortem: plan/postmortems/2026-11-29-new-helper-not-in-runner-list.md (2026-11-29T11:28:57Z)
+- CI duration: 422s (run 46257468550, 2026-11-29T11:37:02Z)
 
 ## Summary (filled at ship, P4)
 
