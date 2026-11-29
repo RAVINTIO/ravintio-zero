@@ -143,6 +143,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001: CI shard 4 failed test-0000151-req-013, which diffs the child environment. Pin update for RAVINTIO_STEP_TMP (2026-11-29T10:00:20Z)
 - Postmortem: plan/postmortems/2026-11-29-driver-environment-pinned-again.md REQ-001 (2026-11-29T10:00:20Z)
 - CI duration: 664s (run 46250165815, 2026-11-29T10:11:57Z)
+- Rework: REQ-001: the PR conflicted with the initiative branch after archive. The agent merged the branch, resolved the living docs and counters, and renumbered backlog entry 0000663 to 0000665 (2026-11-29T10:17:14Z)
 
 ---
 
