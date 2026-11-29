@@ -61,10 +61,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:22:32Z` |
+| End | `2026-11-29T20:24:23Z` |
+| Wall clock | 2 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Three requirements, one ADR (0361), no subagents: the plan is small and the units share a design. The consistency check ran clean. |
+- Complete: P1 (2026-11-29T20:24:23Z)
+
+---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:24:23Z` |
 | End | `{{filled when the phase completes}}` |
 | Wall clock | {{filled}} |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |

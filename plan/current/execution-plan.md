@@ -81,7 +81,7 @@ flowchart LR
 | U-1 | none | both copies of `initiative-run.mjs` (refresh), the fixture helper, and the REQ-001 test | 1 | none | none |
 | U-3 | none | both copies of `initiative-watch.mjs` and the REQ-003 test | 1 | none | none |
 | U-2 | U-1 | both copies of `initiative-run.mjs` (auto-ready) and the REQ-002 test | 2 | U-1 edits the same script | none |
-| U-4 | U-1, U-2, U-3 | both copies of `roadmap-standards.md` and `docs/architecture-overview.md` | 3 | The text states what U-1 to U-3 built | none |
+| U-4 | U-1, U-2, U-3 | `ravintio-zero/standards/roadmap-standards.md`, `src/ravintio-zero/standards/roadmap-standards.md`, `docs/architecture-overview.md` | 3 | The text states what U-1 to U-3 built | none |
 
 ## Assumptions
 
