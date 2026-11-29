@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T23:01:10Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T23:02:07Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -57,3 +57,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog 0000592 pulled in and its folder deleted with the index regenerated.
 - Repo instructions: ravintio-overrides/instructions/ holds custom-001 to custom-006 files, copied into design.md.
 - Version: last known 0.171.0, step bump minor, plan version 0.172.0. The merge queue sets the released version.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T23:02:07Z)
+- Complete: P0 (2026-11-29T23:02:07Z)
