@@ -64,7 +64,7 @@ One wave. The release holds three small script changes.
 - A change to `merge-queue.mjs` and the resume cap.
 
 ### Deferred
-- The merge queue wait on a stale check, filed as entry 0000673. It blocks nothing here.
+- The merge queue wait on a stale check, filed as entry 0000678. It blocks nothing here.
 
 ## Non-Functional Requirements
 

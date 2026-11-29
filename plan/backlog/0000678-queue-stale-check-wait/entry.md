@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000673 - The merge queue waits on a check that GitHub lists as in progress"
+title: "Backlog Entry: 0000678 - The merge queue waits on a check that GitHub lists as in progress"
 summary: "The queue waited 15 minutes on a check that stayed in progress after its run had completed. A rerun cleared it."
 status: "open"
 priority: "low"
 theme: "initiative"
 ---
-# Backlog Entry: 0000673 - The merge queue waits on a check that GitHub lists as in progress
+# Backlog Entry: 0000678 - The merge queue waits on a check that GitHub lists as in progress
 
 **Source feature:** 0000622-restart-refreshes-stale-worktree
 

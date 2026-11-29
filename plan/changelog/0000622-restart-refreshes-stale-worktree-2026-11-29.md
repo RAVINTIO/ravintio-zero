@@ -10,7 +10,7 @@
 - The driver queues an open, green, archived step PR when the step session ended with no `ready` file. It writes `ready` and prints `I-C Run: Queued:` (0000674, ADR-0362).
 - The watcher reads only the running step's own build log. It prints `step {n}: no build log yet` when none exists (0000675).
 - The roadmap standards and the architecture overview state the three rules. Three suites cover them, and two watcher suites have updated pins.
-- Backlog entry 0000673 holds the merge queue stale check gap that 0000599 also named.
+- Backlog entry 0000678 holds the merge queue stale check gap that 0000599 also named.
 
 ## Why
 

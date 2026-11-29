@@ -22,7 +22,7 @@ Low. No critical or high finding.
 
 ## Top actions before production
 
-- None. Entry 0000673 tracks a separate queue wait.
+- None. Entry 0000678 tracks a separate queue wait.
 
 ## Risk register check
 

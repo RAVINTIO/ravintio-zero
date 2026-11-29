@@ -7,7 +7,7 @@
 - Discovery: see `plan/current/discovery.md` (raw discovery findings. Do not embed them here. This document records confirmed decisions only)
 - Track: full, with the initiative self-confirmation of I-C Run
 - Version: last known 0.162.0, bump minor, planned 0.163.0. The merge queue sets the released version.
-- Backlog entries: 0000599 comes from the step row. The queue items `driver-queues-green-archived-pr` and `watcher-no-archived-phase` add 0000674 and 0000675. The step pulls in all three. Entry 0000673 holds the stale check gap that 0000599 also named.
+- Backlog entries: 0000599 comes from the step row. The queue items `driver-queues-green-archived-pr` and `watcher-no-archived-phase` add 0000674 and 0000675. The step pulls in all three. Entry 0000678 holds the stale check gap that 0000599 also named.
 
 ## Product Layer
 - User stories:
@@ -55,7 +55,7 @@
   - Read only the running step's build log in the watcher (0000675).
   - Regression tests in both test trees, and a roadmap standard update.
 - Out: the merge queue wait on a stale check, a change to `merge-queue.mjs`, and a change to the resume cap.
-- Deferred: the stale check wait of 0000599, filed as entry 0000673. It blocks nothing in this step.
+- Deferred: the stale check wait of 0000599, filed as entry 0000678. It blocks nothing in this step.
 
 ## Assumptions
 - `gh pr list --json statusCheckRollup` lists every check of the PR head. Impact if wrong: the driver queues a PR with a check it never saw, so the rule requires a non-empty rollup.

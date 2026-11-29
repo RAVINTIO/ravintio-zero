@@ -25,4 +25,4 @@ version: "0.1.0"
 
 ## Deferred
 
-- The queue wait on a stale check. Entry 0000673 holds it, and it blocks nothing in this step.
+- The queue wait on a stale check. Entry 0000678 holds it, and it blocks nothing in this step.
