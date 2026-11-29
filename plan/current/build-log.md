@@ -50,6 +50,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`).
 - Backlog pickup: entry 0000600 from the step row. The step pulls it in.
 - Version: last known 0.167.0, minor bump, planned 0.168.0.
+- Complete: P0 (2026-11-29T21:38:51Z)
 
 ---
 
