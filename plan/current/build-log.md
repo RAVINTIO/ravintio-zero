@@ -108,11 +108,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:47:26Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T23:14:01Z` |
+| Wall clock | `26` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Baseline: the P0 run on the base commit ended with 535 feature suites passed and 3 failed. The 3 failures match the chart's known baseline failures. The agent recorded them in `plan/current/baseline-failures.md` (2026-11-29T23:14:01Z).
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: clean clone of HEAD: 18 impact suites in both trees, 0 failed (2026-11-29T23:14:01Z)
+- Note: the full local suite is not rerun on HEAD, per the chart decision on the tool time limit. CI runs it, and the P3 report says so.
+- Docs edit pass: the agent reviewed the 4 changed docs inline and dispatched no subagent, because the change is two sentences and one table row. `prose-check.mjs check --files` exited 0.
+- Security: 0 critical, 0 high, 1 low accepted.
+- Complete: P3 (2026-11-29T23:14:01Z)
