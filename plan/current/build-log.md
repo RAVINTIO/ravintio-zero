@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:02:46Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T09:04:20Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -55,6 +55,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (Error path): a host that rejects the timeout value gets a report and the highest accepted value [source: draft-accepted (initiative)]
 - Scope Lock (Cross-session continuity): the output file and end marker in step 4 carry the result across a resume [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Complete: P0 (2026-11-29T09:04:20Z)
 
 ---
 
