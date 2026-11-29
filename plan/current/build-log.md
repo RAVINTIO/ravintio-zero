@@ -58,8 +58,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:21:32Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T20:21:53Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -67,7 +67,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | no ADR: the change widens one allowlist inside one component |
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:21:53Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U1 and U2 run inline: each changes agreed text or one file, and no subagent runs |
+
 ---
+- RED: U1 (code, 2026-11-29T20:22:00Z)
 
 ## Summary (filled at ship, P4)
 
