@@ -14,6 +14,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | Start a step | The maintainer leaves the setting unset | US-002 | REQ-002 |
 | Prove the settings | The maintainer runs the probe script | US-003 | REQ-003 |
 | Run a sandboxed step | A write outside the allowed paths fails | US-004 | REQ-004 |
+| Run the suites | A suite runs inside a live step session | US-005 | REQ-005 |
 | Record the result | The maintainer reads the ADR-0352 revision | none | gap: out of scope (a documentation unit, not a requirement) |
 
 ## Gaps

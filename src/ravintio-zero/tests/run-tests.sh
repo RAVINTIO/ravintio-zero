@@ -13,7 +13,9 @@
 #
 # The runner removes every RAVINTIO_ variable from the environment of each suite (0000315), so a
 # suite gives the same result in any session. The initiative driver sets RAVINTIO_INITIATIVE_STEP
-# in every step session, and the hooks read it. A suite that needs a variable sets it for its own
+# in every step session, and the hooks read it. The runner also unsets RAVINTIO_INITIATIVE_ROOT,
+# RAVINTIO_INITIATIVE_CONTROL, and RAVINTIO_INITIATIVE_QUEUE before any suite runs, so a fixture stub never writes
+# into the live control folder of the step that runs the tests (0000621). A suite that needs a variable sets it for its own
 # call. The runner sets RAVINTIO_TEMP_PATH_LIMIT=4096 for each suite, because fixture repos sit in a long
 # temp path (0000583). Three variables pass through: RAVINTIO_PWSH, RAVINTIO_TIMING_FILE, and RAVINTIO_TEST_QUIET. The
 # last one only changes how much a suite prints, and assert.sh reads it. A suite that starts a
@@ -23,7 +25,7 @@
 # If a suite changes one, the run fails and names the path. Ignored files are not compared.
 
 set -uo pipefail
-unset RAVINTIO_INITIATIVE_STEP
+unset RAVINTIO_INITIATIVE_STEP RAVINTIO_INITIATIVE_ROOT RAVINTIO_INITIATIVE_CONTROL RAVINTIO_INITIATIVE_QUEUE
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGRESSION_DIR="$SCRIPT_DIR/regression"

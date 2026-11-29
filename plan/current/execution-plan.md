@@ -23,6 +23,7 @@ Functional requirements are split into individual files, one user story per file
 | [req-002-default-off.md](requirements/req-002-default-off.md) | Unset or another value passes no `--settings` |
 | [req-003-live-probe.md](requirements/req-003-live-probe.md) | A probe script reports push, `mktemp`, and blocked-write results |
 | [req-004-blocked-write-line.md](requirements/req-004-blocked-write-line.md) | A sandboxed prompt tells the session to stop with `Blocked:` and the path |
+| [req-005-no-live-control-writes.md](requirements/req-005-no-live-control-writes.md) | Suites never write to the live control folder (queue item `step-8-control-leak`) |
 
 ## Non-Functional Requirements
 
@@ -77,6 +78,7 @@ flowchart LR
 | `ravintio-zero/tests/test-0000621-req-004-blocked-line.sh` | new | U1 |
 | `docs/adr/0352-step-sessions-use-a-private-temp-folder.md` | 61cf2a00 | U3 |
 | `ravintio-zero/standards/roadmap-standards.md` | 61cf2a00 | U4 |
+| U5 | U4 | `ravintio-zero/tests/run-tests.sh`, `ravintio-zero/tests/helpers/sandbox-serial.sh`, `ravintio-zero/tests/test-0000621-req-005-no-live-control-writes.sh`, and the `src/ravintio-zero/` mirrors | 5 | Queue item. Clears the initiative variables for the suites. It follows U4 because it came from the coordinator after P2 | none |
 | `docs/architecture-overview.md` | 61cf2a00 | U4 |
 
 ## Concurrency plan

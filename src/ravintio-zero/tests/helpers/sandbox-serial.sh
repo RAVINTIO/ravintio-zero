@@ -56,7 +56,7 @@ EOF2
 sandbox_run() {
   local r="$1"
   shift
-  OUT="$(cd "$r" && env "$@" PATH="$WORK/sbin:$PATH" STUB_LOG="$r/stub.log" RAVINTIO_TEMP_PATH_LIMIT=4096 \
+  OUT="$(cd "$r" && env -u RAVINTIO_INITIATIVE_ROOT -u RAVINTIO_INITIATIVE_CONTROL -u RAVINTIO_INITIATIVE_QUEUE "$@" PATH="$WORK/sbin:$PATH" STUB_LOG="$r/stub.log" RAVINTIO_TEMP_PATH_LIMIT=4096 \
     node "$DRIVER" --root "$r" 2>&1)"
   CODE=$?
 }

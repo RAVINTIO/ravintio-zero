@@ -148,6 +148,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Complete: P4 (2026-11-29T11:19:55Z)
 
 ---
+- RED: U5 (code, 2026-11-29T11:21:31Z)
+- GREEN: U5 (code, 2026-11-29T11:21:31Z)
+- Done: U5 (code, primary, low, 2026-11-29T11:21:31Z)
 
 ## Summary (filled at ship, P4)
 

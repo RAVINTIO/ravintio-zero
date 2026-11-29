@@ -6,6 +6,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+unset RAVINTIO_INITIATIVE_ROOT RAVINTIO_INITIATIVE_CONTROL RAVINTIO_INITIATIVE_QUEUE
 
 DRIVER="$SCRIPT_DIR/../scripts/initiative-run.mjs"
 WORK="$(mktemp -d -t ravintio_0000621_req001_XXXXXX)"
