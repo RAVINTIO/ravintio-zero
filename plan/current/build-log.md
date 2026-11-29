@@ -163,6 +163,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Complete: P4 (2026-11-29T11:20:38Z)
 
+- CI duration: 392s (run 46256883920, 2026-11-29T11:28:53Z)
+
 ---
 
 ## Summary (filled at ship, P4)
