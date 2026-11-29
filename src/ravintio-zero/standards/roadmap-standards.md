@@ -550,13 +550,14 @@ A delivered initiative branch holds one squash per charted step, then at most on
 `run` takes these actions in order and stops on the first failure:
 
 1. Check the PR title.
-2. If an earlier failed run left a set-version commit on the PR branch and the base version has moved, revert it in one new commit. Merge the initiative branch into the PR branch and push, with no force. If the merge conflicts only on shared files, the queue resolves them (see Shared files below). Any other conflict stops the queue. The merge commit has the subject `{first 7 digits of Feature id}: Merge the initiative branch`, which the `commit-msg` hook accepts. Then renumber any colliding id (see Colliding ids below).
-3. <!-- rule: rm-mq-wait-ci --> Wait for CI with `gh pr checks {k} --watch --fail-fast`. While `gh pr checks` lists no check, the wait reads `mergeable`. It stops on `CONFLICTING`, and it stops if no check appears within `MQ_NOCHECKS_MS` ms (default 600000).
-4. Apply the row's `Bump` to the initiative branch version and write the result to every file in `version-files.txt`.
-5. Check that every version file holds the same version.
-6. Write the row's `Version` and the status `merged`, and add a row to the `## Merges` table. The `Merge commit` cell reads `tag v{version}`. Set `**Position:**` to the lowest step that has not merged.
-7. Commit those files by path, push, and squash-merge with `--delete-branch`.
-8. Tag the merge commit `v{version}` and push the tag.
+2. <!-- rule: rm-mq-archived-head --> List the tree of the PR head with `git ls-tree`. Stop if the head holds a path under `plan/current/`. Stop if the head holds no `plan/_archive/{feature-id}-{date}/build-report.md`. The stop makes no commit, push, or merge. The queue prints `step {n} PR #{k} still holds plan/current/` or `step {n} PR #{k} has no archived build report`, each followed by `Archive the run before the merge.` The driver adds `I-D Advance: Blocked: queue stopped on step {n}` in front.
+3. If an earlier failed run left a set-version commit on the PR branch and the base version has moved, revert it in one new commit. Merge the initiative branch into the PR branch and push, with no force. If the merge conflicts only on shared files, the queue resolves them (see Shared files below). Any other conflict stops the queue. The merge commit has the subject `{first 7 digits of Feature id}: Merge the initiative branch`, which the `commit-msg` hook accepts. Then renumber any colliding id (see Colliding ids below).
+4. <!-- rule: rm-mq-wait-ci --> Wait for CI with `gh pr checks {k} --watch --fail-fast`. While `gh pr checks` lists no check, the wait reads `mergeable`. It stops on `CONFLICTING`, and it stops if no check appears within `MQ_NOCHECKS_MS` ms (default 600000).
+5. Apply the row's `Bump` to the initiative branch version and write the result to every file in `version-files.txt`.
+6. Check that every version file holds the same version.
+7. Write the row's `Version` and the status `merged`, and add a row to the `## Merges` table. The `Merge commit` cell reads `tag v{version}`. Set `**Position:**` to the lowest step that has not merged.
+8. Commit those files by path, push, and squash-merge with `--delete-branch`.
+9. Tag the merge commit `v{version}` and push the tag.
 
 #### Shared files
 

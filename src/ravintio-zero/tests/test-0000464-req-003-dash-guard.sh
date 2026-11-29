@@ -8,6 +8,7 @@ export MQ_POLL_MS=20
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/queue-archive.sh"
 
 TOOL="${MQ_TOOL:-$SCRIPT_DIR/../scripts/merge-queue.mjs}"
 WORK="$(mktemp -d)"
@@ -91,6 +92,7 @@ CHART
     git add -A && git commit -q -m "base" && git push -q origin initiative/x
     git checkout -q -b feat/s1 initiative/x
     echo "step 1" > step-1.txt
+    add_step_archive 1
     git add -A && git commit -q -m "feat: step 1" && git push -q origin feat/s1
     git checkout -q initiative/x
     git branch -q -D feat/s1

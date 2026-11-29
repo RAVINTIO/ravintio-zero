@@ -8,6 +8,7 @@ export MQ_POLL_MS=20
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/queue-archive.sh"
 
 TOOL="${MQ_TOOL:-$SCRIPT_DIR/../scripts/merge-queue.mjs}"
 WORK="$(mktemp -d)"
@@ -100,6 +101,7 @@ CHART
       echo "step $n" > "step-$n.txt"
       if [ "$n" = 1 ]; then echo 0000012 > plan/backlog/.next-id; echo ours > clash.txt; fi
       if [ "$n" = 2 ]; then echo 0000015 > plan/backlog/.next-id; echo "$CLASH2" > clash.txt; fi
+      add_step_archive $n
       git add -A && git commit -q -m "feat: step $n" && git push -q origin "feat/s$n"
     done
     git checkout -q initiative/x
