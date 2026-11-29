@@ -2,7 +2,7 @@
 
 **Feature:** Activation accepts an early initiative branch
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 282
 
 ## What changed
 
