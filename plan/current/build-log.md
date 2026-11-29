@@ -46,5 +46,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
 - Decision applied (initiative chart): A full local suite run passes the tool time limit
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
-- Baseline run started 2026-11-29T19:26:30Z, output at `/tmp/claude-step5/baseline.out` (Bash forces `TMPDIR=/tmp/claude-<uid>`, so the private `.t` folder is not used)
+- Baseline run started after 2026-11-29T19:26:11Z, output at `/tmp/claude-step5/baseline.out` (Bash forces `TMPDIR=/tmp/claude-<uid>`, so the private `.t` folder is not used)
 - Sentinel `plan/.orchestrator-active` written alone.
