@@ -89,6 +89,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - In progress: U2 mark refuses unproven unit (2026-11-29T23:38:37Z)
 - In progress: U3 dispatch standard text (2026-11-29T23:38:37Z)
 - RED: U1 check field order (test, 2026-11-29T23:38:43Z)
+- GREEN: U1 check field order (test, 2026-11-29T23:39:00Z)
+- Done: U1 check field order (code, inline, none, 2026-11-29T23:39:00Z)
+- Tests run: REQ-001: test-0000653-req-001-002-check-field-order.sh, test-0000358-req-002-003-build-log-checks.sh, test-0000580-req-003-check-docs-unit.sh (2026-11-29T23:39:00Z)
+- Tests run: REQ-002: test-0000653-req-001-002-check-field-order.sh (2026-11-29T23:39:00Z)
 
 ---
 
