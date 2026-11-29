@@ -69,6 +69,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | no ADR: the change widens one allowlist inside one component |
 
+- Complete: P1 (2026-11-29T20:21:53Z)
+
+---
+
 ### P2: Implement
 
 | Field | Value |
