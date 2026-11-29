@@ -46,13 +46,13 @@ flowchart LR
 
 | Cause | Test | Unit |
 |-------|------|------|
-| Pack file edit | `test-0000493-req-004-handoff-text.sh` | U-001, U-002, U-003 |
-| Prose rewrite (names of the three suites) | `test-0000042-req-009-pack-identifiers.sh` names `test-0000037-req-004-remove-old-folder.sh`. `helpers/anchor-conversions.txt` names `test-0000450-req-004-report-format.sh`. | U-001, U-003 |
-| New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, `test-0000042-req-010-pack-wording-allowlist.sh`, and the `src/ravintio-zero/tests/` copy of each new file | U-001, U-002, U-003 |
-| Path move (repo root by depth) | 24 suites use `$ZERO_DIR/../..` or `$SCRIPT_DIR/../..`. Only `test-0000450-req-004-report-format.sh` is in scope. | U-003 |
-| Fixture-pinned line | none found in `ravintio-zero/tests/fixtures/` | U-001, U-002, U-003 |
+| Pack file edit | `test-0000493-req-004-handoff-text.sh` | U-001 |
+| Prose rewrite (names of the three suites) | `test-0000042-req-009-pack-identifiers.sh` names `test-0000037-req-004-remove-old-folder.sh`. `helpers/anchor-conversions.txt` names `test-0000450-req-004-report-format.sh`. | U-001 |
+| New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, `test-0000042-req-010-pack-wording-allowlist.sh`, and the `src/ravintio-zero/tests/` copy of each new file | U-001 |
+| Path move (repo root by depth) | 24 suites use `$ZERO_DIR/../..` or `$SCRIPT_DIR/../..`. Only `test-0000450-req-004-report-format.sh` is in scope. | U-001 |
+| Fixture-pinned line | none found in `ravintio-zero/tests/fixtures/` | U-001 |
 | Backlog entry id | none found for 0000585 | U-004 |
-| Regression copies | none found for the three suites in `ravintio-zero/tests/regression/` | U-001, U-002, U-003 |
+| Regression copies | none found for the three suites in `ravintio-zero/tests/regression/` | U-001 |
 | Hook pin | `test-0000160-req-002-runtime-names.sh` checks that setup writes `core.hooksPath`. This step leaves it as it is. | U-001 |
 
 ## Branch-point reads
@@ -62,21 +62,19 @@ Base `origin/initiative/0000613-full-backlog` at 40d3862e, read after `git fetch
 | File | Commit read | Unit |
 |------|-------------|------|
 | `ravintio-zero/tests/test-0000037-req-004-remove-old-folder.sh` and its `src/` copy | c269f565 | U-001 |
-| `ravintio-zero/tests/test-0000318-req-004-merge-guard-pinned.sh` and its `src/` copy | b3f9e10f | U-002 |
-| `ravintio-zero/tests/test-0000450-req-004-report-format.sh` and its `src/` copy | bba6bd0f | U-003 |
+| `ravintio-zero/tests/test-0000318-req-004-merge-guard-pinned.sh` and its `src/` copy | b3f9e10f | U-001 |
+| `ravintio-zero/tests/test-0000450-req-004-report-format.sh` and its `src/` copy | bba6bd0f | U-001 |
 | `docs/architecture-overview.md` | 40d3862e | U-004 |
 | `ravintio-zero/tests/test-0000625-req-001-hooks-path-skip.sh` and its `src/` copy | new | U-001 |
-| `ravintio-zero/tests/test-0000625-req-002-merge-guard-pin.sh` and its `src/` copy | new | U-002 |
-| `ravintio-zero/tests/test-0000625-req-003-repo-root.sh` and its `src/` copy | new | U-003 |
+| `ravintio-zero/tests/test-0000625-req-002-merge-guard-pin.sh` and its `src/` copy | new | U-001 |
+| `ravintio-zero/tests/test-0000625-req-003-repo-root.sh` and its `src/` copy | new | U-001 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-001 | none | `ravintio-zero/tests/test-0000037-req-004-remove-old-folder.sh`, `src/ravintio-zero/tests/test-0000037-req-004-remove-old-folder.sh`, `ravintio-zero/tests/test-0000625-req-001-hooks-path-skip.sh`, `src/ravintio-zero/tests/test-0000625-req-001-hooks-path-skip.sh` | 1 | none | none |
-| U-002 | none | `ravintio-zero/tests/test-0000318-req-004-merge-guard-pinned.sh`, `src/ravintio-zero/tests/test-0000318-req-004-merge-guard-pinned.sh`, `ravintio-zero/tests/test-0000625-req-002-merge-guard-pin.sh`, `src/ravintio-zero/tests/test-0000625-req-002-merge-guard-pin.sh` | 1 | none | none |
-| U-003 | none | `ravintio-zero/tests/test-0000450-req-004-report-format.sh`, `src/ravintio-zero/tests/test-0000450-req-004-report-format.sh`, `ravintio-zero/tests/test-0000625-req-003-repo-root.sh`, `src/ravintio-zero/tests/test-0000625-req-003-repo-root.sh` | 1 | none | none |
-| U-004 | U-001, U-002, U-003 | `docs/architecture-overview.md`, `plan/changelog/` | 2 | The docs describe the finished units | none |
+| U-001 suite fixes | none | `ravintio-zero/tests/test-0000037-req-004-remove-old-folder.sh`, `src/ravintio-zero/tests/test-0000037-req-004-remove-old-folder.sh`, `ravintio-zero/tests/test-0000625-req-001-hooks-path-skip.sh`, `src/ravintio-zero/tests/test-0000625-req-001-hooks-path-skip.sh`, `ravintio-zero/tests/test-0000318-req-004-merge-guard-pinned.sh`, `src/ravintio-zero/tests/test-0000318-req-004-merge-guard-pinned.sh`, `ravintio-zero/tests/test-0000625-req-002-merge-guard-pin.sh`, `src/ravintio-zero/tests/test-0000625-req-002-merge-guard-pin.sh`, `ravintio-zero/tests/test-0000450-req-004-report-format.sh`, `src/ravintio-zero/tests/test-0000450-req-004-report-format.sh`, `ravintio-zero/tests/test-0000625-req-003-repo-root.sh`, `src/ravintio-zero/tests/test-0000625-req-003-repo-root.sh` | 1 | none | none |
+| U-004 | U-001 | `docs/architecture-overview.md`, `plan/changelog/` | 2 | The docs describe the finished units | none |
 
 U-004 is the living docs unit. It has no executable check, so it logs `RED:` and `GREEN:` lines with class `docs`. Each line names the prose check.
 
