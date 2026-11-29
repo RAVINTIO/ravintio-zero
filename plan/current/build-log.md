@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:26:11Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T19:27:04Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -48,3 +48,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
 - Baseline run started after 2026-11-29T19:26:11Z, output at `/tmp/claude-step5/baseline.out` (Bash forces `TMPDIR=/tmp/claude-<uid>`, so the private `.t` folder is not used)
 - Sentinel `plan/.orchestrator-active` written alone.
+- Scope Lock (happy path): Cleanup runs after delivery. A clean, pushed worktree goes, and a dirty or unpushed one stays with a `Kept:` line. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A repo with no `origin` remote has no unpushed check that can fail, so a clean worktree goes. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A failed git status or rev-list keeps the worktree and names the error. Failure never removes. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Kept worktrees stay on disk, so a later session finds the unsaved work. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Backlog 0000610 pulled in and its folder deleted with the index regenerated.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T19:27:04Z)
+- Complete: P0 (2026-11-29T19:27:04Z)
