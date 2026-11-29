@@ -93,7 +93,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | U-001 runs inline in batch 1, U-002 in batch 2 |
 
 - In progress: U-001 (2026-11-29T19:31:08Z)
-- Done: U-002 (docs, inline, none, 2026-11-29T19:34:10Z)
 - Tests run: REQ-001 docs: the 24 impact suites and the docs suites that read `docs/` (2026-11-29T19:34:10Z)
 - Full suite: left to CI by the chart decision. `test-0000031-req-001-rename.sh` fails locally because it greps the step's `.t` clone folder, which holds a baseline clone.
 - Complete: P2 (2026-11-29T19:34:10Z)
@@ -126,14 +125,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:02:48Z` |
-| End | `{{END}}` |
-| Wall clock | `{{WALL}}` |
+| End | `2026-11-29T20:09:42Z` |
+| Wall clock | `7` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | initiative step, PR then CI wait then archive |
+
+- CI duration: 316s (run 46304385273, 2026-11-29T20:09:42Z)
+- Complete: P4 (2026-11-29T20:09:42Z)
 
 ---
 
@@ -186,17 +188,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: test-0000629-req-001-pin-update-marker.sh and the 24 suites that `## Test impact` names (2026-11-29T19:32:04Z)
 - RED: U-002 (docs, 2026-11-29T19:33:52Z)
 - GREEN: U-002 (docs, 2026-11-29T19:33:52Z)
+- Done: U-002 (docs, inline, none, 2026-11-29T19:34:10Z)
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{{count}}` |
-| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
-| Total agents spawned | `{{count}}` |
-| Total MCP calls | `{{count}}` |
-| Phases using parallelism | `{{count}}` |
-| Primary tier agent calls | `{{count}}` |
-| Cheaper tier agent calls | `{{count}}` |
-| Self-corrections | `{{count}}` |
-| Phases skipped | `{{list or "none"}}` |
+| Total phases completed | `5` |
+| Total wall clock | `44` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
