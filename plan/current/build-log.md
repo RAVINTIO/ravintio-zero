@@ -48,7 +48,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog pickup: entry 0000594 comes from the step 15 row of the initiative. The step pulls it in.
 - Version: last known 0.162.0, minor bump to 0.163.0.
 
----
 
 Complete: P0 (2026-11-29T20:25:14Z)
 ---
@@ -59,7 +58,7 @@ Complete: P0 (2026-11-29T20:25:14Z)
 |-------|-------|
 | Start | `2026-11-29T20:25:14Z` |
 | End | `2026-11-29T20:25:34Z` |
-| Wall clock | 1 |
+| Wall clock | 0 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -77,7 +76,7 @@ Complete: P1 (2026-11-29T20:25:34Z)
 |-------|-------|
 | Start | `2026-11-29T20:25:39Z` |
 | End | `2026-11-29T20:59:21Z` |
-| Wall clock | 2 |
+| Wall clock | 34 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -85,7 +84,6 @@ Complete: P1 (2026-11-29T20:25:34Z)
 | Parallel task batches | 0 |
 | Notes | Units U-1 and U-2 run inline and in sequence. Both are small text edits. |
 
----
 - RED: U-1 (content, 2026-11-29T20:25:54Z)
 - GREEN: U-1 (content, 2026-11-29T20:27:00Z)
 - Done: U-1 (content, inline, none, 2026-11-29T20:27:00Z)
