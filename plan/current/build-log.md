@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T22:43:07Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T22:43:47Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -35,6 +35,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Complete: P0 (2026-11-29T22:43:47Z)
 - Run mode: autonomous (2026-11-29T22:43:07Z, initiative step)
 - Baseline run started: 2026-11-29T22:43:07Z, output /tmp/claude-501/step21/baseline.txt
 - Adoption mode: standard-iterative (signal: plan/_archive/ beside src/)
@@ -53,3 +54,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): A blank `baselineCommand` makes the script exit 1 with one line. P0 then runs the pack suite and notes it [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): The command lives in a tracked file, so a resumed session reads the same value [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:43:47Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
