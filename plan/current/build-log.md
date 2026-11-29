@@ -138,6 +138,8 @@ Complete: P3 (2026-11-29T13:45:30Z)
 Complete: P4 (2026-11-29T13:45:44Z)
 
 ---
+- CI duration: 307s (run 46269251933, 2026-11-29T13:52:09Z)
+- Merge note: the step merged the initiative branch into the PR once, for a conflict on `plan/backlog/index.md`, and rebuilt the index.
 
 ## Summary (filled at ship, P4)
 
