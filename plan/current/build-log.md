@@ -55,3 +55,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog 0000585 pulled in and its folder deleted with the index regenerated.
 - Design confirmed: draft-accepted (initiative) (2026-11-29T20:23:37Z)
 - Complete: P0 (2026-11-29T20:23:37Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:24:21Z` |
+| End | `2026-11-29T20:26:07Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | three small requirements, units run inline |
+
+- Complete: P1 (2026-11-29T20:26:07Z)
