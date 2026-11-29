@@ -74,7 +74,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
-- Decision: ADR 0357 proposed. Seven cap suites move from 21 to 22 lines.
+- Decision: ADR 0358 proposed (renumbered from 0357 at the base merge). Seven cap suites move from 21 to 22 lines.
 - Complete: P1 (2026-11-29T10:50:53Z)
 
 ---

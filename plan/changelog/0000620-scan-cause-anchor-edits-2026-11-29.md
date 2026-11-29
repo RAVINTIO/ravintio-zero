@@ -9,7 +9,7 @@
 - The test impact scan has an `Anchor edit` cause with three greps. The first finds `wc -c` on the edited file. The second finds the files that setup renders into installs. The third finds ratchet suites that count `assert_` lines.
 - A new suite checks the cause, the plan skill pointer, and that both trees match.
 - Seven suites raise the scan size cap from 21 to 22 lines.
-- ADR 0357 records the decision.
+- ADR 0358 records the decision.
 
 ## Why
 
