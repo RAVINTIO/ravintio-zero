@@ -2,7 +2,7 @@
 
 **Feature:** Plan scan cause for anchor edits
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 274
 
 ## What changed
 
