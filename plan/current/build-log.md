@@ -50,6 +50,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T12:51:58Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | One requirement, no ADR, no subagents: the work is one text edit and two tests. |
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
