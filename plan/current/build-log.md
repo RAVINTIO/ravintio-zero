@@ -77,6 +77,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:06:05Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U-001 and U-002 are inline content units in batch 1 and run in this context, because each edits one file pair. U-003 is the docs unit in batch 2. |
+
+---
+
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})".
      Ship runs ravintio-zero/scripts/build-log-check.mjs, which fails a missing
      block that has no such line.
