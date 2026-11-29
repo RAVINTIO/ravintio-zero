@@ -92,6 +92,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: A full local run passes the tool time limit. Per the chart decision, the step ran the touched suites and leaves the full run to CI.
 - Baseline: the P0 clean-clone run ended with 3 failing suites, recorded in `plan/current/baseline-failures.md` (2026-11-29T13:18:50Z)
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T13:19:02Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Clean-clone suite run in the background. Output in the step scratch folder. |
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
