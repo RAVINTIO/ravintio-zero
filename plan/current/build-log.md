@@ -1,0 +1,57 @@
+---
+title: "Build Log - 0000614-step-temp-variable"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000614-step-temp-variable
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000614-step-temp-variable` |
+| Pipeline start | `2026-11-29T09:02:47Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:02:47Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Step 1 of initiative 0000613. Run mode autonomous, run speed standard. |
+
+- Decisions: rows that name step 1 are the 1-30 and 1-11 rows. See the lines below.
+- Baseline run started 2026-11-29T09:02:47Z. Output at `.t/base-0000614.txt` in the step worktree. The run writes `done` as its last line.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step runs no setup and ship stops no `Setup:` line
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Known baseline failures
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Adoption mode: standard-iterative (signal: archive beside source). Assumed without asking.
+- Version: last known 0.152.0, bump minor, plan version 0.153.0.
+- Run mode: autonomous (2026-11-29T09:03:12Z)
+- Scope Lock (happy path): The driver sets RAVINTIO_STEP_TMP and the runner makes its run folder under it. Each suite sees a TMPDIR there and no git repo above it. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): With the variable unset or its folder missing, the runner keeps its current behaviour. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A failed mktemp makes the workspace helper exit non-zero, commit nothing, and run no grep outside its workspace. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The driver sets the variable on every start, so a resumed session sees it. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Pulled in backlog entry 0000608, deleted its folder, and regenerated the index.
