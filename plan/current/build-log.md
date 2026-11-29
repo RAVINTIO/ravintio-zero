@@ -152,3 +152,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P4 Ship: Blocked: build-log-check.mjs check 11 flags the RED lines of U-001, U-002, and U-003, which share the time 2026-11-29T20:27:17Z (2026-11-29T20:58:31Z)
 - Resolved: P4 Ship block on check 11. The three RED lines now sit in one unit, `U-001 suite fixes`. (2026-11-29T21:37:41Z)
 - Deviation: queue item `step-12-merge-batched-units` merged U-001, U-002, and U-003 into `U-001 suite fixes` in `execution-plan.md` and this log. The step built the three units in one inline batch, so the RED lines shared one time and one unit describes the work truthfully. The human approved the same fix for step 2 on 2026-11-29. No phase reran. (2026-11-29T21:37:41Z)
+- Postmortem: plan/postmortems/2026-11-29-inline-batch-shared-red-time.md (2026-11-29T21:38:11Z)
