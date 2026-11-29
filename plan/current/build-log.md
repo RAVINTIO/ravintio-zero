@@ -86,6 +86,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Batch plan followed. U-001 and U-002 depend on each other, so no parallel batch. |
 
+- RED: REQ-001 (2026-11-29T21:40:05Z)
+- GREEN: REQ-001 (2026-11-29T21:40:50Z)
+- Done: REQ-001 (content, inline, none, 2026-11-29T21:40:50Z)
+- Tests run: REQ-001: test-0000623-req-001-seven-digit-adr.sh, test-0000485-req-001-id-collisions.sh, test-0000464-req-001-002-queue-branches.sh, test-0000164-req-008, test-0000042-req-010, test-0000493-req-004 (2026-11-29T21:41:11Z)
+- RED: U-002 (docs, no executable check, 2026-11-29T21:41:11Z)
+- GREEN: U-002 (docs, prose-check on the commit hook passed, 2026-11-29T21:41:11Z)
+- Done: U-002 (docs, inline, none, 2026-11-29T21:41:11Z)
+
 ---
 
 ## Summary (filled at ship, P4)
