@@ -17,7 +17,7 @@ As the queue, I stop when the PR head holds `plan/current/`, so that an unarchiv
 
 ## Functional Requirements
 - After `merge-queue.mjs run` fetches the base and head, it lists the head tree with `git ls-tree -r --name-only`.
-- If any path starts with `plan/current/`, the queue stops with `I-D Advance: Blocked: step {n} PR #{k} still holds plan/current/. Archive the run before the merge.`
+- If any path starts with `plan/current/`, the queue stops with `step {n} PR #{k} still holds plan/current/. Archive the run before the merge.` The driver adds `I-D Advance: Blocked: queue stopped on step {n}` in front of that text.
 - A stop makes no commit, no push, and no `gh pr merge` call.
 - The check runs before the queue checks the head out.
 
@@ -25,7 +25,7 @@ As the queue, I stop when the PR head holds `plan/current/`, so that an unarchiv
 - [ ] AC-1: Head holds plan/current
   - Given a PR head that holds `plan/current/design.md`
   - When the queue runs for that step and PR
-  - Then the queue exits 1 and prints the `Blocked:` message with the step and PR numbers
+  - Then the queue exits 1 and prints the message with the step and PR numbers
 - [ ] AC-2: Stop changes nothing
   - Given the same head
   - When the queue stops

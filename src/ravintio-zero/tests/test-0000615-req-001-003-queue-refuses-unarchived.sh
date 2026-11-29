@@ -149,4 +149,7 @@ run_mq run --step 2 --pr 12 --root "$CLONE"
 assert_equals "0" "$CODE" "REQ-003 AC-1: a head with an archive build report and no plan/current merges ($OUT)"
 assert_contains "pr merge 12 --squash --delete-branch" "$(cat "$FAKE_GH_DIR/calls.log")" "REQ-003 AC-1: gh was asked to merge"
 
+echo "=== REQ-001 and REQ-002: the roadmap standards name the head check ==="
+assert_rule rm-mq-archived-head 'plan/_archive/{feature-id}-{date}/build-report.md'
+
 print_summary

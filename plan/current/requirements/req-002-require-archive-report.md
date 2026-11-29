@@ -18,7 +18,7 @@ As the queue, I stop when the head holds no `plan/_archive/{feature-id}-*/build-
 ## Functional Requirements
 - The queue reads the feature id from the chart row of the step.
 - The head must hold a path of the form `plan/_archive/{feature-id}-{date}/build-report.md`.
-- If no path matches, the queue stops with `I-D Advance: Blocked: step {n} PR #{k} has no archived build report. Archive the run before the merge.`
+- If no path matches, the queue stops with `step {n} PR #{k} has no archived build report. Archive the run before the merge.` The driver adds the `I-D Advance: Blocked:` prefix.
 - A stop makes no commit, no push, and no `gh pr merge` call.
 
 ## Acceptance Criteria
