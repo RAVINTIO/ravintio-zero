@@ -157,7 +157,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 1 | 0000614-step-temp-variable | Step scratch uses RAVINTIO_STEP_TMP | 0000608 | minor | | pending | driver | |
 | 2 | 0000615-queue-refuses-unarchived-plan | Queue refuses a step PR with plan/current | 0000607 | minor | | pending | queue | |
 | 3 | 0000616-queue-resolves-living-docs | Queue resolves living doc conflicts | 0000598 | minor | | pending | queue | 2 |
-| 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | | pending | build-log | |
+| 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | 0.153.0 | merged | build-log | |
 | 5 | 0000618-cleanup-keeps-dirty-worktrees | Cleanup keeps worktrees with unsaved work | 0000610 | minor | | pending | cleanup | |
 | 6 | 0000619-activate-accepts-early-branch | Activation accepts an early initiative branch | 0000612 | minor | | pending | activate | |
 | 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | | pending | scan | |
@@ -198,3 +198,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 4 | #268 | tag v0.153.0 | 0.153.0 | 2026-11-29T09:57:54Z |
