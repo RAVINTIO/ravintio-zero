@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:19:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T20:21:32Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -50,6 +50,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A conflict hunk is not a `Last updated:` line or rows that both sides added.
 - Queue: no plan/.initiative-queue/ items name step 3.
 - Backlog: pulled in 0000598 (queue resolves parallel doc conflicts).
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:21:32Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | no ADR: the change widens one allowlist inside one component |
 
 ---
 
