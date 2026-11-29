@@ -1,13 +1,13 @@
 ---
-title: "Backlog Entry: 0000671 - Inline batch plans one unit"
+title: "Backlog Entry: 0000679 - Inline batch plans one unit"
 summary: "A plan that builds several units in one inline batch gets RED lines with one shared time, and ship blocks."
 status: "open"
 priority: "medium"
 theme: "build-log"
 ---
-# Backlog Entry: 0000671 - Inline batch plans one unit
+# Backlog Entry: 0000679 - Inline batch plans one unit
 
-> Path: `plan/backlog/0000671-inline-batch-plans-one-unit/entry.md`.
+> Path: `plan/backlog/0000679-inline-batch-plans-one-unit/entry.md`.
 
 **Source feature:** 0000625-clean-clone-suite-gaps
 
