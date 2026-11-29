@@ -586,6 +586,7 @@ Every merged step edits a few files that other open step PRs also edit. `ravinti
 Steps that run at once reserve ADR numbers and backlog ids from the counter on their own branch. Two PRs can then add `docs/adr/0301-a.md` and `docs/adr/0301-b.md`. Git reports no conflict on files with different names. `ravintio-zero/scripts/id-collisions.mjs` finds them after the base merge (0000485 ADR-0312).
 
 - A PR file collides when it holds an ADR number or a backlog id that another file in the merged tree also holds.
+- An ADR number has four to seven digits. The new number keeps the width of the old one, so a seven-digit ADR gets a seven-digit id (0000623).
 - The module gives the PR's file the next free id. That id is above the highest id in the tree and the counter.
 - It renames the file or folder. It fixes the heading, the title, the index row, and the PR's lines that cite the old id.
 - It raises the counter and rebuilds `plan/backlog/index.md`.
