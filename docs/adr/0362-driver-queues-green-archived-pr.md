@@ -1,7 +1,7 @@
 ---
 title: "ADR 0362: Driver queues a green archived step PR"
 summary: "The driver writes the ready file for an open, green, archived step PR when the step session ended without one."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000622-restart-refreshes-stale-worktree"

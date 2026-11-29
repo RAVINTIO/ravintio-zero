@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000629-pin-update-marker
+Last updated: 0000622-restart-refreshes-stale-worktree
 
 ---
 
@@ -380,3 +380,4 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0360](adr/0360-setup-appends-required-ignore-lines.md) | Setup appends required ignore lines | accepted | Setup appends the pack's required ignore lines to an existing root .gitignore, so every consumer ignores plan/.initiative-ack. | 0000624-setup-ignores-initiative-ack |
 | [ADR-0359](adr/0359-design-first-and-root-paths.md) | Design first and root paths | accepted | A P0 start action says to write `design.md` in a call of its own and to write each path from the repo root. | 0000632-design-first-root-paths |
 | [ADR-0361](adr/0361-pin-update-marker.md) | Pin update marker | accepted | A `Pin update:` line passes `build-log-check.mjs` with no postmortem when the plan names the pinned suite. | 0000629-pin-update-marker |
+| [ADR-0362](adr/0362-driver-queues-green-archived-pr.md) | Driver queues a green archived step PR | accepted | The driver writes the ready file for an open, green, archived step PR when the step session ended without one. | 0000622-restart-refreshes-stale-worktree |

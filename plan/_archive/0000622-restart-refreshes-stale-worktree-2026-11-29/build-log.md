@@ -143,6 +143,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 - Rework: REQ-002: CI shard 4 failed `test-0000511-req-001-003-stop-summary.sh` because the driver header comment pushed the Summary text past line 200. The step cut the comment to four lines (2026-11-29T21:11:09Z)
 - Postmortem: plan/postmortems/2026-11-29-driver-header-line-pin.md REQ-002 (2026-11-29T21:11:09Z)
+CI duration: 419s (run 46310730833, 2026-11-29T21:19:15Z)
 - Complete: P4 (2026-11-29T21:18:43Z)
 
 ---
