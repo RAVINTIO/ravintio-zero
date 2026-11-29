@@ -44,5 +44,5 @@ First missed chance to catch it: the P1 Test impact scan. It greps for file name
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | The agent restored the pinned phrases in both skills. | done | step 21 | `src/ravintio-zero/skills/ravintio-implement/SKILL.md` | `test-0000519-req-002-p2-docs-timing.sh` | e5cfbe82 |
-| preventive | Add a scan cause that greps `assert_rule {id}` for each edited rule. | filed | pack maintainer | `src/ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | review | 0000682 |
+| preventive | Add a scan cause that greps `assert_rule {id}` for each edited rule. | filed | pack maintainer | `src/ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | review | 0000684 |
 | detective | none, because CI already found the failure on the first run. | none | none | none | none | none |

@@ -22,7 +22,7 @@ The agent dispatched no subagent. Units U1 and U2 shared one batch in the plan a
 
 ## Improvement suggestions
 
-- P1: the Test impact scan lists suites that read a rule by id. Backlog entry 0000682 files it.
+- P1: the Test impact scan lists suites that read a rule by id. Backlog entry 0000684 files it.
 
 Postmortems: plan/postmortems/2026-11-29-plan-scan-missed-rule-pinning-suites.md
 

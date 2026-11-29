@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000682 - Plan scan lists suites that pin a rule by id"
+title: "Backlog Entry: 0000684 - Plan scan lists suites that pin a rule by id"
 summary: "The plan scan misses a suite that pins skill text through an assert_rule call on a rule id."
 status: "open"
 priority: "medium"
 theme: "pipeline"
 ---
-# Backlog Entry: 0000682 - Plan scan lists suites that pin a rule by id
+# Backlog Entry: 0000684 - Plan scan lists suites that pin a rule by id
 
 **Source feature:** 0000634-fast-baseline-command
 
