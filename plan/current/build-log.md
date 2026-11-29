@@ -90,3 +90,9 @@ Complete: P1 (2026-11-29T19:28:27Z)
 - GREEN: U-1 (code, 2026-11-29T19:29:44Z)
 - Done: U-1 (code, inline, none, 2026-11-29T19:29:45Z)
 - Tests run: REQ-001, REQ-002: test-0000618-req-001-keep-uncommitted-worktrees.sh, test-0000618-req-002-keep-unpushed-worktrees.sh, test-0000581-req-001-004-cleanup-script.sh (2026-11-29T19:29:48Z)
+- RED: U-2 (docs, 2026-11-29T19:29:59Z)
+- GREEN: U-2 (docs, 2026-11-29T19:30:07Z)
+- Done: U-2 (docs, inline, none, 2026-11-29T19:30:07Z)
+- Note: U-2 has no executable check of its own. Its GREEN line rests on `test-0000581-req-005-delivery-text.sh`, which pins the rule text, and on a grep that finds the Kept sentence in both docs.
+- Tests run: U-2 impact suites: test-0000581-req-005-delivery-text.sh, test-0000493-req-004-handoff-text.sh, test-0000205-req-005-living-docs-and-counts.sh, test-0000456-req-001-shared-files.sh, test-0000042-req-008-pack-prose.sh, test-0000042-req-005-message-prefixes.sh (2026-11-29T19:30:12Z)
+- Note: A full local run passes the tool time limit. Per the chart decision, the step ran the touched suites and leaves the full run to CI.
