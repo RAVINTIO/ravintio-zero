@@ -97,7 +97,10 @@ Complete: P1 (2026-11-29T09:06:58Z)
 - RED: U1 new test (test, 2026-11-29T09:08:37Z)
 - GREEN: U1 new test (test, 2026-11-29T09:09:11Z)
 - Done: U1 new test (test, inline, none, 2026-11-29T09:09:11Z)
+- RED: U2 queue check (code, 2026-11-29T09:43:22Z)
+- GREEN: U2 queue check (code, 2026-11-29T09:43:22Z)
 - Done: U2 queue check (code, inline, none, 2026-11-29T09:09:11Z)
+- Note: the RED and GREEN lines for U2 record a rerun at 09:43:22. The new suite failed 8 checks against the base script and passed 21 against the current one. The agent logged the first RED and GREEN runs of the suite under U1.
 - RED: U3a fixtures a (test, 2026-11-29T09:10:58Z)
 - GREEN: U3a fixtures a (test, 2026-11-29T09:10:58Z)
 - Done: U3a fixtures a (test, inline, none, 2026-11-29T09:10:58Z)
@@ -141,3 +144,35 @@ Complete: P2 (2026-11-29T09:12:58Z)
 - Verification report, security report, and acceptance evidence written (2026-11-29T09:42:24Z)
 
 Complete: P3 (2026-11-29T09:42:24Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T09:42:24Z` |
+| End | `2026-11-29T09:43:30Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. The PR and CI wait come before the archive. |
+
+Complete: P4 (2026-11-29T09:43:30Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `40` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
