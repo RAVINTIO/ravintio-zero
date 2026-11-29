@@ -2,7 +2,7 @@
 
 **Feature:** Ship archive writes literal git add paths
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 290
 
 ## What changed
 
