@@ -103,7 +103,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 ### P3: Validate and Accept
 
 | Field | Value |
-|-------|-------|
+|
+
+- Baseline: 530 feature suites pass, 3 fail (the three known suites), regression 19 pass (2026-11-29T22:04:57Z)
+- Docs edit pass: reviewed inline by the agent, no subagent, because the edit adds two sentences. prose-check exit 0 (2026-11-29T22:04:57Z)
+- Complete: P3 (2026-11-29T22:04:57Z)
+
+-------|-------|
 | Start | `2026-11-29T21:41:33Z` |
 | End | `2026-11-29T21:41:33Z` |
 | Wall clock | 0 |
