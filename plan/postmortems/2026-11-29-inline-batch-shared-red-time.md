@@ -43,5 +43,5 @@ First missed chance to catch it: P1 planning. The concurrency plan listed three 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Merge U-001 to U-003 into `U-001 suite fixes` in the plan and the build log | done | step 12 | `plan/current/execution-plan.md` and `plan/current/build-log.md` | `build-log-check.mjs` passes check 11 | 4050b46c |
-| preventive | Add a plan rule that lists inline units in one batch as one unit | filed | backlog | `.claude/skills/ravintio-plan/` | A plan test for the rule | 0000679 |
+| preventive | Add a plan rule that lists inline units in one batch as one unit | filed | backlog | `.claude/skills/ravintio-plan/` | A plan test for the rule | 0000681 |
 | detective | none, because check 11 already finds the fault before ship ends | none | none | none | none | none |
