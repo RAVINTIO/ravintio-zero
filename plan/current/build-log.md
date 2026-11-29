@@ -129,7 +129,9 @@ Complete: P2 (2026-11-29T09:12:20Z)
 
 - Docs edit pass: 1 cycle, 1 sentence changed in docs/architecture-overview.md to state the one-minute tolerance. prose-check exit 0 (2026-11-29T09:13:19Z)
 - Tests run: REQ-001 to REQ-004: 4 new suites and 11 suites that name the check, 0 failed (2026-11-29T09:13:19Z)
-- Self-corrections: 0
+- Self-corrections: 1 (CI shard 3 failed the REQ-004 suite)
+- Rework: REQ-004: the suite found the repo root by folder depth, and CI runs the src copy (2026-11-29T09:41:58Z)
+- Postmortem: plan/postmortems/2026-11-29-suite-repo-root-depth.md REQ-004 (2026-11-29T09:41:58Z)
 - Baseline: the local run did not finish in 29 minutes under four concurrent steps, so the agent stopped it. baseline-failures.md lists the chart row failures. CI runs the full suite (2026-11-29T09:32:10Z)
 Complete: P3 (2026-11-29T09:32:17Z)
 
@@ -162,5 +164,5 @@ Complete: P4 (2026-11-29T09:32:43Z)
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `1` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `0` |
+| Self-corrections | `1` |
 | Phases skipped | `none` |
