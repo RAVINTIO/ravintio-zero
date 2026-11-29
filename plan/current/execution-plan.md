@@ -6,6 +6,7 @@
 **Feature:** 0000614-step-temp-variable
 **Version:** 0.153.0
 **Status:** active
+**Revised:** 2026-11-29, in P2. The ADR revision moved into U4, because the REQ-004 test checks it. The plan has no U5.
 
 ## Active Skills
 
@@ -51,8 +52,7 @@ flowchart LR
 | U1 | REQ-001 | `scripts/initiative-run.mjs`, `tests/test-0000614-req-001-driver-step-tmp.sh` |
 | U2 | REQ-002, REQ-003 | `tests/run-tests.sh`, `tests/test-0000614-req-002-runner-step-tmp.sh`, `tests/test-0000614-req-003-runner-git-ceiling.sh` |
 | U3 | REQ-005 | `tests/helpers/assert.sh`, the `make_workspace` suites, `tests/test-0000034-req-001-retired-flags.sh` in both folders, `tests/test-0000614-req-005-failed-mktemp.sh` |
-| U4 | REQ-004 | `skills/ravintio-implement/SKILL.md`, `standards/testing-standards.md`, `standards/roadmap-standards.md`, `tests/test-0000614-req-004-scratch-rule.sh` |
-| U5 | REQ-004 | `docs/adr/0352-step-sessions-use-a-private-temp-folder.md`, `docs/decisions-index.md` if it lists revisions |
+| U4 | REQ-004 | `skills/ravintio-implement/SKILL.md`, `standards/testing-standards.md`, `standards/roadmap-standards.md`, `docs/adr/0352-step-sessions-use-a-private-temp-folder.md`, `docs/decisions-index.md`, `tests/test-0000614-req-004-scratch-rule.sh` |
 
 Each path under `tests/`, `scripts/`, `skills/`, and `standards/` sits in `src/ravintio-zero/` and in the mirror `ravintio-zero/`. Each new test goes in both test trees.
 
@@ -87,7 +87,8 @@ Read from `origin/initiative/0000613-full-backlog` on 2026-11-29.
 | `src/ravintio-zero/skills/ravintio-implement/SKILL.md` | bba6bd0f | U4 |
 | `src/ravintio-zero/standards/testing-standards.md` | bba6bd0f | U4 |
 | `src/ravintio-zero/standards/roadmap-standards.md` | 69600f83 | U4 |
-| `docs/adr/0352-step-sessions-use-a-private-temp-folder.md` | 69600f83 | U5 |
+| `docs/adr/0352-step-sessions-use-a-private-temp-folder.md` | 69600f83 | U4 |
+| `docs/decisions-index.md` | 52f29901 | U4 |
 | `tests/test-0000614-req-001-driver-step-tmp.sh` and the other four new tests | new | U1, U2, U3, U4 |
 
 ## Concurrency plan
@@ -97,8 +98,7 @@ Read from `origin/initiative/0000613-full-backlog` on 2026-11-29.
 | U1 | none | `scripts/initiative-run.mjs`, REQ-001 test | 1 | none | none |
 | U2 | none | `tests/run-tests.sh`, REQ-002 and REQ-003 tests | 1 | none | none |
 | U3 | none | `tests/helpers/assert.sh`, `make_workspace` suites, `test-0000034-req-001`, REQ-005 test | 1 | none | none |
-| U4 | none | the skill, two standards, REQ-004 test | 1 | none | none |
-| U5 | U1, U2, U3, U4 | `docs/adr/0352-step-sessions-use-a-private-temp-folder.md`, `docs/decisions-index.md` | 2 | The ADR revision names what the other units built | none |
+| U4 | none | the skill, two standards, `docs/adr/0352-step-sessions-use-a-private-temp-folder.md`, `docs/decisions-index.md`, REQ-004 test | 1 | none | none |
 
 ## Assumptions
 

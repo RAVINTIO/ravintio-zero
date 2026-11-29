@@ -95,3 +95,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 runner uses RAVINTIO_STEP_TMP and the git ceiling (2026-11-29T09:12:55Z)
 - Done: U2 runner uses RAVINTIO_STEP_TMP and the git ceiling (code, inline, none, 2026-11-29T09:12:56Z)
 - Tests run: REQ-002, REQ-003: test-0000614-req-002-runner-step-tmp.sh, test-0000614-req-003-runner-git-ceiling.sh, test-0000583-req-001..004, test-0000315-req-001, test-0000315-req-002-003, test-0000036-req-001-003-runner.sh, test-0000151-req-008, test-0000251-req-001, test-0000462-req-001 (2026-11-29T09:12:56Z)
+- RED: U3 failed mktemp stops the suite (2026-11-29T09:13:54Z)
+- RED: U4 scratch rule names RAVINTIO_STEP_TMP (2026-11-29T09:14:31Z)
+- GREEN: U4 scratch rule names RAVINTIO_STEP_TMP (2026-11-29T09:15:34Z)
+- Done: U4 scratch rule names RAVINTIO_STEP_TMP (content, inline, none, 2026-11-29T09:15:34Z)
+- Deviation: the ADR-0352 revision moved from U5 into U4, because the REQ-004 test checks it. The execution plan holds units U1 to U4 (2026-11-29T09:15:34Z).
