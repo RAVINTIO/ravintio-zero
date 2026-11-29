@@ -38,4 +38,4 @@ The step added a link refusal for the boot file to both setup scripts, with one 
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Name the pre-commit prose check in each phase skill | pack maintainers | `src/ravintio-zero/skills/` | A test pins the sentence in each skill | `plan/backlog/0000681-prose-check-before-commit/entry.md` |
+| Name the pre-commit prose check in each phase skill | pack maintainers | `src/ravintio-zero/skills/` | A test pins the sentence in each skill | `plan/backlog/0000682-prose-check-before-commit/entry.md` |

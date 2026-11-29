@@ -22,7 +22,7 @@ None.
 
 ## Improvement suggestions
 
-- P0 and P1: run the prose check on each new record before the first commit. Backlog entry 0000681 files it.
+- P0 and P1: run the prose check on each new record before the first commit. Backlog entry 0000682 files it.
 - P3: the 22 minutes were the wait for the P0 baseline run. The chart left the full suite to CI.
 
 ## Postmortems
