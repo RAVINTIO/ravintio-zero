@@ -90,6 +90,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: REQ-001 monitor-expiry-rearm (U-001) (2026-11-29T19:29:34Z)
 - Tests run: REQ-001: test-0000633-req-001-monitor-expiry-rearm.sh and 18 impact suites, all passed (2026-11-29T19:29:34Z)
 - Done: REQ-001 monitor-expiry-rearm (U-001) (content, inline, none, 2026-11-29T19:29:34Z)
+- In progress: living docs (U-002) (2026-11-29T19:29:58Z)
+- RED: living docs (U-002) (docs, 2026-11-29T19:29:58Z), no executable check for this unit
+- GREEN: living docs (U-002) (docs, 2026-11-29T19:29:58Z), no executable check, the prose check passed on the docs
+- Done: living docs (U-002) (docs, primary, standard, 2026-11-29T19:29:58Z)
 
 ---
 
