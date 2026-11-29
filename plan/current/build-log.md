@@ -98,6 +98,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 mark refuses unproven unit (code, inline, none, 2026-11-29T23:39:37Z)
 - Pin update: ravintio-zero/tests/test-0000630-req-001-marker-inside-block.sh: the Done call uses tier primary, because tier inline now needs RED and GREEN lines (2026-11-29T23:39:37Z)
 - Tests run: REQ-003: test-0000653-req-003-mark-refuses-unproven.sh, test-0000575-req-001-marker-script.sh, test-0000630-req-001-marker-inside-block.sh (2026-11-29T23:39:37Z)
+- RED: U3 dispatch standard text (test, 2026-11-29T23:39:47Z)
+- GREEN: U3 dispatch standard text (test, 2026-11-29T23:39:51Z)
+- Done: U3 dispatch standard text (content, inline, none, 2026-11-29T23:39:51Z)
+- Tests run: REQ-004: test-0000653-req-004-dispatch-text.sh, test-0000386-req-002-unit-class-tier-effort.sh, test-0000493-req-004-handoff-text.sh (2026-11-29T23:39:57Z)
 
 ---
 
