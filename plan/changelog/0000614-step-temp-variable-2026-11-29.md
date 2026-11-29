@@ -2,7 +2,7 @@
 
 **Feature:** Step scratch uses RAVINTIO_STEP_TMP
 **Version:** set by the merge queue at merge
-**PR:** pending, updated at Step 9
+**PR:** #271
 
 ## What changed
 
