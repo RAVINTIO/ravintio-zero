@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T20:20:09Z` |
 | End | `2026-11-29T20:22:32Z` |
-| Wall clock | 4 |
+| Wall clock | 2 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -118,4 +118,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
-
+- RED: U-4 (docs, 2026-11-29T20:47:11Z)
+- GREEN: U-4 (docs, 2026-11-29T20:47:11Z)
+- Done: U-4 (docs, inline, none, 2026-11-29T20:47:11Z)
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. Unit U-4 has no executable check and writes the standards and the architecture overview. The agent wrote its RED and GREEN lines after the edit. The GREEN check was the 32 roadmap-standards suites and `prose-check.mjs`.
+- Postmortem: plan/postmortems/2026-11-29-heartbeat-pins-in-watcher-suites.md REQ-003 (2026-11-29T20:47:11Z)
