@@ -1,0 +1,40 @@
+---
+title: "Build Log - 0000637-empty-input-criterion"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000637-empty-input-criterion
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000637-empty-input-criterion` |
+| Pipeline start | `2026-11-29T22:43:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T22:43:00Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Light track, accepted by the chart. |
+
+- Decision applied (initiative chart): Pack edits
+- Decision not applicable (initiative chart): Known baseline failures: step 24 is outside steps 1 to 11
+- Decision not applicable (initiative chart): Where the evaluation runner runs and who pays (0000174): names step 29
+- Decisions: other rows apply only if they arise
+- Deviation: `gate-write` blocks a write to `.t/` while no design exists, so the baseline run starts right after the design.
