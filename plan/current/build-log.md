@@ -89,6 +89,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 literal-add-paths (U-001) (2026-11-29T22:44:48Z)
 - GREEN: REQ-001 literal-add-paths (U-001) (2026-11-29T22:44:57Z)
 - Done: REQ-001 literal-add-paths (U-001) (content, inline, none, 2026-11-29T22:45:17Z)
+- RED: living docs (U-002) (docs, 2026-11-29T22:45:27Z)
+- GREEN: living docs (U-002) (docs, 2026-11-29T22:45:27Z)
+- Done: living docs (U-002) (docs, primary, standard, 2026-11-29T22:45:27Z)
 
 ---
 
