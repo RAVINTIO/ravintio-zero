@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Last updated: 0000621-working-step-sandbox
+Last updated: 0000624-setup-ignores-initiative-ack
 
 ## What this repo is
 
@@ -271,6 +271,8 @@ Setup checks the tool straight after argument parsing, ahead of the old-folder c
 **Hooks run from the project root.** Both scripts set `CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR` to `1` under `env` in `.claude/settings.json` and keep every other `env` entry. They wire each Claude Code hook as `node "${CLAUDE_PROJECT_DIR}/.claude/hooks/enforcement/guard-run.mjs" {guard|advisory} {hook}.mjs`. Codex gets the absolute project path, because it sets no project-dir variable. The launcher finds the hook beside itself. In guard mode it turns a missing or crashing script into exit 2 and names the script. In advisory mode it reports a missing script once and exits 0 (0000316). Each guard command also ends with ` || exit 2`, so a missing launcher or a missing `node` blocks the call. The suffix exists because Claude Code treats the exit 1 of a missing launcher as non-blocking (0000357).
 
 **The guard blocks forced adds.** The `block-forced-add` guard runs on Bash calls. It exits 2 on `git add -f`, `--force` and its abbreviations, and any short flag group that contains `f`. It reads `git stage` like `git add` and reads a subshell or command substitution as its own segment. It blocks a variable in a `git add` or `git stage` segment or glued to `git`. Setup wires it into Codex too (0000357). The tracked `.gitignore` lists `plan/.initiative-logs/`, `plan/.initiative-queue/`, and `plan/.initiative-runner.lock`. Ship and CI run `git ls-files -ci --exclude-standard` and fail on a listed file (0000317).
+
+**Setup keeps the ack ignored.** `setup.sh` and `setup.ps1` hold a required list of two lines, `plan/.initiative-ack` and `plan/.prefix-misses.log`. If the consumer has a root `.gitignore`, setup appends each missing line and leaves every existing rule alone. It adds a final newline first when the file lacks one. A repo with no `.gitignore` gets the pack file, which holds both lines. `test-0000624-req-001-ignore-initiative-ack.sh` runs setup against a repo with its own `.gitignore` (0000624 ADR-0360).
 
 **Two scripts, one result.** `setup.sh` and `setup.ps1` wire the same nine hooks, in the same events, matchers, and order. A parity suite fails if they drift. `setup.ps1` runs on Windows PowerShell 5.1 and PowerShell 7. It reads and writes `settings.json` as UTF-8 with no BOM. Flags and the tool name match case in both scripts.
 
