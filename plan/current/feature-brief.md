@@ -1,6 +1,6 @@
 ---
 title: "Feature Brief - Restarted step refreshes a stale worktree"
-summary: "Brief for initiative 0000613 step 9, built from backlog entries 0000599, 0000671, and 0000672."
+summary: "Brief for initiative 0000613 step 9, built from backlog entries 0000599, 0000674, and 0000675."
 status: "approved"
 version: "0.1.0"
 ---

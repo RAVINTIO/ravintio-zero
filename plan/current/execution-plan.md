@@ -51,7 +51,7 @@ flowchart LR
 
 | Cause | Test | Unit |
 |-------|------|------|
-| Backlog entry id 0000599, 0000671, 0000672 | none found | U-1, U-2, U-3 |
+| Backlog entry id 0000599, 0000674, 0000675 | none found | U-1, U-2, U-3 |
 | Pack file edit | `test-0000493-req-004-handoff-text.sh`. No regression copy. | U-1, U-2, U-3, U-4 |
 | New test file | `test-0000164-req-008-no-process-substitution-loops.sh`. Each new test is a `test-*.sh` suite, so `run-tests` finds it. The source copy goes under `src/ravintio-zero/tests/`. | U-1, U-2, U-3 |
 | Output order | `test-0000354-req-001-driver-resume.sh` and `test-0000379-req-002-003-005-scheduler.sh` match the resume and start lines. `test-0000379-req-006-watcher.sh`, `test-0000354-req-005-watcher-wait.sh`, `test-0000450-req-002-watcher-events.sh`, and `test-0000241-req-001-watcher-false-events.sh` match heartbeat and event lines. | U-1, U-2, U-3 |

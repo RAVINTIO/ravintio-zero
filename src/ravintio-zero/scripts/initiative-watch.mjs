@@ -52,7 +52,7 @@
 //   Waiting: with no plan/current/build-log.md, it prints "I-C Run: waiting for the build log" once
 //   per absence and skips the stale check, because a step has not written its log yet (0000354).
 //   With no build log to read, a heartbeat reads "step {n}: no build log yet" and names no phase
-//   (0000672). A concurrent step reads only plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
+//   (0000675). A concurrent step reads only plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
 //   The heartbeat and the activity lines name the running step from the newest
 //   plan/.initiative-logs/step-{n}.log by modification time, not from the chart position.
 //   Heartbeat: every HEARTBEAT_MS it prints "I-C Run: heartbeat: ..." with the step (the
@@ -198,7 +198,7 @@ function readText(root, rel) {
 
 // The newest archived build log of one feature by modification time, as a relative path, or ''.
 // Only a folder whose name starts with the feature id counts, so another step's archive never
-// stands in for a running step (0000672). With no feature id it returns ''.
+// stands in for a running step (0000675). With no feature id it returns ''.
 function newestArchived(root, featureId) {
   if (!featureId) return '';
   refuseLinks(root, ARCHIVE);

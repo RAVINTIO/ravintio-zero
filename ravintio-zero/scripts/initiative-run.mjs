@@ -137,7 +137,7 @@
 //     (0000599). When a session ends with no ready file, the driver looks up the open PR of the step
 //     branch. If its base is the initiative branch, every check passed, and no file sits under
 //     plan/current/, the driver writes ready, prints "I-C Run: Queued:", and queues the step with no
-//     resume (0000671, ADR-0361).
+//     resume (0000674, ADR-0362).
 //   - Before the queue removes a step worktree, the driver lists the untracked files under
 //     plan/backlog/ in it. If it finds any, or git cannot list them, it keeps the worktree and stops
 //     the queue for the step with a line that names up to five files. The ready file stays, so a new
@@ -1230,7 +1230,7 @@ function checkPassed(c) {
 }
 
 // Looks up the one open PR of the step branch and returns its number when the step may go to the
-// queue with no ready file (0000671, ADR-0361). It returns '' unless all of these hold. The PR base
+// queue with no ready file (0000674, ADR-0362). It returns '' unless all of these hold. The PR base
 // is the initiative branch. The PR lists at least one check and every check passed. No PR file sits
 // under plan/current/. Any gh failure, other answer, or PR count but one returns ''. The branch goes to
 // gh as one argument and never to a shell.

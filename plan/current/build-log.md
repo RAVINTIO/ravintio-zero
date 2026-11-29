@@ -37,8 +37,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Run mode: autonomous (2026-11-29T20:21:03Z)
 - Resumed: an earlier session of this step filed the two queue entries and committed them as 79f07cdd. This session has no earlier build log and no archive. The step began P0 here.
-- Queue item driver-queues-green-archived-pr: reserved id 0000671 and committed `plan/backlog/0000671-driver-queues-green-archived-pr/entry.md` in 79f07cdd. Step 9 builds it.
-- Queue item watcher-no-archived-phase: reserved id 0000672 and committed `plan/backlog/0000672-watcher-no-archived-phase/entry.md` in 79f07cdd. Step 9 builds it.
+- Queue item driver-queues-green-archived-pr: reserved id 0000674 and committed `plan/backlog/0000674-driver-queues-green-archived-pr/entry.md` in 79f07cdd. Step 9 builds it.
+- Queue item watcher-no-archived-phase: reserved id 0000675 and committed `plan/backlog/0000675-watcher-no-archived-phase/entry.md` in 79f07cdd. Step 9 builds it.
 - Queue item ready-reply-needs-ready-file: does not name step 9, so the step leaves it alone.
 - Decision applied (initiative chart): Pack edits. Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. A new test goes in both test trees.
 - Decision applied (initiative chart): A test pins text that the step edits. Update the pin in the same step and log a `Rework:` line.
@@ -50,7 +50,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): Known baseline failures: the row covers steps 1 to 11 only.
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
 - Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`).
-- Backlog pickup: entries 0000599, 0000671, and 0000672. The step row names 0000599 and the two queue items add the others. The step pulls in all three.
+- Backlog pickup: entries 0000599, 0000674, and 0000675. The step row names 0000599 and the two queue items add the others. The step pulls in all three.
 - Version: last known 0.162.0, minor bump, planned 0.163.0.
 - Complete: P0 (2026-11-29T20:22:32Z)
 
@@ -68,7 +68,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Three requirements, one ADR (0361), no subagents: the plan is small and the units share a design. The consistency check ran clean. |
+| Notes | Three requirements, one ADR (0362), no subagents: the plan is small and the units share a design. The consistency check ran clean. |
 - Complete: P1 (2026-11-29T20:24:23Z)
 
 ---

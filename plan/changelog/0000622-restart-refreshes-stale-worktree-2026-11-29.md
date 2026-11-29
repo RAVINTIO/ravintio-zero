@@ -7,8 +7,8 @@
 ## What changed
 
 - The driver fast-forwards a reused step worktree onto the initiative ref before it restarts the step. It skips a worktree that holds a commit of its own. It stops with `I-C Run: Blocked:` if git refuses (0000599).
-- The driver queues an open, green, archived step PR when the step session ended with no `ready` file. It writes `ready` and prints `I-C Run: Queued:` (0000671, ADR-0361).
-- The watcher reads only the running step's own build log. It prints `step {n}: no build log yet` when none exists (0000672).
+- The driver queues an open, green, archived step PR when the step session ended with no `ready` file. It writes `ready` and prints `I-C Run: Queued:` (0000674, ADR-0362).
+- The watcher reads only the running step's own build log. It prints `step {n}: no build log yet` when none exists (0000675).
 - The roadmap standards and the architecture overview state the three rules. Three suites cover them, and two watcher suites have updated pins.
 - Backlog entry 0000673 holds the merge queue stale check gap that 0000599 also named.
 

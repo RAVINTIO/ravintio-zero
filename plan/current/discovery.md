@@ -24,8 +24,8 @@ summary: "Raw discovery-pass findings for initiative 0000613 step 9."
 - Component map: pack source in `src/ravintio-zero/`, installed mirror in `ravintio-zero/`
 - Repo instructions: four files in `ravintio-overrides/instructions/` (local git only, subagent decomposition, ship push and PR, standing setup refresh approval)
 - Backlog: 0000599 comes from the step row. The queue adds two more:
-  - 0000671: the driver queues a green archived PR that has no `ready` file.
-  - 0000672: the watcher never reports an archived log as a running step.
+  - 0000674: the driver queues a green archived PR that has no `ready` file.
+  - 0000675: the watcher never reports an archived log as a running step.
   - Step 9 builds all three.
 - Code read:
   - `prepareWorktree` in `ravintio-zero/scripts/initiative-run.mjs` reuses an existing step worktree with no fast-forward.

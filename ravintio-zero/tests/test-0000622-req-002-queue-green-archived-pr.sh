@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for feature 0000671 under 0000622, REQ-002: the driver queues an open, green, archived
+# Tests for feature 0000674 under 0000622, REQ-002: the driver queues an open, green, archived
 # step PR when the step session ended without a ready file.
 #
 # A stub claude exits 0 with no ready file and no session id, so a step that the driver does not
