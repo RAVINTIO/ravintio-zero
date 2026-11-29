@@ -20,7 +20,7 @@ The `gate-write` hook checks the sentinel before a command runs. A step wrote `p
 
 ## Decision
 
-Add one sentence to rule `p0-start-sentinel` of Discovery Start Actions. It says to write the sentinel in a call of its own, before any `plan/` artifact.
+Add one sub-bullet under rule `p0-start-sentinel` of Discovery Start Actions. It says to write the sentinel in a call of its own, before any `plan/` artifact.
 
 - The entry named step 4, but the sentinel is step 6.
 - The change adds text and leaves every existing line as it was.

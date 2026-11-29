@@ -86,9 +86,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | U-001 inline, U-002 docs, no subagent |
 
+- RED: U-001 (2026-11-29T10:50:29Z)
+- GREEN: U-001 (2026-11-29T10:51:43Z)
+- Done: U-001 (content, inline, none, 2026-11-29T10:51:44Z)
+- Tests run: REQ-001: ravintio-zero/tests/test-0000631-req-001-sentinel-own-call.sh (2026-11-29T10:51:43Z)
+- Deviation: the edit began as a sentence inside the rule line. test-0000151-req-011 freezes that line, so the sentence became a sub-bullet. The ADR names the sub-bullet.
 
 ---
-- RED: U-001 (2026-11-29T10:50:29Z)
 
 ## Summary (filled at ship, P4)
 
