@@ -6,12 +6,12 @@ component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000633-monitor-expiry-rearm"
 ---
-# ADR-0361 - Monitor expiry and re-arm
+# ADR-0363 - Monitor expiry and re-arm
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000633-monitor-expiry-rearm
 **Component:** ravintio-zero
-**File:** `docs/adr/0361-monitor-expiry-and-rearm.md`
+**File:** `docs/adr/0363-monitor-expiry-and-rearm.md`
 **Date:** 2026-11-29T19:29:00Z
 
 ## Context

@@ -137,6 +137,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Resolved: merge queue stop on PR #280, conflicts in 5 files after merging origin/initiative/0000613-full-backlog (2026-11-29T21:37:52Z)
 - Rework: queue item step-20-conflict: merged the initiative branch, kept both architecture bullets, took the higher counters, regenerated the backlog index (2026-11-29T21:37:52Z)
 - Queue item step-20-conflict: destination docs/architecture-overview.md committed in the merge (2026-11-29T21:37:52Z)
+- Resolved: CI failure on the merge head: duplicate ids, ADR 0361 renumbered to 0363 and backlog 0000671 to 0000679 by id-collisions.mjs (2026-11-29T21:44:20Z)
 
 ---
 

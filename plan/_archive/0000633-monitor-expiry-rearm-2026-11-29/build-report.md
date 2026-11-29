@@ -23,7 +23,7 @@ None.
 ## Suggestions
 
 - P2: the baseline suite held the phase for about 35 minutes. Step 21 of the initiative adds a named fast baseline command.
-- P4: Windows shard 2 set the CI duration. Backlog entry 0000671 covers a rebalance.
+- P4: Windows shard 2 set the CI duration. Backlog entry 0000679 covers a rebalance.
 
 ## Postmortems
 

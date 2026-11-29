@@ -71,7 +71,7 @@ Base `origin/initiative/0000613-full-backlog` at cf770ef2, read after `git fetch
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U-001 | none | `orchestrator-p0-start-actions.md` and the validate `SKILL.md` in both trees, `test-0000633-req-001` in both trees | 1 | One small edit, no second unit to batch with | none |
-| U-002 | U-001 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0361-monitor-expiry-and-rearm.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
+| U-002 | U-001 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0363-monitor-expiry-and-rearm.md`, `plan/changelog/` | 2 | The docs describe the finished unit | none |
 
 U-002 is the living docs unit. It has no executable check, so it logs `RED:` and `GREEN:` lines with class `docs`. Each line names the prose check.
 

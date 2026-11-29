@@ -43,4 +43,4 @@ The step added four sub-bullets and one suite, with no rework and no stop. The P
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Rebalance the Windows test shards | pack maintainer | `.github/workflows/ravintio.yml` | The longest CI run stays at or under 420 seconds in the governance report | `plan/backlog/0000671-rebalance-windows-shard-2/entry.md`, from this retrospective |
+| Rebalance the Windows test shards | pack maintainer | `.github/workflows/ravintio.yml` | The longest CI run stays at or under 420 seconds in the governance report | `plan/backlog/0000679-rebalance-windows-shard-2/entry.md`, from this retrospective |

@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000671 - Rebalance the Windows test shards"
+title: "Backlog Entry: 0000679 - Rebalance the Windows test shards"
 summary: "Windows shard 2 runs 7 minutes while the other shards run 3 to 4.5 minutes, so CI breaches the 420 second target."
 status: "open"
 priority: "low"
 theme: "ci"
 ---
-# Backlog Entry: 0000671 - Rebalance the Windows test shards
+# Backlog Entry: 0000679 - Rebalance the Windows test shards
 
 **Source feature:** 0000633-monitor-expiry-rearm
 

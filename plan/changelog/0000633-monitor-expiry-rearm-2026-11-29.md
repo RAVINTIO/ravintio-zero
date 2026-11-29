@@ -7,7 +7,7 @@
 ## What changed
 
 - Rule `p0-start-baseline` of Discovery Start Actions and rule `orc-p3-fast-suite-wait` of the validate skill each have two more sub-bullets. One names the background command wait. The other names the 10-minute Monitor expiry and the re-arm.
-- One suite covers both rules. ADR-0361 records the decision.
+- One suite covers both rules. ADR-0363 records the decision.
 
 ## Why
 
