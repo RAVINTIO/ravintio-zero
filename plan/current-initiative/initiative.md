@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000613 - full backlog"
 summary: "Builds all open backlog entries in 37 steps, with the 0000544 retrospective fixes first and governed living docs last, four at a time."
-status: "charted"  # proposed | charted | active | delivered | blocked
+status: "active"  # proposed | charted | active | delivered | blocked
 ---
 # Initiative: 0000613 - full backlog
 
@@ -9,7 +9,7 @@ status: "charted"  # proposed | charted | active | delivered | blocked
 
 **Branch:** initiative/0000613-full-backlog
 
-**Status:** charted
+**Status:** active
 
 **Position:** 1
 
