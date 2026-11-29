@@ -101,3 +101,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: impact suites: test-0000551-req-001-002-setup-sh.sh, test-0000551-req-001-002-setup-ps1.ps1, test-0000493-req-004-handoff-text.sh, test-0000164-req-008, test-0000042-req-010: 0 failed (2026-11-29T23:08:12Z)
 - Decision applied (initiative chart): CI runs the full suite. The suites for the touched files ran.
 - Complete: P2 (2026-11-29T23:08:12Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:08:43Z` |
+| End | `{{end}}` |
+| Wall clock | `{{min}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Full suite left to CI per the chart decision row. The baseline run was still running at P3 start. |
