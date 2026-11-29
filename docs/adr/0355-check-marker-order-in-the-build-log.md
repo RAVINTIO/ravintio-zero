@@ -1,7 +1,7 @@
 ---
 title: "ADR 0355: Check marker order in the build log"
 summary: "build-log-check.mjs gains three checks for batched, backdated, and early markers. P4 uses the changelog as its artefact, because the archive does not exist when ship runs the check."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

@@ -150,6 +150,7 @@ Complete: P3 (2026-11-29T09:32:17Z)
 | Notes | none |
 
 Complete: P4 (2026-11-29T09:32:43Z)
+CI duration: 337s (run 46248707896, 2026-11-29T09:48:19Z)
 
 ---
 
