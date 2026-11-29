@@ -123,3 +123,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Clean clone: the six suites the step touches pass in a clean clone of `HEAD`. An `OS gap: local macos, CI ubuntu, windows` line printed.
 - Baseline recorded: 3 inherited failures, the three suites this step fixes (2026-11-29T20:57:58Z)
 - Complete: P3 (2026-11-29T20:57:58Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:58:09Z` |
+| End | `2026-11-29T20:58:15Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step order: PR and CI first, then the archive and closing push |
+
+- Complete: P4 (2026-11-29T20:58:15Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `37` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
+- P4 Ship: Blocked: build-log-check.mjs check 11 flags the RED lines of U-001, U-002, and U-003, which share the time 2026-11-29T20:27:17Z (2026-11-29T20:58:31Z)
