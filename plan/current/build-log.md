@@ -82,11 +82,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T23:04:24Z` |
-| End | `{{end}}` |
-| Wall clock | `{{min}}` |
+| End | `2026-11-29T23:08:12Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | U-001 and U-002 run inline in one context. Each changes one script and adds one test. No subagent split pays off. |
+- RED: U-001 (2026-11-29T23:04:30Z)
+- GREEN: U-001 (2026-11-29T23:06:23Z)
+- Done: U-001 (code, inline, none, 2026-11-29T23:06:23Z)
+- RED: U-002 (2026-11-29T23:06:23Z)
+- GREEN: U-002 (2026-11-29T23:06:23Z)
+- Done: U-002 (code, inline, none, 2026-11-29T23:06:23Z)
+- Note: the RED run for U-002 ran at about 23:05 and showed 6 failures. The agent wrote the marker line after GREEN, so its time is later than the run.
+- Tests run: REQ-001: test-0000638-req-001-boot-file-link-sh.sh, test-0000638-req-001-boot-file-link-ps1.ps1 (2026-11-29T23:08:12Z)
+- Tests run: impact suites: test-0000551-req-001-002-setup-sh.sh, test-0000551-req-001-002-setup-ps1.ps1, test-0000493-req-004-handoff-text.sh, test-0000164-req-008, test-0000042-req-010: 0 failed (2026-11-29T23:08:12Z)
+- Decision applied (initiative chart): CI runs the full suite. The suites for the touched files ran.
+- Complete: P2 (2026-11-29T23:08:12Z)
