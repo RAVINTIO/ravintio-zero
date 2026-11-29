@@ -94,3 +94,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-11-29T22:47:07Z)
 - GREEN: U3 (2026-11-29T22:47:07Z)
 - Done: U3 (docs, inline, none, 2026-11-29T22:47:07Z)
+
+- Note: units U1 and U2 ran inline with no subagent, as each is one small change. U3 is a docs unit with no executable check, and its RED and GREEN lines say so. The pack-facts, sync, and prose checks passed for it.
+- Tests run: REQ-001: test-0000634-req-001-baseline-command.sh (2026-11-29T22:47:14Z)
+- Tests run: REQ-002: test-0000634-req-002-phase-text.sh, test-0000559-req-001-baseline-first.sh, test-0000626-req-001-baseline-timeout.sh, test-0000626-req-002-clean-clone-timeout.sh (2026-11-29T22:47:14Z)
+- Tests run: impact suites: 16 suites from the execution plan, all passed (2026-11-29T22:47:14Z)
+- Note: CI runs the full suite, per the chart decision on the tool time limit.
