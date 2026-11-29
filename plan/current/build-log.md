@@ -186,3 +186,5 @@ Postmortem: plan/postmortems/2026-11-29-pr-270-known-file-list-and-stale-index.m
 Resolved: The human approved merging units U3a, U3b, and U3c into one unit, U3 fixtures, to answer the batched-marker block from check 11 of `build-log-check.mjs`. Queue item step-2-merge-fixture-units carries the instruction. (2026-11-29T12:50:26Z)
 
 Deviation: Merged U3a, U3b, and U3c into U3 fixtures in `execution-plan.md` and the build log. The step built the three fixture sets together at 2026-11-29T09:10:58Z, so one unit describes the work truthfully. The log keeps the real times and invents none. Queue item step-2-merge-fixture-units. (2026-11-29T12:50:26Z)
+
+Postmortem: plan/postmortems/2026-11-29-batched-fixture-unit-markers.md (2026-11-29T12:50:55Z)
