@@ -50,6 +50,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): A Done line with inline in the wrong field and no RED line fails the check. The marker script exits 2 and writes nothing. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): The marker script reads the log on each call. A resumed session reruns the command and gets the same result. [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T23:36:19Z)
+- Complete: P0 (2026-11-29T23:36:19Z)
+
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:36:19Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
