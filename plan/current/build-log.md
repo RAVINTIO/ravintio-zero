@@ -59,10 +59,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T23:36:19Z` |
+| End | `2026-11-29T23:38:18Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | ADR-0365 proposed |
+
+- Decision: reserved ADR 0365, proposed
+- Complete: P1 (2026-11-29T23:38:18Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T23:38:22Z` |
 | End | `{{timestamp, filled when the phase completes}}` |
 | Wall clock | `{{whole minutes from Start to End}}` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
