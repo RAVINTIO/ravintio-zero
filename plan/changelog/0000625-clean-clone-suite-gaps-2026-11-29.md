@@ -18,7 +18,7 @@ The P3 clean-clone run failed these three suites and passed them in the working 
 ## Deviations
 
 - The entry offers a baseline entry if a fix is out of reach. Each fix was within reach, so the baseline gained nothing.
-- The agent ran units U-001 to U-003 inline and dispatched no subagent, because each unit is one small test change.
+- The agent ran `U-001 suite fixes` inline and dispatched no subagent, because each suite change is small. A queue item merged the first plan three units into this one, because they shared one batch and one RED time.
 
 ## Validation results
 
