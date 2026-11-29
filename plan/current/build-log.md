@@ -121,16 +121,34 @@ Complete: P3 (2026-11-29T13:45:30Z)
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: full suite: clean clone of HEAD c821d1bb, only the 3 inherited baseline suites failed (2026-11-29T13:45:10Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T13:45:44Z` |
+| End | `2026-11-29T13:45:44Z` |
+| Wall clock | 0 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step: PR first, then archive after green CI. |
+
+Complete: P4 (2026-11-29T13:45:44Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | |
-| Total wall clock | |
-| Total agents spawned | |
-| Total MCP calls | |
-| Phases using parallelism | |
-| Primary tier agent calls | |
-| Cheaper tier agent calls | |
-| Self-corrections | |
-| Phases skipped | |
+| Total phases completed | 5 |
+| Total wall clock | 56 |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |

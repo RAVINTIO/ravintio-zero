@@ -23,7 +23,7 @@ Two earlier steps wrote a new test to `ravintio-zero/tests/` only. CI failed `sy
 ## Validation results
 
 - The new suite and the eleven impact suites pass.
-- The P0 baseline run result is in the build report.
+- A clean-clone run of `HEAD` failed only the 3 baseline suites, which the build report lists.
 
 ## Skipped phases
 
