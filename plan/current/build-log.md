@@ -71,3 +71,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | three small requirements, units run inline |
 
 - Complete: P1 (2026-11-29T20:26:07Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:26:16Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | units U-001 to U-003 run inline in one batch, one file each, so no subagent overhead |
+- RED: U-001 (2026-11-29T20:27:17Z)
+- RED: U-002 (2026-11-29T20:27:17Z)
+- RED: U-003 (2026-11-29T20:27:17Z)
+- GREEN: U-001 (2026-11-29T20:29:26Z)
+- Done: U-001 (content, inline, none, 2026-11-29T20:29:26Z)
+- GREEN: U-002 (2026-11-29T20:29:27Z)
+- Done: U-002 (content, inline, none, 2026-11-29T20:29:27Z)
+- GREEN: U-003 (2026-11-29T20:29:27Z)
+- Done: U-003 (content, inline, none, 2026-11-29T20:29:27Z)
+- Tests run: REQ-001: test-0000625-req-001-hooks-path-skip.sh, test-0000037-req-004-remove-old-folder.sh (2026-11-29T20:29:27Z)
+- Tests run: REQ-002: test-0000625-req-002-merge-guard-pin.sh, test-0000318-req-004-merge-guard-pinned.sh (2026-11-29T20:29:27Z)
+- Tests run: REQ-003: test-0000625-req-003-repo-root.sh, test-0000450-req-004-report-format.sh (2026-11-29T20:29:27Z)

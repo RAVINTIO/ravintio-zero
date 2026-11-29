@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-REPO_DIR="$ZERO_DIR/../.."
+REPO_DIR="$ZERO_DIR/.."
 INDEX="$(cat "$REPO_DIR/docs/decisions-index.md" 2>/dev/null)"
 OVERVIEW="$(cat "$REPO_DIR/docs/architecture-overview.md" 2>/dev/null)"
 
