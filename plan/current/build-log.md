@@ -136,6 +136,7 @@ Complete: P3 (2026-11-29T21:00:14Z)
 | Parallel task batches | 0 |
 | Notes | The step raises the PR first and archives after green CI, per I-D Advance. |
 - CI duration: 360s (run 46309976833, 2026-11-29T21:12:04Z)
+- CI duration: 314s (run 46313604370, 2026-11-29T21:48:04Z)
 
 Complete: P4 (2026-11-29T21:12:04Z)
 ---

@@ -11,6 +11,7 @@
 - One suite, `test-0000628-req-001-renumbered-list-cause.sh`, checks the cause, the scan size, and the match of the two trees.
 - The architecture overview describes the cause.
 - The step pulls in backlog entry 0000594.
+- Check 10 of `build-log-check.mjs` reads the first-parent line without merges. A base commit that arrives through a merge never counts as the first artifact commit. One suite, `test-0000628-req-002-check-10-base-merge.sh`, pins it.
 
 ## Why
 
@@ -20,6 +21,8 @@ A run that renumbered the Discovery Start Actions broke two suites that pinned t
 
 - The agent ran units U-1 and U-2 inline and dispatched no subagent, because each unit is one small change. One subagent ran the docs edit pass.
 - The new cause needed one line. The agent freed it by merging the pointer sentence into the scan paragraph. This leaves the nine cap suites unchanged.
+
+- Check 10 stopped the step at 2026-11-29T21:13Z. Queue item `step-15-check-10-base-merge` chose to fix the check and keep the logged P2 start. Postmortem: `plan/postmortems/2026-11-29-check-10-counts-merged-base-commit.md`.
 
 ## Validation results
 
