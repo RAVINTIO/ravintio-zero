@@ -121,6 +121,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:02:48Z` |
+| End | `{{END}}` |
+| Wall clock | `{{WALL}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, PR then CI wait then archive |
+
+---
+
 <!-- Copy and fill in this block at each phase boundary. Headings use the form
      "### P<n>: {Phase Name}" with n from 1 to 4 and the phase names
      P1: Plan, P2: Implement, P3: Validate and Accept, P4: Ship.
