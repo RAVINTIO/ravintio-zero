@@ -27,5 +27,5 @@ The agent reported no missing program. No claim rests on documentation alone.
 ## Docs edit pass
 
 - Changed docs: `docs/architecture-overview.md`.
-- Cycles: 0 of 3. The agent made no change in the pass.
+- Cycles: 1 of 3. The subagent split one 24-word sentence.
 - Final `prose-check.mjs` exit code: 0.

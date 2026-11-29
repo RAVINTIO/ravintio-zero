@@ -103,13 +103,16 @@ Complete: P2 (2026-11-29T20:59:21Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:59:21Z` |
-| End | `PENDING` |
-| Wall clock | 0 |
+| End | `2026-11-29T21:00:14Z` |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | The full suite is left to CI per the chart decision. |
+- Docs edit pass: 1 cycle, one sentence split in docs/architecture-overview.md, prose-check exit 0 (2026-11-29T21:00:14Z)
+- Tests run: full suite: not run locally, left to CI per the chart decision (2026-11-29T21:00:14Z)
 
+Complete: P3 (2026-11-29T21:00:14Z)
 ---
