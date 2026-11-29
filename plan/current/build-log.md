@@ -92,8 +92,12 @@ Complete: P1 (2026-11-29T09:07:59Z)
 - Units run in the orchestrator context, since U-001 to U-003 edit one script. U-001 and U-004 share a batch and share no write target.
 - In progress: U-001 batched markers and clean log (2026-11-29T09:08:46Z)
 - In progress: U-004 living docs (2026-11-29T09:08:46Z)
+- Tests run: REQ-001, REQ-004: test-0000617-req-001-batched-markers.sh, test-0000617-req-004-clean-log-passes.sh, and the 11 suites that name the check (2026-11-29T09:09:54Z)
 
 ---
+- RED: U-001 batched markers and clean log (2026-11-29T09:09:19Z)
+- GREEN: U-001 batched markers and clean log (2026-11-29T09:09:54Z)
+- Done: U-001 batched markers and clean log (code, inline, none, 2026-11-29T09:09:54Z)
 
 ## Summary (filled at ship, P4)
 

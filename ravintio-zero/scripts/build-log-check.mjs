@@ -38,6 +38,9 @@
  *      artifacts, with a one-minute margin (0000576). The commit counts only
  *      after the one that added the log. Without git or an artifact, it skips.
  *
+ *  11. Three or more units do not share one RED or GREEN time (0000617). The
+ *      finding names each unit and its line numbers.
+ *
  * Every finding names the phase or the unit. Exit codes: 0 = clean, 1 = findings.
  */
 
@@ -184,6 +187,29 @@ function commitTimes(path) {
       if (!red.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "RED: ${d[1]}" line`);
       if (!green.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "GREEN: ${d[1]}" line`);
     }
+  }
+}
+
+// Check 11: three or more units must not share one RED or GREEN time (0000617).
+// Lines inside a code fence are examples and never count.
+{
+  const byTime = new Map(); // time -> Map(unit -> line numbers)
+  let fence = null;
+  text.split("\n").forEach((row, i) => {
+    const f = /^\s*(```|~~~)/.exec(row);
+    if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+    if (fence !== null) return;
+    const m = /^\s*(?:[-*]\s*)?(?:RED|GREEN):\s*(.+?)\s+\(([^)]*)\)/.exec(row);
+    const time = m && /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z/.exec(m[2]);
+    if (!time) return;
+    if (!byTime.has(time[0])) byTime.set(time[0], new Map());
+    const units = byTime.get(time[0]);
+    units.set(m[1], [...(units.get(m[1]) ?? []), i + 1]);
+  });
+  for (const [time, units] of byTime) {
+    if (units.size < 3) continue;
+    const named = [...units].map(([unit, lines]) => `${unit} (line ${lines.join(", ")})`).join(", ");
+    findings.push(`Batched markers: ${units.size} units share the time ${time}: ${named}`);
   }
 }
 
