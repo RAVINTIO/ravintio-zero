@@ -93,7 +93,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
+- In progress: U-001 anchor edit test (2026-11-29T10:51:25Z)
+
 ---
+- RED: U-001 anchor edit test (2026-11-29T10:51:30Z)
 
 ## Summary (filled at ship, P4)
 
