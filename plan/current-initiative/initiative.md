@@ -165,15 +165,15 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | 0.158.0 | merged | driver | 1 |
 | 9 | 0000622-restart-refreshes-stale-worktree | Restarted step refreshes a stale worktree | 0000599 | minor | | pending | driver | 8 |
 | 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | | pending | queue | 3 |
-| 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | | pending | setup | |
+| 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | 0.160.0 | merged | setup | |
 | 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
-| 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | | pending | scan | 7 |
+| 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | 0.161.0 | merged | scan | 7 |
 | 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | | pending | scan | 14 |
 | 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | | pending | build-log | 4 |
 | 17 | 0000630-marker-insert-position | Marker script inserts inside the phase block | 0000593 | minor | | pending | build-log | 16 |
 | 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | 0.156.0 | merged | p0-text | 13 |
-| 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | | pending | p0-text | 18 |
+| 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | 0.159.0 | merged | p0-text | 18 |
 | 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | | pending | p0-text | 19 |
 | 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | | pending | p0-text | 20 |
 | 22 | 0000635-commit-p3-reports | Commit P3 reports as each one lands | 0000595 | minor | | pending | p0-text | 21 |
@@ -205,3 +205,6 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 18 | #273 | tag v0.156.0 | 0.156.0 | 2026-11-29T11:07:32Z |
 | 7 | #274 | tag v0.157.0 | 0.157.0 | 2026-11-29T11:35:48Z |
 | 8 | #275 | tag v0.158.0 | 0.158.0 | 2026-11-29T11:51:14Z |
+| 19 | #276 | tag v0.159.0 | 0.159.0 | 2026-11-29T13:33:26Z |
+| 11 | #277 | tag v0.160.0 | 0.160.0 | 2026-11-29T13:44:43Z |
+| 14 | #278 | tag v0.161.0 | 0.161.0 | 2026-11-29T14:03:10Z |
