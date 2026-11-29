@@ -95,11 +95,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - In progress: U-001 anchor edit test (2026-11-29T10:51:25Z)
 
----
 - RED: U-001 anchor edit test (2026-11-29T10:51:30Z)
 - RED: U-002 anchor edit cause (content, 2026-11-29T10:51:43Z)
 - GREEN: U-002 anchor edit cause (content, 2026-11-29T10:51:43Z)
 - Done: U-002 anchor edit cause (content, inline, none, 2026-11-29T10:51:43Z)
+
+- GREEN: U-001 anchor edit test (content, 2026-11-29T10:54:24Z)
+- Done: U-001 anchor edit test (content, inline, none, 2026-11-29T10:54:24Z)
+- RED: U-003 scan size caps (content, 2026-11-29T10:54:24Z)
+- GREEN: U-003 scan size caps (content, 2026-11-29T10:54:24Z)
+- Done: U-003 scan size caps (content, inline, none, 2026-11-29T10:54:24Z)
+- Rework: REQ-002: seven suites pin the scan size cap at 21 lines, so the pin update raises each cap to 22 (2026-11-29T10:54:24Z)
+- Tests run: REQ-001: test-0000620-req-001-002-anchor-edit-cause.sh (2026-11-29T10:54:24Z)
+- Tests run: REQ-002: test-0000383-req-001-005, test-0000567 to test-0000571, test-0000577, test-0000620 (2026-11-29T10:54:24Z)
+
+---
 
 ## Summary (filled at ship, P4)
 
