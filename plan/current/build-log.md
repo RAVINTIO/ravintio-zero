@@ -81,8 +81,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | U1 and U2 run inline: each changes agreed text or one file, and no subagent runs |
 
----
 - RED: U1 (code, 2026-11-29T20:22:00Z)
+- GREEN: U1 (code, 2026-11-29T20:22:40Z)
+- Done: U1 (code, inline, none, 2026-11-29T20:22:40Z)
+- Tests run: REQ-001: ravintio-zero/tests/test-0000616-req-001-002-living-docs.sh, test-0000456-req-001-shared-files.sh, test-0000456-req-001-queue-resolves.sh, test-0000456-req-002-overlap-check.sh, test-0000481-req-001-regenerate.sh (2026-11-29T20:22:40Z)
+- Tests run: REQ-002: ravintio-zero/tests/test-0000616-req-001-002-living-docs.sh (2026-11-29T20:22:40Z)
+
+---
 
 ## Summary (filled at ship, P4)
 
