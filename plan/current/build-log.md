@@ -45,7 +45,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A full local suite run passes the tool time limit
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
 - Decision not applicable (initiative chart): Known baseline failures: step 13 is after step 12, which fixes them
-- Baseline: started 2026-11-29T09:03:00Z, output `.t/ravintio-0000626-baseline.wBDIri/baseline.out`
+- Baseline: started 2026-11-29T09:03:00Z, ended 2026-11-29T09:42Z with 499 passed and the 3 known failures, output `.t/ravintio-0000626-baseline.wBDIri/baseline.out`
 - Queue: no item names step 13
 - Backlog pickup: entry 0000601 pulled in from the step row, folder deleted
 - Adoption mode: standard-iterative (signal: `plan/_archive/` beside `src/`)
@@ -113,14 +113,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:07:48Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T09:42:49Z` |
+| Wall clock | `34` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `1` |
 | Notes | One fresh-context subagent runs the docs edit pass while the agent runs the checks. |
+
+- Docs edit pass: 1 cycle, 1 sentence split, prose-check exit 0
+- Full suite: CI runs it, as the chart row for long local runs allows. The agent skipped the P3 clean-clone run. The P0 baseline run on the base commit ended with only the 3 known failures.
+- Complete: P3 (2026-11-29T09:42:49Z)
 
 ---
 
