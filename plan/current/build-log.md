@@ -87,3 +87,13 @@ Complete: P1 (2026-11-29T19:34:41Z)
 - RED: U-2 (docs, 2026-11-29T19:35:58Z)
 - Departure from dispatch: units U-1 and U-2 run inline in one session. Each unit is small and the two share one test world.
 - GREEN: U-1 (code, 2026-11-29T19:36:33Z)
+- GREEN: U-2 (docs, 2026-11-29T19:37:30Z)
+- RED: U-3 (docs, 2026-11-29T19:38:00Z)
+- GREEN: U-3 (docs, 2026-11-29T19:38:00Z)
+- Done: U-1 (code, inline, none, 2026-11-29T19:38:00Z)
+- Done: U-2 (docs, inline, none, 2026-11-29T19:38:01Z)
+- Done: U-3 (docs, inline, none, 2026-11-29T19:38:01Z)
+- Note: U-3 has no executable check. The GREEN line rests on the prose check that the commit hook ran on `docs/architecture-overview.md`.
+- Tests run: REQ-001: ravintio-zero/tests/test-0000619-req-001-activate-named-draft.sh, test-0000399-req-001-activate.sh, test-0000043-req-003-roadmap-activate.sh (2026-11-29T19:38:01Z)
+- Tests run: REQ-002: ravintio-zero/tests/test-0000619-req-002-early-branch-standards.sh and the 20 suites that name roadmap-standards.md (2026-11-29T19:38:01Z)
+- Decision applied (initiative chart): A full local suite run passes the tool time limit. The step ran the suites for the files it touches. CI runs the full suite.
