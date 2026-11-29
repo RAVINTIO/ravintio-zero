@@ -9,7 +9,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 SUITE="test-0000450-req-004-report-format.sh"
-ROOT="$SCRIPT_DIR/../.."
+ROOT="$SCRIPT_DIR"
+while [ ! -f "$ROOT/docs/decisions-index.md" ] && [ "$ROOT" != "/" ]; do
+  ROOT="$(dirname "$ROOT")"
+done
 
 W="$(mktemp -d -t ravintio_0000625_req003_XXXXXX)"
 require_workspace "$W"
