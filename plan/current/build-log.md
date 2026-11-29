@@ -84,8 +84,8 @@ Complete: P1 (2026-11-29T09:06:58Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:06:58Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T09:12:58Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -118,3 +118,5 @@ Complete: P1 (2026-11-29T09:06:58Z)
 - Tests run: full suite: left to CI per the chart decision for a full local run past the tool time limit (2026-11-29T09:12:43Z)
 - Deviation: the queue prints the stop text without the I-D Advance: Blocked: prefix. The driver adds the prefix. Requirements REQ-001 and REQ-002 and the roadmap standards state this.
 - Deviation: the fixtures (U3) came after the check (U2), not in the planned batch. The agent ran the queue suites first to observe RED.
+
+Complete: P2 (2026-11-29T09:12:58Z)
