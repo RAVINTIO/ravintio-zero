@@ -95,6 +95,9 @@ Complete: P1 (2026-11-29T20:25:34Z)
 - Note: A full local run passes the tool time limit. Per the chart decision, the step ran the touched suites and leaves the full run to CI.
 - Baseline: the P0 clean-clone run ended with 3 failing suites, all in the known baseline list, recorded in `plan/current/baseline-failures.md` (2026-11-29T20:59:21Z)
 
+- Resolved: check 10 block on the P2 Start. Check 10 now ignores merged base commits, and the P2 Start stays as logged (2026-11-29T21:38:12Z)
+- Rework: REQ-002: queue item step-15-check-10-base-merge, check 10 of `build-log-check.mjs` counted a base commit that arrived through a merge (2026-11-29T21:38:12Z)
+
 Complete: P2 (2026-11-29T20:59:21Z)
 ---
 
@@ -122,13 +125,29 @@ Complete: P3 (2026-11-29T21:00:14Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T21:00:38Z` |
-| End | `PENDING` |
-| Wall clock | 0 |
+| End | `2026-11-29T21:12:04Z` |
+| Wall clock | 11 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | The step raises the PR first and archives after green CI, per I-D Advance. |
+- CI duration: 360s (run 46309976833, 2026-11-29T21:12:04Z)
 
+Complete: P4 (2026-11-29T21:12:04Z)
 ---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 48 |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |

@@ -71,3 +71,8 @@ Four files in `ravintio-overrides/instructions/` apply: local git only, prefer s
 
 ## Confirmation
 Human confirmed this design before proceeding: yes (draft-accepted (initiative)) // Date and Time confirmed: 29 Nov 2026 @ 8:24 p.m. local
+
+## Deviations
+| Item | Design | Built | Reason |
+|------|--------|-------|--------|
+| Check 10 of `build-log-check.mjs` | Not in scope | Check 10 reads the first-parent line without merges, so a base commit that arrives through a merge never counts as the first artifact commit | The check blocked this step at 2026-11-29T21:13Z. Queue item `step-15-check-10-base-merge` chose the fix. The P2 start stays as logged. |
