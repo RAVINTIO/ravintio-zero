@@ -133,8 +133,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T21:00:24Z` |
-| End | `2026-11-29T21:01:44Z` |
-| Wall clock | 2 |
+| End | `2026-11-29T21:18:43Z` |
+| Wall clock | 19 |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -143,7 +143,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 - Rework: REQ-002: CI shard 4 failed `test-0000511-req-001-003-stop-summary.sh` because the driver header comment pushed the Summary text past line 200. The step cut the comment to four lines (2026-11-29T21:11:09Z)
 - Postmortem: plan/postmortems/2026-11-29-driver-header-line-pin.md REQ-002 (2026-11-29T21:11:09Z)
-- Complete: P4 (2026-11-29T21:01:44Z)
+- Complete: P4 (2026-11-29T21:18:43Z)
 
 ---
 
@@ -152,11 +152,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | 5 |
-| Total wall clock | 42 |
+| Total wall clock | 59 |
 | Total agents spawned | 1 |
 | Total MCP calls | 0 |
 | Phases using parallelism | 0 |
 | Primary tier agent calls | 1 |
 | Cheaper tier agent calls | 0 |
-| Self-corrections | 1 |
+| Self-corrections | 2 |
 | Phases skipped | none |
