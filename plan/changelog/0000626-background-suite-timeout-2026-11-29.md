@@ -21,7 +21,10 @@ A background command stops after 10 minutes unless the caller passes a longer `t
 
 ## Validation results
 
-See the build log and the acceptance evidence for the P3 results.
+- The two new suites and the nine impact suites pass.
+- The agent verified all 4 acceptance criteria by running the suites and reading the edited lines.
+- The security review rates the change low risk.
+- The P0 baseline run ended with only the 3 known failures. CI runs the full suite on the PR.
 
 ## Skipped phases
 

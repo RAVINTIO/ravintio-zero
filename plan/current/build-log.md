@@ -102,7 +102,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-003 (docs, 2026-11-29T09:07:04Z)
 - GREEN: U-003 (docs, 2026-11-29T09:07:09Z)
 - Done: U-003 (docs, inline, none, 2026-11-29T09:07:09Z)
-- Rework: none
+- Reworks: none
 - Full suite: left to the P3 clean-clone run and to CI, per the chart row for long runs (2026-11-29T09:07:24Z)
 - Complete: P2 (2026-11-29T09:07:24Z)
 
@@ -114,7 +114,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-29T09:07:48Z` |
 | End | `2026-11-29T09:42:49Z` |
-| Wall clock | `34` |
+| Wall clock | `35` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -133,14 +133,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T09:43:14Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T09:43:29Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship, ravintio-retrospective |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Retrospective: plan/retrospectives/0000626-background-suite-timeout-2026-11-29.md
+- Complete: P4 (2026-11-29T09:43:29Z)
 
 ---
 
@@ -155,12 +158,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `41` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
