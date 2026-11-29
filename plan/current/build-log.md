@@ -77,6 +77,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
+- RED: U-001 marker above divider (code, 2026-11-29T21:54:13Z)
+- GREEN: U-001 marker above divider (code, 2026-11-29T21:54:38Z)
+- Done: U-001 marker above divider (code, inline, none, 2026-11-29T21:54:38Z)
+- Tests run: REQ-001: test-0000630-req-001-marker-inside-block.sh, test-0000575-req-001-marker-script.sh, test-0000575-req-002-skill-wiring.sh, test-0000580-req-001-docs-class.sh, test-0000580-req-002-class-on-markers.sh, test-0000493-req-004-handoff-text.sh, test-0000164-req-008-no-process-substitution-loops.sh (2026-11-29T21:54:42Z)
+
 ---
 
 ## Summary (filled at ship, P4)
