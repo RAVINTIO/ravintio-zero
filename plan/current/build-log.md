@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T10:48:00Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T10:48:46Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -37,7 +37,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Run mode: autonomous (2026-11-29T10:48:00Z, initiative step)
 - Run speed: standard (initiative has no Speed field)
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Known baseline failures
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Queue: no item names step 7
+- Backlog pickup: entry 0000606 pulled in from the step row, folder deleted, index regenerated
+- Adoption mode: standard-iterative (signal: `plan/_archive/` beside `src/`)
+- Version: last known 0.155.0, step bump minor, planned 0.156.0. The merge queue sets the released version.
+- Scope Lock (Happy path): a run edits an anchored file. The plan lists the byte cap suites, the setup copy, and the ratchet suites [source: draft-accepted (initiative)]
+- Scope Lock (First-run path): a consumer repo with no such suites writes `none found` for each grep [source: draft-accepted (initiative)]
+- Scope Lock (Error path): a grep that matches nothing gives `none found` and the plan carries on [source: draft-accepted (initiative)]
+- Scope Lock (Cross-session continuity): the cause lives in a reference file that a resumed plan session reads again [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
 - Baseline: started 2026-11-29T10:48:00Z, output `/tmp/claude-501/ravintio-0000620-baseline.out`
+- Complete: P0 (2026-11-29T10:48:46Z)
 
 ---
 
