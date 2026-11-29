@@ -70,3 +70,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | Three inline units in three batches. The units depend on each other, so no batch holds two units. |
 - RED: U-1 (content, 2026-11-29T22:45:29Z)
+- GREEN: U-1 (content, 2026-11-29T22:45:35Z)
+- RED: U-2 (content, 2026-11-29T22:45:35Z)
+- GREEN: U-2 (content, 2026-11-29T22:45:35Z)
+- Done: U-1 (content, inline, none, 2026-11-29T22:45:35Z)
+- Done: U-2 (content, inline, none, 2026-11-29T22:45:35Z)
