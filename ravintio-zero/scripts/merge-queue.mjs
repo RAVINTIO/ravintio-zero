@@ -47,6 +47,9 @@
  * the queue restores those paths to HEAD and prints a `restored:` line, so the next run starts on a clean
  * tree. It restores named paths only (feature 0000546, ADR-0347).
  *
+ * Before the base merge, the queue lists the PR head tree. It stops if the head still holds `plan/current/`, or if
+ * the head holds no `plan/_archive/{feature-id}-{date}/build-report.md`. A stop changes nothing (feature 0000615).
+ *
  * The chart `Merge commit` cell holds `tag v{version}`. The queue never commits
  * after the squash, so the sha lives in the tag and in the printed output.
  */
@@ -426,6 +429,28 @@ function cmdVersions(a) {
   console.log(`ok: ${first}`);
 }
 
+/**
+ * Stop before the merge when the PR head still holds plan/current/, or when it holds no
+ * plan/_archive/{feature-id}-{date}/build-report.md. An unarchived run would reach the base branch and
+ * conflict with the next step (0000615). The check reads the fetched head ref and changes nothing.
+ */
+function checkArchived({ root, head, featureId, step, pr }) {
+  let paths;
+  try {
+    paths = git(root, ["ls-tree", "-r", "-z", "--name-only", `origin/${head}`]).split("\0");
+  } catch (e) {
+    throw new Stop(`could not list the tree of ${head}: ${failText(e)}`);
+  }
+  if (paths.some((p) => p.startsWith("plan/current/"))) {
+    throw new Stop(`step ${step} PR #${pr} still holds plan/current/. Archive the run before the merge.`);
+  }
+  const prefix = `plan/_archive/${featureId}-`;
+  const archived = paths.some((p) => p.startsWith(prefix) && /^\d{4}-\d{2}-\d{2}\/build-report\.md$/.test(p.slice(prefix.length)));
+  if (!archived) {
+    throw new Stop(`step ${step} PR #${pr} has no archived build report. Archive the run before the merge.`);
+  }
+}
+
 function cmdRun(a) {
   const step = requireInt(a.step, "--step");
   const pr = requireInt(a.pr, "--pr");
@@ -457,6 +482,9 @@ function cmdRun(a) {
   const row = checkTitle(baseChart, step, title);
   const featureId = row.cells[row.header.indexOf("Feature id")];
   const bumpKind = row.cells[row.header.indexOf("Bump")];
+
+  // 1b. Refuse a head that ship did not archive (0000615).
+  checkArchived({ root, head, featureId, step, pr });
 
   // 2. Check out the PR branch and merge the base into it (ADR-001).
   const hasLocal = spawnSync(GIT, ["-C", root, "rev-parse", "-q", "--verify", `refs/heads/${head}`]).status === 0;
