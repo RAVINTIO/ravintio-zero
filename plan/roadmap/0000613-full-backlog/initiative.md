@@ -1,6 +1,6 @@
 ---
 title: "Initiative: 0000613 - full backlog"
-summary: "Builds all open backlog entries in 32 steps, with the 0000544 retrospective fixes first and governed living docs last, four at a time."
+summary: "Builds all open backlog entries in 37 steps, with the 0000544 retrospective fixes first and governed living docs last, four at a time."
 status: "charted"  # proposed | charted | active | delivered | blocked
 ---
 # Initiative: 0000613 - full backlog
@@ -26,6 +26,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 - Entries 0000590 and 0000596 ask for the same plan change, so step 14 builds both.
 - The confirmation approves the guard widening for 0000586 in `## Decisions`.
 - On 2026-11-28 the human added steps 31 and 32 for governed living docs. The human chose to keep ADRs in `docs/adr/` under a `decision record` manifest.
+- On 2026-11-29 the human added steps 33 to 37 for entries 0000648 to 0000652, and approved the `gate-write` widening in 0000649.
 - The confirmation approves the sharpened outcome for 0000174 below. It is now the `## Wanted outcome` section of that entry.
 
 | Entry | Wanted outcome and check |
@@ -48,6 +49,11 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 1-30 | none | none | none |
 | 31 | none | none | none |
 | 32 | none | none | none |
+| 33 | none | none | none |
+| 34 | none | none | none |
+| 35 | none | none | none |
+| 36 | none | none | none |
+| 37 | none | none | none |
 
 ## Dependencies
 
@@ -62,6 +68,11 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 30 | MinIO image | service | Langfuse v3 blob storage |
 | 31 | none | none | none |
 | 32 | none | none | none |
+| 33 | none | none | none |
+| 34 | none | none | none |
+| 35 | none | none | none |
+| 36 | none | none | none |
+| 37 | none | none | none |
 
 ## Decisions
 
@@ -84,10 +95,17 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 27 | Confirmation: model calls on the human's OpenAI account and the hand-made trust record (0000221) | Human stop: the step waits at P3 for the human to create the trust record and approve the run | none |
 | 29 | Where the evaluation runner runs and who pays (0000174) | Locally on request, never in CI, on the maintainer's Claude account | none |
 | 30 | Confirmation: Langfuse keys and model calls (0000254) | Human stop: the step waits at P3 for the human to set the keys and approve the run. Keys stay in the environment and out of every file and log. | none |
+| 37 | Widening: `gate-write` accepts a component path with no `/` as a repo-root file, and resolves a path after a `cd` in the same command (0000649) | Approved by the human on 2026-11-29. The hook allows only paths the design lists. | none |
+| 34 | Where the approval lands (0000650) | The coordinator commits the approval on the step's `feat/` branch in its worktree before the restart | none |
 | 31 | Where ADRs live (0000645) | Keep `docs/adr/` under one manifest of type `decision record`. ADRs are append-only and exempt from the as-is rule. Chosen by the human on 2026-11-28. | none |
 | 31 | Manifest format | A strict YAML subset that `docs-check.mjs` parses with no package | none |
 | 31 | An existing doc cannot meet the STE limits without losing facts | Split it into more docs, each with its own manifest | none |
 | 32 | The flow needs more steps than the manifest limit | Raise the limit in the manifest and keep one sentence per step | none |
+| 33 | none | none | none |
+| 34 | none | none | none |
+| 35 | none | none | none |
+| 36 | none | none | none |
+| 37 | none | none | none |
 
 ## Baselines
 
@@ -96,6 +114,11 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 1-30 | none | none | none |
 | 31 | none | none | none |
 | 32 | none | none | none |
+| 33 | none | none | none |
+| 34 | none | none | none |
+| 35 | none | none | none |
+| 36 | none | none | none |
+| 37 | none | none | none |
 
 ## Criteria
 
@@ -108,6 +131,11 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 30 | One Langfuse trace per brief, tagged with skill, commit, and model | none | local |
 | 31 | none | none | none |
 | 32 | none | none | none |
+| 33 | none | none | none |
+| 34 | none | none | none |
+| 35 | none | none | none |
+| 36 | none | none | none |
+| 37 | none | none | none |
 
 ## P1 skips
 
@@ -116,6 +144,11 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 1-30 | no | Every step changes a script, a skill with a test, or a test |
 | 31 | no | The step adds a hook, a script, and tests |
 | 32 | no | The step adds a doc and a test |
+| 33 | no | The step changes a script, a skill with a test, or a test |
+| 34 | no | The step changes a script, a skill with a test, or a test |
+| 35 | no | The step changes a script, a skill with a test, or a test |
+| 36 | no | The step changes a script, a skill with a test, or a test |
+| 37 | no | The step changes a script, a skill with a test, or a test |
 
 ## Steps
 
@@ -153,6 +186,11 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 30 | 0000643-langfuse-skill-evaluation | Langfuse skill evaluation | 0000254 | minor | | pending | eval | 29 |
 | 31 | 0000644-governed-living-docs | Governed living docs with doc manifests | 0000645 | minor |  | pending | alone | 1-30 |
 | 32 | 0000646-how-zero-works | How Zero works process reference | 0000647 | minor |  | pending | docs | 31 |
+| 33 | 0000653-rule-7-done-field-order | Rule 7 reads Done fields in any order | 0000648 | minor |  | pending | build-log | 17 |
+| 34 | 0000655-route-approval-to-stopped-step | Route a human approval to a stopped step | 0000650 | minor |  | pending | driver | 9 |
+| 35 | 0000657-retrospective-in-every-step | Ship writes a retrospective in every step | 0000651 | minor |  | pending | ship | 23 |
+| 36 | 0000659-activate-waits-for-first-check | Activation waits for the first CI check | 0000652 | minor |  | pending | activate | 6 |
+| 37 | 0000661-gate-write-bare-root-filename | gate-write accepts a bare root filename | 0000649 | minor |  | pending | p0-text | 22 |
 
 ## Merges
 
