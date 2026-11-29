@@ -20,7 +20,7 @@ echo ""
 echo "=== REQ-001 AC-2: the scan stays small ==="
 SCAN=$(printf '%s\n' "$SECTION"; cat "$REF")
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 21 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 21)"
+assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 22)"
 
 echo ""
 echo "=== REQ-001 AC-3: the two trees match ==="

@@ -161,7 +161,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | 0.153.0 | merged | build-log | |
 | 5 | 0000618-cleanup-keeps-dirty-worktrees | Cleanup keeps worktrees with unsaved work | 0000610 | minor | | pending | cleanup | |
 | 6 | 0000619-activate-accepts-early-branch | Activation accepts an early initiative branch | 0000612 | minor | | pending | activate | |
-| 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | | pending | scan | |
+| 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | 0.157.0 | merged | scan | |
 | 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | | pending | driver | 1 |
 | 9 | 0000622-restart-refreshes-stale-worktree | Restarted step refreshes a stale worktree | 0000599 | minor | | pending | driver | 8 |
 | 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | | pending | queue | 3 |
@@ -203,3 +203,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 13 | #269 | tag v0.154.0 | 0.154.0 | 2026-11-29T10:10:15Z |
 | 1 | #271 | tag v0.155.0 | 0.155.0 | 2026-11-29T10:32:23Z |
 | 18 | #273 | tag v0.156.0 | 0.156.0 | 2026-11-29T11:07:32Z |
+| 7 | #274 | tag v0.157.0 | 0.157.0 | 2026-11-29T11:35:48Z |
