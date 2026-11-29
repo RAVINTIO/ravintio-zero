@@ -48,3 +48,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
 - Decision applied (initiative chart): The live probe fails on the installed Claude Code version
 - Decision applied (initiative chart): The live probe needs a real push
+- Adoption mode: standard-iterative, assumed from the signal `plan/_archive/` beside `src/` (2026-11-29T10:49:12Z)
+- Version: 0.156.0 planned from 0.155.0 with the chart bump `minor`
+- Scope Lock (happy path): the maintainer sets `RAVINTIO_STEP_SANDBOX=1` and each step pushes, makes temp folders under `.t`, and ships [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): with no probe run, the sandbox stays off and the probe script reports the installed version [source: draft-accepted (initiative)]
+- Scope Lock (error path): a failed write outside the allowed paths stops the step with a `Blocked:` line that names the path [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the driver rebuilds `--settings` on each start and the probe deletes its throwaway branch [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Design confirmation: draft-accepted (initiative)
