@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 driver sets RAVINTIO_STEP_TMP (2026-11-29T09:07:29Z)
 - Done: U1 driver sets RAVINTIO_STEP_TMP (code, inline, none, 2026-11-29T09:07:29Z)
 - Tests run: REQ-001: test-0000614-req-001-driver-step-tmp.sh, test-0000583-req-001-private-step-temp.sh (2026-11-29T09:07:29Z)
+- RED: U2 runner uses RAVINTIO_STEP_TMP and the git ceiling (2026-11-29T09:08:23Z)
+- GREEN: U2 runner uses RAVINTIO_STEP_TMP and the git ceiling (2026-11-29T09:12:55Z)
+- Done: U2 runner uses RAVINTIO_STEP_TMP and the git ceiling (code, inline, none, 2026-11-29T09:12:56Z)
+- Tests run: REQ-002, REQ-003: test-0000614-req-002-runner-step-tmp.sh, test-0000614-req-003-runner-git-ceiling.sh, test-0000583-req-001..004, test-0000315-req-001, test-0000315-req-002-003, test-0000036-req-001-003-runner.sh, test-0000151-req-008, test-0000251-req-001, test-0000462-req-001 (2026-11-29T09:12:56Z)
