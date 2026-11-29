@@ -20,6 +20,7 @@ file_exists() { [ -f "$1" ] && echo "yes" || echo "no"; }
 make_workspace() {
   local dir
   dir=$(mktemp -d -t ravintio_0000020_req004_test_XXXXXX)
+  require_workspace "$dir"
   echo "$dir"
 }
 

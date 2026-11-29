@@ -15,6 +15,7 @@ ZERO_DIR="$SCRIPT_DIR/.."
 make_workspace() {
   local dir
   dir=$(mktemp -d -t ravintio_0000034_req002_test_XXXXXX)
+  require_workspace "$dir"
   cp -r "$ZERO_DIR" "$dir/ravintio-zero"
   git init "$dir" >/dev/null 2>&1
   commit_workspace_pack "$dir"

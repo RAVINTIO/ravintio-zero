@@ -16,6 +16,7 @@ AGENTS_LINE="  ! Refused: AGENTS.md is a link, writing section not installed"
 make_workspace() {
   local dir
   dir=$(mktemp -d -t ravintio_0000551_setup_test_XXXXXX)
+  require_workspace "$dir"
   cp -r "$ZERO_DIR" "$dir/ravintio-zero"
   commit_workspace_pack "$dir"
   echo "$dir"
