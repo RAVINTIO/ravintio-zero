@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000622-restart-refreshes-stale-worktree
+Last updated: 0000633-monitor-expiry-rearm
 
 ---
 
@@ -378,6 +378,7 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0358](adr/0358-anchor-edit-cause-in-test-impact-scan.md) | Anchor edit cause in the test impact scan | accepted | The scan names three greps for an anchor edit. Seven suites raise the scan size cap from 21 to 22 lines. | 0000620-scan-cause-anchor-edits |
 | [ADR-0357](adr/0357-sentinel-gets-its-own-call.md) | The sentinel gets its own call | accepted | The sentinel start action says to write the sentinel in a call of its own, before any plan artifact. | 0000631-sentinel-own-call |
 | [ADR-0360](adr/0360-setup-appends-required-ignore-lines.md) | Setup appends required ignore lines | accepted | Setup appends the pack's required ignore lines to an existing root .gitignore, so every consumer ignores plan/.initiative-ack. | 0000624-setup-ignores-initiative-ack |
+| [ADR-0363](adr/0363-monitor-expiry-and-rearm.md) | Monitor expiry and re-arm | accepted | The baseline and suite wait rules name the background command wait and the re-arm after the 10-minute Monitor expiry. | 0000633-monitor-expiry-rearm |
 | [ADR-0359](adr/0359-design-first-and-root-paths.md) | Design first and root paths | accepted | A P0 start action says to write `design.md` in a call of its own and to write each path from the repo root. | 0000632-design-first-root-paths |
 | [ADR-0361](adr/0361-pin-update-marker.md) | Pin update marker | accepted | A `Pin update:` line passes `build-log-check.mjs` with no postmortem when the plan names the pinned suite. | 0000629-pin-update-marker |
 | [ADR-0362](adr/0362-driver-queues-green-archived-pr.md) | Driver queues a green archived step PR | accepted | The driver writes the ready file for an open, green, archived step PR when the step session ended without one. | 0000622-restart-refreshes-stale-worktree |
