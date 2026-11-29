@@ -31,10 +31,10 @@ The step changed one script, one standard, and two suites, with no rework and no
 
 ## Change
 
-- The CI duration threshold of 420 seconds flags a green run. Backlog entry 0000671 files the profile and the threshold change.
+- The CI duration threshold of 420 seconds flags a green run. Backlog entry 0000672 files the profile and the threshold change.
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Raise the CI duration threshold or add shards | pack maintainer | `ravintio-zero/scripts/workflow-metrics.mjs` | A green run shows `ok` in the table | `plan/backlog/0000671-ci-duration-threshold-breach/entry.md`, from this retrospective |
+| Raise the CI duration threshold or add shards | pack maintainer | `ravintio-zero/scripts/workflow-metrics.mjs` | A green run shows `ok` in the table | `plan/backlog/0000672-ci-duration-threshold-breach/entry.md`, from this retrospective |

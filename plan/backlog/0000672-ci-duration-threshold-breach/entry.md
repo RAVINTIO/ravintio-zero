@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000671 - CI duration threshold breach"
+title: "Backlog Entry: 0000672 - CI duration threshold breach"
 summary: "The workflow governance table flags a green CI run as a breach because the 420-second threshold sits below the usual run time."
 status: "open"
 priority: "low"
 theme: "ci"
 ---
-# Backlog Entry: 0000671 - CI duration threshold breach
+# Backlog Entry: 0000672 - CI duration threshold breach
 
 **Source feature:** 0000619-activate-accepts-early-branch
 

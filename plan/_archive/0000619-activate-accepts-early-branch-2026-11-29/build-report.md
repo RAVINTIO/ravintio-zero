@@ -44,7 +44,7 @@ Step 12 of the initiative fixes all three. No backlog entry is needed.
 
 ## Filed items
 
-- Backlog entry 0000671, the CI duration threshold breach.
+- Backlog entry 0000672, the CI duration threshold breach.
 
 ## Workflow governance
 
