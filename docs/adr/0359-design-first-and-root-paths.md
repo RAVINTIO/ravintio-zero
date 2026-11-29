@@ -1,7 +1,7 @@
 ---
 title: "ADR 0359: Design first and root paths"
 summary: "A P0 start action says to write design.md in a call of its own and to write each path from the repo root."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000632-design-first-root-paths"
