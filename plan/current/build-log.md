@@ -176,3 +176,5 @@ Complete: P4 (2026-11-29T09:43:30Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | none |
+
+09:49 I-D Advance: Blocked: CI failed on PR #270 in bash-suites shard 4, and the chart sets Step CI fixes to stop. Suite test-0000036-req-001-003-runner.sh reports `Undiscovered file: helpers/queue-archive.sh`. Fix: add the helper to the known-file list in `run-tests.sh` in both trees, log a Rework line, and push.
