@@ -35,5 +35,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | Initiative 0000613 step 8. Entry 0000611. Branch history: 0 commits before P0. |
 
-Run mode: autonomous (2026-11-29T10:47:44Z)
-Baseline suite: started 2026-11-29T10:47:30Z, output `$RAVINTIO_STEP_TMP/baseline.out` (`plan/.initiative-worktrees/step-8/.t/baseline.out`)
+- Run mode: autonomous (2026-11-29T10:47:44Z)
+- Baseline suite: started 2026-11-29T10:47:30Z. Output is in the step temp folder as `baseline.out`.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Known baseline failures
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): The live probe fails on the installed Claude Code version
+- Decision applied (initiative chart): The live probe needs a real push
