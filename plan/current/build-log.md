@@ -131,14 +131,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:54:14Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T21:02:56Z` |
+| Wall clock | `9` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | initiative step: PR, CI wait, then archive and ready |
+
+- CI duration: 373s (run 46309266913, 2026-11-29T21:02:56Z)
+- Complete: P4 (2026-11-29T21:02:56Z)
 
 ---
 
@@ -147,7 +150,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `35` |
+| Total wall clock | `43` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
