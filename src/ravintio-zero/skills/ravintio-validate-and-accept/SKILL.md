@@ -152,6 +152,8 @@ When `plan/.run-speed` holds `fast`, dispatch batch 1 in one message:
 - The security review in one unit.
 - <!-- rule: orc-p3-fast-suite-wait --> The full test suite in the background.
   - Wait for it on its end marker or on the process id that the launch returned. Never wait with `pgrep -f`, because the pattern also matches the shell that runs the loop.
+  - Run the suite as the background command itself. The harness wakes the step when the command exits, so no wait can expire. Never run it in a subshell that you send to the background, because the call then ends at once.
+  - A Monitor expires after 10 minutes with no event, also in persistent mode. If you watch the end marker with a Monitor, re-arm it on the same marker until the suite ends.
 
 Then run inline: CI checks in order, self-correct cycles one at a time, and the acceptance gate or evidence.
 
