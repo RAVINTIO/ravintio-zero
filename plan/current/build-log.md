@@ -47,6 +47,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
 - Baseline run started 2026-11-29T10:47:30Z, output at `$RAVINTIO_STEP_TMP/baseline.out` (`plan/.initiative-worktrees/step-18/.t/baseline.out`)
 - Sentinel `plan/.orchestrator-active` written alone. The auto-mode classifier refused the strict-mode ack write, so no `plan/.orchestrator-ack` exists.
+- Scope Lock (happy path): A step reads step 6, writes the sentinel in a call of its own, and the later artifact writes pass `gate-write`. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A consumer repo with no prior run reads the same sentence and takes the same order. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A step that batches the sentinel with an artifact meets a `gate-write` block and repeats the work as two calls. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The sentinel file holds the feature id and survives a session change, so a resumed session writes no second copy. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative) (2026-11-29T10:48:50Z)
 
 ---
 
