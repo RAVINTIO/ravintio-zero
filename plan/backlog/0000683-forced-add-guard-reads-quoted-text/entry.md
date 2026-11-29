@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000682 - The forced-add guard reads quoted text as a git add segment"
+title: "Backlog Entry: 0000683 - The forced-add guard reads quoted text as a git add segment"
 summary: "block-forced-add blocked a gh pr create call because a quoted title held the words git add and the body path was a variable."
 status: "open"
 priority: "low"
 theme: "hooks"
 ---
-# Backlog Entry: 0000682 - The forced-add guard reads quoted text as a git add segment
+# Backlog Entry: 0000683 - The forced-add guard reads quoted text as a git add segment
 
 **Source feature:** 0000636-ship-literal-add-paths
 **Source phase:** P4 Ship

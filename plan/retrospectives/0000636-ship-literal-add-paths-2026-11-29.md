@@ -36,10 +36,10 @@ The step added one sub-bullet and one suite, with no rework and no stop. The P0 
 
 ## Change
 
-- Make the forced-add guard ignore quoted text in a command that is not `git` (`plan/backlog/0000682-forced-add-guard-reads-quoted-text/entry.md`).
+- Make the forced-add guard ignore quoted text in a command that is not `git` (`plan/backlog/0000683-forced-add-guard-reads-quoted-text/entry.md`).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| The guard ignores quoted text outside a `git` command | pack maintainer | `ravintio-zero/hooks/enforcement/block-forced-add.mjs` | A test of a `gh pr create` call with `git add` in the title and a variable body path | `plan/backlog/0000682-forced-add-guard-reads-quoted-text/entry.md`, from this retrospective |
+| The guard ignores quoted text outside a `git` command | pack maintainer | `ravintio-zero/hooks/enforcement/block-forced-add.mjs` | A test of a `gh pr create` call with `git add` in the title and a variable body path | `plan/backlog/0000683-forced-add-guard-reads-quoted-text/entry.md`, from this retrospective |

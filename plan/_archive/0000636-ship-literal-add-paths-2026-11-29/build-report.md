@@ -23,7 +23,7 @@ None.
 ## Suggestions
 
 - P2: the baseline suite held the phase for about 29 minutes. Step 21 of the initiative adds a named fast baseline command.
-- P4: the forced-add guard blocked a PR call that only named `git add` in a title. Backlog entry 0000682 covers it.
+- P4: the forced-add guard blocked a PR call that only named `git add` in a title. Backlog entry 0000683 covers it.
 
 ## Postmortems
 
