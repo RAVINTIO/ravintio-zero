@@ -110,8 +110,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:30:06Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T20:57:58Z` |
+| Wall clock | `27` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -121,3 +121,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Docs edit pass: a fresh-context subagent reviewed `docs/architecture-overview.md` and the changelog file, found nothing to change, and `prose-check.mjs check` exited 0 (1 cycle).
 - Clean clone: the six suites the step touches pass in a clean clone of `HEAD`. An `OS gap: local macos, CI ubuntu, windows` line printed.
+- Baseline recorded: 3 inherited failures, the three suites this step fixes (2026-11-29T20:57:58Z)
+- Complete: P3 (2026-11-29T20:57:58Z)
