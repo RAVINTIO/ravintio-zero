@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000666 - Conflict guidance says to regenerate the backlog index"
+title: "Backlog Entry: 0000668 - Conflict guidance says to regenerate the backlog index"
 summary: "The standards do not say how to fix a merge conflict in plan/backlog/index.md, so a hand edit left the index stale."
 status: "open"
 priority: "medium"
 theme: "initiative-driver"
 ---
-# Backlog Entry: 0000666 - Conflict guidance says to regenerate the backlog index
+# Backlog Entry: 0000668 - Conflict guidance says to regenerate the backlog index
 
 **Source feature:** 0000615-queue-refuses-unarchived-plan
 

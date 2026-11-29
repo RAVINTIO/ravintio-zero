@@ -46,5 +46,5 @@ First missed chance to catch it: the local run of `run-tests.sh` for the known-f
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Add the helper to both known-file lists and regenerate the index | done | step 2 | `ravintio-zero/tests/run-tests.sh`, `plan/backlog/index.md` | CI on the PR head | 0f36b61c, ccd8ab9c |
-| preventive | Tell steps to regenerate `plan/backlog/index.md` on a merge conflict, never hand-edit it | filed | backlog | `ravintio-zero/standards/roadmap-standards.md` | A conflict test | 0000666 |
+| preventive | Tell steps to regenerate `plan/backlog/index.md` on a merge conflict, never hand-edit it | filed | backlog | `ravintio-zero/standards/roadmap-standards.md` | A conflict test | 0000668 |
 | detective | none, because shard 3 and `validate-branch` found both faults in under 5 minutes | none | none | none | none | none |

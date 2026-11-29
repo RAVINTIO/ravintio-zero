@@ -23,7 +23,7 @@
 | Cause | Avoidable | Note |
 |-------|-----------|------|
 | The new helper `helpers/queue-archive.sh` was missing from the known-file list in `run-tests.sh` | Yes | The runner suite names the list. A local run of that suite would have found it. |
-| The base merge left `plan/backlog/index.md` stale | Yes | The conflict guidance does not say to regenerate the index. Backlog entry 0000666 files the fix. |
+| The base merge left `plan/backlog/index.md` stale | Yes | The conflict guidance does not say to regenerate the index. Backlog entry 0000668 files the fix. |
 | Check 11 blocked ship on the three batched fixture units | Yes | The plan split one task into three units. See the postmortem. |
 
 ## Suggestions

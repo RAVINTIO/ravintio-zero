@@ -35,10 +35,10 @@ The step added a head-tree check to `merge-queue.mjs` and a three-world suite. C
 
 ## Change
 
-- Say in the conflict guidance to regenerate `plan/backlog/index.md` with `backlog-index.mjs` and never to edit it by hand (backlog 0000666).
+- Say in the conflict guidance to regenerate `plan/backlog/index.md` with `backlog-index.mjs` and never to edit it by hand (backlog 0000668).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Conflict guidance says to regenerate the backlog index | backlog | `ravintio-zero/standards/roadmap-standards.md` | A test that reads the guidance | 0000666 |
+| Conflict guidance says to regenerate the backlog index | backlog | `ravintio-zero/standards/roadmap-standards.md` | A test that reads the guidance | 0000668 |

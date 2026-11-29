@@ -161,8 +161,8 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | 0.153.0 | merged | build-log | |
 | 5 | 0000618-cleanup-keeps-dirty-worktrees | Cleanup keeps worktrees with unsaved work | 0000610 | minor | | pending | cleanup | |
 | 6 | 0000619-activate-accepts-early-branch | Activation accepts an early initiative branch | 0000612 | minor | | pending | activate | |
-| 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | | pending | scan | |
-| 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | | pending | driver | 1 |
+| 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | 0.157.0 | merged | scan | |
+| 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | 0.158.0 | merged | driver | 1 |
 | 9 | 0000622-restart-refreshes-stale-worktree | Restarted step refreshes a stale worktree | 0000599 | minor | | pending | driver | 8 |
 | 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | | pending | queue | 3 |
 | 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | | pending | setup | |
@@ -172,7 +172,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | | pending | scan | 14 |
 | 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | | pending | build-log | 4 |
 | 17 | 0000630-marker-insert-position | Marker script inserts inside the phase block | 0000593 | minor | | pending | build-log | 16 |
-| 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | | pending | p0-text | 13 |
+| 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | 0.156.0 | merged | p0-text | 13 |
 | 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | | pending | p0-text | 18 |
 | 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | | pending | p0-text | 19 |
 | 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | | pending | p0-text | 20 |
@@ -202,3 +202,6 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 4 | #268 | tag v0.153.0 | 0.153.0 | 2026-11-29T09:57:54Z |
 | 13 | #269 | tag v0.154.0 | 0.154.0 | 2026-11-29T10:10:15Z |
 | 1 | #271 | tag v0.155.0 | 0.155.0 | 2026-11-29T10:32:23Z |
+| 18 | #273 | tag v0.156.0 | 0.156.0 | 2026-11-29T11:07:32Z |
+| 7 | #274 | tag v0.157.0 | 0.157.0 | 2026-11-29T11:35:48Z |
+| 8 | #275 | tag v0.158.0 | 0.158.0 | 2026-11-29T11:51:14Z |
