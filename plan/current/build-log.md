@@ -78,14 +78,16 @@ Complete: P1 (2026-11-29T19:28:27Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T19:28:41Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T19:30:25Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units U-1 and U-2 run inline. U-1 is one script and two small tests with shared state, too small to justify subagents (custom-002). |
+Complete: P2 (2026-11-29T19:30:25Z)
+
 - RED: U-1 (code, 2026-11-29T19:29:23Z)
 - GREEN: U-1 (code, 2026-11-29T19:29:44Z)
 - Done: U-1 (code, inline, none, 2026-11-29T19:29:45Z)
