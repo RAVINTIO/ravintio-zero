@@ -45,10 +45,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog pickup: entry 0000648 pulled in and its folder deleted, index regenerated (initiative step)
 - Version: last known 0.172.0, step bump minor, the merge queue sets the release version
 - Adoption mode: standard-iterative (signal: archive and src/ present, assumed)
-- Scope Lock (happy path): A unit logs RED, GREEN, then Done in standard order, and the check and the marker script accept it. [source: draft-accepted (initiative)]
+- Scope Lock (happy path): A unit logs RED, GREEN, then Done in standard order. The check and the marker script accept it. [source: draft-accepted (initiative)]
 - Scope Lock (first-run path): A log with no Done line has nothing to check, so the check reports no unit finding. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A Done line with inline in the wrong field and no RED line fails the check. The marker script exits 2 and writes nothing. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): The marker script reads the log on each call. A resumed session reruns the command and gets the same result. [source: draft-accepted (initiative)]
-- Scope Lock (cross-session continuity): The marker script reads the log on each call, so a resumed session reruns the command and gets the same result. [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
 
 ---
