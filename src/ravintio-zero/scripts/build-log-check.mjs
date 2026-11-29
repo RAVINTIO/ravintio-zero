@@ -41,6 +41,8 @@
  *  11. Three or more units do not share one RED or GREEN time (0000617). The
  *      finding names each unit and its line numbers.
  *
+ *  12. A RED line is not timed before the In progress line of its unit (0000617).
+ *
  * Every finding names the phase or the unit. Exit codes: 0 = clean, 1 = findings.
  */
 
@@ -211,6 +213,27 @@ function commitTimes(path) {
     const named = [...units].map(([unit, lines]) => `${unit} (line ${lines.join(", ")})`).join(", ");
     findings.push(`Batched markers: ${units.size} units share the time ${time}: ${named}`);
   }
+}
+
+// Check 12: a RED line is not timed before the In progress line of its unit (0000617).
+// A unit with no In progress line has no finding.
+{
+  const ISO_TIME = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z/;
+  const ms = (s) => Date.parse(s.length === 17 ? s.replace("Z", ":00Z") : s);
+  const started = new Map(); // unit -> ms of its In progress line
+  let fence = null;
+  text.split("\n").forEach((row, i) => {
+    const f = /^\s*(```|~~~)/.exec(row);
+    if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+    if (fence !== null) return;
+    const m = /^\s*(?:[-*]\s*)?(In progress|RED):\s*(.+?)\s+\(([^)]*)\)/.exec(row);
+    const time = m && ISO_TIME.exec(m[3]);
+    if (!time) return;
+    if (m[1] === "In progress") { if (!started.has(m[2])) started.set(m[2], ms(time[0])); return; }
+    if (started.has(m[2]) && ms(time[0]) < started.get(m[2])) {
+      findings.push(`Backdated RED: ${m[2]} (line ${i + 1}) is timed ${time[0]}, before its In progress line`);
+    }
+  });
 }
 
 // Check 8: every stop and every rework has a postmortem (0000392).
