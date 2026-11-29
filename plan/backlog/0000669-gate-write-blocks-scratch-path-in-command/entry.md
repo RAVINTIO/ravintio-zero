@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000668 - gate-write blocks a command that names the scratch folder by its literal path"
+title: "Backlog Entry: 0000669 - gate-write blocks a command that names the scratch folder by its literal path"
 summary: "A step command that names a path under the scratch folder fails the gate-write check, and the step must retype it with the environment variable."
 status: "open"
 priority: "low"
 theme: "hooks"
 ---
-# Backlog Entry: 0000668 - gate-write blocks a command that names the scratch folder by its literal path
+# Backlog Entry: 0000669 - gate-write blocks a command that names the scratch folder by its literal path
 
 **Source feature:** 0000627-plan-names-both-test-trees
 

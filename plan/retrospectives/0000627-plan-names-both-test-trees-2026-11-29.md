@@ -22,7 +22,7 @@ The step added a `Source copy` sentence to the `New test file` cause and one sui
 ## What slowed the work
 
 - Several commits failed the prose hook on a passive or long sentence (build log, P0 to P3 commits).
-- A command naming the scratch folder by its literal path failed `gate-write`, and the step retyped it (`plan/backlog/0000668-gate-write-blocks-scratch-path-in-command/entry.md`).
+- A command naming the scratch folder by its literal path failed `gate-write`, and the step retyped it (`plan/backlog/0000669-gate-write-blocks-scratch-path-in-command/entry.md`).
 - `build-log-check.mjs` wanted a plain number in `Wall clock` and a `Complete: P{n}` line per closed phase. The template block shows neither.
 
 ## Keep
@@ -31,10 +31,10 @@ The step added a `Source copy` sentence to the `New test file` cause and one sui
 
 ## Change
 
-- Tell a step to write scratch output through `$RAVINTIO_STEP_TMP` (backlog entry 0000668).
+- Tell a step to write scratch output through `$RAVINTIO_STEP_TMP` (backlog entry 0000669).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Allow or document the scratch folder in `gate-write` | pack maintainer | `ravintio-zero/hooks/` and the P0 baseline rule | A test that runs a command with the scratch path | `plan/backlog/0000668-gate-write-blocks-scratch-path-in-command/entry.md` |
+| Allow or document the scratch folder in `gate-write` | pack maintainer | `ravintio-zero/hooks/` and the P0 baseline rule | A test that runs a command with the scratch path | `plan/backlog/0000669-gate-write-blocks-scratch-path-in-command/entry.md` |
