@@ -42,6 +42,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decisions: none name step 33
 - Pre-flight: step branch `feat/0000653-rule-7-done-field-order` already cut by the driver, 0 commits.
 
+- Backlog pickup: entry 0000648 pulled in and its folder deleted, index regenerated (initiative step)
+- Version: last known 0.172.0, step bump minor, the merge queue sets the release version
+- Adoption mode: standard-iterative (signal: archive and src/ present, assumed)
+- Scope Lock (happy path): A unit logs RED, GREEN, then Done in standard order, and the check and the marker script accept it. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A log with no Done line has nothing to check, so the check reports no unit finding. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The marker script reads the log on each call. A resumed session reruns the command and gets the same result. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The marker script reads the log on each call, so a resumed session reruns the command and gets the same result. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+
 ---
 
 ## Summary (filled at ship, P4)
