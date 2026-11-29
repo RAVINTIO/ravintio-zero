@@ -1,7 +1,7 @@
 ---
 title: "ADR 0361: Pin update marker"
 summary: "A Pin update line passes build-log-check.mjs without a postmortem when the plan names the pinned suite."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000629-pin-update-marker"
