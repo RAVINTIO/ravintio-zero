@@ -1,0 +1,54 @@
+---
+title: "Build Log - 0000622-restart-refreshes-stale-worktree"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000622-restart-refreshes-stale-worktree
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000622-restart-refreshes-stale-worktree` |
+| Pipeline start | `2026-11-29T20:20:09Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-29T20:20:09Z` |
+| End | `{{filled when the phase completes}}` |
+| Wall clock | {{filled}} |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000613 step 9. Baseline started 2026-11-29T20:20:09Z, output in the step scratch folder `.t/baseline.out`. |
+
+- Run mode: autonomous (2026-11-29T20:21:03Z)
+- Resumed: an earlier session of this step filed the two queue entries and committed them as 79f07cdd. This session has no earlier build log and no archive. The step began P0 here.
+- Queue item driver-queues-green-archived-pr: reserved id 0000671 and committed `plan/backlog/0000671-driver-queues-green-archived-pr/entry.md` in 79f07cdd. Step 9 builds it.
+- Queue item watcher-no-archived-phase: reserved id 0000672 and committed `plan/backlog/0000672-watcher-no-archived-phase/entry.md` in 79f07cdd. Step 9 builds it.
+- Queue item ready-reply-needs-ready-file: does not name step 9, so the step leaves it alone.
+- Decision applied (initiative chart): Pack edits. Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. A new test goes in both test trees.
+- Decision applied (initiative chart): A test pins text that the step edits. Update the pin in the same step and log a `Rework:` line.
+- Decision applied (initiative chart): A docs unit has no failing test. Log `RED:` and `GREEN:` lines that say so.
+- Decision applied (initiative chart): A full local suite run passes the tool time limit. Run the touched suites and leave the full run to CI.
+- Decision applied (initiative chart): When to write `ready`. Write it only after `gh pr checks` shows every check passed and ship archived `plan/current/`.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: this step has no setup stop.
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
+- Decision not applicable (initiative chart): Known baseline failures: the row covers steps 1 to 11 only.
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
+- Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`).
+- Backlog pickup: entries 0000599, 0000671, and 0000672. The step row names 0000599 and the two queue items add the others. The step pulls in all three.
+- Version: last known 0.162.0, minor bump, planned 0.163.0.
