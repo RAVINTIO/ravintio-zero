@@ -109,7 +109,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | autonomous, no subagent |
+| Notes | autonomous, one subagent for the docs edit pass |
 
 - Docs edit pass: 1 cycle, a fresh-context reviewer made no change, prose-check exit 0
 - Baseline: the run printed no `Feature suites:` line, so `baseline-failures.md` holds `None.` with the reason
