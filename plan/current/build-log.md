@@ -100,8 +100,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T20:24:16Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-29T20:54:07Z` |
+| Wall clock | `31` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -111,6 +111,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Archetype gates: none installed.
 - Docs edit pass: 1 cycle, `prose-check.mjs` exit 0.
+- Baseline: 521 feature suites and 19 regression suites passed. 3 inherited failures, all named in the chart decision row. Started 2026-11-29T20:19:28Z, output /tmp/claude-step3/baseline.out.
+- Acceptance: autonomous, evidence in `plan/current/acceptance-evidence.md`.
 
 ---
 
