@@ -83,3 +83,6 @@ Complete: P1 (2026-11-29T19:34:41Z)
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units run inline: the two units are small and share the activate test world. |
+- RED: U-1 (code, 2026-11-29T19:35:57Z)
+- RED: U-2 (docs, 2026-11-29T19:35:58Z)
+- Departure from dispatch: units U-1 and U-2 run inline in one session. Each unit is small and the two share one test world.
