@@ -159,7 +159,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 2 | 0000615-queue-refuses-unarchived-plan | Queue refuses a step PR with plan/current | 0000607 | minor | 0.162.0 | merged | queue | |
 | 3 | 0000616-queue-resolves-living-docs | Queue resolves living doc conflicts | 0000598 | minor | | pending | queue | 2 |
 | 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | 0.153.0 | merged | build-log | |
-| 5 | 0000618-cleanup-keeps-dirty-worktrees | Cleanup keeps worktrees with unsaved work | 0000610 | minor | | pending | cleanup | |
+| 5 | 0000618-cleanup-keeps-dirty-worktrees | Cleanup keeps worktrees with unsaved work | 0000610 | minor | 0.164.0 | merged | cleanup | |
 | 6 | 0000619-activate-accepts-early-branch | Activation accepts an early initiative branch | 0000612 | minor | | pending | activate | |
 | 7 | 0000620-scan-cause-anchor-edits | Plan scan cause for anchor edits | 0000606 | minor | 0.157.0 | merged | scan | |
 | 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | 0.158.0 | merged | driver | 1 |
@@ -210,3 +210,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 14 | #278 | tag v0.161.0 | 0.161.0 | 2026-11-29T14:03:10Z |
 | 2 | #270 | tag v0.162.0 | 0.162.0 | 2026-11-29T19:31:42Z |
 | 16 | #281 | tag v0.163.0 | 0.163.0 | 2026-11-29T20:18:47Z |
+| 5 | #279 | tag v0.164.0 | 0.164.0 | 2026-11-29T20:30:08Z |
