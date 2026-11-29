@@ -96,3 +96,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-003 (code, inline, none, 2026-11-29T20:33:50Z)
 - Rework: REQ-003: three pins read `heartbeat: step N,` and the new no-log heartbeat reads `heartbeat: step N:`. The step updated `test-0000354-req-005-watcher-wait.sh` and `test-0000450-req-002-watcher-events.sh` in both trees (2026-11-29T20:33:50Z)
 - Tests run: REQ-003: test-0000622-req-003-watcher-own-build-log.sh, test-0000354-req-005-watcher-wait.sh, test-0000450-req-002-watcher-events.sh, test-0000379-req-006-watcher.sh, test-0000205-req-003-watch-script.sh, test-0000240-req-002-activity-lines.sh, test-0000241-req-001-watcher-false-events.sh (2026-11-29T20:33:50Z)
+- RED: REQ-002 (code, 2026-11-29T20:34:30Z)
+- GREEN: REQ-002 (code, 2026-11-29T20:42:15Z)
+- Done: REQ-002 (code, inline, none, 2026-11-29T20:42:15Z)
+- Tests run: REQ-002: test-0000622-req-002-queue-green-archived-pr.sh, test-0000379-req-002-003-005-scheduler.sh, test-0000354-req-001-driver-resume.sh, test-0000442-req-002-driver-recovery.sh, test-0000503-req-001-003-restart-exit.sh, test-0000250-req-002-driver-restart-stop.sh (2026-11-29T20:42:15Z)

@@ -131,7 +131,13 @@
 //     applies when it does not. On a driver restart, ready queues the step with no new session.
 //     If ready is empty or invalid, the driver looks up the one open PR for feat/{feature-id} with gh,
 //     rewrites the file, and carries on. With no single PR it stops (0000442, ADR-0304).
-//     A running file without ready restarts the session in the existing worktree.
+//     A running file without ready restarts the session in the existing worktree. Before it
+//     restarts, the driver fast-forwards that worktree onto the initiative ref if the step holds no
+//     commit of its own, and prints "I-C Run: Refreshed:". A refused fast-forward stops the run
+//     (0000599). When a session ends with no ready file, the driver looks up the open PR of the step
+//     branch. If its base is the initiative branch, every check passed, and no file sits under
+//     plan/current/, the driver writes ready, prints "I-C Run: Queued:", and queues the step with no
+//     resume (0000671, ADR-0361).
 //   - Before the queue removes a step worktree, the driver lists the untracked files under
 //     plan/backlog/ in it. If it finds any, or git cannot list them, it keeps the worktree and stops
 //     the queue for the step with a line that names up to five files. The ready file stays, so a new
@@ -1214,6 +1220,60 @@ function recoverPr(root, featureId) {
   return PR.test(n) ? n : '';
 }
 
+// True when one entry of a PR's statusCheckRollup passed. A check run needs the status COMPLETED and
+// a conclusion of SUCCESS, NEUTRAL, or SKIPPED. A commit status needs the state SUCCESS.
+function checkPassed(c) {
+  if (c && typeof c === 'object' && 'status' in c) {
+    return c.status === 'COMPLETED' && ['SUCCESS', 'NEUTRAL', 'SKIPPED'].includes(c.conclusion);
+  }
+  return Boolean(c) && c.state === 'SUCCESS';
+}
+
+// Looks up the one open PR of the step branch and returns its number when the step may go to the
+// queue with no ready file (0000671, ADR-0361). It returns '' unless all of these hold. The PR base
+// is the initiative branch. The PR lists at least one check and every check passed. No PR file sits
+// under plan/current/. Any gh failure, other answer, or PR count but one returns ''. The branch goes to
+// gh as one argument and never to a shell.
+function greenArchivedPr(root, featureId, base) {
+  if (!FEATURE.test(featureId ?? '')) return '';
+  const gh = process.env.RAVINTIO_GH_BIN || 'gh';
+  const r = spawnSync(gh, ['pr', 'list', '--head', `feat/${featureId}`, '--state', 'open', '--json', 'number,baseRefName,statusCheckRollup,files'], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  if (r.error || r.status !== 0) return '';
+  let list;
+  try {
+    list = JSON.parse(r.stdout);
+  } catch {
+    return '';
+  }
+  if (!Array.isArray(list) || list.length !== 1) return '';
+  const pr = list[0] ?? {};
+  const n = String(pr.number);
+  if (!PR.test(n) || pr.baseRefName !== base) return '';
+  const checks = pr.statusCheckRollup;
+  if (!Array.isArray(checks) || checks.length === 0 || !checks.every(checkPassed)) return '';
+  const files = pr.files;
+  if (!Array.isArray(files) || files.some((f) => typeof f?.path !== 'string' || f.path.startsWith('plan/current/'))) return '';
+  return n;
+}
+
+// Writes the ready file of a step with the PR number. Refuses a symlink in the control area.
+function writeReady(root, n, pr) {
+  const dir = controlDir(root, n);
+  const file = join(dir, 'ready');
+  const tmp = join(dir, `.ready.${process.pid}.tmp`);
+  if (isLink(file)) throw controlRefusal();
+  try {
+    writeFileSync(tmp, `${pr}\n`, { mode: 0o600, flag: 'wx' });
+    renameSync(tmp, file);
+  } catch {
+    rmSync(tmp, { force: true });
+    throw new Stop(`I-C Run: Blocked: step ${n} could not write the ready file`);
+  }
+}
+
 // Reads a step's control folder. Returns the PR number in ready, or '', and whether running exists.
 // If ready is empty or invalid, it recovers the number from the step branch and rewrites the file.
 function readControl(root, n, featureId) {
@@ -1562,6 +1622,12 @@ async function runScheduledStep(root, rec, cfg, rm) {
       if (block) throw new Stop(`I-C Run: Blocked: step ${position} stopped. ${block}`);
       const pr = readControl(root, n, rec.featureId).ready;
       if (pr) return pr;
+      const green = greenArchivedPr(root, rec.featureId, rm.branch);
+      if (green) {
+        writeReady(root, n, green);
+        out(`I-C Run: Queued: step ${position} PR #${green} is open, green, and archived, so the driver wrote ready`);
+        return green;
+      }
       if (!SESSION.test(session)) throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready`);
       if (resumes >= MAX_RESUMES) {
         throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready after ${MAX_RESUMES} resumes`);
