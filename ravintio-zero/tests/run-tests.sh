@@ -83,11 +83,21 @@ fi
 remove_suite_marker() { [ -z "$SUITE_MARKER" ] || rm -f "$SUITE_MARKER"; }
 
 # Private temp folder (0000583 ADR-0352): every suite gets TMPDIR set to a folder that only this run
-# owns. It sits under the caller's TMPDIR, or under the system default when none is set. It never sits
-# inside the repo, because a suite that expects a folder outside a git repository would then fail.
-# The runner removes only the folder it made, and never a path by name in a shared folder.
-RUN_TMP="$(mktemp -d -t ravintio_run_XXXXXX 2>/dev/null)" || RUN_TMP=""
-[ -z "$RUN_TMP" ] || export TMPDIR="$RUN_TMP"
+# owns. It sits under RAVINTIO_STEP_TMP when that variable names an existing folder (0000614). Claude
+# Code's Bash tool replaces TMPDIR, so a step session passes its folder in that variable. Otherwise it
+# sits under the caller's TMPDIR, or under the system default when none is set. The runner sets
+# GIT_CEILING_DIRECTORIES to the folder, so a suite that expects a folder outside a git repository
+# sees none, also when the folder sits inside a worktree. The runner removes only the folder it made,
+# and never a path by name in a shared folder.
+if [ -n "${RAVINTIO_STEP_TMP:-}" ] && [ -d "$RAVINTIO_STEP_TMP" ]; then
+  RUN_TMP="$(mktemp -d "${RAVINTIO_STEP_TMP%/}/ravintio_run_XXXXXX" 2>/dev/null)" || RUN_TMP=""
+else
+  RUN_TMP="$(mktemp -d -t ravintio_run_XXXXXX 2>/dev/null)" || RUN_TMP=""
+fi
+if [ -n "$RUN_TMP" ]; then
+  export TMPDIR="$RUN_TMP"
+  export GIT_CEILING_DIRECTORIES="$RUN_TMP"
+fi
 remove_run_tmp() { [ -z "$RUN_TMP" ] || rm -rf "$RUN_TMP"; }
 trap 'remove_suite_marker; remove_run_tmp; remove_git_isolation' EXIT
 

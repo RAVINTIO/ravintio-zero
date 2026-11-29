@@ -18,6 +18,7 @@ REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 make_workspace() {
   local dir
   dir=$(mktemp -d -t ravintio_0000034_req003_test_XXXXXX)
+  require_workspace "$dir"
   cp -r "$1" "$dir/${2:-ravintio-zero}"
   git init "$dir" >/dev/null 2>&1
   commit_workspace_pack "$dir"

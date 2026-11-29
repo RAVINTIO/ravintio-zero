@@ -295,11 +295,24 @@ stale_install_skip_reason() {
   echo "an initiative is active and the install manifest is older than the newest pack skill"
 }
 
+# require_workspace dir stops the whole suite when a workspace path is empty or not a folder. Call it
+# right after mktemp. A failed mktemp prints nothing, and a helper that goes on would run git and
+# grep in the current folder, which is the step worktree in a step session (0000614).
+# It signals the suite shell with TERM, because the helper usually runs in a command substitution.
+require_workspace() {
+  if [ -z "${1:-}" ] || [ ! -d "$1" ]; then
+    echo "FAIL: mktemp returned no workspace folder. The suite stops and runs nothing in the current folder." >&2
+    kill -TERM $$ 2>/dev/null
+    exit 1
+  fi
+}
+
 # Commits a test workspace's pack and override folders (0000382 ADR-002).
 # Setup refuses uncommitted pack files, so a suite calls this after it copies
 # the pack and after it plants any file in ravintio-zero/ or ravintio-overrides/.
 # It makes the folder a git repository when it is not one.
 commit_workspace_pack() {
+  require_workspace "${1:-}"
   git -C "$1" rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init -q "$1" >/dev/null 2>&1
   git -C "$1" add -A . >/dev/null 2>&1
   git -C "$1" -c user.email=test@example.com -c user.name=test -c commit.gpgsign=false \
