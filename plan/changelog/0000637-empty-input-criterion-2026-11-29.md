@@ -2,7 +2,7 @@
 
 **Feature:** Empty-input prompt in the requirement template
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 291
 
 ## What changed
 
