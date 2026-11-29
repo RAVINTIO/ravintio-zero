@@ -74,7 +74,7 @@ Base `origin/initiative/0000613-full-backlog` at 0f43fabc, read after `git fetch
 |------|-----------|--------|-------|-------------------|------------------|
 | U-001 | none | `orchestrator-p0-start-actions.md` in both trees, `test-0000626-req-001` in both trees | 1 | none | none |
 | U-002 | none | `ravintio-validate-and-accept/SKILL.md` in both trees, `test-0000626-req-002` in both trees | 1 | none | none |
-| U-003 | U-001, U-002 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0355-background-suite-runs-name-a-long-timeout.md`, `plan/changelog/` | 2 | The docs describe the finished units | none |
+| U-003 | U-001, U-002 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0356-background-suite-runs-name-a-long-timeout.md`, `plan/changelog/` | 2 | The docs describe the finished units | none |
 
 U-003 is the living docs unit. It has no executable check, so it logs `RED:` and `GREEN:` lines with class `docs`. Each line names the prose check.
 

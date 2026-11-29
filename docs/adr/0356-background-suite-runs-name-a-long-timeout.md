@@ -6,12 +6,12 @@ component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000626-background-suite-timeout"
 ---
-# ADR-0355 - Background suite runs name a long timeout
+# ADR-0356 - Background suite runs name a long timeout
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000626-background-suite-timeout
 **Component:** ravintio-zero
-**File:** `docs/adr/0355-background-suite-runs-name-a-long-timeout.md`
+**File:** `docs/adr/0356-background-suite-runs-name-a-long-timeout.md`
 **Date:** 2026-11-29T09:05:00Z
 
 ## Context
