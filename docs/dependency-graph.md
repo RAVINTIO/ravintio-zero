@@ -1,6 +1,6 @@
 # Dependency Graph
 
-Last updated: 0000558-plan-only-push-short-ci
+Last updated: 0000615-queue-refuses-unarchived-plan
 
 ## Component dependency diagram
 
@@ -82,7 +82,7 @@ graph TD
 
 **Setup wires ten hooks into `.claude/settings.json`.** `gate-write`, `ratchet-check`, and `em-dash-guard` run on `PreToolUse` for Write and Edit. `merge-guard` runs on `PreToolUse` for Bash. `auto-trigger-orchestrator`, `check-orchestrator-presence`, and `check-design` run on `UserPromptSubmit`, in that order. `check-reply-prefix` and `check-reply-writing` run on `Stop`. `clock-context` runs on `PostToolUse`. Setup finds its own entries by module name on any matcher, and replaces a non-array event value with a warning.
 
-**Two components make network calls, both on request.** `merge-guard` runs `gh pr view` to read a PR base before a merge. `initiative-run.mjs` starts `claude`, `gh`, and `git` child processes, and runs `merge-queue.mjs`, which calls `gh`. No other hook or script makes an outbound network call. `node` is the only dependency of the pack itself.
+**Two components make network calls, both on request.** `merge-guard` runs `gh pr view` to read a PR base before a merge. `initiative-run.mjs` starts `claude`, `gh`, and `git` child processes, and runs `merge-queue.mjs`, which calls `gh` and runs `git ls-tree` on the PR head. The queue stops before the merge when the head holds `plan/current/` or no archived build report. No other hook or script makes an outbound network call. `node` is the only dependency of the pack itself.
 
 **The driver depends on `claude` and `gh`.** It also runs `gh pr list` to recover a bad ready file. `initiative-run.mjs` uses Node built-ins, `initiative-labels.mjs`, the `claude` command, and `gh`. It reads `plan/current-initiative/initiative.md` from the initiative branch ref, and `plan/current/build-log.md` for a `Blocked:` line. It reads the newest archived build log and the `result` text of each session the same way. It never edits the main working tree. Under `**Concurrency:**` it creates and removes step worktrees in `plan/.initiative-worktrees/`, reads the chart through `initiative-chart.mjs`, and runs `merge-queue.mjs` in a queue worktree. It also runs `git rev-parse` and `git diff --name-only` with argument arrays to see whether a step changed the driver, the watcher, or the initiative skill. `initiative-watch.mjs` uses Node built-ins and `git log`, and it only reads.
 

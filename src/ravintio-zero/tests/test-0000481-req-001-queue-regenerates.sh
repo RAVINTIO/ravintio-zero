@@ -8,6 +8,7 @@ export MQ_POLL_MS=20
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/queue-archive.sh"
 
 TOOL="${MQ_TOOL:-$SCRIPT_DIR/../scripts/merge-queue.mjs}"
 INDEXER="$SCRIPT_DIR/../scripts/backlog-index.mjs"
@@ -116,10 +117,12 @@ CHART
     git checkout -q -b feat/s1 initiative/x
     write_entry . 0000011-step-one
     node "$INDEXER" --root . >/dev/null
+    add_step_archive 1
     git add -A && git commit -q -m "feat: step 1" && git push -q origin feat/s1
     git checkout -q -b feat/s2 initiative/x
     git reset -q --hard initiative/x
     write_entry . 0000012-step-two
+    add_step_archive 2
     git add -A && git commit -q -m "feat: step 2" && git push -q origin feat/s2
     git checkout -q initiative/x
     git branch -q -D feat/s1 feat/s2
