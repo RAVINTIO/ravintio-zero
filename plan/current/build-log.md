@@ -84,8 +84,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-29T10:51:03Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-11-29T10:59:29Z` |
+| Wall clock | `8` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -116,6 +116,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-004 living docs (docs, 2026-11-29T10:55:15Z)
 - GREEN: U-004 living docs (docs, 2026-11-29T10:55:15Z)
 - Done: U-004 living docs (docs, inline, none, 2026-11-29T10:55:15Z)
+
+- Tests run: impact suites in both trees: 17 suites passed, 0 failed (2026-11-29T10:59:29Z)
+- Full suite: left to CI per the chart's Decisions row. The agent ran the suites for the touched files.
+- Complete: P2 (2026-11-29T10:59:29Z)
 
 ---
 
