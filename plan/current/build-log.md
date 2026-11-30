@@ -24,7 +24,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T04:32:33Z` |
-| End | `` |
+| End | `2026-11-30T04:33:15Z` |
 | Wall clock | `` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
