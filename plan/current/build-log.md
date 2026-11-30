@@ -42,7 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): The step PR conflicts after ship archived the run
 - Decision applied (initiative chart): When to write `ready`
 - Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step has no `Setup:` stop
-- Decision not applicable (initiative chart): A docs unit has no failing test: P1 decides this for each unit
+- Decision not applicable (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it: none
 - Run mode: autonomous (2026-11-30T02:06:14Z)
 - Run speed: standard (2026-11-30T02:06:14Z)
 - Backlog pickup: pulled in 0000595 and deleted its folder
@@ -53,6 +53,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock complete. All four scenario paths captured.
 - Baseline: started 2026-11-30T02:05:06Z, output in `.t/baseline.out`
 
+- Complete: P0 (2026-11-30T02:06:31Z)
 ---
 
 ### P1: Plan
@@ -61,7 +62,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T02:07:12Z` |
 | End | `2026-11-30T02:08:21Z` |
-| Wall clock | 3 |
+| Wall clock | 1 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -69,6 +70,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Inline plan. The units are small and share one design. No ADR: no criterion applies. |
 
+- Complete: P1 (2026-11-30T02:08:21Z)
 ---
 
 ### P2: Implement
@@ -102,6 +104,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 550 passed, 1 failed (2026-11-30T03:00:06Z)
 - Note: `test-0000031-req-001-rename.sh` failed in the full run and passed alone (2026-11-30T03:00:06Z). The full run overlapped the baseline run, whose clean clone sat under `.t/` and held 171 old-name references. Baseline on the base commit: 548 feature suites and 19 regression suites passed.
 
+- Complete: P2 (2026-11-30T03:00:06Z)
 ---
 
 ### P3: Validate and Accept
@@ -124,18 +127,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline check: exit 0, no new suite
 - OS gap: local macos, CI ubuntu, windows
 
+- Complete: P3 (2026-11-30T03:32:18Z)
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T03:32:25Z` |
+| End | `2026-11-30T03:32:25Z` |
+| Wall clock | 1 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step. The queue sets the version. |
+
+- Complete: P4 (2026-11-30T03:32:25Z)
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | |
-| Total wall clock | |
-| Total agents spawned | |
-| Total MCP calls | |
-| Phases using parallelism | |
-| Primary tier agent calls | |
-| Cheaper tier agent calls | |
-| Self-corrections | |
-| Phases skipped | |
+| Total phases completed | 5 |
+| Total wall clock | 88 |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
