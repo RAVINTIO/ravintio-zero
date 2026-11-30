@@ -1,0 +1,70 @@
+---
+title: "Build Log - 0000657-retrospective-in-every-step"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000657-retrospective-in-every-step
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000657-retrospective-in-every-step` |
+| Pipeline start | `2026-11-30T02:05:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:05:00Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000613 step 35, entries 0000651 and 0000686 |
+
+- Run mode: autonomous (2026-11-30T02:05:30Z, initiative step)
+- Run speed: standard (2026-11-30T02:05:30Z, initiative step)
+- Baseline run started 2026-11-30T02:05:40Z, output at `/tmp/claude-501/zero-step35-baseline.out`
+- Sentinel `plan/.orchestrator-active` written alone.
+- Decisions: none name step 35
+- Pre-flight: step branch `feat/0000657-retrospective-in-every-step` cut by the driver. The only commit is `afdd750f`, the queue item below.
+- Queue item ready-reply-needs-ready-file: committed as backlog entry 0000686 (afdd750f). The prose check required one reworded sentence in the entry.
+- Resume: `plan/current/build-log.md` was missing, with no archive and no PR. The step restarted at P0.
+- Backlog pickup: entries 0000651 and 0000686 pulled in and their folders deleted, index regenerated (initiative step)
+- Backlog filed: two entries for the parts of 0000686 outside the ship lane (see design Scope, Deferred)
+- Version: last known 0.176.0, step bump minor, the merge queue sets the release version
+- Adoption mode: standard-iterative (signal: archive and src/ present, assumed)
+- Scope Lock (happy path): A step ships, writes its retrospective record, writes `ready`, reads it back, and replies `Ready:`. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A run outside an initiative with no step record still ends with `Retrospective: none ({reason})`. [source: draft-accepted (initiative)]
+- Scope Lock (error path): The skill writes no record in a step, or the read-back of `ready` fails. Ship logs `Blocked:` and sends no `Ready:` reply. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Delivery lists each step with no record from `plan/retrospectives/`, so a later session finds the same gaps. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
