@@ -48,3 +48,17 @@ Scope Lock (cross-session continuity): An uncommitted approval is the risk, and 
 Scope Lock complete. All four scenario paths captured.
 Version: 0.176.0 plus minor bump gives 0.177.0 to plan with (draft-accepted (initiative))
 Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 0000686 as a queue-filed entry.
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:07:57Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent drafted the plan artifacts inline, because the set is small. |
