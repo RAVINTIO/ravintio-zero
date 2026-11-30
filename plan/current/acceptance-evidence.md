@@ -20,4 +20,4 @@
 
 ## Docs edit pass
 
-- Changed docs: the standard, ADR-0372, and the architecture overview. 1 cycle. Final `prose-check.mjs` exit code 0.
+- Changed docs: the standard, ADR-0374, and the architecture overview. 1 cycle. Final `prose-check.mjs` exit code 0.

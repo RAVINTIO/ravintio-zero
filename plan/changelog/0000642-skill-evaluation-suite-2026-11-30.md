@@ -10,7 +10,7 @@
 - The runner exits 2 when the environment sets `CI` or `GITHUB_ACTIONS`, and when the maintainer omits `--yes`. No workflow job runs it.
 - Three fixed briefs sit in `scripts/eval-briefs/`.
 - `standards/skill-evaluation-standards.md` documents the command, the options, and the score.
-- The architecture overview, the dependency graph, the decisions index, and both `component.yml` files describe the suite. ADR-0372 records the decision.
+- The architecture overview, the dependency graph, the decisions index, and both `component.yml` files describe the suite. ADR-0374 records the decision.
 - Three new suites cover the change in both test trees. The agent removed backlog entry 0000174.
 
 ## Why

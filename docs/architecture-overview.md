@@ -120,7 +120,7 @@ Ship adds the resulting `## Workflow governance` section to `build-report.md` an
 
 ### Skill evaluation
 
-A maintainer scores a skill change with `scripts/eval-run.mjs`. The runner clones the repo once for each fixed brief in `scripts/eval-briefs/` and runs `claude -p` in the clone. It scores the run folder from `workflow-metrics.mjs`. The score is 100 minus 20 for each breach, with a floor of 0. A failed run scores 0. The suite runs locally on request, on the maintainer's Claude account. It exits 2 when the environment sets `CI` or `GITHUB_ACTIONS`. It also exits 2 when the maintainer omits `--yes`. No workflow job runs it. `standards/skill-evaluation-standards.md` documents the options and the score (0000642 ADR-0372).
+A maintainer scores a skill change with `scripts/eval-run.mjs`. The runner clones the repo once for each fixed brief in `scripts/eval-briefs/` and runs `claude -p` in the clone. It scores the run folder from `workflow-metrics.mjs`. The score is 100 minus 20 for each breach, with a floor of 0. A failed run scores 0. The suite runs locally on request, on the maintainer's Claude account. It exits 2 when the environment sets `CI` or `GITHUB_ACTIONS`. It also exits 2 when the maintainer omits `--yes`. No workflow job runs it. `standards/skill-evaluation-standards.md` documents the options and the score (0000642 ADR-0374).
 
 ### Initiatives
 

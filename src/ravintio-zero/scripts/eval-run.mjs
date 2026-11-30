@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * eval-run.mjs - run fixed briefs through the pipeline and print a score per brief (0000642 ADR-0372).
+ * eval-run.mjs - run fixed briefs through the pipeline and print a score per brief (0000642 ADR-0374).
  *
  * Usage: node eval-run.mjs --yes [--briefs dir] [--out dir] [--repo dir]
  *                          [--claude command] [--claude-args "args"] [--timeout seconds]

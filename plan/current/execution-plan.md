@@ -84,7 +84,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | `docs/architecture-overview.md` | 48e4ec83 | U4 |
 | `docs/decisions-index.md` | 799206f8 | U4 |
 | `docs/dependency-graph.md` | 8ba34c86 | U4 |
-| `docs/adr/0372-local-skill-evaluation-suite.md` | new | U4 |
+| `docs/adr/0374-local-skill-evaluation-suite.md` | new | U4 |
 
 ## Concurrency plan
 
@@ -93,7 +93,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | U1 | none | `ravintio-zero/scripts/eval-run.mjs`, `src/ravintio-zero/scripts/eval-run.mjs`, new suite `test-0000642-req-001-002-runner.sh` in both trees | 1 | none | none |
 | U2 | none | the three brief files in `ravintio-zero/scripts/eval-briefs/` and `src/ravintio-zero/scripts/eval-briefs/`, new suite `test-0000642-req-003-fixed-briefs.sh` in both trees | 1 | none | none |
 | U3 | none | `ravintio-zero/standards/skill-evaluation-standards.md`, `src/ravintio-zero/standards/skill-evaluation-standards.md`, new suite `test-0000642-req-004-score-standard.sh` in both trees | 1 | none | none |
-| U4 | U1, U2, U3 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/dependency-graph.md`, `docs/adr/0372-local-skill-evaluation-suite.md`, both `component.yml` files, `plan/backlog/0000174-skill-evaluation-suite/` | 2 | Records the docs and the ADR status after the code lands | none |
+| U4 | U1, U2, U3 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/dependency-graph.md`, `docs/adr/0374-local-skill-evaluation-suite.md`, both `component.yml` files, `plan/backlog/0000174-skill-evaluation-suite/` | 2 | Records the docs and the ADR status after the code lands | none |
 
 ## Assumptions
 
