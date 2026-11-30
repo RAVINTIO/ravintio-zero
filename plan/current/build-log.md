@@ -50,10 +50,28 @@ Complete: P0 (2026-11-30T02:06:57Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:06:57Z` |
+| End | `2026-11-30T02:09:23Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | ADR-0367 proposed |
+
+- Decision: reserved ADR 0367, proposed
+- Test impact: the plan lists two activate suites whose fake gh needs a check
+- Complete: P1 (2026-11-30T02:09:23Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:09:23Z` |
 | End | `` |
 | Wall clock | `` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
