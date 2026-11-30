@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T05:45:33Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T05:46:39Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -56,3 +56,5 @@ Decision applied (initiative chart): `mktemp` fails or a suite workspace path is
 Decision applied (initiative chart): Where the evaluation runner runs and who pays (0000174)
 
 Baseline: started 2026-11-30T05:45:33Z as a background command. Output goes to `.t/baseline.out`, which ends with the line `done`.
+
+Complete: P0 (2026-11-30T05:46:39Z)
