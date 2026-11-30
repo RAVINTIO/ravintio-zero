@@ -143,6 +143,8 @@ Complete: P3 (2026-11-30T07:42:23Z)
 
 Complete: P4 (2026-11-30T07:42:39Z)
 
+CI duration: 420s (run 46376030481, 2026-11-30T07:51:35Z)
+
 ---
 
 ## Summary (filled at ship, P4)
