@@ -49,11 +49,11 @@ Decision applied (initiative chart): A test pins text that the step edits
 
 Decision applied (initiative chart): Pack edits
 
-Decision applied (initiative chart): A docs unit has no failing test, so build-log-check.mjs finds no RED: or GREEN: for it
+Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
 
 Decision applied (initiative chart): A full local suite run passes the tool time limit
 
-Decision applied (initiative chart): mktemp fails or a suite workspace path is empty
+Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: `mktemp` worked in every suite
 
 Decision applied (initiative chart): Confirmation: Langfuse keys and model calls (0000254)
 
@@ -77,6 +77,8 @@ Design confirmed: draft-accepted (initiative)
 
 Version: 0.185.0 to 0.186.0 (minor, the queue sets it at merge)
 
+Complete: P0 (2026-11-30T08:12:00Z)
+
 ### P1: Plan
 
 | Field | Value |
@@ -95,18 +97,20 @@ Reserved ADR 0375 for the Langfuse reporter decision.
 
 Gate accepted: P1 is self-confirmed in an autonomous initiative step.
 
+Complete: P1 (2026-11-30T08:15:04Z)
+
 ### P2: Implement
 
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:15:04Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T09:10:02Z` |
+| Wall clock | `54` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | initiative step 30 |
 
 - In progress: U-001 (2026-11-30T08:15:31Z)
@@ -147,6 +151,12 @@ Deviation: U-004 has no failing run. Its test checks behaviour that U-002 built,
 - Tests run: REQ-004: test-0000643-req-004-no-key.sh (2026-11-30T08:23:16Z)
 - Tests run: REQ-005: test-0000643-req-005-gate-write-subshell.sh (2026-11-30T08:23:16Z)
 - Tests run: REQ-006: test-0000643-req-006-docs.sh (2026-11-30T08:23:16Z)
+
+- Tests run: full suite: 576 passed, 0 failed (2026-11-30T09:10:02Z)
+
+Deviation: The first full run stopped on the pre-flight, because `run-tests.sh` did not list `test-0000643-req-005-gate-write-subshell.mjs` as a known non-suite. The agent added the entry to `run-tests.sh` in both trees and ran the suite again. The plan's test impact table named the file for new tests but not for the helper.
+
+Complete: P2 (2026-11-30T09:10:02Z)
 
 ---
 
