@@ -12,13 +12,18 @@
  *      plan/backlog/ and plan/roadmap/ fall under plan/, so they pass between runs
  *      with no sentinel and no design.md.
  *   2. design.md must exist → block with exit 2 if absent
- *   3. Target path must match a component path prefix in design.md → block if not
+ *   3. Target path must match a component path prefix in design.md → block if not.
+ *      An entry with no "/" and a file extension, such as product.yml, names a file at
+ *      the repo root and matches that file only (0000661 ADR-0372).
  *
  * Bash calls (0000393 ADR-001): the same checks run on each write target found in
  * tool_input.command. A character tokenizer finds redirects (> >> >| &> &>>),
  * `tee` arguments, and `sed -i` file arguments. It tracks quotes, backslashes and
  * heredoc bodies. Limits: a target built from a variable, backtick or $(...) passes
  * because its value is unknown. cp, mv, dd, and writes made by scripts are not read.
+ * A cd with a plain word argument sets the folder for later targets in the same command
+ * (0000661 ADR-0372). A cd with an expansion or no argument makes later relative targets
+ * unknown, so they pass.
  *
  * Receives: JSON on stdin conforming to the RAVINTIO common envelope (ADR-002)
  * or the raw Claude Code PreToolUse hook input.
@@ -28,7 +33,7 @@
  */
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { basename, dirname, join, normalize, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
 import { readStdin } from "./read-stdin.mjs";
 
@@ -43,6 +48,9 @@ const ALWAYS_PERMITTED_FILES = [
 
 // Headings that introduce the component paths list in design.md (ADR-004)
 const PATHS_SECTION_RE = /^##\s+(Component Paths|Scope)\s*$/im;
+
+// A bare entry names a file at the repo root: a word, a dot, and an extension.
+const BARE_FILE_RE = /^[\w-][\w.-]*\.[A-Za-z0-9]+$/;
 
 function norm(p) {
   return normalize(p).normalize("NFC").replace(/\\/g, "/").toLowerCase();
@@ -84,8 +92,12 @@ function extractComponentPaths(content) {
     if (/^##\s/.test(line)) break; // stop at next h2
     // Match: "- path", "* path", "- `path`", "| path |" table rows
     const m = line.match(/^[\s*\-|]+`?([^\s`|,{}]+)`?/);
-    if (m?.[1] && !m[1].startsWith("{") && m[1].includes("/")) {
-      paths.push(m[1].replace(/\/$/, "")); // strip trailing slash for normalised comparison
+    // An entry with no "/" counts only when it reads as a file name, such as product.yml
+    // (0000661 ADR-0372). A header word or a label such as "In:" does not.
+    if (m?.[1] && !m[1].startsWith("{") && (m[1].includes("/") || BARE_FILE_RE.test(m[1]))) {
+      // A bare entry is a root file. Mark it before the strip so "dir/" stays a folder.
+      const rootFile = !m[1].includes("/");
+      paths.push({ path: m[1].replace(/\/$/, ""), rootFile }); // strip trailing slash for normalised comparison
     }
   }
 
@@ -94,8 +106,10 @@ function extractComponentPaths(content) {
 
 function matchesComponentPath(relPath, componentPaths) {
   const normTarget = norm(relPath);
-  return componentPaths.some((cp) => {
-    const normCp = norm(cp);
+  return componentPaths.some(({ path, rootFile }) => {
+    const normCp = norm(path);
+    // A bare entry is a root file, so only an exact match counts (0000661 ADR-0372).
+    if (rootFile) return normTarget === normCp;
     // prefix match: target starts with component path (with separator)
     return normTarget === normCp || normTarget.startsWith(normCp + "/");
   });
@@ -299,23 +313,38 @@ function sedFiles(args) {
 }
 
 // Write targets of one Bash command string (0000393 ADR-001).
+// A cd with a plain word argument sets the folder for later targets in the same
+// command. A cd with an expansion, no argument, or a flag makes later relative targets
+// unknown, so they pass like any unknown target (0000661 ADR-0372). A cd inside a
+// subshell still counts for the rest of the command, which is a known limit.
 function shellTargets(command) {
   const out = [];
+  let dir = ""; // folder relative to the call's cwd, or null when unknown
+  const place = (t) => {
+    if (isAbsolute(t.text)) return t;
+    if (dir === null) return null;
+    return dir === "" ? t : { ...t, text: join(dir, t.text) };
+  };
   for (const cmd of parseShell(command)) {
-    for (const t of cmd.targets) out.push(t);
+    for (const t of cmd.targets) out.push(place(t));
     let idx = 0;
     while (idx < cmd.words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd.words[idx].text)) idx++;
     const word = cmd.words[idx];
     if (!word) continue;
     const name = basename(word.text);
     const args = cmd.words.slice(idx + 1);
-    if (name === "tee") {
-      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") out.push(a);
+    if (name === "cd") {
+      const a = args[0];
+      const plain = args.length === 1 && !a.unknown && a.text !== "" && !a.text.startsWith("-") && !a.text.startsWith("~");
+      if (!plain) dir = null;
+      else if (dir !== null) dir = isAbsolute(a.text) ? a.text : join(dir, a.text);
+    } else if (name === "tee") {
+      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") out.push(place(a));
     } else if (name === "sed") {
-      for (const a of sedFiles(args)) out.push(a);
+      for (const a of sedFiles(args)) out.push(place(a));
     }
   }
-  return out.filter((t) => !t.unknown && t.text !== "" && t.text !== "-");
+  return out.filter((t) => t && !t.unknown && t.text !== "" && t.text !== "-");
 }
 
 
