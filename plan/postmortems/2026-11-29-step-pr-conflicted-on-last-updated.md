@@ -24,7 +24,7 @@ PR 292 showed `CONFLICTING` after ship. The step for feature 0000625 merged firs
 | 2026-11-29T23:32 | Ship raised PR 292. `gh pr checks` reported no checks. | build log, P4 block |
 | 2026-11-29T23:33 | `gh pr view 292` reported `CONFLICTING`. | PR 292 |
 | 2026-11-29T23:33 | The merge of `origin/initiative/0000613-full-backlog` conflicted on line 3 of `docs/architecture-overview.md`. | merge output |
-| 2026-11-29T23:34 | The agent kept the step's stamp. `id-collisions.mjs` renumbered backlog entry 0000681 to 0000682. | commit `07ccab48` |
+| 2026-11-29T23:34 | The agent kept the step's stamp. `id-collisions.mjs` renumbered backlog entry 0000681 to 0000685. | commit `07ccab48` |
 
 First missed chance to catch it: the P4 step that raises the PR. Nothing compares the step's base with the moving initiative branch before the push.
 

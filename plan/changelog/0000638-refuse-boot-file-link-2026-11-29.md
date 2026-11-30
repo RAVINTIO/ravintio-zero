@@ -8,7 +8,7 @@
 
 - `setup.sh` and `setup.ps1` refuse a link at the boot file path (`CLAUDE.md` or `AGENTS.md`). The check covers the regenerate write and the override append. Setup prints `! Refused: {file} is a link, boot file not written`, skips both writes, and exits 0.
 - One suite per shell covers a valid link, a broken link with an override, and a plain file. Each suite sits in both test trees.
-- ADR-0365 records the decision. The architecture overview and the decisions index describe it.
+- ADR-0366 records the decision. The architecture overview and the decisions index describe it.
 
 ## Why
 

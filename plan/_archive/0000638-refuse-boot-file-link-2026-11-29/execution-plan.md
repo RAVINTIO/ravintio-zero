@@ -63,7 +63,7 @@ flowchart LR
 | `ravintio-zero/setup.ps1` | cc111766 | U-002 |
 | `src/ravintio-zero/tests/test-0000638-req-001-boot-file-link-sh.sh` | new | U-001 |
 | `src/ravintio-zero/tests/test-0000638-req-001-boot-file-link-ps1.ps1` | new | U-002 |
-| `docs/adr/0365-setup-refuses-boot-file-link.md` | new | U-003 |
+| `docs/adr/0366-setup-refuses-boot-file-link.md` | new | U-003 |
 | `docs/decisions-index.md` | 1b1d22b6 | U-003 |
 
 ## Concurrency plan
@@ -72,7 +72,7 @@ flowchart LR
 |------|-----------|--------|-------|-------------------|------------------|
 | U-001 | none | `setup.sh` and its test in both trees | 1 | none | none |
 | U-002 | none | `setup.ps1` and its test in both trees | 1 | none | none |
-| U-003 | U-001, U-002 | `docs/adr/0365-setup-refuses-boot-file-link.md`, `docs/decisions-index.md` | 2 | The ADR status and index follow the code | none |
+| U-003 | U-001, U-002 | `docs/adr/0366-setup-refuses-boot-file-link.md`, `docs/decisions-index.md` | 2 | The ADR status and index follow the code | none |
 
 ## Assumptions
 

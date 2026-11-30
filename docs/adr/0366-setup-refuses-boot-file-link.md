@@ -1,17 +1,17 @@
 ---
-title: "ADR 0365: Setup refuses a link at the boot file path"
+title: "ADR 0366: Setup refuses a link at the boot file path"
 summary: "Setup skips the boot file regenerate and the override append when the path is a link."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000638-refuse-boot-file-link"
 ---
-# ADR-0365 - Setup refuses a link at the boot file path
+# ADR-0366 - Setup refuses a link at the boot file path
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000638-refuse-boot-file-link
 **Component:** ravintio-zero
-**File:** `docs/adr/0365-setup-refuses-boot-file-link.md`.
+**File:** `docs/adr/0366-setup-refuses-boot-file-link.md`.
 **Date:** 2026-11-29
 
 ## Context

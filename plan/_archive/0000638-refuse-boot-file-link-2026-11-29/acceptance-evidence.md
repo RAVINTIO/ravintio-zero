@@ -19,4 +19,4 @@ A direct `setup.sh claude-code` run on a linked `CLAUDE.md` exited 0, printed th
 
 ## Docs edit pass
 
-Changed docs: `docs/architecture-overview.md` (one sentence), `docs/decisions-index.md` (one row), `docs/adr/0365-setup-refuses-boot-file-link.md`. The agent reviewed them inline, with no subagent, because three small edits did not justify one. `prose-check.mjs check` exited 0.
+Changed docs: `docs/architecture-overview.md` (one sentence), `docs/decisions-index.md` (one row), `docs/adr/0366-setup-refuses-boot-file-link.md`. The agent reviewed them inline, with no subagent, because three small edits did not justify one. `prose-check.mjs check` exited 0.
