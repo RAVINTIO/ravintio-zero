@@ -95,8 +95,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T05:16:30Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T05:50:47Z` |
+| Wall clock | `34` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -107,3 +107,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - OS gap: local macos, CI ubuntu, windows
 - Archetype gates: none installed, exit 0
 - Docs edit pass: one cycle, no change needed, prose-check exit 0 (2026-11-30T05:17:04Z)
+- Tests run: full suite: 562 passed, 0 failed, clean clone (2026-11-30T05:50:47Z)
+- Baseline check: no new failing suite (2026-11-30T05:50:47Z)
