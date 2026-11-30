@@ -21,6 +21,9 @@
  * `tee` arguments, and `sed -i` file arguments. It tracks quotes, backslashes and
  * heredoc bodies. Limits: a target built from a variable, backtick or $(...) passes
  * because its value is unknown. cp, mv, dd, and writes made by scripts are not read.
+ * A cd with a plain word argument sets the folder for later targets in the same command
+ * (0000661 ADR-0371). A cd with an expansion or no argument makes later relative targets
+ * unknown, so they pass.
  *
  * Receives: JSON on stdin conforming to the RAVINTIO common envelope (ADR-002)
  * or the raw Claude Code PreToolUse hook input.
@@ -30,7 +33,7 @@
  */
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { basename, dirname, join, normalize, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
 import { readStdin } from "./read-stdin.mjs";
 
@@ -310,23 +313,38 @@ function sedFiles(args) {
 }
 
 // Write targets of one Bash command string (0000393 ADR-001).
+// A cd with a plain word argument sets the folder for later targets in the same
+// command. A cd with an expansion, no argument, or a flag makes later relative targets
+// unknown, so they pass like any unknown target (0000661 ADR-0371). A cd inside a
+// subshell still counts for the rest of the command, which is a known limit.
 function shellTargets(command) {
   const out = [];
+  let dir = ""; // folder relative to the call's cwd, or null when unknown
+  const place = (t) => {
+    if (isAbsolute(t.text)) return t;
+    if (dir === null) return null;
+    return dir === "" ? t : { ...t, text: join(dir, t.text) };
+  };
   for (const cmd of parseShell(command)) {
-    for (const t of cmd.targets) out.push(t);
+    for (const t of cmd.targets) out.push(place(t));
     let idx = 0;
     while (idx < cmd.words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd.words[idx].text)) idx++;
     const word = cmd.words[idx];
     if (!word) continue;
     const name = basename(word.text);
     const args = cmd.words.slice(idx + 1);
-    if (name === "tee") {
-      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") out.push(a);
+    if (name === "cd") {
+      const a = args[0];
+      const plain = args.length === 1 && !a.unknown && a.text !== "" && !a.text.startsWith("-") && !a.text.startsWith("~");
+      if (!plain) dir = null;
+      else if (dir !== null) dir = isAbsolute(a.text) ? a.text : join(dir, a.text);
+    } else if (name === "tee") {
+      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") out.push(place(a));
     } else if (name === "sed") {
-      for (const a of sedFiles(args)) out.push(a);
+      for (const a of sedFiles(args)) out.push(place(a));
     }
   }
-  return out.filter((t) => !t.unknown && t.text !== "" && t.text !== "-");
+  return out.filter((t) => t && !t.unknown && t.text !== "" && t.text !== "-");
 }
 
 
