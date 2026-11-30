@@ -1,0 +1,44 @@
+---
+title: "Build Log - 0000661-gate-write-bare-root-filename"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000661-gate-write-bare-root-filename
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000661-gate-write-bare-root-filename` |
+| Pipeline start | `2026-11-30T04:32:33Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T04:32:33Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative 0000613 step 37, entry 0000649 |
+
+- Run mode: autonomous (2026-11-30T04:32:33Z)
+- Run speed: standard (2026-11-30T04:32:33Z)
+- Decision applied (initiative chart): Widening: gate-write accepts a bare root path and resolves a path after cd (0000649)
+- Baseline run started in the background, output at `/tmp/ravintio-zero-0000661-baseline.out` (2026-11-30T04:32:33Z)
+- Track: light (chart accepts the track)
+- Adoption mode: standard-iterative (signal: `plan/_archive/` and `src/` both present)
+- Version: 0.181.0 plus minor bump gives 0.182.0
+- Backlog: entry 0000649 pulled in, folder deleted in the brief commit
+- Queue: no item names step 37
