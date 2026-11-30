@@ -1,0 +1,60 @@
+---
+title: "Build Log - 0000639-grep-q-pipefail-check"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000639-grep-q-pipefail-check
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000639-grep-q-pipefail-check` |
+| Pipeline start | `2026-11-30T04:32:45Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T04:32:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000613 step 26, entry 0000597 |
+
+- Run mode: autonomous (2026-11-30T04:32:45Z, initiative step)
+- Run speed: standard (2026-11-30T04:32:45Z, initiative step)
+- Baseline run started 2026-11-30T04:32:45Z, output at `/tmp/claude-step26-baseline.out`. The gate-write hook blocked a launch that wrote to `.t/` before a design existed. The output now sits outside the repo.
+- Sentinel `plan/.orchestrator-active` written alone.
+- Resume findings: unfinished step, no build log and no archive, 0 step branch commits. P0 starts fresh.
+- Track: light (the entry is a fix, the chart accepts the track)
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): The style test finds many existing hits
+- Scope Lock (happy path): A suite that sets `pipefail` and pipes into `grep -q` fails the style test, and a suite with no such pipe passes. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): The style test needs no state. It reads the committed suites and a reviewed-exceptions file in the tests folder. [source: draft-accepted (initiative)]
+- Scope Lock (error path): An unreadable suite or an exception row with no matching line fails the style test. The failure names the file. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The check holds no state, so a rerun after an interruption gives the same result. A converted suite gives the same result in a solo run and a full-suite run. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Backlog 0000597 pulled in and its folder deleted with the index regenerated.
+- Repo instructions: ravintio-overrides/instructions/ holds custom-001 to custom-006 files, copied into design.md.
+- Version: last known 0.181.0, step bump minor, plan version 0.182.0. The merge queue sets the released version.
