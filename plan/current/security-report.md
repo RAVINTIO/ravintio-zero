@@ -17,7 +17,7 @@
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
 | S-001 | low | injection | ravintio-zero | `eval-run.mjs` passes the brief text to `claude -p` as one argument with `spawnSync` and no shell, so brief text cannot inject a command | none | mitigated |
-| S-002 | low | config | ravintio-zero | `--claude-args` adds arguments such as a permission mode. A maintainer who sets a permissive mode lets the model act inside the clone | The default adds no mode. The standard says to set one on purpose. The clone keeps the live repo apart | accepted |
+| S-002 | low | config | ravintio-zero | `--claude-args` adds arguments such as a permission mode. A maintainer who sets a permissive mode lets the model act inside the clone | The default adds no mode. The clone keeps the live repo apart | accepted |
 | S-003 | low | data-exposure | ravintio-zero | The runner keeps each run's `claude` output in `claude-output.txt` in the output folder, which may hold prompts and replies | The default folder sits in the system temp folder. The runner reads and writes no credential | accepted |
 | S-004 | informational | config | ravintio-zero | The CI guard reads `CI` and `GITHUB_ACTIONS`. A CI system that sets neither runs the suite if it passes `--yes` | No workflow runs the suite, and `--yes` is required | accepted |
 
