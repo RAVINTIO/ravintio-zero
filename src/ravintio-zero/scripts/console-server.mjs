@@ -160,6 +160,10 @@ export function createConsoleServer(root, { readOnly = false, token = randomByte
       }
       return send(res, 404, { error: 'not found' });
     } catch (e) {
+      if (res.headersSent) {
+        res.end();
+        return undefined;
+      }
       return send(res, e.status || 500, { error: e.status ? e.message : 'server error' });
     }
   });
