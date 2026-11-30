@@ -88,6 +88,10 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 - RED: test-0000640-codex-e2e-script (test, 2026-11-30T05:51:37Z)
+- GREEN: test-0000640-codex-e2e-script (test, 2026-11-30T05:53:03Z)
+- Done: test-0000640-codex-e2e-script (test, primary, medium, 2026-11-30T05:54:58Z)
+- Rework: codex-setup-e2e.sh: renamed from test-codex-setup.sh because run-tests.sh flags a suite-shaped file in a subfolder as undiscovered. The runner now lists the script as a known non-suite file (2026-11-30T05:55:03Z)
+- Departure from the concurrency plan: the guard suite ran before the script, for the RED step of TDD. Both units stayed inline.
 
 ---
 

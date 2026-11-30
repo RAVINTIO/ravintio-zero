@@ -19,7 +19,7 @@ The script makes model calls on the person's OpenAI account. `run-tests.sh` runs
 
 ## Decision
 
-Place the script at `tests/e2e/test-codex-setup.sh` in both test trees. The runner glob does not reach a subfolder. A CI suite checks that no workflow or runner names the script.
+Place the script at `tests/e2e/codex-setup-e2e.sh` in both test trees. The runner glob does not reach a subfolder. A CI suite checks that no workflow or runner names the script.
 
 ## Alternatives Considered
 

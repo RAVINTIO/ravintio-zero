@@ -28,7 +28,7 @@ As a maintainer, I want CI to check the script's safety rules, so that no edit a
   - Then the suite fails
 - [ ] AC-2: Not in CI
   - Given the workflows and runners
-  - When the suite searches them for `test-codex-setup`
+  - When the suite searches them for `codex-setup-e2e`
   - Then it finds no match
 - [ ] AC-3: Mirror
   - Given the script in both test trees

@@ -44,7 +44,7 @@ No data model. The feature owns no data.
 
 ```mermaid
 flowchart LR
-    S[test-codex-setup.sh] -->|runs| U[setup.sh codex]
+    S[codex-setup-e2e.sh] -->|runs| U[setup.sh codex]
     S -->|codex exec| C[Codex]
     C -->|PreToolUse| H[merge-guard]
     C -->|shell| G[stub gh]
@@ -57,7 +57,7 @@ flowchart LR
 | Cause | Test | Unit |
 |-------|------|------|
 | New test file: repo-wide style tests | `test-0000164-req-008-no-process-substitution-loops.sh`, `test-0000639-req-001-grep-q-pipefail-style.sh`, `test-0000042-req-010-pack-wording-allowlist.sh` | U-SCRIPT |
-| New test file: non-suite file | `run-tests.sh` and `run-tests.ps1` find no `e2e/` file, so no edit | U-SCRIPT |
+| New test file: non-suite file | `run-tests.sh` lists the script as a known non-suite file. `test-0000036-req-001-003-runner.sh` checks that list. | U-SCRIPT |
 | New test file: source copy | `sync-installed.mjs --check` needs the file in both trees | U-SCRIPT |
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | U-SCRIPT |
 | Pack content: wording | `test-0000042-req-010-pack-wording-allowlist.sh` | U-DOCS |
@@ -70,10 +70,12 @@ flowchart LR
 
 | File | Commit read | Unit |
 |------|-------------|------|
-| `ravintio-zero/tests/e2e/test-codex-setup.sh` | new | U-SCRIPT |
-| `src/ravintio-zero/tests/e2e/test-codex-setup.sh` | new | U-SCRIPT |
+| `ravintio-zero/tests/e2e/codex-setup-e2e.sh` | new | U-SCRIPT |
+| `src/ravintio-zero/tests/e2e/codex-setup-e2e.sh` | new | U-SCRIPT |
 | `ravintio-zero/tests/test-0000640-codex-e2e-script.sh` | new | U-GUARD |
 | `src/ravintio-zero/tests/test-0000640-codex-e2e-script.sh` | new | U-GUARD |
+| `ravintio-zero/tests/run-tests.sh` | 8ba34c86 | U-SCRIPT |
+| `src/ravintio-zero/tests/run-tests.sh` | 8ba34c86 | U-SCRIPT |
 | `ravintio-zero/tests/README.md` | bba6bd0f | U-DOCS |
 | `src/ravintio-zero/tests/README.md` | bba6bd0f | U-DOCS |
 | `ravintio-zero/component.yml` | 799206f8 | U-DOCS |
@@ -84,7 +86,7 @@ flowchart LR
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-SCRIPT | none | `src/ravintio-zero/tests/e2e/test-codex-setup.sh`, `ravintio-zero/tests/e2e/test-codex-setup.sh` | 1 | The guard suite and the docs read the script | none |
+| U-SCRIPT | none | `src/ravintio-zero/tests/e2e/codex-setup-e2e.sh`, `ravintio-zero/tests/e2e/codex-setup-e2e.sh`, `src/ravintio-zero/tests/run-tests.sh`, `ravintio-zero/tests/run-tests.sh` | 1 | The guard suite and the docs read the script | none |
 | U-GUARD | U-SCRIPT | `src/ravintio-zero/tests/test-0000640-codex-e2e-script.sh`, `ravintio-zero/tests/test-0000640-codex-e2e-script.sh` | 2 | none | none |
 | U-DOCS | U-SCRIPT | `src/ravintio-zero/tests/README.md`, `ravintio-zero/tests/README.md`, `src/ravintio-zero/component.yml`, `ravintio-zero/component.yml` | 2 | none | none |
 | U-LIVING | U-GUARD, U-DOCS | `docs/component-registry.md`, `docs/decisions-index.md`, `docs/about.md` | 3 | The living docs name the finished files | none |

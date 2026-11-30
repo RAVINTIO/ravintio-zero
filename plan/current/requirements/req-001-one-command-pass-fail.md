@@ -16,7 +16,7 @@ version: "0.1.0"
 As a maintainer, I run one command, so that I see pass or fail for each Codex setup check.
 
 ## Functional Requirements
-- `bash ravintio-zero/tests/e2e/test-codex-setup.sh` builds a temp repo and a temp `CODEX_HOME`, runs `setup.sh codex`, and runs `codex exec`.
+- `bash ravintio-zero/tests/e2e/codex-setup-e2e.sh` builds a temp repo and a temp `CODEX_HOME`, runs `setup.sh codex`, and runs `codex exec`.
 - The script prints one `PASS:` or `FAIL:` line for each check and a final count.
 - The script exits 1 if any check fails or a tool is missing, and 0 otherwise.
 - The script runs at most 3 `codex exec` calls.

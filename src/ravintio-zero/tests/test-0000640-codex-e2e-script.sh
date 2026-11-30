@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 REPO="$(repo_root "$SCRIPT_DIR")"
-NAME="test-codex-setup.sh"
+NAME="codex-setup-e2e.sh"
 E2E="$REPO/ravintio-zero/tests/e2e/$NAME"
 E2E_SRC="$REPO/src/ravintio-zero/tests/e2e/$NAME"
 
@@ -40,8 +40,11 @@ assert_equals "yes" "$R" "req-001: the script parses with bash -n"
 echo ""
 echo "=== req-004 AC-2: the runners and CI never name the script ==="
 
-HITS="$(grep -rl "test-codex-setup" "$REPO/.github/workflows" "$REPO/ravintio-zero/tests/run-tests.sh" "$REPO/ravintio-zero/tests/run-tests.ps1" 2>/dev/null || true)"
-assert_equals "" "$HITS" "req-004 AC-2: no workflow or runner names the script"
+HITS="$(grep -rl "codex-setup-e2e" "$REPO/.github/workflows" "$REPO/ravintio-zero/tests/run-tests.ps1" 2>/dev/null || true)"
+assert_equals "" "$HITS" "req-004 AC-2: no workflow or PowerShell runner names the script"
+# The Bash runner names the file once, in its list of known non-suite files.
+RUNNER_LINES="$(grep -n "codex-setup-e2e" "$REPO/ravintio-zero/tests/run-tests.sh" | grep -v '"e2e/codex-setup-e2e.sh"' || true)"
+assert_equals "" "$RUNNER_LINES" "req-004 AC-2: the Bash runner names the script only as a known non-suite file"
 assert_equals "e2e" "$(basename "$(dirname "$E2E")")" "req-004 AC-2: the script sits in a subfolder the runner glob skips"
 [ -e "$REPO/ravintio-zero/tests/$NAME" ] && R=present || R=absent
 assert_equals "absent" "$R" "req-004 AC-2: the top level of tests holds no copy the runner finds"

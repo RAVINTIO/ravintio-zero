@@ -58,7 +58,7 @@ One wave.
 ## Scope Boundaries
 
 ### In Scope
-- `ravintio-zero/tests/e2e/test-codex-setup.sh` and its mirror in `src/ravintio-zero/tests/e2e/`.
+- `ravintio-zero/tests/e2e/codex-setup-e2e.sh` and its mirror in `src/ravintio-zero/tests/e2e/`.
 - A CI suite that checks the script's safety rules with no model call.
 - A short doc that names the command, the cost, and the trust record steps.
 

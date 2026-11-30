@@ -12,7 +12,7 @@ version: "0.1.0"
 
 ## In Scope
 
-- The script `tests/e2e/test-codex-setup.sh` in both test trees.
+- The script `tests/e2e/codex-setup-e2e.sh` in both test trees.
 - The CI guard suite `test-0000640-codex-e2e-script.sh` in both test trees.
 - A section in `tests/README.md` that names the command, the cost, and the trust record steps.
 - A responsibility line in `component.yml` in both trees.

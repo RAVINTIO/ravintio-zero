@@ -29,7 +29,7 @@
 
 ## Engineering Layer
 - Stack: Bash and `node` for JSON checks. Build target: local. CI: GitHub Actions, unchanged.
-- Components: `ravintio-zero` (existing component pack) gets `tests/e2e/test-codex-setup.sh`, a CI guard suite, and a test README section
+- Components: `ravintio-zero` (existing component pack) gets `tests/e2e/codex-setup-e2e.sh`, a CI guard suite, and a test README section
 - Data ownership: none
 - Deployment: local run on request. The runners and CI never call the script.
 - API versioning: not applicable
