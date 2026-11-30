@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // initiative-activate.mjs: runs I-B Activate in order after one confirmation.
 // Usage: node ravintio-zero/scripts/initiative-activate.mjs [draft-path] [--yes] [--dry-run]
+// Env: RAVINTIO_ACTIVATE_CHECK_WAIT (seconds, default 120) and RAVINTIO_ACTIVATE_CHECK_POLL (seconds, default 5) set the wait for a first check.
 // Runs only git and gh. Never force-pushes. Merges only into initiative/* branches.
 // A rerun after a stop resumes at the PR step. Prints the driver and watcher commands.
 
@@ -125,7 +126,7 @@ const plan = [
   `on ${featBranch}: write plan/current-initiative/initiative.md with status active, delete ${draftRel}/`,
   `commit and push ${featBranch}`,
   `gh pr create --base ${initBranch} --title "${title}"`,
-  "gh pr checks --watch",
+  "wait for a first check, then gh pr checks --watch",
   "gh pr merge --squash --delete-branch",
 ];
 
@@ -198,7 +199,27 @@ if (!/^\d+$/.test(prNumber)) {
 }
 console.log(`${PREFIX} PR #${prNumber} open`);
 
-// Step 4: wait for checks, then merge. The merge only targets initiative/*.
+// Step 4: wait for a first check, then watch the checks, then merge. The merge only targets initiative/*.
+// A watch that starts before any check exists can return early, so poll for one first (0000659).
+function envSeconds(name, fallback) {
+  const raw = process.env[name];
+  return raw !== undefined && /^\d+$/.test(raw) ? Number(raw) : fallback;
+}
+const waitSeconds = envSeconds("RAVINTIO_ACTIVATE_CHECK_WAIT", 120);
+const pollSeconds = Math.max(1, envSeconds("RAVINTIO_ACTIVATE_CHECK_POLL", 5));
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const checkCount = () => {
+  const r = gh("pr", "checks", prNumber, "--json", "name", "--jq", "length");
+  return r.ok && /^\d+$/.test(r.out) ? Number(r.out) : 0;
+};
+const started = Date.now();
+while (checkCount() < 1) {
+  const left = waitSeconds * 1000 - (Date.now() - started);
+  if (left <= 0) {
+    block(`PR #${prNumber} shows no check after ${waitSeconds} seconds. CI may have failed to start. Nothing merged.`);
+  }
+  sleep(Math.min(pollSeconds * 1000, left));
+}
 if (!gh("pr", "checks", prNumber, "--watch").ok) block(`checks failed on PR #${prNumber}`);
 if (!initBranch.startsWith("initiative/")) block("refusing to merge into a non-initiative branch");
 must(gh("pr", "merge", prNumber, "--squash", "--delete-branch"), `merging PR #${prNumber}`);

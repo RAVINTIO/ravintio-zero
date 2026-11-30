@@ -76,6 +76,13 @@ Complete: P0 (2026-11-30T02:06:57Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- RED: U1 wait for first check (test, 2026-11-30T02:10:09Z)
+- GREEN: U1 wait for first check (test, 2026-11-30T02:10:59Z)
+- Done: U1 wait for first check (code, inline, none, 2026-11-30T02:10:59Z)
+- Pin update: ravintio-zero/tests/test-0000399-req-001-activate.sh: the fake gh lists one check for the --json poll, because the script now polls for a check (2026-11-30T02:10:59Z)
+- Pin update: ravintio-zero/tests/test-0000619-req-001-activate-named-draft.sh: the fake gh lists one check for the --json poll, because the script now polls for a check (2026-11-30T02:10:59Z)
+- Tests run: REQ-001: test-0000659-req-001-002-wait-and-block.sh, test-0000399-req-001-activate.sh, test-0000619-req-001-activate-named-draft.sh, test-0000043-req-003-roadmap-activate.sh (2026-11-30T02:10:59Z)
+- Tests run: REQ-002: test-0000659-req-001-002-wait-and-block.sh (2026-11-30T02:10:59Z)
 
 ---
 
