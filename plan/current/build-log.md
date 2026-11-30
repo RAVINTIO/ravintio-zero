@@ -1,0 +1,66 @@
+---
+title: "Build Log - 0000640-codex-end-to-end-test"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000640-codex-end-to-end-test
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000640-codex-end-to-end-test` |
+| Pipeline start | `2026-11-30T05:46:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:46:00Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000613 step 27. Baseline suite started in the background. |
+
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A docs unit has no failing test
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): Confirmation: model calls on the human's OpenAI account and the hand-made trust record (0000221). The step waits at P3 for the human.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step edits no skill, hook, or setup file.
+- Decision not applicable (initiative chart): A test pins text that the step edits: no pin applies yet.
+- Baseline: started 2026-11-30T05:45:00Z, output at `$RAVINTIO_STEP_TMP/baseline.out` (`plan/.initiative-worktrees/step-27/.t/baseline.out`).
+- Track: full. The chart gives P1 no skip for step 27.
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
