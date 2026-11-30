@@ -82,8 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T04:35:50Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T05:18:18Z` |
+| Wall clock | `45` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -105,3 +105,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Note: U-003 has no executable check of its own. Its GREEN names `test-0000204-req-003-living-docs.sh`, which passed.
 - Tests run: REQ-001: test-0000639-req-001-grep-q-pipefail-style.sh (2026-11-30T04:40:08Z)
 - Tests run: REQ-002: the 64 edited suites, solo, before and after, with the same pass and fail counts (2026-11-30T04:40:08Z)
+- Tests run: full suite: 580 passed, 0 failed (2026-11-30T05:18:18Z)
+- Baseline run on the base commit passed 579 suites with no failure. `baseline-failures.md` records none.
+- Complete: P2 (2026-11-30T05:18:18Z)
