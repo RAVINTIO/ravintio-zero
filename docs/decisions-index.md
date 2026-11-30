@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000655-route-approval-to-stopped-step
+Last updated: 0000659-activate-waits-for-first-check
 
 ---
 
@@ -388,3 +388,4 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0368](adr/0368-approval-commit-on-step-branch.md) | A human approval lands as a commit on the step branch | proposed | The coordinator commits a human approval on the step's `feat/` branch in its worktree before the restart. | 0000655-route-approval-to-stopped-step |
 | [ADR-0369](adr/0369-retrospective-check-and-ready-read-back.md) | Retrospective in every step and a ready read-back | accepted | Ship writes a record in each initiative step, delivery lists steps with none, and `initiative-ready.mjs` reads `ready` back before it prints `Ready:`. | 0000657-retrospective-in-every-step |
 | [ADR-0365](adr/0365-baseline-command-key.md) | Baseline command key in product.yml | accepted | `product.yml` takes an optional `baselineCommand` key, and `baseline-command.mjs` prints it for P0, P2, and P3. | 0000634-fast-baseline-command |
+| [ADR-0369](adr/0369-activate-waits-for-first-check.md) | Activation waits for the first CI check | accepted | `initiative-activate.mjs` polls until the activation PR shows a check and stops with `Blocked:` if none appears. | 0000659-activate-waits-for-first-check |

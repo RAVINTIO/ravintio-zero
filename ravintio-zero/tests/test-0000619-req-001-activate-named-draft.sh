@@ -32,6 +32,7 @@ case "$1 $2" in
   "auth status") exit 0 ;;
   "pr create") touch "$GH_LOG.pr"; echo "https://example.test/o/r/pull/7"; exit 0 ;;
   "pr list") [ -f "$GH_LOG.pr" ] && echo 7; exit 0 ;;
+  "pr checks") case "$*" in *--json*) echo 1 ;; esac; exit 0 ;;
 esac
 exit 0
 GH

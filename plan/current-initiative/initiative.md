@@ -190,7 +190,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 33 | 0000653-rule-7-done-field-order | Rule 7 reads Done fields in any order | 0000648 | minor | 0.176.0 | merged | build-log | 17 |
 | 34 | 0000655-route-approval-to-stopped-step | Route a human approval to a stopped step | 0000650 | minor | 0.178.0 | merged | driver | 9 |
 | 35 | 0000657-retrospective-in-every-step | Ship writes a retrospective in every step | 0000651 | minor |  | pending | ship | 23 |
-| 36 | 0000659-activate-waits-for-first-check | Activation waits for the first CI check | 0000652 | minor |  | pending | activate | 6 |
+| 36 | 0000659-activate-waits-for-first-check | Activation waits for the first CI check | 0000652 | minor | 0.179.0 | merged | activate | 6 |
 | 37 | 0000661-gate-write-bare-root-filename | gate-write accepts a bare root filename | 0000649 | minor |  | pending | p0-text | 22 |
 
 ## Merges
@@ -225,3 +225,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 33 | #293 | tag v0.176.0 | 0.176.0 | 2026-11-30T01:57:22Z |
 | 25 | #292 | tag v0.177.0 | 0.177.0 | 2026-11-30T02:11:21Z |
 | 34 | #294 | tag v0.178.0 | 0.178.0 | 2026-11-30T03:16:17Z |
+| 36 | #295 | tag v0.179.0 | 0.179.0 | 2026-11-30T03:30:38Z |
