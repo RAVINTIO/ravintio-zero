@@ -109,17 +109,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T03:00:32Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-30T03:32:18Z` |
+| Wall clock | 32 |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Block logged after the first report, as rule p3-commit-reports says. |
 
 - Docs edit pass: 1 cycle, no change in `docs/architecture-overview.md` or the changelog. `prose-check.mjs` exit 0 (2026-11-30T03:00:56Z)
 - Agents: 1 subagent, primary tier, docs edit pass
+- Tests run: full suite: 551 passed, 0 failed, clean clone (2026-11-30T03:32:18Z)
+- Baseline check: exit 0, no new suite
+- OS gap: local macos, CI ubuntu, windows
+
 ---
 
 ## Summary (filled at ship, P4)
