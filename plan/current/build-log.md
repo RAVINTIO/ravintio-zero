@@ -71,6 +71,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:08:27Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Inline units. Batch 1 holds U-001 to U-003, run in sequence because each is small. |
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
