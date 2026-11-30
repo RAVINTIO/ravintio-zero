@@ -176,6 +176,8 @@ Complete: P2 (2026-11-30T09:10:02Z)
 - Rework: REQ-002: security findings S-004, S-012, and S-014 (child keys, unset server address, file as ref) (2026-11-30T09:16:10Z)
 - Rework: REQ-001: security finding S-007 (package resolves from parent folders) (2026-11-30T09:16:10Z)
 
+Postmortem: plan/postmortems/2026-11-30-guard-fix-widened-two-forms.md REQ-001 REQ-002 REQ-005 (2026-11-30T09:27:30Z)
+
 ---
 
 ## Summary (filled at ship, P4)
