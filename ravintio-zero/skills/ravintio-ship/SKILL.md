@@ -86,7 +86,7 @@ node ravintio-zero/scripts/build-log-check.mjs plan/current/build-log.md
 
 <!-- rule: shp-no-fabrication --> Source every metric from the build log. Never infer or fabricate. If the build log shows no evidence of routing or parallelism, treat it as not applied.
 
-<!-- rule: rm-ship-retro --> Last, run `ravintio-retrospective` in run mode. It writes the record to `plan/retrospectives/`. Append `Retrospective: {path}` to `build-report.md`, or `Retrospective: none` if the skill wrote no record. A missing retrospective never blocks ship.
+<!-- rule: rm-ship-retro --> Last, run `ravintio-retrospective` in run mode. It writes the record to `plan/retrospectives/`. Append `Retrospective: {path}` to `build-report.md`. An initiative step needs a record. If the skill writes none, stop with `I-D Advance: Blocked: no retrospective record for the step`. Outside an initiative, append `Retrospective: none ({reason})` if the skill wrote no record. A missing record outside an initiative never blocks ship.
 
 ### Step 6: Version bump
 
@@ -216,7 +216,7 @@ Each unit commits its own files by path, one commit at a time, per `## Fast batc
 
 <!-- rule: shp-initiative-pr-number --> After `gh pr create`, the agent sets `**PR:**` to the PR number, commits, and pushes it before it waits on CI and before the squash. It never commits after the squash. Before the CI poll it runs `gh pr view {n} --json mergeable`. If the value is `CONFLICTING`, it merges the initiative branch into the PR branch and pushes, because GitHub runs no checks on a conflicting PR.
 
-<!-- rule: rm-ship-initiative-ready --> The step never edits the chart and never merges. It writes `ready` only after every check on the closing push passed. A pending or failed check means no `ready`. After green CI, it hands the PR to the merge queue, as I-D Advance describes. If `RAVINTIO_INITIATIVE_QUEUE` is `1`, it runs `node ravintio-zero/scripts/initiative-ready.mjs --pr {n}`, which writes the PR number to `$RAVINTIO_INITIATIVE_CONTROL/ready` and prints `I-D Advance: Ready: PR #{n}`, and ends. Otherwise it runs `node ravintio-zero/scripts/merge-queue.mjs run --step {step} --pr {n}`.
+<!-- rule: rm-ship-initiative-ready --> The step never edits the chart and never merges. It writes `ready` only after every check on the closing push passed. A pending or failed check means no `ready`. After green CI, it hands the PR to the merge queue, as I-D Advance describes. If `RAVINTIO_INITIATIVE_QUEUE` is `1`, it runs `node ravintio-zero/scripts/initiative-ready.mjs --pr {n}`, which writes the PR number to `$RAVINTIO_INITIATIVE_CONTROL/ready` and prints `I-D Advance: Ready: PR #{n}`, and ends. Writing `ready` is the last action of the step. The helper reads the file back and fails on a mismatch. A failed read-back means `I-D Advance: Blocked: ready file not written for PR #{n}`, never `Ready:`. Otherwise it runs `node ravintio-zero/scripts/merge-queue.mjs run --step {step} --pr {n}`.
 
 <!-- rule: rm-ship-initiative-plain-merge --> The queue merges with this plain line. `{n}` is the literal PR number from the `gh pr create` output. A merge line takes no command substitution, variables, or pipes, or `merge-guard` cannot confirm the squash and blocks it.
 
