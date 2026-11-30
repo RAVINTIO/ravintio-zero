@@ -88,3 +88,15 @@ Complete: P1 (2026-11-30T05:48:09Z)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | units run inline in one context, the units are small and share the test helpers |
+- RED: U1-runner (2026-11-30T05:49:14Z)
+- GREEN: U1-runner (2026-11-30T05:49:46Z)
+- Done: U1-runner (code, inline, none, 2026-11-30T05:49:46Z)
+- RED: U2-briefs (docs, 2026-11-30T05:49:51Z)
+- GREEN: U2-briefs (docs, 2026-11-30T05:50:21Z)
+- Done: U2-briefs (docs, inline, none, 2026-11-30T05:50:22Z)
+- RED: U3-standard (docs, 2026-11-30T05:50:22Z)
+- GREEN: U3-standard (docs, 2026-11-30T05:51:27Z)
+- Done: U3-standard (docs, inline, none, 2026-11-30T05:51:28Z)
+- RED: U4-living-docs (docs, 2026-11-30T05:51:28Z)
+- GREEN: U4-living-docs (docs, 2026-11-30T05:51:28Z)
+- Done: U4-living-docs (docs, inline, none, 2026-11-30T05:51:28Z)

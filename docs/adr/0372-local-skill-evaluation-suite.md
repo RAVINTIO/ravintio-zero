@@ -1,7 +1,7 @@
 ---
 title: "ADR 0372: Local skill evaluation suite"
 summary: "A local runner drives three fixed briefs through the pipeline and scores each from workflow metrics, never in CI."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000642-skill-evaluation-suite"
