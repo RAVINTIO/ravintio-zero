@@ -2,7 +2,7 @@
 
 **Feature:** Rule 7 reads Done fields in any order
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 293
 
 ## What changed
 
