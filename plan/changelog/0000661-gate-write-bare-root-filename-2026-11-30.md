@@ -19,6 +19,8 @@ A step that wrote `product.yml` hit a block, because the hook dropped each entry
 
 The plan listed `ravintio-zero/standards/hook-enforcement.md` in a docs unit. A first draft of the bare-entry rule matched the stripped form of `ravintio-zero/`, so `test-gate-write-windows.mjs` failed. The fix marks a bare entry before the slash strip.
 
+Another step took ADR number 0371 first. This run renumbered its ADR to 0372 after the merge from the initiative branch.
+
 ## Validation results
 
 - Clean-clone suite: 562 feature suites and 19 regression suites passed.
