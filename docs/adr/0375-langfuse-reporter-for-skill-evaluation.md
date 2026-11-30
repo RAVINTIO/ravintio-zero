@@ -16,7 +16,7 @@ feature: "0000643-langfuse-skill-evaluation"
 
 ## Context
 
-The runner from ADR-0374 prints one score per brief and keeps nothing. The maintainer wants to compare two skill commits and two models on the same briefs. Backlog entry 0000254 asks for Langfuse, self-hosted with Docker Compose. The initiative chart approved the `langfuse` npm package and the Langfuse images for step 30. Every other pack script uses Node built-ins only.
+The runner from ADR-0374 prints one score per brief and keeps only a score table. The maintainer wants to compare two skill commits and two models on the same briefs. Backlog entry 0000254 asks for Langfuse, self-hosted with Docker Compose. The initiative chart approved the `langfuse` npm package and the Langfuse images for step 30. Every other pack script uses Node built-ins only.
 
 ## Decision
 

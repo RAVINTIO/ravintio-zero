@@ -1,5 +1,5 @@
 ---
-title: "ADR 371: gate-write accepts a root file and resolves a path after cd"
+title: "ADR 0372: gate-write accepts a root file and resolves a path after cd"
 summary: "A bare design entry names a root file, and a cd sets the folder for later targets."
 status: "accepted"
 version: "0.1.0"
@@ -39,7 +39,7 @@ An entry with no `/` matches the file of that name at the repo root and nothing 
 
 **Positive:**
 - A root file in the design passes with no workaround.
-- A `cd` command checks the real path.
+- A target after `cd` resolves to its real path.
 
 **Negative:**
 - The hook parses one more command word.

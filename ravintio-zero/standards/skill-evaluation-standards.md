@@ -75,10 +75,10 @@ Each brief has five rubric items.
 
 | Item | Source |
 |------|--------|
-| `workflow` | The score from the section above. |
+| `workflow` | The score from the Score section. |
 | `criteria` | The rows of `verification-report.md` with the outcome `verified`, as a share of all rows. |
 | `tool_calls` | `num_turns` from the `claude` output. |
-| `tokens` | The sum of the input, output, and cache token counts. |
+| `tokens` | The sum of the input, output, cache creation, and cache read token counts. |
 | `cost_usd` | `total_cost_usd` from the `claude` output. |
 
 The runner writes every item to `results.json` in the output folder. The file also holds the skill, its commit, the model, and the ref. The skill commit is the last commit in the clone that touched `ravintio-zero/skills/{skill}`.
@@ -89,14 +89,14 @@ The runner writes every item to `results.json` in the output folder. The file al
 node ravintio-zero/scripts/eval-compare.mjs {folder-a} {folder-b}
 ```
 
-The command reads `results.json` in each folder. It prints each rubric item for each brief with both values side by side. It also prints the cost for each brief. It needs no server and no key. To compare two skill commits, run the runner twice with `--ref`. To compare two models, run it twice with `--model`.
+The command reads `results.json` in each folder. It prints each rubric item for each brief with both values side by side. It needs no server and no key. To compare two skill commits, run the runner twice with `--ref`. To compare two models, run it twice with `--model`.
 
 ## Send traces to Langfuse
 
-Pass `--langfuse` to send one trace for each brief to a Langfuse server. Each trace carries the tags `skill:{name}`, `commit:{sha}`, and `model:{name}`, and one Langfuse score for each rubric item. The runner also fills the dataset `ravintio-skill-evaluation`, with one dataset run for each skill commit and model.
+Pass `--langfuse` to send one trace for each brief to a Langfuse server. Each trace carries the tags `skill:{name}`, `commit:{sha}`, and `model:{name}`, and one Langfuse score for each rubric item that holds a value. The runner also fills the dataset `ravintio-skill-evaluation`, with one dataset run for each skill commit and model.
 
 1. Install Langfuse with the local install guide in `docs/langfuse-local-install.md`.
 2. Install the package once with `npm ci --prefix ravintio-zero/scripts/eval-langfuse`.
 3. Export `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY`. Set `LANGFUSE_BASEURL` if the server is not at the package default.
 
-The runner reads the keys from the environment only. It never prints, logs, or writes a key. It redacts a key in any error line. If a key is missing, the runner exits 2 before it starts any command. A failed upload prints one line and keeps the scores and `results.json`. The option `--langfuse-module {path}` loads the client from another module, which the tests use.
+The runner reads the keys from the environment only. It never prints or writes a key. It redacts a key in any error line. If a key is missing, the runner exits 2 before it starts any command. A failed upload prints one line and keeps the scores and `results.json`. The option `--langfuse-module {path}` loads the client from another module, which the tests use.
