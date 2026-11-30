@@ -92,12 +92,14 @@ Units in one batch run at the same time. A unit alone in its batch gives its rea
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-001 reporter (REQ-001) | none | `scripts/eval-langfuse/`, its tests, `.gitignore` | 1 | none | none |
-| U-003 comparison (REQ-003) | none | `scripts/eval-compare.mjs`, its tests | 1 | none | none |
-| U-005 gate-write (REQ-005) | none | `hooks/enforcement/gate-write.mjs`, its tests, ADR-0372, the 0000661 risk register | 1 | none | none |
-| U-002 runner options (REQ-002) | U-001 | `scripts/eval-run.mjs`, its tests | 2 | none | none |
-| U-004 key hygiene (REQ-004) | U-001 | its test | 2 | none | none |
-| U-006 living docs (REQ-006) | U-001, U-002, U-003 | `docs/langfuse-local-install.md`, `docs/architecture-overview.md`, the standard, ADR-0375 status | 3 | The docs describe the final options | none |
+| U-001 | none | `scripts/eval-langfuse/` and `test-0000643-req-001-reporter.sh`, plus `.gitignore` | 1 | none | none |
+| U-003 | none | `scripts/eval-compare.mjs` and `test-0000643-req-003-compare.sh` | 1 | none | none |
+| U-005 | none | `gate-write.mjs`, `test-0000643-req-005-gate-write-subshell.sh`, ADR-0372, and the 0000661 risk register | 1 | none | none |
+| U-002 | U-001 | `scripts/eval-run.mjs` and `test-0000643-req-002-runner-options.sh` | 2 | none | none |
+| U-004 | U-001 | `test-0000643-req-004-no-key.sh` | 2 | none | none |
+| U-006 | U-001, U-002, U-003 | `docs/langfuse-local-install.md`, `docs/architecture-overview.md`, the standard, and `test-0000643-req-006-docs.sh` | 3 | The docs describe the final options | none |
+
+Unit names: U-001 reporter (REQ-001). U-002 runner options (REQ-002). U-003 comparison (REQ-003). U-004 key hygiene (REQ-004). U-005 gate-write subshell restore (REQ-005). U-006 living docs and install guide (REQ-006).
 
 Every unit writes under both `src/ravintio-zero/` and `ravintio-zero/`.
 
