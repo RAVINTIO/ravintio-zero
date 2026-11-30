@@ -64,11 +64,13 @@ Complete: P0 (2026-11-30T05:46:39Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T05:47:09Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T05:48:09Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | initiative step 29, plan written inline because the units are small |
+
+Complete: P1 (2026-11-30T05:48:09Z)
