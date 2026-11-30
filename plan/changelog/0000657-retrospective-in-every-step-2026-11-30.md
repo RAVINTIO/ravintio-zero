@@ -2,7 +2,7 @@
 
 **Feature:** Ship writes a retrospective in every step
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 296
 
 ## What changed
 
