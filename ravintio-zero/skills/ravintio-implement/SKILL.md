@@ -101,7 +101,7 @@ Every requirement must have a mapped test whose name includes the requirement ID
 - **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite.
 
 <!-- rule: implement-full-suite-once -->
-- **One full suite run before P2 completes.** After the last requirement is GREEN, write docs before the suite starts. Then start one full suite run in the background and change no file until it ends. The runner fails on a changed tree. Fix any failure before you close P2.
+- **One full suite run before P2 completes.** After the last requirement is GREEN, write docs before the suite starts. Then start one full suite run in the background with the command that `node ravintio-zero/scripts/baseline-command.mjs` prints, and change no file until it ends. The runner fails on a changed tree. Fix any failure before you close P2.
 
 <!-- rule: implement-tests-run-line -->
 - **Record the tests.** After each cycle, append `Tests run: REQ-{nnn}: {test files} ({ISO-8601 timestamp})` to the build log. After the full run, append `Tests run: full suite: {n} passed, {m} failed ({ISO-8601 timestamp})`.

@@ -1,17 +1,17 @@
 ---
-title: "ADR 0365: Done fields in any order and an early unit check"
+title: "ADR 0366: Done fields in any order and an early unit check"
 summary: "Rule 7 finds inline or docs in any Done field, and build-log-mark.mjs refuses an unproven unit."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000653-rule-7-done-field-order"
 ---
-# ADR-0365 - Done fields in any order and an early unit check
+# ADR-0366 - Done fields in any order and an early unit check
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000653-rule-7-done-field-order
 **Component:** ravintio-zero
-**File:** `docs/adr/0365-done-fields-any-order-and-early-check.md`.
+**File:** `docs/adr/0366-done-fields-any-order-and-early-check.md`.
 **Date:** 2026-11-29
 
 ## Context

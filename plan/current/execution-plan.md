@@ -81,7 +81,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | `ravintio-zero/standards/agent-dispatch-standards.md` | 7d1bbe17 | U3 |
 | `src/ravintio-zero/standards/agent-dispatch-standards.md` | 7d1bbe17 | U3 |
 | `docs/decisions-index.md` | 1b1d22b6 | U4 |
-| `docs/adr/0365-done-fields-any-order-and-early-check.md` | new | U4 |
+| `docs/adr/0366-done-fields-any-order-and-early-check.md` | new | U4 |
 
 ## Concurrency plan
 
@@ -90,7 +90,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | U1 | none | `ravintio-zero/scripts/build-log-check.mjs`, `src/ravintio-zero/scripts/build-log-check.mjs`, new suite `test-0000653-req-001-002-check-field-order.sh` in both trees | 1 | none | none |
 | U2 | none | `ravintio-zero/scripts/build-log-mark.mjs`, `src/ravintio-zero/scripts/build-log-mark.mjs`, new suite `test-0000653-req-003-mark-refuses-unproven.sh`, the two pinned suites, in both trees | 1 | none | none |
 | U3 | none | `ravintio-zero/standards/agent-dispatch-standards.md`, `src/ravintio-zero/standards/agent-dispatch-standards.md`, new suite `test-0000653-req-004-dispatch-text.sh` in both trees | 1 | none | none |
-| U4 | U1, U2, U3 | `docs/decisions-index.md`, `docs/adr/0365-done-fields-any-order-and-early-check.md` | 2 | Records the ADR status after the code lands | none |
+| U4 | U1, U2, U3 | `docs/decisions-index.md`, `docs/adr/0366-done-fields-any-order-and-early-check.md` | 2 | Records the ADR status after the code lands | none |
 
 ## Assumptions
 

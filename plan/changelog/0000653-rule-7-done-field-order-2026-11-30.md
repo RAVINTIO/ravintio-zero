@@ -8,7 +8,7 @@
 
 - Check 7 of `build-log-check.mjs` finds `inline` or `docs` in any of the first three `Done:` fields. It flags a value outside its own field.
 - `build-log-mark.mjs Done` refuses a class outside the five classes. It also refuses an inline or docs unit with no earlier `RED:` and `GREEN:` line.
-- Rule `dispatch-done-line` states the field order and the refusal. ADR-0365 records the decision.
+- Rule `dispatch-done-line` states the field order and the refusal. ADR-0366 records the decision.
 - Three new suites cover the change. The suite `test-0000630-req-001-marker-inside-block.sh` now calls `Done` with tier `primary`.
 
 ## Why

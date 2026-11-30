@@ -20,5 +20,5 @@
 
 ## Docs edit pass
 
-- Changed docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0365-done-fields-any-order-and-early-check.md`, and the change record.
+- Changed docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0366-done-fields-any-order-and-early-check.md`, and the change record.
 - The agent ran the pass inline and dispatched no subagent. The pass changed no file. The final `prose-check.mjs` exit code is 0.

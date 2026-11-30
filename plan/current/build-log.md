@@ -66,9 +66,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | ADR-0365 proposed |
+| Notes | ADR-0366 proposed |
 
-- Decision: reserved ADR 0365, proposed
+- Decision: reserved ADR 0365, proposed, renumbered to 0366 at the base merge
 - Complete: P1 (2026-11-29T23:38:18Z)
 
 ### P2: Implement
