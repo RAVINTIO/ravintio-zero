@@ -43,3 +43,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A full local suite run passes the tool time limit
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
 - Baseline run started 2026-11-30T05:45:28Z, output at /tmp/claude-501/step28/baseline.out
+- Run mode: autonomous (2026-11-30T05:46:46Z)
+- Run speed: standard (2026-11-30T05:46:46Z)
+- Pull-in: backlog entry 0000605, from the step 28 row. Folder deleted and index regenerated.
+- Bump: minor, 0.182.0 to 0.183.0. The queue sets the version at merge.
+- Track: full
+- Scope Lock (happy path): The human starts the console, opens the token URL, watches status, and clicks a control that runs the existing script. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): With no initiative the console shows the gated run from plan/current/ or says none is active, and never crashes. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A request with no token or a foreign Origin gets 403 and changes nothing. A failing control shows its error line. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The console holds no state, so a restart reads the same files and shows the same view. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
