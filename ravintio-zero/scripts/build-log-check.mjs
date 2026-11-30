@@ -192,7 +192,14 @@ function commitTimes(path) {
     }
     const d = /^\s*(?:[-*]\s*)?Done:\s*(.+?)\s+\(([^)]*)\)/.exec(row);
     const fields = d ? d[2].split(",").map((x) => x.trim()) : [];
-    if (d && (fields[1] === "inline" || fields[0] === "docs")) {
+    const std = fields.slice(0, 3);
+    if (d && std.includes("inline") && fields[1] !== "inline") {
+      flag(`Unit ${d[1]}: "Done:" line has inline in field ${fields.indexOf("inline") + 1}, but the tier field is second`);
+    }
+    if (d && std.includes("docs") && fields[0] !== "docs") {
+      flag(`Unit ${d[1]}: "Done:" line has docs in field ${fields.indexOf("docs") + 1}, but the class field is first`);
+    }
+    if (d && (std.includes("inline") || std.includes("docs"))) {
       if (!red.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "RED: ${d[1]}" line`);
       if (!green.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "GREEN: ${d[1]}" line`);
     }
