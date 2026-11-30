@@ -131,6 +131,8 @@ Decision applied (initiative chart): Widening: `gate-write` accepts a component 
 | Notes | Initiative step: PR and CI wait come before the archive. |
 
 - Complete: P4 (2026-11-30T05:51:04Z)
+- CI duration: 327s (run 46362573048, 2026-11-30T05:59:11Z)
+
 ---
 
 ## Summary (filled at ship, P4)
