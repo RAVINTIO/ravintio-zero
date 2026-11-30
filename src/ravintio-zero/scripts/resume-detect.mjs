@@ -30,6 +30,11 @@
  * `unfinished step: no build log and no archive, start P0`. A second line,
  * `step branch commits: {n}`, counts the commits the initiative branch lacks.
  * An unreadable branch or a git failure prints neither line.
+ *
+ * Untracked P3 report: when git lists verification-report.md, security-report.md,
+ * or acceptance-evidence.md in plan/current/ as untracked and the build log holds
+ * no `### P3:` heading, the script prints `untracked P3 report: no P3 block` after
+ * the `last phase` line. A git failure prints nothing.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -239,6 +244,13 @@ try {
     if (m) phase = m[1];
   }
   if (phase !== null) out.push(`last phase: P${phase}`);
+
+  // An untracked P3 report with no P3 block: the session ended before it committed and logged P3 (0000635).
+  if (!log.some((l) => /^### P3:/.test(l))) {
+    const reports = ["verification-report.md", "security-report.md", "acceptance-evidence.md"].map((n) => `plan/current/${n}`);
+    const status = git("status", "--porcelain", "--untracked-files=all", "--", ...reports);
+    if (status !== null && status.split("\n").some((l) => l.startsWith("??"))) out.push("untracked P3 report: no P3 block");
+  }
 } catch {
   // Report what was found so far.
 }
