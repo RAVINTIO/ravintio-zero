@@ -16,7 +16,7 @@ feature: "0000639-grep-q-pipefail-check"
 
 ## Context
 
-`grep -q` exits at its first match. Under `set -o pipefail`, the writer in `printf ... | grep -q ...` can then end on SIGPIPE, and the pipeline reports failure. This made the old-name guard fail at random in 0000561. A scan finds 110 such lines in 64 files under `tests/`.
+`grep -q` exits at its first match. Under `set -o pipefail`, the writer in `printf ... | grep -q ...` can then end on SIGPIPE, and the pipeline reports failure. This made the old-name guard fail at random in 0000561. A scan finds 122 such pipes in 64 files under `tests/`.
 
 ## Decision
 
