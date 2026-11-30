@@ -31,7 +31,7 @@ As a maintainer, I name the skill, the model, and the ref, so that each run carr
   - Given a stub for `claude` and `--skill s --model m --ref r`
   - When the runner runs
   - Then the stub gets `--model m` and `--output-format json`
-  - And `results.json` holds the skill, the commit of `r`, and the model
+  - And `results.json` holds the skill, the skill commit at `r`, and the model
 - [ ] AC-2: usage and criteria reach the results file
   - Given a stub that prints result JSON with cost, turns, and usage, and a run folder with a verification report
   - When the runner runs
