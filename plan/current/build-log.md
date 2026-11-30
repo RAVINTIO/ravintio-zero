@@ -104,6 +104,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T03:00:32Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Block logged after the first report, as rule p3-commit-reports says. |
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
