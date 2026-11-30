@@ -60,14 +60,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:07:12Z` |
-| End | |
-| Wall clock | |
+| End | `2026-11-30T02:08:21Z` |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Inline plan. The units are small and share one design. |
+| Notes | Inline plan. The units are small and share one design. No ADR: no criterion applies. |
 
 ---
 
