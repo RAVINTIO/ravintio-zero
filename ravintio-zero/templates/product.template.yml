@@ -33,6 +33,10 @@ versionPolicy: "max-component-version"
 # Discovery sizes each candidate S (1 point), M (2), or L (4) by files touched.
 # releaseSize: "medium"
 
+# Optional. The command that P0, P2, and P3 run for the baseline and the full suite
+# (0000634 ADR-0365). One shell command on one line. With no key, they run the pack suite.
+# baselineCommand: "go test -race ./..."
+
 # Optional. Days after `Date filed` when a backlog entry counts as stale (default 5).
 # backlogReviewDays: 5
 

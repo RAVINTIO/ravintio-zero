@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000630-marker-insert-position
+Last updated: 0000653-rule-7-done-field-order
 
 ---
 
@@ -383,3 +383,5 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0361](adr/0361-pin-update-marker.md) | Pin update marker | accepted | A `Pin update:` line passes `build-log-check.mjs` with no postmortem when the plan names the pinned suite. | 0000629-pin-update-marker |
 | [ADR-0362](adr/0362-driver-queues-green-archived-pr.md) | Driver queues a green archived step PR | accepted | The driver writes the ready file for an open, green, archived step PR when the step session ended without one. | 0000622-restart-refreshes-stale-worktree |
 | [ADR-0364](adr/0364-marker-inside-phase-block.md) | Marker inside the phase block | accepted | `build-log-mark.mjs` inserts each marker above the divider that precedes `## Summary`. | 0000630-marker-insert-position |
+| [ADR-0366](adr/0366-done-fields-any-order-and-early-check.md) | Done fields in any order and an early unit check | accepted | Rule 7 finds inline or docs in any Done field, and `build-log-mark.mjs` refuses an unproven unit. | 0000653-rule-7-done-field-order |
+| [ADR-0365](adr/0365-baseline-command-key.md) | Baseline command key in product.yml | accepted | `product.yml` takes an optional `baselineCommand` key, and `baseline-command.mjs` prints it for P0, P2, and P3. | 0000634-fast-baseline-command |

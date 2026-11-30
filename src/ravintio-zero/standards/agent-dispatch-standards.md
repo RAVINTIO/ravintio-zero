@@ -76,7 +76,7 @@ The table's tier replaces the skill's `recommended_model` for that dispatch. The
 A human does not override a tier. Effort maps to the Agent tool `effort` value on Claude Code. A host with no effort control records the effort and passes nothing.
 
 <!-- rule: dispatch-done-line -->
-The unit's `Done:` line takes the form `- Done: {unit} ({class}, {tier}, {effort}, {ISO-8601 timestamp})`. An inline unit logs tier `inline` and effort `none`. `ravintio-zero/scripts/build-log-mark.mjs` appends the line with a clock-read time.
+The unit's `Done:` line takes the form `- Done: {unit} ({class}, {tier}, {effort}, {ISO-8601 timestamp})`. Write the fields with class first and tier second. An inline unit logs tier `inline` and effort `none`. `ravintio-zero/scripts/build-log-mark.mjs` appends the line with a clock-read time. The script refuses a class outside the five and an inline or docs unit with no earlier `RED:` and `GREEN:` line. `build-log-check.mjs` finds `inline` or `docs` in any of the first three fields, and it flags a value outside its own field.
 
 <!-- rule: dispatch-docs-markers -->
 A `docs` unit has no failing test, but it still logs a `RED:` and a `GREEN:` line. Run `node ravintio-zero/scripts/build-log-mark.mjs RED {unit} --class docs`, then the same command with `GREEN`. Each line carries the class, and the script reads the clock. The `GREEN:` line follows a check that passed, such as the prose check. Then log `Done` with class `docs`. `build-log-check.mjs` requires both markers for a `docs` `Done:` line. Backlog entry 0000410 filed the rule.
