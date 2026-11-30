@@ -122,6 +122,8 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 
 06:41 P3 Validate: Question: Will the human make the trust record and approve up to 2 Codex model calls on their OpenAI account?
 
+- Resolved: P3 human stop. On 2026-11-30 at 07:33 the human chose to skip the real Codex run and accepted the step for now. The step makes no `codex` call and needs no trust record. The four criteria that need a real run stay not verified, and the human accepted them as open (2026-11-30T07:33:00Z)
+
 ---
 
 ## Summary (filled at ship, P4)
