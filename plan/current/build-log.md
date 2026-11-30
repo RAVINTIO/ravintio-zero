@@ -158,6 +158,20 @@ Deviation: The first full run stopped on the pre-flight, because `run-tests.sh` 
 
 Complete: P2 (2026-11-30T09:10:02Z)
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T09:10:25Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 30 |
+
 ---
 
 ## Summary (filled at ship, P4)
