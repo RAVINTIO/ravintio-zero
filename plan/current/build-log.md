@@ -60,3 +60,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Inline: the plan is small, with two units on one file. ADR 0371 reserved. Consistency check clean. |
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T04:34:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Inline units: both units edit one hook file, so no parallel batch. |
+
+- In progress: U-001 (2026-11-30T04:34:46Z)
+- RED: U-001 (code, 2026-11-30T04:34:53Z)
+- GREEN: U-001 (code, 2026-11-30T04:35:57Z)
+- Done: U-001 (code, inline, low, 2026-11-30T04:35:58Z)
+- Tests run: REQ-001: test-0000661-req-001-gate-write-bare-root-file.sh, test-0000164-req-001, -002, -006, test-0000393-req-001, test-gate-write-windows (2026-11-30T04:35:58Z)

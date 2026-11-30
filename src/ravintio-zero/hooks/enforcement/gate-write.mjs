@@ -12,7 +12,9 @@
  *      plan/backlog/ and plan/roadmap/ fall under plan/, so they pass between runs
  *      with no sentinel and no design.md.
  *   2. design.md must exist → block with exit 2 if absent
- *   3. Target path must match a component path prefix in design.md → block if not
+ *   3. Target path must match a component path prefix in design.md → block if not.
+ *      An entry with no "/" and a file extension, such as product.yml, names a file at
+ *      the repo root and matches that file only (0000661 ADR-0371).
  *
  * Bash calls (0000393 ADR-001): the same checks run on each write target found in
  * tool_input.command. A character tokenizer finds redirects (> >> >| &> &>>),
@@ -43,6 +45,9 @@ const ALWAYS_PERMITTED_FILES = [
 
 // Headings that introduce the component paths list in design.md (ADR-004)
 const PATHS_SECTION_RE = /^##\s+(Component Paths|Scope)\s*$/im;
+
+// A bare entry names a file at the repo root: a word, a dot, and an extension.
+const BARE_FILE_RE = /^[\w-][\w.-]*\.[A-Za-z0-9]+$/;
 
 function norm(p) {
   return normalize(p).normalize("NFC").replace(/\\/g, "/").toLowerCase();
@@ -84,8 +89,12 @@ function extractComponentPaths(content) {
     if (/^##\s/.test(line)) break; // stop at next h2
     // Match: "- path", "* path", "- `path`", "| path |" table rows
     const m = line.match(/^[\s*\-|]+`?([^\s`|,{}]+)`?/);
-    if (m?.[1] && !m[1].startsWith("{") && m[1].includes("/")) {
-      paths.push(m[1].replace(/\/$/, "")); // strip trailing slash for normalised comparison
+    // An entry with no "/" counts only when it reads as a file name, such as product.yml
+    // (0000661 ADR-0371). A header word or a label such as "In:" does not.
+    if (m?.[1] && !m[1].startsWith("{") && (m[1].includes("/") || BARE_FILE_RE.test(m[1]))) {
+      // A bare entry is a root file. Mark it before the strip so "dir/" stays a folder.
+      const rootFile = !m[1].includes("/");
+      paths.push({ path: m[1].replace(/\/$/, ""), rootFile }); // strip trailing slash for normalised comparison
     }
   }
 
@@ -94,8 +103,10 @@ function extractComponentPaths(content) {
 
 function matchesComponentPath(relPath, componentPaths) {
   const normTarget = norm(relPath);
-  return componentPaths.some((cp) => {
-    const normCp = norm(cp);
+  return componentPaths.some(({ path, rootFile }) => {
+    const normCp = norm(path);
+    // A bare entry is a root file, so only an exact match counts (0000661 ADR-0371).
+    if (rootFile) return normTarget === normCp;
     // prefix match: target starts with component path (with separator)
     return normTarget === normCp || normTarget.startsWith(normCp + "/");
   });
