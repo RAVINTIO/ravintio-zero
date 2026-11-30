@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:09:07Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T08:12:00Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -60,6 +60,22 @@ Decision applied (initiative chart): Confirmation: Langfuse keys and model calls
 Queue item flaky-late-reply-wait: filed as backlog entry 0000699, committed 7cbb535a
 
 Queue item step-guard-evasion: filed as backlog entry 0000700, committed 7cbb535a
+
+Queue item gate-write-subshell-cd: becomes REQ-005 of this step
+
+Queue item langfuse-install-doc: becomes REQ-006 of this step
+
+Scope Lock (happy path): the maintainer runs the runner with `--langfuse --yes`, gets one trace per brief, and compares two runs [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): the first run creates the dataset and its items, and later runs reuse them [source: draft-accepted (initiative)]
+
+Scope Lock (error path): a missing key exits 2 before any model call. A failed upload keeps the scores and `results.json` [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): `results.json` in each output folder holds the full result, so the comparison needs no server [source: draft-accepted (initiative)]
+
+Design confirmed: draft-accepted (initiative)
+
+Version: 0.185.0 to 0.186.0 (minor, the queue sets it at merge)
 
 ---
 
