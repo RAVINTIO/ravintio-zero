@@ -1,0 +1,59 @@
+---
+title: "Build Log - 0000659-activate-waits-for-first-check"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000659-activate-waits-for-first-check
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000659-activate-waits-for-first-check` |
+| Pipeline start | `2026-11-30T02:05:28Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:05:28Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 36 of 0000613 |
+
+Run mode: autonomous (2026-11-30T02:05:28Z)
+Decisions: none name step 36
+Baseline: started 2026-11-30T02:05:00Z as a background command. Output goes to the harness task file `bs5b466bw.output`. The `gate-write` hook blocked a redirect into `.t/` before a design existed.
+Pull-in: backlog entry 0000652, from the step 36 row
+Bump: minor, 0.176.0 to 0.177.0. The queue sets the version at merge.
+Track: light (chart accepts the track)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
