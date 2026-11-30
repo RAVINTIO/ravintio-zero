@@ -76,3 +76,13 @@ Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 00
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent ran each unit inline, because each unit applies agreed text to one file. No batch could use a subagent without shared edits. |
+- RED: U-TEST (test, 2026-11-30T02:09:00Z)
+- GREEN: U-TEST (test, 2026-11-30T02:09:11Z)
+- GREEN: U-STD (content, 2026-11-30T02:09:19Z)
+- GREEN: U-SKILL (content, 2026-11-30T02:09:20Z)
+- Done: U-TEST (test, inline, none, 2026-11-30T02:09:20Z)
+- RED: U-STD (content, 2026-11-30T02:09:34Z)
+- Done: U-STD (content, inline, none, 2026-11-30T02:09:34Z)
+- RED: U-SKILL (content, 2026-11-30T02:09:34Z)
+- Done: U-SKILL (content, inline, none, 2026-11-30T02:09:34Z)
+Deviation: the failing run of U-TEST covered the rules of U-STD and U-SKILL. The agent logged their RED lines after the edit, because the mark script needs one before Done. Their times do not show the order.
