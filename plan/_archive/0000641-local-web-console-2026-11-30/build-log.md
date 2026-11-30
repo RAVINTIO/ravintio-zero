@@ -134,8 +134,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T06:48:58Z` |
-| End | `2026-11-30T06:48:58Z` |
-| Wall clock | `0` |
+| End | `2026-11-30T07:00:49Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship, ravintio-retrospective |
 | Agents spawned | `0` |
@@ -143,7 +143,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 - Postmortem: plan/postmortems/2026-11-30-console-event-stream-headers.md REQ-003 (2026-11-30T06:49:41Z)
-- Complete: P4 (2026-11-30T06:49:41Z)
+- Complete: P4 (2026-11-30T07:00:49Z)
 
 ---
 
@@ -152,7 +152,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `63` |
+| Total wall clock | `75` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
