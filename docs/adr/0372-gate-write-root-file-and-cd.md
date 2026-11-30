@@ -20,7 +20,7 @@ feature: "0000661-gate-write-bare-root-filename"
 
 ## Decision
 
-An entry with no `/` matches the file of that name at the repo root and nothing else. `shellTargets` tracks the folder set by `cd` with a plain word argument and resolves later targets against it. A `cd` with an expansion, no argument, or `-` leaves later targets unchecked. The hook still allows only paths the design lists.
+An entry with no `/` matches the file of that name at the repo root and nothing else. `shellTargets` tracks the folder set by `cd` with a plain word argument and resolves later targets against it. A `cd` with an expansion, no argument, or `-` leaves later targets unchecked. A `cd` inside a subshell lasts until the subshell closes. The hook still allows only paths the design lists.
 
 ## Alternatives Considered
 
@@ -42,5 +42,4 @@ An entry with no `/` matches the file of that name at the repo root and nothing 
 - A `cd` command checks the real path.
 
 **Negative:**
-- A `cd` inside a subshell changes the folder for later commands in the hook only.
 - The hook parses one more command word.

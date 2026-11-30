@@ -23,7 +23,7 @@
  * because its value is unknown. cp, mv, dd, and writes made by scripts are not read.
  * A cd with a plain word argument sets the folder for later targets in the same command
  * (0000661 ADR-0372). A cd with an expansion or no argument makes later relative targets
- * unknown, so they pass.
+ * unknown, so they pass. A subshell restores the folder when it closes (0000643 REQ-005).
  *
  * Receives: JSON on stdin conforming to the RAVINTIO common envelope (ADR-002)
  * or the raw Claude Code PreToolUse hook input.
@@ -251,6 +251,14 @@ function parseShell(src) {
     }
     if (OPERATOR_CHARS.has(c)) {
       endCommand();
+      if (c === "(") commands.push({ paren: "open" });
+      else if (c === ")") {
+        // A redirect right after the close, as in (cd d; x) > f, keeps the folder it had
+        // inside the parentheses. This is the result before 0000643 and widens nothing.
+        let k = i + 1;
+        while (src[k] === " " || src[k] === "\t") k++;
+        commands.push({ paren: "close", redirect: src[k] === ">" || src.startsWith("&>", k) });
+      }
       if ((c === "&" || c === "|") && src[i + 1] === c) i++;
       else if (c === "|" && src[i + 1] === "&") i++;
       i++;
@@ -315,18 +323,39 @@ function sedFiles(args) {
 // Write targets of one Bash command string (0000393 ADR-001).
 // A cd with a plain word argument sets the folder for later targets in the same
 // command. A cd with an expansion, no argument, or a flag makes later relative targets
-// unknown, so they pass like any unknown target (0000661 ADR-0372). A cd inside a
-// subshell still counts for the rest of the command, which is a known limit.
+// unknown, so they pass like any unknown target (0000661 ADR-0372). A subshell restores
+// the folder from before it when it closes, so a cd inside parentheses lasts until the
+// closing parenthesis (0000643 REQ-005).
 function shellTargets(command) {
   const out = [];
   let dir = ""; // folder relative to the call's cwd, or null when unknown
+  const saved = []; // folders from before each open subshell
+  let inner; // folder inside a subshell that just closed, for a redirect that follows it
   const place = (t) => {
     if (isAbsolute(t.text)) return t;
     if (dir === null) return null;
     return dir === "" ? t : { ...t, text: join(dir, t.text) };
   };
   for (const cmd of parseShell(command)) {
-    for (const t of cmd.targets) out.push(place(t));
+    if (cmd.paren === "open") {
+      saved.push(dir);
+      inner = undefined;
+      continue;
+    }
+    if (cmd.paren === "close") {
+      inner = cmd.redirect ? dir : undefined;
+      if (saved.length) dir = saved.pop();
+      continue;
+    }
+    if (inner !== undefined) {
+      const keep = dir;
+      dir = inner;
+      for (const t of cmd.targets) out.push(place(t));
+      dir = keep;
+    } else {
+      for (const t of cmd.targets) out.push(place(t));
+    }
+    inner = undefined;
     let idx = 0;
     while (idx < cmd.words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd.words[idx].text)) idx++;
     const word = cmd.words[idx];
