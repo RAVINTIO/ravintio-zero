@@ -66,8 +66,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T04:34:45Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T05:16:25Z` |
+| Wall clock | `42` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -87,3 +87,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-003 (docs, 2026-11-30T04:37:06Z)
 - GREEN: U-003 (docs, 2026-11-30T04:37:06Z)
 - Done: U-003 (docs, inline, low, 2026-11-30T04:37:06Z)
+- Tests run: full suite: 561 passed, 1 failed (2026-11-30T05:16:25Z)
+- Note: the one failure, test-0000031-req-001-rename.sh, passed on a rerun alone. The baseline run in a clean clone ran at the same time and probably wrote into the tree.
