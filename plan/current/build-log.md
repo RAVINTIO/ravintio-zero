@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T05:45:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T05:47:36Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -53,3 +53,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): A request with no token or a foreign Origin gets 403 and changes nothing. A failing control shows its error line. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): The console holds no state, so a restart reads the same files and shows the same view. [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative) (2026-11-30T05:47:36Z)
+- Complete: P0 (2026-11-30T05:47:36Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:47:36Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
