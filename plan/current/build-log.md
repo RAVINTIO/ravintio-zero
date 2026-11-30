@@ -101,3 +101,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 server, entry, and page (code, inline, none, 2026-11-30T06:02:13Z)
 - Note: the agent wrote the U3 code before its test. The RED line comes from a planted defect (the token check off), which failed 3 checks. The GREEN line comes from the restored code.
 - Tests run: REQ-003, REQ-006: test-0000641-req-003-006-server.sh, test-0000042-req-010-pack-wording-allowlist.sh, test-0000042-req-009-pack-identifiers.sh (2026-11-30T06:02:13Z)
+- RED: U4 docs and living docs (docs, 2026-11-30T06:02:37Z)
+- GREEN: U4 docs and living docs (docs, 2026-11-30T06:03:26Z)
+- Done: U4 docs and living docs (docs, inline, none, 2026-11-30T06:03:26Z)
+- Tests run: REQ-007: test-0000641-req-007-docs.sh, test-0000493-req-004-handoff-text.sh, test-0000205-req-005-living-docs-and-counts.sh (2026-11-30T06:03:26Z)
