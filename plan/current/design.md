@@ -42,7 +42,7 @@
 ## Scope
 - In: wait for the first check with a time limit, a `Blocked:` line and no merge when none appears, tests in both trees, docs.
 - Out: any change to the driver or the merge queue watch.
-- Deferred: name a GitHub Actions billing failure in messages (filed as backlog entry 0000686, blocks nothing).
+- Deferred: name a GitHub Actions billing failure in messages (filed as backlog entry 0000687, blocks nothing).
 
 ## Assumptions
 - `gh pr checks` exits non-zero or lists nothing while no check exists - impact if wrong: the wait ends at once. The script then behaves as it does today.

@@ -41,7 +41,7 @@ Baseline: started 2026-11-30T02:05:00Z as a background command. Output goes to t
 Pull-in: backlog entry 0000652, from the step 36 row
 Bump: minor, 0.176.0 to 0.177.0. The queue sets the version at merge.
 Track: light (chart accepts the track). The light track skips the Scope Lock Challenge.
-Backlog pickup: entry 0000652 pulled in, folder deleted, index regenerated. Deferred part filed as entry 0000686.
+Backlog pickup: entry 0000652 pulled in, folder deleted, index regenerated. Deferred part filed as entry 0000687.
 Design confirmed: draft-accepted (initiative) (2026-11-30T02:06:57Z)
 Complete: P0 (2026-11-30T02:06:57Z)
 
@@ -57,7 +57,7 @@ Complete: P0 (2026-11-30T02:06:57Z)
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | ADR-0367 proposed |
+| Notes | ADR-0368 proposed |
 
 - Decision: reserved ADR 0367, proposed
 - Test impact: the plan lists two activate suites whose fake gh needs a check

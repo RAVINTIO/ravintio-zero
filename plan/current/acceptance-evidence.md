@@ -20,5 +20,5 @@
 
 ## Docs edit pass
 
-- Changed docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0367-activate-waits-for-first-check.md`, and `ravintio-zero/standards/roadmap-standards.md`.
+- Changed docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0368-activate-waits-for-first-check.md`, and `ravintio-zero/standards/roadmap-standards.md`.
 - The agent ran the pass inline and dispatched no subagent. The pass changed no file. The final `prose-check.mjs` exit code is 0.
