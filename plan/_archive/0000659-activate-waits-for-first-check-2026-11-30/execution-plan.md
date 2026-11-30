@@ -79,7 +79,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | `src/ravintio-zero/standards/roadmap-standards.md` | ef88c047 | U2 |
 | `docs/architecture-overview.md` | 6792624b | U3 |
 | `docs/decisions-index.md` | 6792624b | U3 |
-| `docs/adr/0368-activate-waits-for-first-check.md` | new | U3 |
+| `docs/adr/0369-activate-waits-for-first-check.md` | new | U3 |
 
 ## Concurrency plan
 
@@ -87,7 +87,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `ravintio-zero/scripts/initiative-activate.mjs`, `src/ravintio-zero/scripts/initiative-activate.mjs`, new suites `test-0000659-req-001-002-wait-and-block.sh` in both trees, and the two pinned activate suites in both trees | 1 | none | none |
 | U2 | none | `ravintio-zero/standards/roadmap-standards.md`, `src/ravintio-zero/standards/roadmap-standards.md`, new suite `test-0000659-req-003-rule-text.sh` in both trees | 1 | none | none |
-| U3 | U1, U2 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0368-activate-waits-for-first-check.md` | 2 | Records the ADR status after the code lands | none |
+| U3 | U1, U2 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0369-activate-waits-for-first-check.md` | 2 | Records the ADR status after the code lands | none |
 
 ## Assumptions
 

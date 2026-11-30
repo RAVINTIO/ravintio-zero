@@ -16,7 +16,7 @@ The step added a wait for the first check to `initiative-activate.mjs`. The full
 ## What helped
 
 - The plan named two activate suites whose fake `gh` lists no check. The step updated both pins before any failure (`plan/_archive/0000659-activate-waits-for-first-check-2026-11-30/execution-plan.md`, Test impact table).
-- `id-collisions.mjs` renumbered the ADR to 0368 and the backlog entry to 0000687 at the base merge with no manual edit (commit `0000659: Renumber ADR and backlog ids`).
+- `id-collisions.mjs` renumbered the ADR to 0368 and the backlog entry to 0000689 at the base merge with no manual edit (commit `0000659: Renumber ADR and backlog ids`).
 
 ## What slowed the work
 
@@ -31,10 +31,10 @@ The step added a wait for the first check to `initiative-activate.mjs`. The full
 
 ## Change
 
-- Make the step CI wait cover the pipeline run, not only the first checks (`plan/backlog/0000688-step-ci-wait-lists-pipeline-jobs/entry.md`).
+- Make the step CI wait cover the pipeline run, not only the first checks (`plan/backlog/0000690-step-ci-wait-lists-pipeline-jobs/entry.md`).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| I-D Advance waits for the pipeline run of the PR head before it writes `ready` | pipeline maintainers | `ravintio-zero/standards/roadmap-standards.md` and the ship skill | A test with a fake `gh` that lists early checks and a pending pipeline run | `plan/backlog/0000688-step-ci-wait-lists-pipeline-jobs/entry.md`, from `plan/retrospectives/0000659-activate-waits-for-first-check-2026-11-30.md` |
+| I-D Advance waits for the pipeline run of the PR head before it writes `ready` | pipeline maintainers | `ravintio-zero/standards/roadmap-standards.md` and the ship skill | A test with a fake `gh` that lists early checks and a pending pipeline run | `plan/backlog/0000690-step-ci-wait-lists-pipeline-jobs/entry.md`, from `plan/retrospectives/0000659-activate-waits-for-first-check-2026-11-30.md` |

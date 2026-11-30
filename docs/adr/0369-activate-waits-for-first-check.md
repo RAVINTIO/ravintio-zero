@@ -1,17 +1,17 @@
 ---
-title: "ADR 0368: Activation waits for the first CI check"
+title: "ADR 0369: Activation waits for the first CI check"
 summary: "initiative-activate.mjs polls until the activation PR shows a check and stops with Blocked if none appears."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000659-activate-waits-for-first-check"
 ---
-# ADR-0368 - Activation waits for the first CI check
+# ADR-0369 - Activation waits for the first CI check
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000659-activate-waits-for-first-check
 **Component:** ravintio-zero
-**File:** `docs/adr/0368-activate-waits-for-first-check.md`.
+**File:** `docs/adr/0369-activate-waits-for-first-check.md`.
 **Date:** 2026-11-30
 
 ## Context

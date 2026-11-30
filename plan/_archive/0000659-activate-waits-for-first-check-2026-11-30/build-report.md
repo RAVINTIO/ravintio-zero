@@ -24,7 +24,7 @@ None.
 
 ## Improvement suggestions
 
-- P4: `gh pr checks --watch` exited on four early checks while the pipeline jobs were not listed. Backlog entry 0000688 files a wait for the pipeline run.
+- P4: `gh pr checks --watch` exited on four early checks while the pipeline jobs were not listed. Backlog entry 0000690 files a wait for the pipeline run.
 
 ## Postmortems
 

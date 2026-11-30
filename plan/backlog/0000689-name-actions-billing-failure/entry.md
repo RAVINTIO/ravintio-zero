@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000687 - Name a GitHub Actions billing failure"
+title: "Backlog Entry: 0000689 - Name a GitHub Actions billing failure"
 summary: "Activate, step, and queue messages name a GitHub Actions billing failure as such, with the GitHub message quoted."
 status: "open"
 priority: "low"
 theme: "initiative"
 ---
-# Backlog Entry: 0000687 - Name a GitHub Actions billing failure
+# Backlog Entry: 0000689 - Name a GitHub Actions billing failure
 
 **Source feature:** 0000659-activate-waits-for-first-check
 

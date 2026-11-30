@@ -16,4 +16,4 @@ summary: "The backbone of activities and steps, with the requirement that covers
 
 ## Gaps
 
-- Naming a GitHub Actions billing failure: gap: out of scope. Backlog entry 0000687 holds it.
+- Naming a GitHub Actions billing failure: gap: out of scope. Backlog entry 0000689 holds it.

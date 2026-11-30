@@ -26,4 +26,4 @@ version: "0.1.0"
 
 ## Deferred
 
-- Name a GitHub Actions billing failure in the activate, step, and queue messages. It blocks nothing and sits in backlog entry 0000687.
+- Name a GitHub Actions billing failure in the activate, step, and queue messages. It blocks nothing and sits in backlog entry 0000689.

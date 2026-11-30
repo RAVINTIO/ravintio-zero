@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000688 - Step CI wait lists the pipeline jobs"
+title: "Backlog Entry: 0000690 - Step CI wait lists the pipeline jobs"
 summary: "gh pr checks --watch returned green on the four early checks while the RAVINTIO Strict Pipeline jobs were not yet listed."
 status: "open"
 priority: "medium"
 theme: "initiative"
 ---
-# Backlog Entry: 0000688 - Step CI wait lists the pipeline jobs
+# Backlog Entry: 0000690 - Step CI wait lists the pipeline jobs
 
 **Source feature:** 0000659-activate-waits-for-first-check
 
