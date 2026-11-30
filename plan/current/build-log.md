@@ -128,6 +128,7 @@ Complete: P0 (2026-11-30T02:06:57Z)
 | Parallel task batches | `0` |
 | Notes | none |
 - Complete: P4 (2026-11-30T03:02:47Z)
+- CI duration: 613s (run 46344660700, 2026-11-30T03:14:10Z)
 
 ---
 

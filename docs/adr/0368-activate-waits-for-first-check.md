@@ -1,7 +1,7 @@
 ---
 title: "ADR 0368: Activation waits for the first CI check"
 summary: "initiative-activate.mjs polls until the activation PR shows a check and stops with Blocked if none appears."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000659-activate-waits-for-first-check"
