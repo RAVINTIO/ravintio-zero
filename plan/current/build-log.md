@@ -132,6 +132,21 @@ Departure: U-002 started after U-001 and U-003 finished, while U-005 still ran. 
 Deviation: The queue draft of the install guide set `LANGFUSE_HOST`. The `langfuse` package at 3.39.2 reads `LANGFUSE_BASEURL` and no `LANGFUSE_HOST`. The guide now sets `LANGFUSE_BASEURL`. The runner also reads that name. (2026-11-30T08:19:33Z)
 
 Deviation: U-006 has no failing test. The agent wrote the guide and the standard text first, then added `test-0000643-req-006-docs.sh`, which passed on its first run. Its RED line names no executable check.
+- RED: U-002 (code, 2026-11-30T08:19:41Z)
+- GREEN: U-002 (code, 2026-11-30T08:21:11Z)
+- Done: U-002 (code, primary, high, 2026-11-30T08:21:11Z)
+- RED: U-004 (test, 2026-11-30T08:21:35Z)
+- GREEN: U-004 (test, 2026-11-30T08:22:08Z)
+- Done: U-004 (test, inline, none, 2026-11-30T08:22:08Z)
+
+Deviation: U-004 has no failing run. Its test checks behaviour that U-002 built, so it passed on its first run. The agent logged the RED line when the unit started.
+
+- Tests run: REQ-001: test-0000643-req-001-reporter.sh (2026-11-30T08:23:16Z)
+- Tests run: REQ-002: test-0000643-req-002-runner-options.sh (2026-11-30T08:23:16Z)
+- Tests run: REQ-003: test-0000643-req-003-compare.sh (2026-11-30T08:23:16Z)
+- Tests run: REQ-004: test-0000643-req-004-no-key.sh (2026-11-30T08:23:16Z)
+- Tests run: REQ-005: test-0000643-req-005-gate-write-subshell.sh (2026-11-30T08:23:16Z)
+- Tests run: REQ-006: test-0000643-req-006-docs.sh (2026-11-30T08:23:16Z)
 
 ---
 
