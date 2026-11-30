@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000682 - The watcher relays every phase event of every running step"
+title: "Backlog Entry: 0000686 - The watcher relays every phase event of every running step"
 summary: "During initiative 0000613 the watcher relayed no phase or Blocked lines for steps 3, 15, 16, and 20, but relayed every line for steps 5, 6, 9, and 12."
 status: "open"
 priority: "high"
 theme: "initiative"
 ---
-# Backlog Entry: 0000682 - The watcher relays every phase event of every running step
+# Backlog Entry: 0000686 - The watcher relays every phase event of every running step
 
 **Source feature:** none (human request)
 
