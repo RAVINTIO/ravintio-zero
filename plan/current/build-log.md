@@ -48,6 +48,13 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 - Decision not applicable (initiative chart): A test pins text that the step edits: no pin applies yet.
 - Baseline: started 2026-11-30T05:45:00Z, output at `$RAVINTIO_STEP_TMP/baseline.out` (`plan/.initiative-worktrees/step-27/.t/baseline.out`).
 - Track: full. The chart gives P1 no skip for step 27.
+- Scope Lock (happy path): The script runs setup in a temp repo, runs three `codex exec` calls, and prints PASS or FAIL for each check. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): With no trust record the script reaches the untrusted state and checks that the merge runs and setup names the gap. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A missing `codex`, `node`, or sign-in prints one FAIL line that names the cause and exits non-zero. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): A trap removes the temp folders on a stop signal, and the script never touches the person's Codex home. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Design confirmation: draft-accepted (initiative)
+- Backlog pickup: 0000221 pulled in, folder deleted, index regenerated.
 
 ---
 
