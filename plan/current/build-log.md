@@ -41,8 +41,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Sentinel `plan/.orchestrator-active` written alone.
 - Decisions: none name step 35
 - Pre-flight: step branch `feat/0000657-retrospective-in-every-step` cut by the driver. The only commit is `afdd750f`, the queue item below.
-- Decision: the base merge brought entries 0000687 and 0000688 from other steps, so the agent renumbered the entries it filed to 0000689 and 0000690. The index check found the duplicates.
-- Decision: the base merge brought ADR 0367 from step 25, so the agent renumbered ADR 0367 to 0369
+- Decision: base merges brought entries 0000687 to 0000690 from other steps, so the agent renumbered the entries it filed to 0000691 and 0000692. The index check found the duplicates.
+- Decision: step 25 and step 36 took ADRs 0367 and 0369 first, so the agent renumbered its ADR to 0370
 - Queue item ready-reply-needs-ready-file: committed as backlog entry 0000686 (afdd750f). The prose check required one reworded sentence in the entry.
 - Resume: `plan/current/build-log.md` was missing, with no archive and no PR. The step restarted at P0.
 - Backlog pickup: entries 0000651 and 0000686 pulled in and their folders deleted, index regenerated (initiative step)
@@ -69,9 +69,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | ADR-0369 proposed |
+| Notes | ADR-0370 proposed |
 
-- Decision: reserved ADR 0369, proposed
+- Decision: reserved ADR 0370, proposed
 - Complete: P1 (2026-11-30T02:11:37Z)
 
 ### P2: Implement

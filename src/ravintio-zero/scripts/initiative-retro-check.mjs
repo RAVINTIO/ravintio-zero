@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lists each initiative step that has no retrospective record (0000657 REQ-002, ADR-0369).
+// Lists each initiative step that has no retrospective record (0000657 REQ-002, ADR-0370).
 //
 // Usage:
 //   node initiative-retro-check.mjs [--initiative PATH] [--retros DIR]

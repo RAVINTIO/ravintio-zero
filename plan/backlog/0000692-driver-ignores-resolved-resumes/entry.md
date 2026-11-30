@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000690 - The driver does not count a Resolved stop as a resume"
+title: "Backlog Entry: 0000692 - The driver does not count a Resolved stop as a resume"
 summary: "A step that ends on a Resolved line uses up a resume, so a later missed ready file has no retry left."
 status: "open"
 priority: "high"
 theme: "initiative"
 ---
-# Backlog Entry: 0000690 - The driver does not count a Resolved stop as a resume
+# Backlog Entry: 0000692 - The driver does not count a Resolved stop as a resume
 
 **Source feature:** 0000657-retrospective-in-every-step
 

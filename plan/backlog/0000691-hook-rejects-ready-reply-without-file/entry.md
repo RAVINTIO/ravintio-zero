@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000689 - A hook rejects a Ready reply with no ready file"
+title: "Backlog Entry: 0000691 - A hook rejects a Ready reply with no ready file"
 summary: "A step session can still reply Ready with no ready file, because no hook checks the file before the reply."
 status: "open"
 priority: "medium"
 theme: "initiative"
 ---
-# Backlog Entry: 0000689 - A hook rejects a Ready reply with no ready file
+# Backlog Entry: 0000691 - A hook rejects a Ready reply with no ready file
 
 **Source feature:** 0000657-retrospective-in-every-step
 

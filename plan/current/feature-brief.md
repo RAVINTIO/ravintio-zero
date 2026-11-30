@@ -59,10 +59,10 @@ None.
 - Both pack trees carry each change.
 
 ### Out of Scope
-- The driver, a reply hook, and the driver resume count. Entries 0000689 and 0000690 hold them.
+- The driver, a reply hook, and the driver resume count. Entries 0000691 and 0000692 hold them.
 
 ### Deferred
-- Entries 0000689 and 0000690.
+- Entries 0000691 and 0000692.
 
 ## Non-Functional Requirements
 

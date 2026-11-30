@@ -100,7 +100,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | `ravintio-zero/tests/test-0000452-req-002-ready-needs-green.sh` | bba6bd0f | U3 |
 | `docs/architecture-overview.md` | 6792624b | U4 |
 | `docs/decisions-index.md` | 6792624b | U4 |
-| `docs/adr/0369-retrospective-check-and-ready-read-back.md` | new | U4 |
+| `docs/adr/0370-retrospective-check-and-ready-read-back.md` | new | U4 |
 
 ## Concurrency plan
 
@@ -109,7 +109,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | U1 | none | `ravintio-zero/scripts/initiative-retro-check.mjs`, `src/ravintio-zero/scripts/initiative-retro-check.mjs`, both `component.yml` files, new suite `test-0000657-req-002-retro-check.sh` in both trees | 1 | none | none |
 | U2 | none | `ravintio-zero/scripts/initiative-ready.mjs`, `src/ravintio-zero/scripts/initiative-ready.mjs`, new suite `test-0000657-req-003-ready-read-back.sh` in both trees | 1 | none | none |
 | U3 | U1, U2 | `skills/ravintio-ship/SKILL.md`, `standards/roadmap-standards.md`, and the two pinned suites, in both trees, new suites `test-0000657-req-001-ship-retro.sh` and `test-0000657-req-004-ready-text.sh` in both trees | 2 | Both requirements edit the same ship skill and standards files | none |
-| U4 | U1, U2, U3 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0369-retrospective-check-and-ready-read-back.md` | 3 | Records the ADR status after the code lands | none |
+| U4 | U1, U2, U3 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/adr/0370-retrospective-check-and-ready-read-back.md` | 3 | Records the ADR status after the code lands | none |
 
 ## Assumptions
 
