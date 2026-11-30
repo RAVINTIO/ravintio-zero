@@ -2,7 +2,7 @@
 
 **Feature:** Style test for grep -q under pipefail
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 298
 
 ## What changed
 
