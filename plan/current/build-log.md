@@ -43,6 +43,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): When to write `ready`
 - Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step has no `Setup:` stop
 - Decision not applicable (initiative chart): A docs unit has no failing test: P1 decides this for each unit
+- Run mode: autonomous (2026-11-30T02:06:14Z)
+- Run speed: standard (2026-11-30T02:06:14Z)
+- Backlog pickup: pulled in 0000595 and deleted its folder
+- Scope Lock (happy path): The validate skill commits each report and logs the P3 block after the first. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A fresh clone has no reports, so the script prints no new finding. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A session that ends with an untracked report and no P3 block gets the new finding. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): A resumed session commits the reports and writes the P3 block. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
 - Baseline: started 2026-11-30T02:05:06Z, output in `.t/baseline.out`
 
 ---
