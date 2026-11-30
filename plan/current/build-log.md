@@ -112,6 +112,19 @@ Gate accepted: P1 is self-confirmed in an autonomous initiative step.
 - In progress: U-001 (2026-11-30T08:15:31Z)
 - In progress: U-003 (2026-11-30T08:15:31Z)
 - In progress: U-005 (2026-11-30T08:15:31Z)
+- RED: U-003 (code, 2026-11-30T08:17:00Z)
+- RED: U-001 (code, 2026-11-30T08:17:07Z)
+- RED: U-005 (code, 2026-11-30T08:17:14Z)
+- GREEN: U-003 (code, 2026-11-30T08:17:36Z)
+- Done: U-003 (code, primary, high, 2026-11-30T08:17:36Z)
+- GREEN: U-001 (code, 2026-11-30T08:17:47Z)
+- Done: U-001 (code, primary, high, 2026-11-30T08:17:47Z)
+- GREEN: U-005 (code, 2026-11-30T08:18:10Z)
+- Done: U-005 (code, primary, high, 2026-11-30T08:18:10Z)
+
+- In progress: U-002 (2026-11-30T08:18:31Z)
+
+Departure: U-002 started after U-001 and U-003 finished, while U-005 still ran. U-002 depends only on U-001 and writes no file that U-005 writes.
 
 ---
 
