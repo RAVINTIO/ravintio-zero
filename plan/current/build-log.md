@@ -96,11 +96,12 @@ Tests run: full suite: 549 passed, 0 failed (2026-11-30T02:59:08Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:59:17Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T02:59:39Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent ran the checks inline. |
+Skipped: docs edit pass subagent (3 changed docs, reviewed inline, prose-check exit 0)

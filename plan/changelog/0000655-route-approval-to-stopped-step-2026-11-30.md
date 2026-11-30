@@ -23,7 +23,7 @@ A step that stopped for an approval never saw the approval PR. An uncommitted `R
 
 ## Validation results
 
-Filled at P3.
+The new suite passes in both trees. The pack suite in a clean clone shows 549 feature suites and 19 regression suites passed, 0 failed. The security review finds 0 critical and 0 high findings.
 
 ## Skipped phases
 
