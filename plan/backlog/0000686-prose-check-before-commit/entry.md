@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000685 - run prose-check before the first commit"
+title: "Backlog Entry: 0000686 - run prose-check before the first commit"
 summary: "A discovered-but-out-of-scope item deferred for pickup at a future discovery run."
 status: "open"
 priority: "low"
 theme: "unsorted"
 ---
-# Backlog Entry: 0000685 - run prose-check before the first commit
+# Backlog Entry: 0000686 - run prose-check before the first commit
 
 **Source feature:** 0000638-refuse-boot-file-link
 **Source phase:** P4
