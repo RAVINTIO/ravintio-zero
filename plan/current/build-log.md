@@ -114,11 +114,15 @@ Complete: P2 (2026-11-30T07:41:18Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T07:41:26Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T07:42:23Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | the full suite ran in a clean clone at the P2 close, 0 failed |
+
+Tests run: full suite: 583 passed, 0 failed, run at the P2 close (2026-11-30T07:42:23Z)
+
+Complete: P3 (2026-11-30T07:42:23Z)
