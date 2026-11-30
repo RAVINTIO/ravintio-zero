@@ -78,7 +78,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T02:11:37Z` |
 | End | `2026-11-30T03:02:06Z` |
-| Wall clock | `49` |
+| Wall clock | `51` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -86,18 +86,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | full suite failed one suite in the worktree and passed it in a clean clone |
 - RED: U1 (code, 2026-11-30T02:12:29Z)
-- RED: U2 (code, 2026-11-30T02:12:29Z)
-- RED: U3 (code, 2026-11-30T02:12:29Z)
+- RED: U2-U3 (code, 2026-11-30T02:12:29Z)
 - GREEN: U1 (code, 2026-11-30T02:13:13Z)
 - Done: U1 (code, inline, none, 2026-11-30T02:13:13Z)
-- GREEN: U2 (code, 2026-11-30T02:13:13Z)
-- Done: U2 (code, inline, none, 2026-11-30T02:13:14Z)
-- GREEN: U3 (code, 2026-11-30T02:13:14Z)
-- Done: U3 (code, inline, none, 2026-11-30T02:13:14Z)
+- GREEN: U2-U3 (code, 2026-11-30T02:13:13Z)
+- Done: U2-U3 (code, inline, none, 2026-11-30T02:13:14Z)
 - RED: U4 (docs, 2026-11-30T02:13:23Z)
 - GREEN: U4 (docs, 2026-11-30T02:13:23Z)
 - Done: U4 (docs, inline, none, 2026-11-30T02:13:23Z)
 
+- Note: one test run showed U2 and U3 RED together, so the log marks them as the unit U2-U3. The plan keeps U2 and U3 apart.
 - Tests run: REQ-001: test-0000657-req-001-ship-retro.sh (2026-11-30T03:02:06Z)
 - Tests run: REQ-002: test-0000657-req-002-retro-check.sh (2026-11-30T03:02:06Z)
 - Tests run: REQ-003: test-0000657-req-003-ready-read-back.sh (2026-11-30T03:02:06Z)
