@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:05:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T02:07:52Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -52,6 +52,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): The skill writes no record in a step, or the read-back of `ready` fails. Ship logs `Blocked:` and sends no `Ready:` reply. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): Delivery lists each step with no record from `plan/retrospectives/`, so a later session finds the same gaps. [source: draft-accepted (initiative)]
 - Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative) (2026-11-30T02:07:52Z)
+- Complete: P0 (2026-11-30T02:07:52Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:07:52Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
