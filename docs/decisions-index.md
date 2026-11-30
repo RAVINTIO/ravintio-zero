@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000638-refuse-boot-file-link
+Last updated: 0000655-route-approval-to-stopped-step
 
 ---
 
@@ -385,4 +385,5 @@ Rows for features before 0000160 use the product name and paths of their time. 0
 | [ADR-0364](adr/0364-marker-inside-phase-block.md) | Marker inside the phase block | accepted | `build-log-mark.mjs` inserts each marker above the divider that precedes `## Summary`. | 0000630-marker-insert-position |
 | [ADR-0367](adr/0367-setup-refuses-boot-file-link.md) | Setup refuses a link at the boot file path | accepted | Setup skips the boot file regenerate and the override append when the path is a link. | 0000638-refuse-boot-file-link |
 | [ADR-0366](adr/0366-done-fields-any-order-and-early-check.md) | Done fields in any order and an early unit check | accepted | Rule 7 finds inline or docs in any Done field, and `build-log-mark.mjs` refuses an unproven unit. | 0000653-rule-7-done-field-order |
+| [ADR-0368](adr/0368-approval-commit-on-step-branch.md) | A human approval lands as a commit on the step branch | proposed | The coordinator commits a human approval on the step's `feat/` branch in its worktree before the restart. | 0000655-route-approval-to-stopped-step |
 | [ADR-0365](adr/0365-baseline-command-key.md) | Baseline command key in product.yml | accepted | `product.yml` takes an optional `baselineCommand` key, and `baseline-command.mjs` prints it for P0, P2, and P3. | 0000634-fast-baseline-command |
