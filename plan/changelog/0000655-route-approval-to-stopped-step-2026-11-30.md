@@ -2,7 +2,7 @@
 
 **Feature:** Route a human approval to a stopped step
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 294
 
 ## What changed
 
