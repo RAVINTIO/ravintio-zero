@@ -16,7 +16,7 @@ section() {
     on && /^#+ / { if (index($0, " ") <= lvl) exit }
     on { print }' "$2"
 }
-has() { printf '%s\n' "$2" | grep -qF -- "$1" && echo yes || echo no; }
+has() { printf '%s\n' "$2" | grep -F -- "$1" >/dev/null && echo yes || echo no; }
 
 echo ""
 echo "=== req-003 AC-1: force-push limit ==="

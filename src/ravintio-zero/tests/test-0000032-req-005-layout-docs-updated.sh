@@ -41,7 +41,7 @@ assert_contains "plan/state/{tool}.md" "$(cat "$PIPELINE_REFERENCE")" \
 
 RERUN_SECTION="$(awk '/^### Re-run setup after update/{flag=1} flag && /^### /&&!/^### Re-run setup after update/{if(NR>1)exit} flag{print}' "$PIPELINE_REFERENCE")"
 
-if echo "$RERUN_SECTION" | grep -q 'never touches `ravintio-overrides/`'; then
+if echo "$RERUN_SECTION" | grep 'never touches `ravintio-overrides/`' >/dev/null; then
   RERUN_HAS_UNQUALIFIED="yes"
 else
   RERUN_HAS_UNQUALIFIED="no"

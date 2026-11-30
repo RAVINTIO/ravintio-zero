@@ -28,12 +28,12 @@ e182="$(entry_of 0000182)entry.md"
 
 ok=1
 # Entry 0000178 left the backlog when 0000204 pulled it in. A missing entry passes.
-if [ ! -f "$e178" ] || grep -qF -- 'post-initiative retrospective' "$e178"; then ok=0; fi
+if [ ! -f "$e178" ] || grep -F -- 'post-initiative retrospective' "$e178" >/dev/null; then ok=0; fi
 check "req-008 AC-2: 0000178 says post-initiative retrospective" "$ok"
 
 ok=1
 # Entry 0000181 left the backlog when 0000200 pulled it in. A missing entry passes.
-if [ ! -f "$e181" ] || grep -qF -- 'I-A' "$e181"; then ok=0; fi
+if [ ! -f "$e181" ] || grep -F -- 'I-A' "$e181" >/dev/null; then ok=0; fi
 check "req-008 AC-2: 0000181 names the I-A prefix" "$ok"
 
 ok=1

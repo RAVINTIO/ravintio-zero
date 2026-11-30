@@ -20,11 +20,11 @@ check() {
 sec="$(awk '/^## Fast batches/{f=1;next} /^## /{f=0} f' "$STD")"
 ok=1
 if [ -n "$sec" ] \
-  && printf '%s\n' "$sec" | grep -qF 'plan/.run-speed' \
-  && printf '%s\n' "$sec" | grep -qi 'one message' \
-  && printf '%s\n' "$sec" | grep -qi 'disjoint' \
-  && printf '%s\n' "$sec" | grep -qi 'in order' \
-  && printf '%s\n' "$sec" | grep -qi 'gate'; then ok=0; fi
+  && printf '%s\n' "$sec" | grep -F 'plan/.run-speed' >/dev/null \
+  && printf '%s\n' "$sec" | grep -i 'one message' >/dev/null \
+  && printf '%s\n' "$sec" | grep -i 'disjoint' >/dev/null \
+  && printf '%s\n' "$sec" | grep -i 'in order' >/dev/null \
+  && printf '%s\n' "$sec" | grep -i 'gate' >/dev/null; then ok=0; fi
 check "req-002 AC-1: dispatch standard defines fast batches" "$ok"
 
 # AC-2: each phase skill has a Fast batch section naming the run speed file
@@ -32,7 +32,7 @@ for skill in plan implement validate-and-accept ship; do
   f="$ZERO_DIR/skills/ravintio-$skill/SKILL.md"
   fsec="$(awk '/^### Fast batch/{f=1;next} /^##/{f=0} f' "$f")"
   ok=1
-  if [ -n "$fsec" ] && printf '%s\n' "$fsec" | grep -qF 'plan/.run-speed'; then ok=0; fi
+  if [ -n "$fsec" ] && printf '%s\n' "$fsec" | grep -F 'plan/.run-speed' >/dev/null; then ok=0; fi
   check "req-002 AC-2: $skill skill lists its fast batch" "$ok"
 done
 
@@ -40,8 +40,8 @@ done
 osec="$(orch_section "## Phase Invocation")"
 ok=1
 if [ -n "$osec" ] \
-  && printf '%s\n' "$osec" | grep -qF 'plan/.run-speed' \
-  && printf '%s\n' "$osec" | grep -qi 'fast batch'; then ok=0; fi
+  && printf '%s\n' "$osec" | grep -F 'plan/.run-speed' >/dev/null \
+  && printf '%s\n' "$osec" | grep -i 'fast batch' >/dev/null; then ok=0; fi
 check "req-002 AC-3: orchestrator applies the speed at each transition" "$ok"
 
 print_summary

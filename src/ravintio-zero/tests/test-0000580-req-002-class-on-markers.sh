@@ -18,7 +18,7 @@ printf '# Build Log\n\n### P2: Implement\n\n' > "$TMP/log.md"
 echo "=== AC-1: a class on GREEN ==="
 run_mark GREEN "U1 docs" --class docs --log "$TMP/log.md"
 assert_equals "0" "$CODE" "AC-1: exits 0"
-if tail -1 "$TMP/log.md" | grep -Eq "^- GREEN: U1 docs \(docs, $TIME_RE\)$"; then
+if tail -1 "$TMP/log.md" | grep -E "^- GREEN: U1 docs \(docs, $TIME_RE\)$" >/dev/null; then
   _pass_line "AC-1: the GREEN line carries the class"
 else
   _fail_line "AC-1: the GREEN line carries the class"; FAIL=$((FAIL+1))
@@ -26,7 +26,7 @@ fi
 
 echo "=== AC-1: a class on RED ==="
 run_mark RED "U1 docs" --class docs --log "$TMP/log.md"
-if tail -1 "$TMP/log.md" | grep -Eq "^- RED: U1 docs \(docs, $TIME_RE\)$"; then
+if tail -1 "$TMP/log.md" | grep -E "^- RED: U1 docs \(docs, $TIME_RE\)$" >/dev/null; then
   _pass_line "AC-1: the RED line carries the class"
 else
   _fail_line "AC-1: the RED line carries the class"; FAIL=$((FAIL+1))
@@ -34,7 +34,7 @@ fi
 
 echo "=== AC-2: no class keeps the old form ==="
 run_mark RED "U2 thing" --log "$TMP/log.md"
-if tail -1 "$TMP/log.md" | grep -Eq "^- RED: U2 thing \($TIME_RE\)$"; then
+if tail -1 "$TMP/log.md" | grep -E "^- RED: U2 thing \($TIME_RE\)$" >/dev/null; then
   _pass_line "AC-2: the RED line keeps its old form"
 else
   _fail_line "AC-2: the RED line keeps its old form"; FAIL=$((FAIL+1))

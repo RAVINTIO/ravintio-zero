@@ -13,7 +13,7 @@ flags="$(sed -n '/^while \[\[ \$# -gt 0 \]\]/,/^done/p' "$ZERO_DIR/setup.sh" | g
 missing=""
 for f in $flags; do
   case "$f" in --structured-telemetry-mcp|--context-mode-mcp|--include-full-skill-library|--backend-url) continue ;; esac
-  printf '%s' "$out" | grep -qF -- "$f" || missing="$missing $f"
+  printf '%s' "$out" | grep -F -- "$f" >/dev/null || missing="$missing $f"
 done
 assert_equals "" "$missing" "help lists every accepted flag"
 assert_equals "0" "$(bash "$ZERO_DIR/setup.sh" -h >/dev/null; echo $?)" "-h exits 0"
