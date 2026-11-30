@@ -122,6 +122,7 @@ FAILED_SUITES=()
 # data file needs an entry in this list.
 KNOWN_NON_SUITES=(
   "README.md"                              # how to run the tests
+  "e2e/codex-setup-e2e.sh"                # on-demand Codex test with model calls, never run by the runner (0000640)
   "run-tests.sh"                           # this runner
   "run-tests.ps1"                          # the PowerShell-only runner (0000036 ADR-002)
   "test-gate-write-windows.mjs"            # called by test-gate-write-windows.sh
