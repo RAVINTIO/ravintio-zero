@@ -120,6 +120,8 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 - Execution verification: 8 criteria verified, 4 not-verifiable until a real Codex run. See verification-report.md.
 - Decision applied (initiative chart): human stop at P3. The step waits for the human to create the trust record and approve the model calls (2026-11-30T06:40:49Z)
 
+06:41 P3 Validate: Question: Will the human make the trust record and approve up to 2 Codex model calls on their OpenAI account?
+
 ---
 
 ## Summary (filled at ship, P4)
