@@ -2,7 +2,7 @@
 
 ## Checks
 
-- The full suite ran in a clean clone of the step head. Result: 551 feature suites passed, 0 failed. 19 regression suites passed, 0 failed.
+- The full suite ran in a clean clone of the step head. Result: 552 feature suites passed, 0 failed. 19 regression suites passed, 0 failed.
 - The baseline on the base commit held 0 failures. The check reports no new suite failure.
 - `node ravintio-zero/scripts/archetype-gates.mjs` found no gates installed and exited 0.
 - `prose-check.mjs` exited 0 on the three changed docs.

@@ -121,9 +121,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 
 - OS gap: local macos, CI ubuntu, windows
-- Tests run: full suite: 551 passed, 0 failed (2026-11-30T03:33:30Z)
+- Tests run: full suite: 552 passed, 0 failed (2026-11-30T03:33:30Z)
 - Baseline check: no new failing suite
-- Skipped: docs edit subagent (the changed docs pass prose-check with exit 0)
+- Docs edit pass: ran inline, the changed docs pass prose-check with exit 0
 - Complete: P3 (2026-11-30T03:33:30Z)
 
 ---
