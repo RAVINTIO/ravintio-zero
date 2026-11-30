@@ -35,9 +35,13 @@
 //   1  A bad argument, a missing initiative, or a refused symlink.
 //
 // It has no dependencies beyond Node and initiative-chart.mjs.
+//
+// Importing the file runs nothing. It exports collect, Stop, and the path readers, which
+// console-read.mjs uses so the console status never forks from this view (0000641).
 
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseChart } from './initiative-chart.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
@@ -50,7 +54,7 @@ const STEP_N = /^[1-9][0-9]{0,2}$/;
 const MAX_STOP = 200;
 const PREFIX = 'I-C Run: status:';
 
-class Stop extends Error {}
+export class Stop extends Error {}
 
 const cut = (text, max) => (text.length > max ? text.slice(0, max) : text);
 const out = (line) => process.stdout.write(`${line}\n`);
@@ -63,7 +67,7 @@ function isLink(path) {
   }
 }
 
-function refuseLinks(root, rel) {
+export function refuseLinks(root, rel) {
   let p = root;
   for (const part of rel.split('/')) {
     p = join(p, part);
@@ -71,20 +75,20 @@ function refuseLinks(root, rel) {
   }
 }
 
-function readText(root, rel) {
+export function readText(root, rel) {
   refuseLinks(root, rel);
   const file = join(root, rel);
   return existsSync(file) ? readFileSync(file, 'utf8') : null;
 }
 
-function listDir(root, rel) {
+export function listDir(root, rel) {
   refuseLinks(root, rel);
   const dir = join(root, rel);
   return existsSync(dir) ? readdirSync(dir) : [];
 }
 
 // The value of a front matter or list field such as "position: 3".
-function field(text, name) {
+export function field(text, name) {
   const m = text.match(new RegExp(`^\\s*(?:[-*]\\s+)?\\**${name}\\**\\s*:\\s*\\**\\s*\`?([^\`\\n]*?)\`?\\s*$`, 'mi'));
   return m ? m[1].trim() : '';
 }
@@ -106,7 +110,7 @@ function openStops(text) {
 
 const QUEUE_STOP = /^(?:\d\d:\d\d )?(I-D Advance: Blocked: queue stopped on step ([1-9][0-9]{0,2})\b.*)$/;
 
-function collect(root) {
+export function collect(root) {
   const initiative = readText(root, INITIATIVE);
   if (initiative === null) throw new Stop('I-C Run: Blocked: no initiative at plan/current-initiative/initiative.md');
   let chart;
@@ -177,12 +181,15 @@ function main(argv) {
   for (const n of nums) for (const t of s.stops.get(n)) out(`${PREFIX} stop step ${n}: ${t}`);
 }
 
-try {
-  main(process.argv.slice(2));
-} catch (e) {
-  if (e instanceof Stop) {
-    out(e.message);
-    process.exit(1);
+// Importing the file runs nothing. The console imports collect (0000641).
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    main(process.argv.slice(2));
+  } catch (e) {
+    if (e instanceof Stop) {
+      out(e.message);
+      process.exit(1);
+    }
+    throw e;
   }
-  throw e;
 }
