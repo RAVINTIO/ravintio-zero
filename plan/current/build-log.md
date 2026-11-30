@@ -109,6 +109,10 @@ Gate accepted: P1 is self-confirmed in an autonomous initiative step.
 | Parallel task batches | `0` |
 | Notes | initiative step 30 |
 
+- In progress: U-001 (2026-11-30T08:15:31Z)
+- In progress: U-003 (2026-11-30T08:15:31Z)
+- In progress: U-005 (2026-11-30T08:15:31Z)
+
 ---
 
 ## Summary (filled at ship, P4)
