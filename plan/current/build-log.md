@@ -95,3 +95,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U-001 style test (2026-11-30T04:36:18Z)
 - GREEN: U-001 style test (2026-11-30T04:36:18Z)
 - Done: U-001 style test (test, inline, none, 2026-11-30T04:36:18Z)
+- RED: U-003 ADR and index (docs, 2026-11-30T04:37:40Z)
+- RED: U-002 convert hits (test, 2026-11-30T04:39:44Z)
+- GREEN: U-002 convert hits (test, 2026-11-30T04:39:44Z)
+- Done: U-002 convert hits (test, inline, none, 2026-11-30T04:39:44Z)
+- GREEN: U-003 ADR and index (docs, 2026-11-30T04:40:00Z)
+- Done: U-003 ADR and index (docs, inline, none, 2026-11-30T04:40:00Z)
+- Note: U-001 RED was the style test failing on 64 files with hits. Its GREEN covers the planted-folder assertions, and the repo assertion turned GREEN in U-002.
+- Note: U-003 has no executable check of its own. Its GREEN names `test-0000204-req-003-living-docs.sh`, which passed.
+- Tests run: REQ-001: test-0000639-req-001-grep-q-pipefail-style.sh (2026-11-30T04:40:08Z)
+- Tests run: REQ-002: the 64 edited suites, solo, before and after, with the same pass and fail counts (2026-11-30T04:40:08Z)
