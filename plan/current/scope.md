@@ -14,7 +14,7 @@ version: "0.1.0"
 
 - `eval-run.mjs` drives each brief through the pipeline with the `claude` command and prints a score per brief.
 - The runner refuses to run in CI and refuses to spend model calls without `--yes`.
-- Three fixed briefs under `ravintio-zero/evals/briefs/`.
+- Three fixed briefs under `ravintio-zero/scripts/eval-briefs/`.
 - A standard that documents the score.
 - Tests with a stub `claude` and docs updates.
 - Both pack trees carry each change.

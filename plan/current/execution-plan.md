@@ -75,8 +75,8 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 |------|-------------|------|
 | `ravintio-zero/scripts/eval-run.mjs` | new | U1 |
 | `src/ravintio-zero/scripts/eval-run.mjs` | new | U1 |
-| `ravintio-zero/evals/briefs/01-slugify.md` | new | U2 |
-| `src/ravintio-zero/evals/briefs/01-slugify.md` | new | U2 |
+| `ravintio-zero/scripts/eval-briefs/01-slugify.md` | new | U2 |
+| `src/ravintio-zero/scripts/eval-briefs/01-slugify.md` | new | U2 |
 | `ravintio-zero/standards/skill-evaluation-standards.md` | new | U3 |
 | `src/ravintio-zero/standards/skill-evaluation-standards.md` | new | U3 |
 | `ravintio-zero/component.yml` | 799206f8 | U4 |
@@ -91,7 +91,7 @@ Base branch: `origin/initiative/0000613-full-backlog`.
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `ravintio-zero/scripts/eval-run.mjs`, `src/ravintio-zero/scripts/eval-run.mjs`, new suite `test-0000642-req-001-002-runner.sh` in both trees | 1 | none | none |
-| U2 | none | the three brief files in `ravintio-zero/evals/briefs/` and `src/ravintio-zero/evals/briefs/`, new suite `test-0000642-req-003-fixed-briefs.sh` in both trees | 1 | none | none |
+| U2 | none | the three brief files in `ravintio-zero/scripts/eval-briefs/` and `src/ravintio-zero/scripts/eval-briefs/`, new suite `test-0000642-req-003-fixed-briefs.sh` in both trees | 1 | none | none |
 | U3 | none | `ravintio-zero/standards/skill-evaluation-standards.md`, `src/ravintio-zero/standards/skill-evaluation-standards.md`, new suite `test-0000642-req-004-score-standard.sh` in both trees | 1 | none | none |
 | U4 | U1, U2, U3 | `docs/architecture-overview.md`, `docs/decisions-index.md`, `docs/dependency-graph.md`, `docs/adr/0372-local-skill-evaluation-suite.md`, both `component.yml` files, `plan/backlog/0000174-skill-evaluation-suite/` | 2 | Records the docs and the ADR status after the code lands | none |
 

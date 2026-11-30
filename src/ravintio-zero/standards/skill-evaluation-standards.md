@@ -14,7 +14,7 @@ Read this file when you change a skill and want a before-and-after score. The sc
 node ravintio-zero/scripts/eval-run.mjs --yes
 ```
 
-The runner reads every `*.md` file in `ravintio-zero/evals/briefs/`, in name order. The folder holds three briefs. It clones the repo at `HEAD` once for each brief into the output folder. It then runs `claude -p` in the clone with the brief as the prompt.
+The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in name order. The folder holds three briefs. It clones the repo at `HEAD` once for each brief into the output folder. It then runs `claude -p` in the clone with the brief as the prompt.
 
 | Option | Effect |
 |--------|--------|

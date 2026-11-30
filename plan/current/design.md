@@ -29,7 +29,7 @@
 
 ## Engineering Layer
 - Stack: Node.js ES modules, Bash tests, no new package
-- Components: `ravintio-zero` (one component). It gains `scripts/eval-run.mjs`, three brief files under `evals/briefs/`, and a standard that names the score.
+- Components: `ravintio-zero` (one component). It gains `scripts/eval-run.mjs`, three brief files under `scripts/eval-briefs/`, and a standard that names the score.
 - Data ownership: the runner owns its output folder. It writes nothing else.
 - Deployment: pack files in `src/ravintio-zero/`, mirrored to `ravintio-zero/`
 - API versioning: not applicable

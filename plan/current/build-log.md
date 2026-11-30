@@ -103,3 +103,5 @@ Complete: P1 (2026-11-30T05:48:09Z)
 - Tests run: REQ-001, REQ-002: ravintio-zero/tests/test-0000642-req-001-002-runner.sh (2026-11-30T05:51:37Z)
 - Tests run: REQ-003: ravintio-zero/tests/test-0000642-req-003-fixed-briefs.sh (2026-11-30T05:51:37Z)
 - Tests run: REQ-004: ravintio-zero/tests/test-0000642-req-004-score-standard.sh (2026-11-30T05:51:37Z)
+
+Requirement change: cosmetic: briefs moved to scripts/eval-briefs/ to avoid a new README row (2026-11-30T07:06:55Z)

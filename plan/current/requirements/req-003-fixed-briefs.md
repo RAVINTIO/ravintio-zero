@@ -16,7 +16,7 @@ version: "0.1.0"
 As a maintainer, I compare scores before and after a skill change, so that I see whether the change helped.
 
 ## Functional Requirements
-- `ravintio-zero/evals/briefs/` holds at least 3 brief files, named `01-*.md`, `02-*.md`, and `03-*.md`.
+- `ravintio-zero/scripts/eval-briefs/` holds at least 3 brief files, named `01-*.md`, `02-*.md`, and `03-*.md`.
 - Each brief states a problem, one user story, and at least 2 acceptance criteria. Each is small enough for one pipeline run.
 - Each brief asks for a change that needs no network and no new dependency.
 

@@ -7,7 +7,7 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
-BRIEFS="${EVAL_BRIEFS:-$SCRIPT_DIR/../evals/briefs}"
+BRIEFS="${EVAL_BRIEFS:-$SCRIPT_DIR/../scripts/eval-briefs}"
 
 count=0
 for f in "$BRIEFS"/*.md; do

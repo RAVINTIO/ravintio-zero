@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const METRICS = join(HERE, "workflow-metrics.mjs");
-const DEFAULT_BRIEFS = join(HERE, "..", "evals", "briefs");
+const DEFAULT_BRIEFS = join(HERE, "eval-briefs");
 const PENALTY = 20;
 const DEFAULT_TIMEOUT_SECONDS = 3600;
 

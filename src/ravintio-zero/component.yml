@@ -154,7 +154,7 @@ scope:
     - "Orchestrator references: skills/ravintio-orchestrator/references/orchestrator-*.md"
     - "scripts/: prose-check.mjs, baseline-command.mjs, baseline-failures.mjs, clean-clone-test.mjs, check-attribution.mjs, consistency-check.mjs, product-version.mjs, release-tag.mjs, reserve-id.mjs, reshape-initiative.mjs, merge-queue.mjs, version-files.mjs, resume-detect.mjs, initiative-labels.mjs, initiative-chart.mjs, initiative-run.mjs, hook-check.mjs, setup-command.mjs, initiative-activate.mjs, initiative-add-step.mjs, initiative-ready.mjs, initiative-retro-check.mjs, initiative-pause.mjs, initiative-queue.mjs, initiative-cleanup.mjs, coordinator-pr-check.mjs, coordinator-merge.mjs, bulk-edit.mjs, self-description-check.mjs, workflow-metrics.mjs, eval-run.mjs, promote-to-regression.sh, refresh-delete-boot-files"
     - "Run every hook in .claude/settings.json with a fixed sample and report a hook that fails, with hook-check.mjs, which the driver runs after the approved setup command and which stops the driver on a failure"
-    - "evals/briefs/: three fixed briefs that eval-run.mjs drives through the pipeline, on request and never in CI"
+    - "scripts/eval-briefs/: three fixed briefs that eval-run.mjs drives through the pipeline, on request and never in CI"
     - "tests/ and tests/regression/ for the pack's own behaviour"
   outOfScope:
     - "Application-level code generation (handled by the implement phase in consumer projects)"

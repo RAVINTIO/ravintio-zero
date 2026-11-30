@@ -16,7 +16,7 @@ version: "0.1.0"
 As a maintainer, I run one command over at least 3 fixed briefs, so that I get a score for each brief.
 
 ## Functional Requirements
-- `node ravintio-zero/scripts/eval-run.mjs --yes` reads every `*.md` file in `ravintio-zero/evals/briefs/`, in name order.
+- `node ravintio-zero/scripts/eval-run.mjs --yes` reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in name order.
 - For each brief, the runner clones the repo at `HEAD` into `{out}/{brief}/repo` and runs the `claude` command there with the brief as the prompt.
 - The `--claude` option names the command, and `--out` names the output folder.
 - After the run, the runner finds the run folder in the clone, runs `workflow-metrics.mjs` on it, and reads the `Breaches:` line.
