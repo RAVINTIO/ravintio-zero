@@ -2,7 +2,7 @@
 
 **Feature:** Activation waits for the first CI check
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 295
 
 ## What changed
 
