@@ -60,10 +60,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:07:52Z` |
+| End | `2026-11-30T02:11:37Z` |
+| Wall clock | `4` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | ADR-0367 proposed |
+
+- Decision: reserved ADR 0367, proposed
+- Complete: P1 (2026-11-30T02:11:37Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:11:37Z` |
 | End | `` |
 | Wall clock | `` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
