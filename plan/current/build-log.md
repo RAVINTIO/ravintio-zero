@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T04:32:45Z` |
 | End | `2026-11-30T04:33:59Z` |
-| Wall clock | `3` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -59,6 +59,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Repo instructions: ravintio-overrides/instructions/ holds custom-001 to custom-006 files, copied into design.md.
 - Version: last known 0.181.0, step bump minor, plan version 0.182.0. The merge queue sets the released version.
 - Design confirmed: draft-accepted (initiative) (2026-11-30T04:33:59Z)
+- Complete: P0 (2026-11-30T04:33:59Z)
 
 ### P1: Plan
 
@@ -83,7 +84,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T04:35:50Z` |
 | End | `2026-11-30T05:18:18Z` |
-| Wall clock | `45` |
+| Wall clock | `42` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -128,3 +129,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 1 cycle, one ADR count corrected, prose-check exit 0 (agent a7b70d85ff9c80018, primary tier)
 - Tests run: impact and new suites: 0 failed (2026-11-30T05:19:35Z)
 - Complete: P3 (2026-11-30T05:19:35Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:19:47Z` |
+| End | `2026-11-30T05:19:58Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-retrospective |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step, so the PR and CI wait come before the archive |
+- Complete: P4 (2026-11-30T05:19:58Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `47` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
