@@ -48,6 +48,7 @@ Scope Lock (cross-session continuity): An uncommitted approval is the risk, and 
 Scope Lock complete. All four scenario paths captured.
 Version: 0.176.0 plus minor bump gives 0.177.0 to plan with (draft-accepted (initiative))
 Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 0000686 as a queue-filed entry.
+- Complete: P0 (2026-11-30T02:07:10Z)
 
 ### P1: Plan
 
@@ -62,6 +63,7 @@ Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 00
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent drafted the plan artifacts inline, because the set is small. |
+- Complete: P1 (2026-11-30T02:08:48Z)
 
 ### P2: Implement
 
@@ -78,18 +80,19 @@ Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 00
 | Notes | The agent ran each unit inline, because each unit applies agreed text to one file. No batch could use a subagent without shared edits. |
 - RED: U-TEST (test, 2026-11-30T02:09:00Z)
 - GREEN: U-TEST (test, 2026-11-30T02:09:11Z)
+- RED: U-STD (content, 2026-11-30T02:09:34Z)
 - GREEN: U-STD (content, 2026-11-30T02:09:19Z)
+- RED: U-SKILL (content, 2026-11-30T02:09:34Z)
 - GREEN: U-SKILL (content, 2026-11-30T02:09:20Z)
 - Done: U-TEST (test, inline, none, 2026-11-30T02:09:20Z)
-- RED: U-STD (content, 2026-11-30T02:09:34Z)
 - Done: U-STD (content, inline, none, 2026-11-30T02:09:34Z)
-- RED: U-SKILL (content, 2026-11-30T02:09:34Z)
 - Done: U-SKILL (content, inline, none, 2026-11-30T02:09:34Z)
 Deviation: the failing run of U-TEST covered the rules of U-STD and U-SKILL. The agent logged their RED lines after the edit, because the mark script needs one before Done. Their times do not show the order.
 Baseline: base commit, 548 feature suites and 19 regression suites passed, 0 failed. Recorded in plan/current/baseline-failures.md.
 Tests run: REQ-001: test-0000655-req-001-approval-route.sh (2026-11-30T02:59:08Z)
 Tests run: REQ-002: test-0000655-req-001-approval-route.sh (2026-11-30T02:59:08Z)
 Tests run: full suite: 549 passed, 0 failed (2026-11-30T02:59:08Z)
+- Complete: P2 (2026-11-30T02:59:08Z)
 
 ### P3: Validate and Accept
 
@@ -105,17 +108,35 @@ Tests run: full suite: 549 passed, 0 failed (2026-11-30T02:59:08Z)
 | Parallel task batches | `0` |
 | Notes | The agent ran the checks inline. |
 Skipped: docs edit pass subagent (3 changed docs, reviewed inline, prose-check exit 0)
+- Complete: P3 (2026-11-30T02:59:39Z)
 
 ### P4: Ship
 
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:59:45Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T02:59:50Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Complete: P4 (2026-11-30T02:59:50Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `56` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
