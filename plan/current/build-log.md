@@ -124,6 +124,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: ran inline, the changed docs pass prose-check with exit 0
 - Complete: P3 (2026-11-30T03:33:30Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T03:34:33Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Queue item ready-reply-needs-ready-file: pulled into this step as entry 0000686, committed at afdd750f and folded into the design
+
 ---
 
 ## Summary (filled at ship, P4)
