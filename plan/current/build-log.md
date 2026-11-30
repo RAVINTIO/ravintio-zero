@@ -55,6 +55,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:07:12Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Inline plan. The units are small and share one design. |
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
