@@ -172,6 +172,10 @@ Complete: P2 (2026-11-30T09:10:02Z)
 | Parallel task batches | `0` |
 | Notes | initiative step 30 |
 
+- Rework: REQ-005: security findings S-001 and S-002 (case pattern, redirect after a subshell) (2026-11-30T09:16:10Z)
+- Rework: REQ-002: security findings S-004, S-012, and S-014 (child keys, unset server address, file as ref) (2026-11-30T09:16:10Z)
+- Rework: REQ-001: security finding S-007 (package resolves from parent folders) (2026-11-30T09:16:10Z)
+
 ---
 
 ## Summary (filled at ship, P4)
