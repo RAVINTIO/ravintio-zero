@@ -105,3 +105,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 docs and living docs (docs, 2026-11-30T06:03:26Z)
 - Done: U4 docs and living docs (docs, inline, none, 2026-11-30T06:03:26Z)
 - Tests run: REQ-007: test-0000641-req-007-docs.sh, test-0000493-req-004-handoff-text.sh, test-0000205-req-005-living-docs-and-counts.sh (2026-11-30T06:03:26Z)
+- Baseline: 0 failures on the base commit, 561 feature suites and 19 regression suites (2026-11-30T06:29:23Z)
