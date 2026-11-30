@@ -48,3 +48,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 |-------|------|-------|--------|
 | code | inline | 2 | 0 |
 | docs | inline | 1 | 0 |
+
+Retrospective: plan/retrospectives/0000661-gate-write-bare-root-filename-2026-11-30.md
