@@ -1,17 +1,17 @@
 ---
-title: "ADR 0372: Optional local web console"
+title: "ADR 0373: Optional local web console"
 summary: "The console is an opt-in loopback server that reads driver files and runs existing scripts, with a token, an Origin check, and no merge or resume control."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000641-local-web-console"
 ---
-# ADR-0372 - Optional local web console
+# ADR-0373 - Optional local web console
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000641-local-web-console
 **Component:** ravintio-zero
-**File:** `docs/adr/0372-local-web-console.md`
+**File:** `docs/adr/0373-local-web-console.md`
 **Date:** 2026-11-30
 
 ## Context

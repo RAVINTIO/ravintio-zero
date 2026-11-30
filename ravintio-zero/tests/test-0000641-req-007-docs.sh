@@ -35,8 +35,8 @@ else
 fi
 
 echo ""
-echo "=== REQ-007 AC-3: ADR 0372 records the design ==="
-ADR="$REPO/docs/adr/0372-local-web-console.md"
+echo "=== REQ-007 AC-3: ADR 0373 records the design ==="
+ADR="$REPO/docs/adr/0373-local-web-console.md"
 if [ -f "$ADR" ]; then
   assert_contains 'feature: "0000641-local-web-console"' "$(cat "$ADR")" "AC-3: the ADR names the feature"
   assert_contains 'status: "' "$(cat "$ADR")" "AC-3: the ADR has a status"

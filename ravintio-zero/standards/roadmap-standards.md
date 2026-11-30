@@ -520,7 +520,7 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 
 #### Web console
 
-The console is an optional local web page that shows the run and sends the controls the coordinator already uses (0000641, ADR-0372). It adds no state of its own.
+The console is an optional local web page that shows the run and sends the controls the coordinator already uses (0000641, ADR-0373). It adds no state of its own.
 
 - <!-- rule: console-start --> The human starts the console with `node ravintio-zero/scripts/console.mjs [--root dir] [--port n] [--read-only]`. It listens on `127.0.0.1` only and prints one URL with a random token. Setup never installs or starts it.
 - <!-- rule: console-security --> Every request needs the token. Every POST needs a same-origin `Origin` header and the JSON content type. A failed check answers 403 and changes nothing. The log tail and every text the page shows pass through a filter that redacts tokens and keys. `--read-only` turns off every control.

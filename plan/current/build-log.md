@@ -70,7 +70,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
-- Decision: reserved ADR 0372, proposed
+- Decision: reserved ADR 0372, proposed, renumbered to 0373 at the base merge
 - Test impact: nine causes listed in the execution plan
 - Complete: P1 (2026-11-30T05:50:44Z)
 

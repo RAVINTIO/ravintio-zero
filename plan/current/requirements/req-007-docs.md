@@ -17,7 +17,7 @@ As a human on the loop, I read how to start the console and what it never does, 
 
 ## Functional Requirements
 - `roadmap-standards.md` holds a console section with rule anchors for the start command, the token, the controls, and the excluded controls.
-- `component.yml` and `docs/architecture-overview.md` name the console. ADR 0372 records the design.
+- `component.yml` and `docs/architecture-overview.md` name the console. ADR 0373 records the design.
 - The pack docs say setup never installs or starts the console.
 
 ## Acceptance Criteria
@@ -30,7 +30,7 @@ As a human on the loop, I read how to start the console and what it never does, 
   - When the test greps for `console.mjs`
   - Then both files name it
 - [ ] AC-3: ADR
-  - Given ADR 0372
+  - Given ADR 0373
   - When the test reads its frontmatter
   - Then the status is `proposed` and the feature is `0000641-local-web-console`
 
