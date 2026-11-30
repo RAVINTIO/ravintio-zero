@@ -124,6 +124,7 @@ Skipped: docs edit pass subagent (3 changed docs, reviewed inline, prose-check e
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+CI duration: 403s (run 46344424562, 2026-11-30T03:08:31Z)
 - Complete: P4 (2026-11-30T02:59:50Z)
 
 ---
