@@ -105,8 +105,8 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T06:39:46Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T08:07:34Z` |
+| Wall clock | `88` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator, ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -123,6 +123,27 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 06:41 P3 Validate: Question: Will the human make the trust record and approve up to 2 Codex model calls on their OpenAI account?
 
 - Resolved: P3 human stop. On 2026-11-30 at 07:33 the human chose to skip the real Codex run and accepted the step for now. The step makes no `codex` call and needs no trust record. The four criteria that need a real run stay not verified, and the human accepted them as open (2026-11-30T07:33:00Z)
+- Postmortem: plan/postmortems/2026-11-30-e2e-script-flagged-as-undiscovered-suite.md (2026-11-30T08:08:14Z)
+- Postmortem: plan/postmortems/2026-11-30-p3-human-stop-resolved-by-skipping-the-run.md (2026-11-30T08:08:14Z)
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. U-DOCS logged `RED:` and `GREEN:` lines, each marked as a unit with no executable check (2026-11-30T08:08:14Z)
+- Complete: P3 (2026-11-30T08:07:34Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:07:34Z` |
+| End | `2026-11-30T08:08:30Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator, ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Queue item step-27-skip-codex-run: acceptance recorded in `acceptance-evidence.md`, backlog entry 0000695 filed.
+- Complete: P4 (2026-11-30T08:08:30Z)
 
 ---
 
@@ -130,12 +151,12 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `142` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `0` |
