@@ -67,9 +67,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | ADR-0367 proposed |
+| Notes | ADR-0369 proposed |
 
-- Decision: reserved ADR 0367, proposed
+- Decision: reserved ADR 0369, proposed
 - Complete: P1 (2026-11-30T02:11:37Z)
 
 ### P2: Implement

@@ -21,5 +21,5 @@
 
 ## Docs edit pass
 
-- Changed docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, and `docs/adr/0367-retrospective-check-and-ready-read-back.md`.
+- Changed docs: `docs/architecture-overview.md`, `docs/decisions-index.md`, and `docs/adr/0369-retrospective-check-and-ready-read-back.md`.
 - The agent ran the pass inline and dispatched no subagent. The pass changed no file. The final `prose-check.mjs` exit code is 0.

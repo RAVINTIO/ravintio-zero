@@ -10,7 +10,7 @@
 - New script `initiative-retro-check.mjs` lists each initiative step with no record. I-E Delivery runs it and a gap never blocks delivery.
 - `initiative-ready.mjs --pr` reads the file back and prints `Ready:` only if it holds the PR number.
 - Rules `rm-ship-initiative-ready` and `rm-advance-ready` name `ready` as the last action and a failed read-back as `Blocked:`.
-- Four new suites cover the change. ADR-0367 records the decision.
+- Four new suites cover the change. ADR-0369 records the decision.
 - The agent pulled in backlog entries 0000651 and 0000686, and filed 0000687 and 0000688 for the parts outside the ship lane.
 
 ## Why

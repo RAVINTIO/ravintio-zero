@@ -240,6 +240,11 @@ write_boot_file() {
   local path="$1"
   local content="$2"
 
+  # A link at the boot file path would send the template to its target (0000638).
+  if [ -L "$path" ]; then
+    echo "  ! Refused: $(basename "$path") is a link, boot file not written"
+    return 0
+  fi
   mkdir -p "$(dirname "$path")"
   preserve_developer_boot_file "$path" "$content"
   if [ ! -f "$path" ]; then
@@ -335,6 +340,8 @@ append_override_instructions() {
   # $1 = boot file relative to the project root (may be empty), $2 = skills dir.
   local boot_file=""
   [ -n "${1:-}" ] && boot_file="$PROJECT_ROOT/$1"
+  # A link at the boot file path would send the block to its target (0000638).
+  [ -n "$boot_file" ] && [ -L "$boot_file" ] && boot_file=""
   local skills_dir="${2:-}"
   local instr_dir="$PROJECT_ROOT/ravintio-overrides/instructions"
   local start_marker="<!-- ravintio-overrides:instructions:start -->"
