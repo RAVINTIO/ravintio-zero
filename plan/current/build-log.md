@@ -1,0 +1,58 @@
+---
+title: "Build Log - 0000642-skill-evaluation-suite"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000642-skill-evaluation-suite
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000642-skill-evaluation-suite` |
+| Pipeline start | `2026-11-30T05:45:33Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:45:33Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 29 of 0000613 |
+
+Run mode: autonomous (2026-11-30T05:45:33Z)
+
+Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+
+Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at start
+
+Decision not applicable (initiative chart): When to write `ready`: applies at ship
+
+Decision not applicable (initiative chart): A test pins text that the step edits: no pin known at start
+
+Decision applied (initiative chart): Pack edits
+
+Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+
+Decision applied (initiative chart): A full local suite run passes the tool time limit
+
+Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+
+Decision applied (initiative chart): Where the evaluation runner runs and who pays (0000174)
+
+Baseline: started 2026-11-30T05:45:33Z as a background command. Output goes to `.t/baseline.out`, which ends with the line `done`.
