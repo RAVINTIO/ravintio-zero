@@ -118,6 +118,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Block logged after the first report, as rule p3-commit-reports says. |
 
+- Docs edit pass: 1 cycle, no change in `docs/architecture-overview.md` or the changelog. `prose-check.mjs` exit 0 (2026-11-30T03:00:56Z)
+- Agents: 1 subagent, primary tier, docs edit pass
 ---
 
 ## Summary (filled at ship, P4)
