@@ -24,6 +24,10 @@
  * A cd with a plain word argument sets the folder for later targets in the same command
  * (0000661 ADR-0372). A cd with an expansion or no argument makes later relative targets
  * unknown, so they pass. A subshell restores the folder when it closes (0000643 REQ-005).
+ * A `case` pattern changes no folder, and a redirect after `)` is checked in both the
+ * folder inside the parentheses and the folder outside them.
+ * Known limit: a `cd` inside a brace group or a function body does not change the folder.
+ * The first word of that command is `{` or the function name, so the tracker never sees the `cd`.
  *
  * Receives: JSON on stdin conforming to the RAVINTIO common envelope (ADR-002)
  * or the raw Claude Code PreToolUse hook input.
@@ -253,10 +257,11 @@ function parseShell(src) {
       endCommand();
       if (c === "(") commands.push({ paren: "open" });
       else if (c === ")") {
-        // A redirect right after the close, as in (cd d; x) > f, keeps the folder it had
-        // inside the parentheses. This is the result before 0000643 and widens nothing.
+        // Flag a redirect right after the close, as in (cd d; x) > f or (cd d; x) 2> f.
+        // shellTargets checks its target in the folder inside and the folder outside.
         let k = i + 1;
         while (src[k] === " " || src[k] === "\t") k++;
+        while (src[k] >= "0" && src[k] <= "9") k++;
         commands.push({ paren: "close", redirect: src[k] === ">" || src.startsWith("&>", k) });
       }
       if ((c === "&" || c === "|") && src[i + 1] === c) i++;
@@ -320,23 +325,33 @@ function sedFiles(args) {
   return hasScript ? operands : operands.slice(1);
 }
 
+// Reserved words that can sit before `case` or `esac` in one simple command.
+const CASE_LEADERS = new Set(["then", "do", "else", "elif", "if", "while", "until", "!", "{", "time"]);
+
 // Write targets of one Bash command string (0000393 ADR-001).
 // A cd with a plain word argument sets the folder for later targets in the same
 // command. A cd with an expansion, no argument, or a flag makes later relative targets
 // unknown, so they pass like any unknown target (0000661 ADR-0372). A subshell restores
 // the folder from before it when it closes, so a cd inside parentheses lasts until the
-// closing parenthesis (0000643 REQ-005).
+// closing parenthesis (0000643 REQ-005). Inside `case ... esac` a parenthesis ends a pattern
+// and changes no folder, so the paren markers do nothing there. A redirect after `)` is
+// checked in the folder inside the parentheses and in the folder outside them.
+// Known limit: a `cd` inside a brace group or a function body is not tracked, because the
+// first word of that command is `{` or the function name. The version before 0000643 had the
+// same limit.
 function shellTargets(command) {
   const out = [];
   let dir = ""; // folder relative to the call's cwd, or null when unknown
   const saved = []; // folders from before each open subshell
   let inner; // folder inside a subshell that just closed, for a redirect that follows it
+  let caseDepth = 0; // open `case` commands, inside which the paren markers do nothing
   const place = (t) => {
     if (isAbsolute(t.text)) return t;
     if (dir === null) return null;
     return dir === "" ? t : { ...t, text: join(dir, t.text) };
   };
   for (const cmd of parseShell(command)) {
+    if (cmd.paren && caseDepth > 0) continue;
     if (cmd.paren === "open") {
       saved.push(dir);
       inner = undefined;
@@ -347,17 +362,22 @@ function shellTargets(command) {
       if (saved.length) dir = saved.pop();
       continue;
     }
+    for (const t of cmd.targets) out.push(place(t));
     if (inner !== undefined) {
       const keep = dir;
       dir = inner;
       for (const t of cmd.targets) out.push(place(t));
       dir = keep;
-    } else {
-      for (const t of cmd.targets) out.push(place(t));
     }
     inner = undefined;
     let idx = 0;
     while (idx < cmd.words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd.words[idx].text)) idx++;
+    // Reserved words such as `then` can come before `case` or `esac` in one simple command.
+    let lead = idx;
+    while (lead < cmd.words.length && CASE_LEADERS.has(cmd.words[lead].text)) lead++;
+    const first = cmd.words[lead];
+    if (first && first.text === "case") caseDepth++;
+    else if (first && first.text === "esac" && !first.quoted && !first.unknown && caseDepth > 0) caseDepth--;
     const word = cmd.words[idx];
     if (!word) continue;
     const name = basename(word.text);

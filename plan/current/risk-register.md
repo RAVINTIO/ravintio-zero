@@ -21,7 +21,7 @@ version: "0.1.0"
 | R-002 | operational | The maintainer sets no keys, so no live trace exists at P3. | medium | medium | The step waits at P3 for the human. The reporter tests use a fake client. | open |
 | R-003 | technical | The `claude -p` JSON output lacks cost or usage fields. | medium | low | A missing field becomes null. The live run at P3 shows the real shape. | open |
 | R-004 | security | The new `langfuse` package adds supply-chain exposure. | low | medium | The folder pins one version and commits a lock file. The default run never loads the package. | open |
-| R-005 | technical | The `gate-write` fix blocks a command that passed before. | low | low | The change only narrows the guard. Tests cover the three subshell forms. | open |
+| R-005 | technical | The `gate-write` fix blocks a command that passed before. | low | low | The change only narrows the guard. Tests cover the three subshell forms, the case form, and the redirect form. A redirect after `)` now blocks if either folder is outside the design. | open |
 | R-006 | technical | A pinned test or the pack mirror check fails on the new files. | medium | low | The plan lists each pin in the test impact table. The suite runs before P3. | open |
 
 ## Assumptions Logged as Risks
