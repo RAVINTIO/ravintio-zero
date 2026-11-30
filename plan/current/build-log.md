@@ -84,6 +84,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Inline units. Batch 1 holds U-001 to U-003, run in sequence because each is small. |
+- RED: U-001 (code, 2026-11-30T02:08:43Z)
+- RED: U-002 (code, 2026-11-30T02:08:43Z)
+- RED: U-003 (code, 2026-11-30T02:08:43Z)
+- GREEN: U-001 (code, 2026-11-30T02:10:10Z)
+- GREEN: U-002 (code, 2026-11-30T02:10:11Z)
+- GREEN: U-003 (code, 2026-11-30T02:10:11Z)
+- RED: U-004 (docs, 2026-11-30T02:10:11Z)
+- GREEN: U-004 (docs, 2026-11-30T02:10:11Z)
+- Done: U-001 (code, inline, none, 2026-11-30T02:10:11Z)
+- Done: U-002 (code, inline, none, 2026-11-30T02:10:11Z)
+- Done: U-003 (code, inline, none, 2026-11-30T02:10:11Z)
+- Done: U-004 (docs, inline, none, 2026-11-30T02:10:11Z)
+- Tests run: REQ-001: test-0000635-req-001-p3-report-finding.sh, test-0000243-req-001-002-006-resume-detect.sh, test-0000556-req-001-unfinished-step-finding.sh (2026-11-30T02:10:25Z)
+- Tests run: REQ-002: test-0000635-req-002-p3-commit-rule.sh, test-0000391-req-008-standard-text.sh, test-0000245-req-003-004-repo-skills-and-size-cap.sh (2026-11-30T02:10:11Z)
+- Tests run: REQ-003: test-0000635-req-003-resume-reference.sh, test-0000151-req-011-orchestrator-references-split.sh, test-0000243-req-005-short-rule.sh (2026-11-30T02:10:11Z)
 
 ---
 
