@@ -87,3 +87,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- RED: U1 readers and status export (test, 2026-11-30T05:51:54Z)
+- GREEN: U1 readers and status export (test, 2026-11-30T05:53:21Z)
+- RED: U2 controls (test, 2026-11-30T05:53:59Z)
+- GREEN: U2 controls (test, 2026-11-30T05:57:38Z)
+- Done: U1 readers and status export (code, inline, none, 2026-11-30T05:57:38Z)
+- Done: U2 controls (code, inline, none, 2026-11-30T05:57:38Z)
+- Tests run: REQ-001, REQ-002: test-0000641-req-001-002-readers.sh, test-0000450-req-001-status-script.sh, test-0000450-req-004-report-format.sh, test-0000625-req-003-repo-root.sh, test-0000581-req-001-004-cleanup-script.sh (2026-11-30T05:57:38Z)
+- Tests run: REQ-004, REQ-005: test-0000641-req-004-005-controls.sh, test-0000583-req-003-nothing-deleted-outside-repo.sh, test-0000314-req-002-driver-files-stay.sh (2026-11-30T05:57:38Z)
+- Batches: U1 and U2 are batch 1 and ran in sequence inline. Both write separate files and the tests share one convention, so one context avoided a hand-off.
