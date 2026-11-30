@@ -1,7 +1,7 @@
 ---
 title: "ADR 0371: Style test for grep -q under pipefail"
 summary: "A style test fails on a pipe into grep -q in a suite that sets pipefail, and the suites read all pipe input."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000639-grep-q-pipefail-check"

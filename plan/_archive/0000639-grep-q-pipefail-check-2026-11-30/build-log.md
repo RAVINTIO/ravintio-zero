@@ -60,6 +60,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: last known 0.181.0, step bump minor, plan version 0.182.0. The merge queue sets the released version.
 - Design confirmed: draft-accepted (initiative) (2026-11-30T04:33:59Z)
 - Complete: P0 (2026-11-30T04:33:59Z)
+- Complete: P0 (2026-11-30T04:33:59Z)
 
 ### P1: Plan
 
@@ -135,15 +136,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T05:19:47Z` |
-| End | `2026-11-30T05:19:58Z` |
-| Wall clock | `0` |
+| End | `2026-11-30T05:28:07Z` |
+| Wall clock | `8` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship, ravintio-retrospective |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | initiative step, so the PR and CI wait come before the archive |
-- Complete: P4 (2026-11-30T05:19:58Z)
+- Complete: P4 (2026-11-30T05:28:07Z)
 
 ---
 
@@ -152,7 +153,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `47` |
+| Total wall clock | `55` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -160,3 +161,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | none |
+- CI duration: 418s (run 46358955945, 2026-11-30T05:28:28Z)
