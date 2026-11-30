@@ -1,7 +1,7 @@
 ---
 title: "ADR 0370: Retrospective in every step and a ready read-back"
 summary: "Ship writes a record in each initiative step, delivery lists gaps, and the ready helper reads its file back."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000657-retrospective-in-every-step"
