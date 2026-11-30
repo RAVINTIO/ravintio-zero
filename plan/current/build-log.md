@@ -25,7 +25,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T05:45:28Z` |
 | End | `2026-11-30T05:47:36Z` |
-| Wall clock | `3` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -80,7 +80,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T05:50:44Z` |
 | End | `2026-11-30T06:45:41Z` |
-| Wall clock | `55` |
+| Wall clock | `54` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -128,3 +128,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Skipped: docs edit pass subagent (the pass ran inline, no change needed, prose-check exit 0)
 - Note: the full suite ran at 577c6dca. The later fix reran the four 0000641 suites and CI runs the full suite on the PR head.
 - Complete: P3 (2026-11-30T06:48:03Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T06:48:58Z` |
+| End | `2026-11-30T06:48:58Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-retrospective |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- Postmortem: plan/postmortems/2026-11-30-console-event-stream-headers.md REQ-003 (2026-11-30T06:49:41Z)
+- Complete: P4 (2026-11-30T06:49:41Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `63` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
