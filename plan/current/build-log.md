@@ -105,3 +105,17 @@ Tests run: full suite: 549 passed, 0 failed (2026-11-30T02:59:08Z)
 | Parallel task batches | `0` |
 | Notes | The agent ran the checks inline. |
 Skipped: docs edit pass subagent (3 changed docs, reviewed inline, prose-check exit 0)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T02:59:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
