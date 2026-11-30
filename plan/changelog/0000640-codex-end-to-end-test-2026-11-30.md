@@ -2,7 +2,7 @@
 
 **Feature:** Codex end-to-end setup test
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 302
 
 ## What changed
 
