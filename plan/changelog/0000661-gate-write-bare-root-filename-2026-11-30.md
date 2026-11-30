@@ -2,7 +2,7 @@
 
 **Feature:** gate-write accepts a bare root filename
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 299
 
 ## What changed
 
