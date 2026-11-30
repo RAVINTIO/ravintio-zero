@@ -1,4 +1,4 @@
-# Changelog (0000653-rule-7-done-field-order, 2026-11-29)
+# Changelog (0000653-rule-7-done-field-order, 30 Nov 2026)
 
 **Feature:** Rule 7 reads Done fields in any order
 **Version:** set by the merge queue at merge
