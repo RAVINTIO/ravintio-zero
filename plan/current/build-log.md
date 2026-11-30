@@ -80,8 +80,8 @@ Complete: P1 (2026-11-30T05:48:09Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T05:48:28Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-11-30T07:41:18Z` |
+| Wall clock | `115` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -105,3 +105,6 @@ Complete: P1 (2026-11-30T05:48:09Z)
 - Tests run: REQ-004: ravintio-zero/tests/test-0000642-req-004-score-standard.sh (2026-11-30T05:51:37Z)
 
 Requirement change: cosmetic: briefs moved to scripts/eval-briefs/ to avoid a new README row (2026-11-30T07:06:55Z)
+- Tests run: full suite: 583 passed, 0 failed (2026-11-30T07:41:18Z)
+
+Complete: P2 (2026-11-30T07:41:18Z)
