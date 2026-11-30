@@ -41,6 +41,7 @@ Baseline started: 2026-11-30T02:05:00Z, output /tmp/claude-501/step34/baseline.o
 Merged origin/initiative/0000613-full-backlog into the step branch. The branch predated the baseline-command script.
 Queue item step-34-start-p0: the answer to the P0 start question is yes, so P0 runs now. Destination plan/current/discovery.md.
 Queue item watcher-missed-phase-events: id 0000682 collided with the initiative's own 0000682 entry. The entry moved to id 0000687.
+The base merge at ship held a second collision. The agent renumbered the watcher entry from 0000686 to 0000687 and ADR-0367 to ADR-0368 with the pack id script.
 Scope Lock (happy path): The coordinator commits the approval on the step's feat branch before the restart, and the step finds it. [source: draft-accepted (initiative)]
 Scope Lock (first-run path): Not applicable, because no state exists before the first stop. [source: draft-accepted (initiative)]
 Scope Lock (error path): If the commit fails, the coordinator reports the git error and does not restart the step. [source: draft-accepted (initiative)]
