@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Tests for feature 0000643 REQ-001: the Langfuse reporter sends one tagged trace per brief.
 # AC-1: one tagged trace per brief. AC-2: one score per present rubric item. AC-3: an empty run.
-# Also covers missingKeys, redact, and loadClient with a fake module path.
+# Also covers missingKeys, redact, baseUrlProblem, and loadClient with a fake module path.
+# S-007: loadClient resolves the langfuse package from its own folder only.
+# S-012: baseUrlProblem refuses an unset URL and a remote http:// URL.
 
 set -uo pipefail
 
@@ -37,7 +39,7 @@ cat > "$DRIVER" <<'DRIVER'
 import { pathToFileURL } from 'node:url';
 
 const [reporterPath, fakePath] = process.argv.slice(2);
-const { missingKeys, redact, loadClient, reportRun } = await import(pathToFileURL(reporterPath).href);
+const { missingKeys, redact, baseUrlProblem, loadClient, reportRun } = await import(pathToFileURL(reporterPath).href);
 const out = (name, value) => console.log(`${name}=${JSON.stringify(value)}`);
 
 out('missing_all', missingKeys({}));
@@ -47,6 +49,22 @@ out('missing_none', missingKeys({ LANGFUSE_PUBLIC_KEY: 'pk-x', LANGFUSE_SECRET_K
 const env = { LANGFUSE_PUBLIC_KEY: 'pk-abc', LANGFUSE_SECRET_KEY: 'sk-xyz', LANGFUSE_BASEURL: 'http://localhost:3000' };
 out('redact', redact('bad pk-abc and sk-xyz and pk-abc', env));
 out('redact_empty', redact('plain text', { LANGFUSE_PUBLIC_KEY: '', LANGFUSE_SECRET_KEY: 'sk-xyz' }));
+
+// baseUrlProblem returns a message that names the variable, or null when the URL is safe.
+const problem = (value) => {
+  const text = baseUrlProblem(value === undefined ? {} : { LANGFUSE_BASEURL: value });
+  return text === null ? null : { names: text.includes('LANGFUSE_BASEURL'), cloud: text.includes('Langfuse Cloud'), http: text.includes('http://') };
+};
+out('base_unset', problem(undefined));
+out('base_empty', problem(''));
+out('base_remote_http', problem('http://langfuse.example.test:3000'));
+out('base_remote_http_upper', problem('HTTP://langfuse.example.test'));
+out('base_userinfo_trick', problem('http://localhost@evil.example.test:3000'));
+out('base_prefix_trick', problem('http://localhost.evil.example.test'));
+out('base_localhost', problem('http://localhost:37300'));
+out('base_ipv4', problem('http://127.0.0.1:3000'));
+out('base_ipv6', problem('http://[::1]:3000'));
+out('base_https_remote', problem('https://langfuse.example.test'));
 
 const client = await loadClient(env, fakePath);
 out('options', client.options);
@@ -95,6 +113,18 @@ assert_equals '[]' "$(field missing_none)" "missingKeys: base URL is optional"
 assert_equals '"bad [redacted] and [redacted] and [redacted]"' "$(field redact)" "redact: replaces every key value"
 assert_equals '"plain text"' "$(field redact_empty)" "redact: ignores an empty key"
 
+# baseUrlProblem (S-012)
+assert_equals '{"names":true,"cloud":true,"http":false}' "$(field base_unset)" "baseUrlProblem: an unset URL names the variable and Langfuse Cloud"
+assert_equals '{"names":true,"cloud":true,"http":false}' "$(field base_empty)" "baseUrlProblem: an empty URL counts as unset"
+assert_equals '{"names":true,"cloud":false,"http":true}' "$(field base_remote_http)" "baseUrlProblem: a remote http:// URL is a problem"
+assert_equals '{"names":true,"cloud":false,"http":true}' "$(field base_remote_http_upper)" "baseUrlProblem: the scheme check ignores case"
+assert_equals '{"names":true,"cloud":false,"http":true}' "$(field base_userinfo_trick)" "baseUrlProblem: a user name of localhost does not make the host local"
+assert_equals '{"names":true,"cloud":false,"http":true}' "$(field base_prefix_trick)" "baseUrlProblem: a host that starts with localhost is not local"
+assert_equals 'null' "$(field base_localhost)" "baseUrlProblem: http://localhost is allowed"
+assert_equals 'null' "$(field base_ipv4)" "baseUrlProblem: http://127.0.0.1 is allowed"
+assert_equals 'null' "$(field base_ipv6)" "baseUrlProblem: http://[::1] is allowed"
+assert_equals 'null' "$(field base_https_remote)" "baseUrlProblem: a remote https:// URL is allowed"
+
 # loadClient
 assert_equals '{"publicKey":"pk-abc","secretKey":"sk-xyz","baseUrl":"http://localhost:3000"}' "$(field options)" "loadClient: builds the client from the variables"
 assert_equals 'false' "$(field options_no_base)" "loadClient: omits baseUrl when absent"
@@ -103,6 +133,36 @@ assert_contains "npm ci" "$LOAD_ERROR" "loadClient: a failed import says to run 
 assert_contains "ravintio-zero/scripts/eval-langfuse" "$LOAD_ERROR" "loadClient: the message names the folder"
 assert_not_contains "pk-abc" "$LOAD_ERROR" "loadClient: the message holds no public key"
 assert_not_contains "sk-xyz" "$LOAD_ERROR" "loadClient: the message holds no secret key"
+
+# S-007: a copy of the module in a folder with no node_modules must not load a langfuse package from a parent folder.
+DECOY_ROOT="$TMP_ROOT/decoy"
+mkdir -p "$DECOY_ROOT/node_modules/langfuse" "$DECOY_ROOT/a/b" "$DECOY_ROOT/own/node_modules/langfuse"
+for dir in "$DECOY_ROOT/node_modules/langfuse" "$DECOY_ROOT/own/node_modules/langfuse"; do
+  printf '{"name":"langfuse","version":"0.0.0","type":"module","main":"index.js"}\n' > "$dir/package.json"
+  printf 'export class Langfuse { constructor(options) { this.options = options; this.from = %s; } }\n' "\"${dir##*/decoy/}\"" > "$dir/index.js"
+done
+cp "$REPORTER" "$DECOY_ROOT/a/b/index.mjs"
+cp "$REPORTER" "$DECOY_ROOT/own/index.mjs"
+RESOLVE_DRIVER="$TMP_ROOT/resolve-driver.mjs"
+cat > "$RESOLVE_DRIVER" <<'RESOLVE'
+import { pathToFileURL } from 'node:url';
+
+const { loadClient } = await import(pathToFileURL(process.argv[2]).href);
+const env = { LANGFUSE_PUBLIC_KEY: 'pk-abc', LANGFUSE_SECRET_KEY: 'sk-xyz' };
+try {
+  const client = await loadClient(env);
+  console.log('loaded=' + client.from);
+} catch (error) {
+  console.log('error=' + error.message);
+}
+RESOLVE
+DECOY_OUT="$(node "$RESOLVE_DRIVER" "$DECOY_ROOT/a/b/index.mjs" 2>&1)"
+assert_contains "error=" "$DECOY_OUT" "S-007: a decoy package in a parent folder does not load"
+assert_contains "npm ci" "$DECOY_OUT" "S-007: the refusal says to run npm ci"
+assert_not_contains "loaded=" "$DECOY_OUT" "S-007: the decoy never builds a client"
+assert_not_contains "pk-abc" "$DECOY_OUT" "S-007: the refusal holds no key value"
+OWN_OUT="$(node "$RESOLVE_DRIVER" "$DECOY_ROOT/own/index.mjs" 2>&1)"
+assert_equals "loaded=own/node_modules/langfuse" "$OWN_OUT" "S-007: a package in the module's own node_modules loads"
 
 # AC-1: one tagged trace per brief.
 assert_equals "3" "$(field count)" "AC-1: reportRun returns the trace count"

@@ -3,6 +3,8 @@
 # AC-1: options reach the clone, the command, and the results file. AC-2: usage and criteria reach the results file.
 # AC-3: a missing key stops the run before any model call.
 # Also covers a failed ref, a failing report, no key in any output, and a default run that never loads the module.
+# S-012: --langfuse refuses an unset or remote http:// LANGFUSE_BASEURL. S-014: --ref must name a commit.
+# S-015: the runner skips a symlinked brief and a brief with an empty name.
 
 set -uo pipefail
 
@@ -104,6 +106,7 @@ export class Langfuse {
 }
 FAKE
 
+BASE="http://localhost:37300"
 PK="pk-lf-""0123abcd-4567"
 SK="sk-lf-""89ef0123-abcd"
 
@@ -171,6 +174,41 @@ assert_contains "| 01-brief | 0 | ref not found |" "$(cat "$TMP_ROOT/stdout")" "
 assert_equals "null" "$(results c "r.briefs[0].costUsd")" "ref: a failed brief holds null cost"
 assert_equals "null" "$(results c "r.briefs[0].criteria")" "ref: a failed brief holds null criteria"
 
+# S-014: a --ref that is a file path is not a commit.
+run u --yes --ref seed.txt
+assert_equals "0" "$(cat "$TMP_ROOT/code")" "S-014: a file path as ref still exits 0"
+assert_equals "0" "$(calls)" "S-014: a file path as ref makes no claude call"
+assert_contains "| 01-brief | 0 | ref not found |" "$(cat "$TMP_ROOT/stdout")" "S-014: a file path as ref reads ref not found"
+run v --yes --ref "$C2"
+assert_equals "$C2" "$(head -n 1 "$TMP_ROOT/heads")" "S-014: a full commit hash still works as ref"
+assert_equals "$C2" "$(git -C "$TMP_ROOT/out-v/01-brief/repo" rev-parse HEAD)" "S-014: the clone sits on the resolved commit"
+assert_equals "" "$(git -C "$TMP_ROOT/out-v/01-brief/repo" symbolic-ref -q HEAD || true)" "S-014: the clone holds a detached HEAD"
+
+# S-015: a symlinked brief and a brief with an empty name are skipped.
+LINKED="$TMP_ROOT/briefs-linked"
+mkdir -p "$LINKED" "$TMP_ROOT/outside"
+printf 'OUTSIDE-SECRET\n' > "$TMP_ROOT/outside/secret.txt"
+ln -s "$TMP_ROOT/outside/secret.txt" "$LINKED/03-link.md"
+printf 'EMPTY-NAME\n' > "$LINKED/.md"
+printf '# Brief 4\n\nMARKER-4\n' > "$LINKED/04-real.md"
+run w --yes --briefs "$LINKED"
+assert_equals "0" "$(cat "$TMP_ROOT/code")" "S-015: a folder with one valid brief exits 0"
+assert_equals "1" "$(calls)" "S-015: only the valid brief runs"
+assert_equals "1" "$(results w "r.briefs.length")" "S-015: results.json holds only the valid brief"
+assert_equals "04-real" "$(results w "r.briefs[0].name")" "S-015: the valid brief keeps its name"
+assert_contains "skipped 2" "$(cat "$TMP_ROOT/stderr")" "S-015: one stderr line reports the skipped briefs"
+assert_equals "no" "$([ -e "$TMP_ROOT/out-w/03-link" ] && echo yes || echo no)" "S-015: the symlinked brief gets no clone folder"
+assert_equals "no" "$([ -e "$TMP_ROOT/out-w/repo" ] && echo yes || echo no)" "S-015: the empty name does not collapse into the output folder"
+ONLY_SKIPPED="$TMP_ROOT/briefs-skipped"
+mkdir -p "$ONLY_SKIPPED"
+ln -s "$TMP_ROOT/outside/secret.txt" "$ONLY_SKIPPED/01-link.md"
+printf 'EMPTY-NAME\n' > "$ONLY_SKIPPED/.md"
+run x --yes --briefs "$ONLY_SKIPPED"
+assert_equals "2" "$(cat "$TMP_ROOT/code")" "S-015: a folder where every brief is skipped exits 2"
+assert_equals "0" "$(calls)" "S-015: a folder where every brief is skipped makes no claude call"
+assert_equals "1" "$(wc -l < "$TMP_ROOT/stderr" | tr -d ' ')" "S-015: the refusal is one message"
+assert_contains "skipped" "$(cat "$TMP_ROOT/stderr")" "S-015: the refusal says the briefs were skipped"
+
 # AC-2: usage and criteria reach the results file.
 run d --yes
 assert_equals "0.42" "$(results d "r.briefs[0].costUsd")" "AC-2: costUsd comes from total_cost_usd"
@@ -196,20 +234,48 @@ assert_equals "no" "$([ -e "$TMP_ROOT/out-g/results.json" ] && echo yes || echo 
 run h --yes --langfuse --langfuse-module "$FAKE"
 assert_equals "2" "$(cat "$TMP_ROOT/code")" "AC-3: no keys exits 2"
 assert_contains "LANGFUSE_PUBLIC_KEY" "$(cat "$TMP_ROOT/stderr")" "AC-3: the message also names LANGFUSE_PUBLIC_KEY"
-LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" run i --yes --langfuse --langfuse-module "$TMP_ROOT/absent.mjs"
+LANGFUSE_BASEURL="$BASE" LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" run i --yes --langfuse --langfuse-module "$TMP_ROOT/absent.mjs"
 assert_equals "2" "$(cat "$TMP_ROOT/code")" "AC-3: a module that does not load exits 2"
 assert_equals "0" "$(calls)" "AC-3: a module that does not load makes no claude call"
 assert_contains "npm ci" "$(cat "$TMP_ROOT/stderr")" "AC-3: the message gives the install step"
 assert_not_contains "$SK" "$(cat "$TMP_ROOT/stderr")" "AC-3: the load message holds no key value"
-LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" CI=true run j --yes --langfuse --langfuse-module "$FAKE"
+LANGFUSE_BASEURL="$BASE" LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" CI=true run j --yes --langfuse --langfuse-module "$FAKE"
 assert_equals "2" "$(cat "$TMP_ROOT/code")" "AC-3: CI still refuses first"
 assert_equals "no" "$([ -s "$TMP_ROOT/fakelog" ] && echo yes || echo no)" "AC-3: CI refusal loads no client"
 
+# S-012: the base URL must be set, and a remote http:// URL is refused. The check runs before any model call.
+KEYS_OK() { LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" "$@"; }
+KEYS_OK run n --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "2" "$(cat "$TMP_ROOT/code")" "S-012: an unset LANGFUSE_BASEURL exits 2"
+assert_equals "0" "$(calls)" "S-012: an unset LANGFUSE_BASEURL makes no claude call"
+assert_contains "LANGFUSE_BASEURL" "$(cat "$TMP_ROOT/stderr")" "S-012: the message names LANGFUSE_BASEURL"
+assert_contains "Langfuse Cloud" "$(cat "$TMP_ROOT/stderr")" "S-012: the message names Langfuse Cloud"
+assert_not_contains "$SK" "$(cat "$TMP_ROOT/stderr")" "S-012: the message holds no key value"
+assert_equals "no" "$([ -e "$TMP_ROOT/out-n/results.json" ] && echo yes || echo no)" "S-012: no results.json is written"
+assert_equals "no" "$([ -e "$TMP_ROOT/loaded" ] && echo yes || echo no)" "S-012: the module never loads"
+LANGFUSE_BASEURL="" KEYS_OK run o --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "2" "$(cat "$TMP_ROOT/code")" "S-012: an empty LANGFUSE_BASEURL exits 2"
+assert_equals "0" "$(calls)" "S-012: an empty LANGFUSE_BASEURL makes no claude call"
+LANGFUSE_BASEURL="http://langfuse.example.test:3000" KEYS_OK run p --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "2" "$(cat "$TMP_ROOT/code")" "S-012: a remote http:// URL exits 2"
+assert_equals "0" "$(calls)" "S-012: a remote http:// URL makes no claude call"
+assert_contains "LANGFUSE_BASEURL" "$(cat "$TMP_ROOT/stderr")" "S-012: the remote http:// message names the variable"
+assert_contains "http://" "$(cat "$TMP_ROOT/stderr")" "S-012: the remote http:// message names the scheme"
+assert_not_contains "langfuse.example.test" "$(cat "$TMP_ROOT/stderr")" "S-012: the message does not echo the URL"
+LANGFUSE_BASEURL="http://localhost@langfuse.example.test:3000" KEYS_OK run q --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "2" "$(cat "$TMP_ROOT/code")" "S-012: a user name of localhost does not pass"
+LANGFUSE_BASEURL="http://127.0.0.1:3000" KEYS_OK run r --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "0" "$(cat "$TMP_ROOT/code")" "S-012: http://127.0.0.1 runs"
+LANGFUSE_BASEURL="http://[::1]:3000" KEYS_OK run s --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "0" "$(cat "$TMP_ROOT/code")" "S-012: http://[::1] runs"
+LANGFUSE_BASEURL="https://langfuse.example.test" KEYS_OK run t --yes --langfuse --langfuse-module "$FAKE"
+assert_equals "0" "$(cat "$TMP_ROOT/code")" "S-012: a remote https:// URL runs"
+
 # A run with --langfuse reports one trace per brief and leaks no key.
-LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" run k --yes --langfuse --langfuse-module "$FAKE" --skill s --model m
+LANGFUSE_BASEURL="$BASE" LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" run k --yes --langfuse --langfuse-module "$FAKE" --skill s --model m
 assert_equals "0" "$(cat "$TMP_ROOT/code")" "report: exit 0"
 assert_equals "2" "$(fake_calls "c.filter(x=>x[0]==='trace').length")" "report: one trace per brief"
-assert_equals '["publicKey","secretKey"]' "$(fake_calls "JSON.stringify(c.find(x=>x[0]==='constructor')[1])")" "report: the client takes the keys from the environment"
+assert_equals '["publicKey","secretKey","baseUrl"]' "$(fake_calls "JSON.stringify(c.find(x=>x[0]==='constructor')[1])")" "report: the client takes the keys from the environment"
 assert_equals "true" "$(fake_calls "c.find(x=>x[0]==='trace')[1].tags.includes('skill:s')&&c.find(x=>x[0]==='trace')[1].tags.includes('commit:$C1')&&c.find(x=>x[0]==='trace')[1].tags.includes('model:m')")" "report: the trace holds the skill, commit, and model tags"
 assert_equals "true" "$(fake_calls "c.some(x=>x[0]==='score'&&x[1].name==='cost_usd'&&x[1].value===0.42)")" "report: the cost reaches a score"
 assert_equals "flushAsync" "$(fake_calls "c[c.length-1][0]")" "report: the last call flushes the client"
@@ -219,7 +285,7 @@ assert_not_contains "$PK" "$LEAK" "no key: the public key appears in no output"
 assert_not_contains "$SK" "$LEAK" "no key: the secret key appears in no output"
 
 # A failing client prints one redacted line and keeps exit 0.
-FAKE_FAIL=1 LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" run l --yes --langfuse --langfuse-module "$FAKE"
+FAKE_FAIL=1 LANGFUSE_BASEURL="$BASE" LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" run l --yes --langfuse --langfuse-module "$FAKE"
 assert_equals "0" "$(cat "$TMP_ROOT/code")" "failing report: the exit code stays 0"
 assert_equals "1" "$(wc -l < "$TMP_ROOT/stderr" | tr -d ' ')" "failing report: one stderr line"
 assert_equals "eval-run: Langfuse report failed: upload failed for [redacted] and [redacted]" "$(cat "$TMP_ROOT/stderr")" "failing report: the line holds [redacted] for each key"

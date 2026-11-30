@@ -65,7 +65,9 @@ A model run varies from one run to the next. Repeat a run before you trust a sma
 |--------|--------|
 | `--skill {name}` | Names the skill under test. The default is `ravintio-orchestrator`. |
 | `--model {name}` | Passes `--model {name}` to `claude` and labels the run. The default label is `default`. |
-| `--ref {ref}` | Checks out this ref in each clone before the run. The default is `HEAD`. |
+| `--ref {ref}` | Checks out this commit, branch, or tag in each clone before the run. The default is `HEAD`. |
+
+The runner checks that the ref names a commit. A brief with a ref that is not a commit scores 0 with the note `ref not found`.
 
 The runner always adds `--output-format json` to the `claude` arguments. It reads the cost, the turns, and the token counts from that output. A field it cannot read stays `null`.
 
@@ -96,7 +98,19 @@ The command reads `results.json` in each folder. It prints each rubric item for 
 Pass `--langfuse` to send one trace for each brief to a Langfuse server. Each trace carries the tags `skill:{name}`, `commit:{sha}`, and `model:{name}`, and one Langfuse score for each rubric item that holds a value. The runner also fills the dataset `ravintio-skill-evaluation`, with one dataset run for each skill commit and model.
 
 1. Install Langfuse with the local install guide in `docs/langfuse-local-install.md`.
-2. Install the package once with `npm ci --prefix ravintio-zero/scripts/eval-langfuse`.
-3. Export `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY`. Set `LANGFUSE_BASEURL` if the server is not at the package default.
+2. Install the package once with `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse`.
+3. Export `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASEURL`.
 
-The runner reads the keys from the environment only. It never prints or writes a key. It redacts a key in any error line. If a key is missing, the runner exits 2 before it starts any command. A failed upload prints one line and keeps the scores and `results.json`. The option `--langfuse-module {path}` loads the client from another module, which the tests use.
+`--langfuse` needs `LANGFUSE_BASEURL`. If it is unset or empty, the runner exits 2 before any model call. The package would otherwise send the keys to Langfuse Cloud. The runner also exits 2 if the value starts with `http://` and the host is not `localhost`, `127.0.0.1`, or `[::1]`.
+
+The runner reads the keys from the environment only. It never prints or writes a key. It redacts a key in any error line. If a key is missing, the runner exits 2 before it starts any command. A failed upload prints one line and keeps the scores and `results.json`.
+
+The `claude` command gets a copy of the environment without `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASEURL`. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
+
+The runner loads the `langfuse` package from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks the package, the runner exits 2 and asks you to run `npm ci`.
+
+## Trusted input
+
+- The option `--langfuse-module {path}` imports and runs that file as code, with both keys in its environment. Name only a file you trust. The tests use it.
+- Treat the briefs folder as trusted input. The runner skips a brief that is a symlink or has an empty name. It exits 2 if it skips every brief.
+- Treat the `--repo` project as trusted input. The runner runs `claude` in a clone of it, with that project's own settings, hooks, and `CLAUDE.md`.

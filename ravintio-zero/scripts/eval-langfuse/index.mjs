@@ -2,18 +2,24 @@
 //
 // The folder holds the only npm dependency in the pack. The default runner never loads this file.
 // The runner loads it when the maintainer passes --langfuse. The package loads by dynamic import
-// inside loadClient, so a missing install fails with one clear message.
+// inside loadClient, so a missing install fails with one clear message. loadClient resolves the
+// package from this folder's node_modules only, so a langfuse package in a parent folder never loads.
 //
 // Exports:
 //   missingKeys(env)               names of the required key variables that env lacks
+//   baseUrlProblem(env)            a message when LANGFUSE_BASEURL is unset or sends keys over remote http, else null
 //   redact(text, env)              text with each key value replaced by [redacted]
 //   loadClient(env, modulePath)    a Langfuse client, built from env
 //   reportRun(client, run)         one trace per brief row, and the count of traces
 
-import { pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REQUIRED_KEYS = ['LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY'];
 const DATASET_NAME = 'ravintio-skill-evaluation';
+const HERE = dirname(fileURLToPath(import.meta.url));
+const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 const INSTALL_HINT = 'Run npm ci in ravintio-zero/scripts/eval-langfuse, then try again.';
 
 export function missingKeys(env) {
@@ -28,10 +34,33 @@ export function redact(text, env) {
   return result;
 }
 
+// Returns a message when the base URL would send the keys to Langfuse Cloud or over remote http. Else null.
+// The message never holds the URL value, because a URL can carry a credential.
+export function baseUrlProblem(env) {
+  const value = env.LANGFUSE_BASEURL;
+  if (!value) {
+    return 'LANGFUSE_BASEURL is not set. The langfuse package would otherwise send the keys to Langfuse Cloud. Set it to your Langfuse server.';
+  }
+  if (value.trim().toLowerCase().startsWith('http://')) {
+    let host = '';
+    try {
+      host = new URL(value.trim()).hostname;
+    } catch {
+      host = '';
+    }
+    if (!LOOPBACK_HOSTS.includes(host)) {
+      return 'LANGFUSE_BASEURL uses http:// with a host that is not localhost, 127.0.0.1, or [::1]. The package would send the keys in cleartext. Use https:// or a local server.';
+    }
+  }
+  return null;
+}
+
 // The import error stays out of the message, because it can echo a path or a value from env.
 export async function loadClient(env, modulePath) {
   let mod;
   try {
+    // The bare name would also resolve from every parent folder, so check the own install first.
+    if (!modulePath && !existsSync(join(HERE, 'node_modules', 'langfuse', 'package.json'))) throw new Error('not installed');
     mod = await import(modulePath ? pathToFileURL(modulePath).href : 'langfuse');
   } catch {
     throw new Error(`The langfuse package did not load. ${INSTALL_HINT}`);

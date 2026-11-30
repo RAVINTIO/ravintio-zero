@@ -8,7 +8,9 @@
  *                          [--langfuse] [--langfuse-module path]
  *
  * Each brief file in the briefs folder gets a fresh clone of the repo in {out}/{brief}/repo.
- * The runner checks out --ref in the clone (default HEAD), then runs
+ * The runner skips a brief that is a symlink or has an empty name (a file called .md). If it
+ * skips every brief, it exits 2. The briefs folder and the --repo project are trusted input.
+ * The runner checks that --ref names a commit, checks out that commit detached (default HEAD), then runs
  * `claude -p {prompt} --output-format json` there. It adds `--model {name}` when --model is
  * given, and then your --claude-args. It finds the run folder the clone holds afterwards and
  * scores it from the output of workflow-metrics.mjs: 100 minus 20 for each breach, with a
@@ -18,7 +20,7 @@
  * Options:
  *   --skill   the skill under test, default ravintio-orchestrator. It names the skill commit.
  *   --model   a label for the results, default "default". It also goes to claude as --model.
- *   --ref     the ref to check out in each clone, default HEAD.
+ *   --ref     the commit, branch, or tag to check out in each clone, default HEAD.
  *   --langfuse         report the results to Langfuse after the table prints.
  *   --langfuse-module  a path to the Langfuse client module, in place of the langfuse package.
  *
@@ -34,19 +36,26 @@
  *   {brief}/claude-output.txt   the output of the command for each brief
  *
  * With --langfuse, the runner checks LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY and loads the
- * client before any brief runs. It reads the keys from the environment only and never prints,
- * logs, or writes a value. The reporter loads only when you pass --langfuse. A failed report
- * prints one line to stderr and leaves the exit code at 0.
+ * client before any brief runs. It also needs LANGFUSE_BASEURL. It exits 2 when the variable is
+ * unset or empty, because the package would then send the keys to Langfuse Cloud. It also exits 2
+ * when the value starts with http:// and the host is not localhost, 127.0.0.1, or [::1].
+ * The runner reads the keys from the environment only and never prints, logs, or writes a value.
+ * The reporter loads only when you pass --langfuse. A failed report prints one line to stderr
+ * and leaves the exit code at 0.
+ *
+ * --langfuse-module imports and runs the file as code with the full environment, so name only
+ * a file you trust. Without it, the package loads from eval-langfuse/node_modules only.
  *
  * The suite runs locally on request and never in CI. The runner reads and writes no credential
- * of its own. It passes the environment through unchanged, so the command uses the maintainer's
- * own login.
+ * of its own. The command gets a copy of the environment without the three Langfuse variables,
+ * so it uses the maintainer's own login and never sees a Langfuse key. The output scrub is a
+ * second layer. It matches the exact key text, so it does not cover an encoded key.
  *
  * Exit codes:
  *   0 - every brief got a score, a failed run included
  *   1 - the runner could not clone, read the briefs, or write the output folder
- *   2 - refusal: CI environment, no --yes, no briefs, a missing Langfuse key or package,
- *       or a usage error
+ *   2 - refusal: CI environment, no --yes, no usable briefs, a missing Langfuse key, package,
+ *       or LANGFUSE_BASEURL, an unsafe LANGFUSE_BASEURL, or a usage error
  *
  * Node.js built-ins only. The Langfuse client loads on request.
  */
@@ -66,6 +75,8 @@ const DEFAULT_SKILL = "ravintio-orchestrator";
 const DEFAULT_MODEL = "default";
 const DEFAULT_REF = "HEAD";
 const KEY_VARIABLES = ["LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"];
+// The command needs no Langfuse setting, so the child environment drops all three.
+const CHILD_HIDDEN = [...KEY_VARIABLES, "LANGFUSE_BASEURL"];
 const USAGE_FIELDS = ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"];
 const EMPTY_ITEMS = { criteria: null, toolCalls: null, tokens: null, costUsd: null };
 
@@ -124,12 +135,18 @@ export function scoreFromBreaches(breaches) {
   return Math.max(0, 100 - PENALTY * breaches);
 }
 
+// Lists the *.md files that are plain files with a name. A symlink or a file named .md counts as skipped.
 function listBriefs(dir) {
   if (!existsSync(dir)) refuse(`briefs folder not found: ${dir}`);
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(".md"))
-    .sort()
-    .map((name) => ({ name: name.replace(/\.md$/, ""), path: join(dir, name) }));
+  const entries = readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.name.endsWith(".md"));
+  const usable = entries.filter((entry) => entry.isFile() && entry.name !== ".md");
+  return {
+    skipped: entries.length - usable.length,
+    briefs: usable
+      .map((entry) => entry.name)
+      .sort()
+      .map((name) => ({ name: name.replace(/\.md$/, ""), path: join(dir, name) })),
+  };
 }
 
 function archiveNames(repo) {
@@ -211,7 +228,7 @@ function readCriteria(runFolder) {
   return null;
 }
 
-// Removes each key value from text. The command inherits the environment, so its output could echo a key.
+// Removes each key value from text. This second layer covers a key that reaches the output some other way.
 function scrubKeys(text) {
   let result = text;
   for (const name of KEY_VARIABLES) {
@@ -236,14 +253,21 @@ function runBrief(brief, opts, repoRoot) {
   const fail = (note, skillCommit = null) => ({ score: 0, note, ...EMPTY_ITEMS, skillCommit });
   const cloned = spawnSync("git", ["clone", "--quiet", repoRoot, clone], { encoding: "utf8" });
   if (cloned.status !== 0) return fail("clone failed");
-  const checkout = spawnSync("git", ["-C", clone, "checkout", "--quiet", opts.ref], { encoding: "utf8" });
+  // The commit check stops a ref that names a file path, which checkout would accept as a pathspec.
+  const resolved = spawnSync("git", ["-C", clone, "rev-parse", "--verify", "--end-of-options", `${opts.ref}^{commit}`], { encoding: "utf8" });
+  const hash = resolved.status === 0 ? resolved.stdout.trim() : "";
+  if (!hash) return fail("ref not found");
+  const checkout = spawnSync("git", ["-C", clone, "checkout", "--quiet", "--detach", hash], { encoding: "utf8" });
   if (checkout.status !== 0) return fail("ref not found");
   const skillCommit = skillCommitOf(clone, opts.skill);
   const before = archiveNames(clone);
   const prompt = PREAMBLE + readFileSync(brief.path, "utf8");
   const args = ["-p", prompt, "--output-format", "json", ...(opts.modelGiven ? ["--model", opts.model] : []), ...opts.claudeArgs];
+  const childEnv = { ...process.env };
+  for (const name of CHILD_HIDDEN) delete childEnv[name];
   const ran = spawnSync(opts.claude, args, {
     cwd: clone,
+    env: childEnv,
     encoding: "utf8",
     timeout: opts.timeout * 1000,
     maxBuffer: 256 * 1024 * 1024,
@@ -263,6 +287,8 @@ async function prepareLangfuse(opts) {
   const reporter = await import(pathToFileURL(join(HERE, "eval-langfuse", "index.mjs")).href);
   const missing = reporter.missingKeys(process.env);
   if (missing.length > 0) refuse(`--langfuse needs these environment variables: ${missing.join(", ")}. Set them and run again.`);
+  const problem = reporter.baseUrlProblem(process.env);
+  if (problem) refuse(problem);
   try {
     return { reporter, client: await reporter.loadClient(process.env, opts.langfuseModule) };
   } catch (err) {
@@ -276,8 +302,13 @@ async function main() {
     refuse("the suite runs locally on request and never in CI. It spends paid model calls.");
   }
   const briefDir = resolve(opts.briefs || DEFAULT_BRIEFS);
-  const briefs = listBriefs(briefDir);
-  if (briefs.length === 0) refuse(`no brief files in ${briefDir}`);
+  const { briefs, skipped } = listBriefs(briefDir);
+  if (briefs.length === 0) {
+    refuse(skipped > 0
+      ? `skipped all ${skipped} briefs in ${briefDir}, because each is a symlink or has an empty name`
+      : `no brief files in ${briefDir}`);
+  }
+  if (skipped > 0) process.stderr.write(`eval-run: skipped ${skipped} brief${skipped === 1 ? "" : "s"} that ${skipped === 1 ? "is a symlink or has" : "are symlinks or have"} an empty name\n`);
   if (!opts.yes) {
     refuse(`${briefs.length} briefs would run. Each brief starts a full pipeline run with paid model calls on your Claude account. Pass --yes to run them.`);
   }

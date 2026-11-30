@@ -2,6 +2,7 @@
 # Tests for feature 0000643 REQ-004: no Langfuse key reaches a tracked file, an output file, or a log.
 # AC-1: no key in runner output or files. AC-2: a failing client leaks no key.
 # AC-3: no tracked file holds a string that matches a Langfuse key.
+# S-004: the child claude process gets no LANGFUSE_ variable. The output scrub is a second layer.
 
 set -uo pipefail
 
@@ -29,7 +30,8 @@ BRIEFS="$TMP_ROOT/briefs"
 mkdir -p "$BRIEFS"
 printf '# Brief 1\n\nMARKER-1\n' > "$BRIEFS/01-brief.md"
 
-# The stub echoes its whole environment, so a key that the runner passes on would reach claude-output.txt.
+# The stub prints every LANGFUSE_ variable it sees, so a key that the runner passes on would reach claude-output.txt.
+# It also prints KEEP_ME and STUB_ECHO. The first shows that other variables still pass. The second feeds the output scrub.
 STUB="$TMP_ROOT/claude-stub"
 cat > "$STUB" <<'STUB'
 #!/usr/bin/env bash
@@ -37,6 +39,8 @@ dir="plan/_archive/run-$$"
 mkdir -p "$dir"
 printf '# Build Log\n\n### P0: Discovery\n\n' > "$dir/build-log.md"
 env | grep '^LANGFUSE_'
+echo "KEEP_ME=${KEEP_ME:-unset}"
+if [ -n "${STUB_ECHO:-}" ]; then echo "echoed ${STUB_ECHO}"; fi
 echo '{"total_cost_usd":0.1,"num_turns":3,"usage":{"input_tokens":1}}'
 exit 0
 STUB
@@ -63,7 +67,7 @@ PK="pk-lf-""0123abcd-4567"
 SK="sk-lf-""89ef0123-abcd"
 
 run() {
-  LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" \
+  LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" LANGFUSE_BASEURL="http://localhost:37300" KEEP_ME=yes \
     node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" --yes --langfuse --langfuse-module "$FAKE" \
     > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
   echo $? > "$TMP_ROOT/code"
@@ -83,6 +87,16 @@ assert_contains "[redacted]" "$(cat "$TMP_ROOT/stderr")" "AC-2: the line holds [
 LEAK="$(cat "$TMP_ROOT/stdout" "$TMP_ROOT/stderr" "$TMP_ROOT/out-b/results.json" "$TMP_ROOT/out-b/01-brief/claude-output.txt")"
 assert_not_contains "$PK" "$LEAK" "AC-2: no public key after a failure"
 assert_not_contains "$SK" "$LEAK" "AC-2: no secret key after a failure"
+
+# S-004: the child sees no LANGFUSE_ variable, and it still sees other variables.
+CHILD_OUT="$(cat "$TMP_ROOT/out-a/01-brief/claude-output.txt")"
+assert_not_contains "LANGFUSE_" "$CHILD_OUT" "S-004: the child process sees no LANGFUSE_ variable"
+assert_contains "KEEP_ME=yes" "$CHILD_OUT" "S-004: the child process still sees other variables"
+STUB_ECHO="$PK and $SK" run c
+SCRUBBED="$(cat "$TMP_ROOT/out-c/01-brief/claude-output.txt")"
+assert_contains "echoed [redacted] and [redacted]" "$SCRUBBED" "S-004: the output scrub still redacts a key that the child prints"
+assert_not_contains "$PK" "$SCRUBBED" "S-004: the scrubbed output holds no public key"
+assert_not_contains "$SK" "$SCRUBBED" "S-004: the scrubbed output holds no secret key"
 
 # AC-3: no tracked file holds a Langfuse key.
 matches="$(cd "$ROOT" && git ls-files -z | xargs -0 grep -lE '[ps]k-lf-[0-9a-f-]{8,}' 2>/dev/null || true)"
