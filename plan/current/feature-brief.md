@@ -18,8 +18,8 @@ Pulled in from backlog entry 0000652 by the step 36 row of initiative 0000613.
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Wait for first check | As a coordinator, I want activation to wait until the PR shows a check, so that a CI start failure never ends in a silent merge. | must-have | 1 |
-| Stop when no check appears | As a coordinator, I want a `Blocked:` line and no merge when no check appears before a time limit, so that I can read the cause. | must-have | 1 |
+| Wait for first check | As a coordinator, I wait for the PR to show a check, so that a CI start failure never ends in a silent merge. | must-have | 1 |
+| Stop when no check appears | As a coordinator, I read a `Blocked:` line when no check appears in time, so that I see the cause and nothing merges. | must-have | 1 |
 
 ## Waves
 
