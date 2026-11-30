@@ -142,6 +142,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Queue item ready-reply-needs-ready-file: pulled into this step as entry 0000686, committed at afdd750f and folded into the design
 - Complete: P4 (2026-11-30T03:48:51Z)
+- CI duration: 426s (run 46348622748, 2026-11-30T03:49:15Z)
 
 ---
 
