@@ -77,14 +77,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:11:37Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T03:02:06Z` |
+| Wall clock | `49` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | full suite failed one suite in the worktree and passed it in a clean clone |
 - RED: U1 (code, 2026-11-30T02:12:29Z)
 - RED: U2 (code, 2026-11-30T02:12:29Z)
 - RED: U3 (code, 2026-11-30T02:12:29Z)
@@ -97,6 +97,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U4 (docs, 2026-11-30T02:13:23Z)
 - GREEN: U4 (docs, 2026-11-30T02:13:23Z)
 - Done: U4 (docs, inline, none, 2026-11-30T02:13:23Z)
+
+- Tests run: REQ-001: test-0000657-req-001-ship-retro.sh (2026-11-30T03:02:06Z)
+- Tests run: REQ-002: test-0000657-req-002-retro-check.sh (2026-11-30T03:02:06Z)
+- Tests run: REQ-003: test-0000657-req-003-ready-read-back.sh (2026-11-30T03:02:06Z)
+- Tests run: REQ-004: test-0000657-req-004-ready-text.sh (2026-11-30T03:02:06Z)
+- Tests run: full suite: 551 passed, 1 failed (2026-11-30T03:02:06Z)
+- Note: the one failure, test-0000031-req-001-rename.sh, passed in a clean clone (13 passed) and passed again in the worktree. The baseline in a clean clone had 548 passed, 0 failed.
+- Complete: P2 (2026-11-30T03:02:06Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T03:02:06Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
