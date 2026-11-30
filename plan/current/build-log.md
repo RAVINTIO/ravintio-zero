@@ -54,8 +54,8 @@ Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 00
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:07:57Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T02:08:48Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
