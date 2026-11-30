@@ -77,6 +77,22 @@ Design confirmed: draft-accepted (initiative)
 
 Version: 0.185.0 to 0.186.0 (minor, the queue sets it at merge)
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:12:05Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 30 |
+
+Reserved ADR 0375 for the Langfuse reporter decision.
+
 ---
 
 ## Summary (filled at ship, P4)
