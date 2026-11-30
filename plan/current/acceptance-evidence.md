@@ -25,7 +25,7 @@ One cycle. `prose-check.mjs` exit 0.
 
 ## Not verified, accepted as open
 
-The human accepted these four criteria as open. Backlog entry `0000695-verify-codex-setup-with-a-real-run` tracks the real run.
+The human accepted these four criteria as open. Backlog entry `0000699-verify-codex-setup-with-a-real-run` tracks the real run.
 
 | Requirement | Criterion | Status |
 |-------------|-----------|--------|

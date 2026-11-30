@@ -23,6 +23,7 @@ graph TD
         ATTRIB["scripts/check-attribution.mjs"]
         RELTAG["scripts/release-tag.mjs"]
         METRICS["scripts/workflow-metrics.mjs"]
+        EVALRUN["scripts/eval-run.mjs"]
         REFS["skills/ravintio-orchestrator/references/\n(seven orchestrator-*.md files)"]
         LOGS["plan/.initiative-logs/step-N.log"]
     end
@@ -67,6 +68,8 @@ graph TD
     SKILLS -->|"ship runs at Steps 5 and 9"| METRICS
     METRICS -->|"reads thresholds"| STANDARDS
     METRICS --> NODE
+    EVALRUN -->|"scores each run folder"| METRICS
+    EVALRUN --> NODE
 
     VERSION -->|"reads components[]"| PRODUCT
     VERSION -->|"reads version"| MANIFEST

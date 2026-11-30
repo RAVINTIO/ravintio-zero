@@ -142,7 +142,7 @@ Run mode: autonomous (2026-11-30T05:46:00Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
-- Queue item step-27-skip-codex-run: acceptance recorded in `acceptance-evidence.md`, backlog entry 0000695 filed.
+- Queue item step-27-skip-codex-run: acceptance recorded in `acceptance-evidence.md`, backlog entry 0000699 filed.
 - Complete: P4 (2026-11-30T08:08:30Z)
 
 ---

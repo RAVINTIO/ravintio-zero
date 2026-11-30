@@ -19,7 +19,7 @@ Backlog entry 0000221 asked for an end-to-end test of Codex setup against the re
 ## Deviations
 
 - The agent renamed the script from `test-codex-setup.sh` to `codex-setup-e2e.sh`. The runner flags a suite-shaped file in a subfolder as undiscovered.
-- The human skipped the real Codex run on 2026-11-30 and accepted the step. Four criteria stay not verified: the skills check, the trusted-state merge block, the untrusted-state merge run, and the stale-record failure. Backlog entry 0000695 tracks the real run.
+- The human skipped the real Codex run on 2026-11-30 and accepted the step. Four criteria stay not verified: the skills check, the trusted-state merge block, the untrusted-state merge run, and the stale-record failure. Backlog entry 0000699 tracks the real run.
 
 ## Validation results
 
