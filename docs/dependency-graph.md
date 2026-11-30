@@ -1,6 +1,6 @@
 # Dependency Graph
 
-Last updated: 0000615-queue-refuses-unarchived-plan
+Last updated: 0000640-codex-end-to-end-test
 
 ## Component dependency diagram
 
