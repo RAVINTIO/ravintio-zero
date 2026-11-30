@@ -125,6 +125,13 @@ Gate accepted: P1 is self-confirmed in an autonomous initiative step.
 - In progress: U-002 (2026-11-30T08:18:31Z)
 
 Departure: U-002 started after U-001 and U-003 finished, while U-005 still ran. U-002 depends only on U-001 and writes no file that U-005 writes.
+- RED: U-006 (docs, 2026-11-30T08:18:46Z)
+- GREEN: U-006 (docs, 2026-11-30T08:19:25Z)
+- Done: U-006 (docs, inline, none, 2026-11-30T08:19:25Z)
+
+Deviation: The queue draft of the install guide set `LANGFUSE_HOST`. The `langfuse` package at 3.39.2 reads `LANGFUSE_BASEURL` and no `LANGFUSE_HOST`. The guide now sets `LANGFUSE_BASEURL`. The runner also reads that name. (2026-11-30T08:19:33Z)
+
+Deviation: U-006 has no failing test. The agent wrote the guide and the standard text first, then added `test-0000643-req-006-docs.sh`, which passed on its first run. Its RED line names no executable check.
 
 ---
 
