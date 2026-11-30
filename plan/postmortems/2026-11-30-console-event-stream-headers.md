@@ -42,5 +42,5 @@ First missed chance to catch it: P2 unit U3, where a test could force a failing 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | End the response when headers are sent | done | step 28 | `ravintio-zero/scripts/console-server.mjs` | the four 0000641 suites | commit c70ae3b4 |
-| preventive | Add a test that a failing snapshot keeps the console running | filed | the next step that touches the console | `ravintio-zero/tests/` | the new test | 0000695 |
+| preventive | Add a test that a failing snapshot keeps the console running | filed | the next step that touches the console | `ravintio-zero/tests/` | the new test | 0000696 |
 | detective | none, because the P3 review already read every catch path and found this one | none | none | none | none | none |

@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000695 - Console event stream failure test"
+title: "Backlog Entry: 0000696 - Console event stream failure test"
 summary: "A test that a failing snapshot after the event stream headers ends the response and keeps the console running."
 status: "open"
 priority: "low"
 theme: "initiative"
 ---
-# Backlog Entry: 0000695 - Console event stream failure test
+# Backlog Entry: 0000696 - Console event stream failure test
 
 **Source feature:** 0000641-local-web-console
 
