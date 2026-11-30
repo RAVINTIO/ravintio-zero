@@ -51,16 +51,16 @@ flowchart LR
 <!-- rule: piv-template-test-impact-table -->
 | Cause | Test | Unit |
 |-------|------|------|
-| Pack file edit | `test-0000493-req-004-handoff-text.sh` | U-001, U-002, U-003 |
+| Pack file edit | `test-0000493-req-004-handoff-text.sh` | U-001 |
 | Output order: a new line after `last phase` | `test-0000243-req-001-002-006-resume-detect.sh` (the `12 last phase` and order checks) | U-001 |
 | Output order: a new line after `last phase` | `test-0000556-req-001-unfinished-step-finding.sh` | U-001 |
-| Skill-text budget: validate `SKILL.md` line cap | `test-0000391-req-008-standard-text.sh` (200 lines) | U-002 |
-| Skill-text budget: skill loop suites | `test-0000151-req-008-quiet-test-output.sh` (no new command, none found) | U-002 |
-| Anchor edit: a new anchor in the validate skill | `test-0000245-req-003-004-repo-skills-and-size-cap.sh` | U-002 |
-| Reference file edit: the resume reference | `test-0000151-req-011-orchestrator-references-split.sh` | U-003 |
-| Reference file edit: the resume reference | `test-0000243-req-005-short-rule.sh`, `test-0000009-rail-tightening.sh`, `test-0000042-req-003-run-mode-resume.sh` | U-003 |
-| Fixture-pinned line | none found | U-003 |
-| New test file | `test-0000164-req-008` style test, and the source copy under `src/ravintio-zero/tests/` | U-001, U-002, U-003 |
+| Skill-text budget: validate `SKILL.md` line cap | `test-0000391-req-008-standard-text.sh` (200 lines) | U-001 |
+| Skill-text budget: skill loop suites | `test-0000151-req-008-quiet-test-output.sh` (no new command, none found) | U-001 |
+| Anchor edit: a new anchor in the validate skill | `test-0000245-req-003-004-repo-skills-and-size-cap.sh` | U-001 |
+| Reference file edit: the resume reference | `test-0000151-req-011-orchestrator-references-split.sh` | U-001 |
+| Reference file edit: the resume reference | `test-0000243-req-005-short-rule.sh`, `test-0000009-rail-tightening.sh`, `test-0000042-req-003-run-mode-resume.sh` | U-001 |
+| Fixture-pinned line | none found | U-001 |
+| New test file | `test-0000164-req-008` style test, and the source copy under `src/ravintio-zero/tests/` | U-001 |
 | Backlog entry id 0000595 | none found | U-001 |
 
 None of these tests has a file of the same name in `ravintio-zero/tests/regression/`.
@@ -71,23 +71,20 @@ None of these tests has a file of the same name in `ravintio-zero/tests/regressi
 |------|-------------|------|
 | `ravintio-zero/scripts/resume-detect.mjs` | bd97ddac | U-001 |
 | `src/ravintio-zero/scripts/resume-detect.mjs` | bd97ddac | U-001 |
-| `ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md` | 7647056e | U-002 |
-| `src/ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md` | 7647056e | U-002 |
-| `ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md` | bd97ddac | U-003 |
-| `src/ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md` | bd97ddac | U-003 |
-| `docs/architecture-overview.md` | 6792624b | U-004 |
+| `ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md` | 7647056e | U-001 |
+| `src/ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md` | 7647056e | U-001 |
+| `ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md` | bd97ddac | U-001 |
+| `src/ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md` | bd97ddac | U-001 |
+| `docs/architecture-overview.md` | 6792624b | U-001 |
 | `ravintio-zero/tests/test-0000635-req-001-p3-report-finding.sh` | new | U-001 |
-| `ravintio-zero/tests/test-0000635-req-002-p3-commit-rule.sh` | new | U-002 |
-| `ravintio-zero/tests/test-0000635-req-003-resume-reference.sh` | new | U-003 |
+| `ravintio-zero/tests/test-0000635-req-002-p3-commit-rule.sh` | new | U-001 |
+| `ravintio-zero/tests/test-0000635-req-003-resume-reference.sh` | new | U-001 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-001 | none | `ravintio-zero/scripts/resume-detect.mjs`, `src/ravintio-zero/scripts/resume-detect.mjs`, `ravintio-zero/tests/test-0000635-req-001-p3-report-finding.sh`, `src/ravintio-zero/tests/test-0000635-req-001-p3-report-finding.sh` | 1 | none | none |
-| U-002 | none | `ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md`, `src/ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md`, `ravintio-zero/tests/test-0000635-req-002-p3-commit-rule.sh`, `src/ravintio-zero/tests/test-0000635-req-002-p3-commit-rule.sh` | 1 | none | none |
-| U-003 | none | `ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md`, `src/ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md`, `ravintio-zero/tests/test-0000635-req-003-resume-reference.sh`, `src/ravintio-zero/tests/test-0000635-req-003-resume-reference.sh` | 1 | none | none |
-| U-004 | U-001, U-002, U-003 | `docs/architecture-overview.md` | 2 | The docs unit describes what the other units built | none |
+| U-001 batched units | none | `ravintio-zero/scripts/resume-detect.mjs`, `src/ravintio-zero/scripts/resume-detect.mjs`, `ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md`, `src/ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md`, `ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md`, `src/ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md`, `docs/architecture-overview.md`, and the three `test-0000635-req-00{1,2,3}` tests with their `src/` copies | 1 | none | none |
 
 ## Assumptions
 

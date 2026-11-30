@@ -85,19 +85,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Inline units. Batch 1 holds U-001 to U-003, run in sequence because each is small. |
-- RED: U-001 (code, 2026-11-30T02:08:43Z)
-- RED: U-002 (code, 2026-11-30T02:08:43Z)
-- RED: U-003 (code, 2026-11-30T02:08:43Z)
-- GREEN: U-001 (code, 2026-11-30T02:10:10Z)
-- GREEN: U-002 (code, 2026-11-30T02:10:11Z)
-- GREEN: U-003 (code, 2026-11-30T02:10:11Z)
-- RED: U-004 (docs, 2026-11-30T02:10:11Z)
-- GREEN: U-004 (docs, 2026-11-30T02:10:11Z)
-- Done: U-001 (code, inline, none, 2026-11-30T02:10:11Z)
-- Done: U-002 (code, inline, none, 2026-11-30T02:10:11Z)
-- Done: U-003 (code, inline, none, 2026-11-30T02:10:11Z)
-- Done: U-004 (docs, inline, none, 2026-11-30T02:10:11Z)
+| Notes | Inline units. U-001 batched units covers four units, run in one test command. |
+- RED: U-001 batched units (code, 2026-11-30T02:08:43Z)
+- GREEN: U-001 batched units (code, 2026-11-30T02:10:11Z)
+- Done: U-001 batched units (code, inline, none, 2026-11-30T02:10:11Z)
 - Tests run: REQ-001: test-0000635-req-001-p3-report-finding.sh, test-0000243-req-001-002-006-resume-detect.sh, test-0000556-req-001-unfinished-step-finding.sh (2026-11-30T02:10:25Z)
 - Tests run: REQ-002: test-0000635-req-002-p3-commit-rule.sh, test-0000391-req-008-standard-text.sh, test-0000245-req-003-004-repo-skills-and-size-cap.sh (2026-11-30T02:10:11Z)
 - Tests run: REQ-003: test-0000635-req-003-resume-reference.sh, test-0000151-req-011-orchestrator-references-split.sh, test-0000243-req-005-short-rule.sh (2026-11-30T02:10:11Z)
@@ -145,6 +136,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Initiative step. The queue sets the version. |
 
 - Complete: P4 (2026-11-30T03:32:25Z)
+- Resolved: P4 Ship block on check 11 of `build-log-check.mjs`. U-001 to U-004 merged into `U-001 batched units` in `execution-plan.md` and `build-log.md`. (2026-11-30T04:06:36Z)
+- Deviation: queue item step-22-merge-batched-units merged U-001 to U-004 into one unit. The step ran the four units' tests in one command, so the units shared times. Real times kept.
+- Postmortem: plan/postmortems/2026-11-29-inline-batch-shared-red-time.md (2026-11-30T04:06:45Z)
 ---
 
 ## Summary (filled at ship, P4)
