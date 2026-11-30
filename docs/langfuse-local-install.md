@@ -31,6 +31,7 @@ Run every command in the rest of this guide in the `langfuse` folder.
 Langfuse reads its secrets from a `.env` file. The Langfuse Docker Compose guide gives a snippet that writes the file. This script writes the same values:
 
 ```
+umask 077
 PG=$(openssl rand -hex 16); MINIO=$(openssl rand -hex 16)
 cat > .env <<EOF
 POSTGRES_PASSWORD=$PG
@@ -85,6 +86,9 @@ The default host ports clash with other local services, such as Postgres on 5432
      postgres:
        ports: !override
          - 127.0.0.1:37354:5432
+     langfuse-ai-gateway:
+       ports: !override
+         - 127.0.0.1:37331:37331
    ```
 
 2. Add these lines to `.env`:
@@ -139,20 +143,20 @@ Open `http://localhost:37300`. If you skipped the start-up keys, click **Sign up
 
 ## Connect the runner
 
-Set these values in the shell that runs the evaluation runner:
+Set these values in the shell that runs the evaluation runner. The `read` commands keep each key out of the shell history.
 
 ```
-export LANGFUSE_PUBLIC_KEY=pk-lf-...
-export LANGFUSE_SECRET_KEY=sk-lf-...
+read -rsp "Public key: " LANGFUSE_PUBLIC_KEY; export LANGFUSE_PUBLIC_KEY
+read -rsp "Secret key: " LANGFUSE_SECRET_KEY; export LANGFUSE_SECRET_KEY
 export LANGFUSE_BASEURL=http://localhost:37300
 ```
 
-The runner passes these three variables to the `langfuse` package. The package reads the server address from `LANGFUSE_BASEURL`.
+The runner passes these three variables to the `langfuse` package. The package reads the server address from `LANGFUSE_BASEURL`. The runner refuses to start if the variable is unset.
 
 Install the package once before the first run:
 
 ```
-npm ci --prefix ravintio-zero/scripts/eval-langfuse
+npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse
 ```
 
 Then run the runner with the `--langfuse` option. See the skill evaluation standards for the options.
