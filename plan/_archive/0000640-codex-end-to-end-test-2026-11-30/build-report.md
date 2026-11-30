@@ -57,3 +57,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 |-------|------|-------|--------|
 | docs | inline | 1 | 0 |
 | test | primary | 1 | 0 |
+
+Retrospective: plan/retrospectives/0000640-codex-end-to-end-test-2026-11-30.md
