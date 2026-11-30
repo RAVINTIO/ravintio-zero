@@ -58,3 +58,17 @@ Decision applied (initiative chart): Where the evaluation runner runs and who pa
 Baseline: started 2026-11-30T05:45:33Z as a background command. Output goes to `.t/baseline.out`, which ends with the line `done`.
 
 Complete: P0 (2026-11-30T05:46:39Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:47:09Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 29, plan written inline because the units are small |
