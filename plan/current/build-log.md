@@ -33,9 +33,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | initiative 0000613 step 37, entry 0000649 |
 
+- Complete: P0 (2026-11-30T04:33:15Z)
 - Run mode: autonomous (2026-11-30T04:32:33Z)
 - Run speed: standard (2026-11-30T04:32:33Z)
-- Decision applied (initiative chart): Widening: gate-write accepts a bare root path and resolves a path after cd (0000649)
+```text
+Decision applied (initiative chart): Widening: `gate-write` accepts a component path with no `/` as a repo-root file, and resolves a path after a `cd` in the same command (0000649)
+```
 - Baseline run started in the background, output at `/tmp/ravintio-zero-0000661-baseline.out` (2026-11-30T04:32:33Z)
 - Track: light (chart accepts the track)
 - Adoption mode: standard-iterative (signal: `plan/_archive/` and `src/` both present)
@@ -61,6 +64,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Inline: the plan is small, with two units on one file. ADR 0371 reserved. Consistency check clean. |
 
+- Complete: P1 (2026-11-30T04:34:44Z)
 ### P2: Implement
 
 | Field | Value |
@@ -75,6 +79,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Inline units: both units edit one hook file, so no parallel batch. |
 
+- Complete: P2 (2026-11-30T05:16:25Z)
 - In progress: U-001 (2026-11-30T04:34:46Z)
 - RED: U-001 (code, 2026-11-30T04:34:53Z)
 - GREEN: U-001 (code, 2026-11-30T04:35:57Z)
@@ -104,8 +109,40 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Clean-clone suite output at /tmp/ravintio-zero-0000661-p3.out. One subagent ran the docs edit pass. |
 
+- Complete: P3 (2026-11-30T05:50:47Z)
 - OS gap: local macos, CI ubuntu, windows
 - Archetype gates: none installed, exit 0
 - Docs edit pass: one cycle, no change needed, prose-check exit 0 (2026-11-30T05:17:04Z)
 - Tests run: full suite: 562 passed, 0 failed, clean clone (2026-11-30T05:50:47Z)
 - Baseline check: no new failing suite (2026-11-30T05:50:47Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:50:00Z` |
+| End | `2026-11-30T05:51:04Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step: PR and CI wait come before the archive. |
+
+- Complete: P4 (2026-11-30T05:51:04Z)
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `78` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | none |
