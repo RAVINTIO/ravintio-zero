@@ -74,3 +74,17 @@ Complete: P0 (2026-11-30T05:46:39Z)
 | Notes | initiative step 29, plan written inline because the units are small |
 
 Complete: P1 (2026-11-30T05:48:09Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T05:48:28Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | units run inline in one context, the units are small and share the test helpers |
