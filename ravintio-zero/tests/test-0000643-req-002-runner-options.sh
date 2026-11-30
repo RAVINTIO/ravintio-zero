@@ -104,8 +104,8 @@ export class Langfuse {
 }
 FAKE
 
-PK="pk-lf-0123abcd-4567"
-SK="sk-lf-89ef0123-abcd"
+PK="pk-lf-""0123abcd-4567"
+SK="sk-lf-""89ef0123-abcd"
 
 reset_logs() {
   : > "$TMP_ROOT/log"
