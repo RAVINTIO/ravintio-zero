@@ -1,17 +1,17 @@
 ---
-title: "ADR 0367: A human approval lands as a commit on the step branch"
+title: "ADR 0368: A human approval lands as a commit on the step branch"
 summary: "The coordinator commits a human approval on the step's feat branch in its worktree before the restart."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000655-route-approval-to-stopped-step"
 ---
-# ADR-0367 - A human approval lands as a commit on the step branch
+# ADR-0368 - A human approval lands as a commit on the step branch
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000655-route-approval-to-stopped-step
 **Component:** ravintio-zero
-**File:** `docs/adr/0367-approval-commit-on-step-branch.md`
+**File:** `docs/adr/0368-approval-commit-on-step-branch.md`
 **Date:** 2026-11-30
 
 ## Context

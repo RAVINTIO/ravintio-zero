@@ -8,8 +8,8 @@
 
 - The roadmap standards hold the rule `rm-approval-route`. The coordinator commits a human approval on the step's `feat/` branch in its worktree before the restart.
 - The initiative skill tells the coordinator to commit the approval and never leave it uncommitted.
-- A new suite pins both rules in both pack trees. ADR-0367 records the decision.
-- Backlog entry 0000686 records that the watcher missed phase events. The agent filed it and did not fix it.
+- A new suite pins both rules in both pack trees. ADR-0368 records the decision.
+- Backlog entry 0000687 records that the watcher missed phase events. The agent filed it and did not fix it.
 
 ## Why
 
@@ -18,7 +18,7 @@ A step that stopped for an approval never saw the approval PR. An uncommitted `R
 ## Deviations
 
 - The agent ran each unit inline with no subagent, because each unit applies agreed text to one file.
-- The queue id 0000682 collided with an initiative entry, so the watcher entry took id 0000686.
+- The queue id 0000682 collided with an initiative entry, so the watcher entry took id 0000687.
 - The agent logged the RED lines of U-STD and U-SKILL after the edit. The U-TEST failing run covered them.
 
 ## Validation results

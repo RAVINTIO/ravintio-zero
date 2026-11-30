@@ -40,9 +40,9 @@
 - In: a roadmap standards section with the rule `rm-approval-route`.
 - In: one rule line in the initiative skill, `ini-approval-route`.
 - In: a test in both trees that pins both rules.
-- In: backlog entry 0000686 (watcher missed phase events), filed by the queue item `watcher-missed-phase-events`. The step files it and does not fix it.
+- In: backlog entry 0000687 (watcher missed phase events), filed by the queue item `watcher-missed-phase-events`. The step files it and does not fix it.
 - Out: a script that commits the approval.
-- Out: the worktree fast-forward (0000599) and the watcher fix (0000686).
+- Out: the worktree fast-forward (0000599) and the watcher fix (0000687).
 - Deferred: nothing deferred.
 
 ## Assumptions

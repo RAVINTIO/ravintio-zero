@@ -40,14 +40,14 @@ Decision applied (initiative chart): Where the approval lands (0000650)
 Baseline started: 2026-11-30T02:05:00Z, output /tmp/claude-501/step34/baseline.out
 Merged origin/initiative/0000613-full-backlog into the step branch. The branch predated the baseline-command script.
 Queue item step-34-start-p0: the answer to the P0 start question is yes, so P0 runs now. Destination plan/current/discovery.md.
-Queue item watcher-missed-phase-events: id 0000682 collided with the initiative's own 0000682 entry. The entry moved to id 0000686.
+Queue item watcher-missed-phase-events: id 0000682 collided with the initiative's own 0000682 entry. The entry moved to id 0000687.
 Scope Lock (happy path): The coordinator commits the approval on the step's feat branch before the restart, and the step finds it. [source: draft-accepted (initiative)]
 Scope Lock (first-run path): Not applicable, because no state exists before the first stop. [source: draft-accepted (initiative)]
 Scope Lock (error path): If the commit fails, the coordinator reports the git error and does not restart the step. [source: draft-accepted (initiative)]
 Scope Lock (cross-session continuity): An uncommitted approval is the risk, and the route requires the commit before the restart. [source: draft-accepted (initiative)]
 Scope Lock complete. All four scenario paths captured.
 Version: 0.176.0 plus minor bump gives 0.177.0 to plan with (draft-accepted (initiative))
-Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 0000686 as a queue-filed entry.
+Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 0000687 as a queue-filed entry.
 - Complete: P0 (2026-11-30T02:07:10Z)
 
 ### P1: Plan

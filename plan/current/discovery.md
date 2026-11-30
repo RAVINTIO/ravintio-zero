@@ -34,7 +34,7 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 - Decisions rows for step 34: one. `Where the approval lands (0000650)`: the coordinator commits the approval on the step's `feat/` branch in its worktree before the restart.
 - Queue items for step 34:
   - `step-34-start-p0` (destination `plan/current/discovery.md`): start P0 now and run through P4 and I-D Advance.
-  - `watcher-missed-phase-events` (destination `plan/backlog/{id}-watcher-missed-phase-events/entry.md`): the entry exists. Id `0000682` collided with an entry that the initiative branch holds, so it is now `0000686`.
+  - `watcher-missed-phase-events` (destination `plan/backlog/{id}-watcher-missed-phase-events/entry.md`): the entry exists. Id `0000682` collided with an entry that the initiative branch holds, so it is now `0000687`.
 - Related pack entries: `0000599` (fast-forward a restarted worktree) covers a different part of the stale worktree gap.
 - Existing text: `rm-driver-refresh-worktree` and `driver-refresh-worktree` in the roadmap standards say how the driver restarts a step. No rule names how a human approval reaches a stopped step.
 - Size limit: `ravintio-zero/skills/ravintio-initiative/SKILL.md` holds 118 lines. `test-0000313-req-002` requires fewer than 120.

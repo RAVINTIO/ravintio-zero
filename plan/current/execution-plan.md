@@ -80,7 +80,7 @@ flowchart LR
 | U-STD | none | `ravintio-zero/standards/roadmap-standards.md`, `src/ravintio-zero/standards/roadmap-standards.md` | 1 | none | none |
 | U-SKILL | none | `ravintio-zero/skills/ravintio-initiative/SKILL.md`, `src/ravintio-zero/skills/ravintio-initiative/SKILL.md` | 1 | none | none |
 | U-TEST | U-STD, U-SKILL | `ravintio-zero/tests/test-0000655-req-001-approval-route.sh`, `src/ravintio-zero/tests/test-0000655-req-001-approval-route.sh` | 2 | The test reads both edited files | none |
-| U-DOCS | U-TEST | `docs/decisions-index.md`, `docs/adr/0367-approval-commit-on-step-branch.md` | 3 | The index lists the ADR after the work lands | none |
+| U-DOCS | U-TEST | `docs/decisions-index.md`, `docs/adr/0368-approval-commit-on-step-branch.md` | 3 | The index lists the ADR after the work lands | none |
 
 ## Assumptions
 

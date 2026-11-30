@@ -423,7 +423,7 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 
 #### Approval to a stopped step
 
-<!-- rule: rm-approval-route --> The coordinator commits a human approval for a stopped step. The commit goes on the step's `feat/{feature-id}` branch, in the step worktree, before the restart (0000650, ADR-0367).
+<!-- rule: rm-approval-route --> The coordinator commits a human approval for a stopped step. The commit goes on the step's `feat/{feature-id}` branch, in the step worktree, before the restart (0000650, ADR-0368).
 - One commit holds the proposal status change and the `Resolved:` line in `plan/current/build-log.md`.
 - The step finds a committed record on resume and edits nothing itself.
 - A PR into the initiative branch does not deliver an approval, because the step worktree predates the PR.

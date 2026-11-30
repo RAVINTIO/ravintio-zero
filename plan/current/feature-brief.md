@@ -52,12 +52,12 @@ None.
 - A section in the roadmap standards, with a rule id, that names the route.
 - One rule line in the initiative skill that points to it.
 - A test in both trees that pins both rules.
-- Backlog entry 0000686 (watcher missed phase events), filed by a queue item.
+- Backlog entry 0000687 (watcher missed phase events), filed by a queue item.
 
 ### Out of Scope
 - A script that commits the approval. The coordinator runs plain git.
 - The fast-forward of a restarted worktree (0000599).
-- The watcher fix in 0000686.
+- The watcher fix in 0000687.
 
 ### Deferred
 - Nothing deferred.
