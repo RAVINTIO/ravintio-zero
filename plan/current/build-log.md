@@ -114,11 +114,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T06:45:41Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T06:48:03Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Rework: REQ-003: end the event stream response when a snapshot fails after the headers (2026-11-30T06:48:03Z)
+- Baseline: 0 failures on the base commit (2026-11-30T06:48:03Z)
+- OS gap: local macos, CI ubuntu, windows
+- Skipped: docs edit pass subagent (the pass ran inline, no change needed, prose-check exit 0)
+- Note: the full suite ran at 577c6dca. The later fix reran the four 0000641 suites and CI runs the full suite on the PR head.
+- Complete: P3 (2026-11-30T06:48:03Z)
