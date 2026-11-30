@@ -421,6 +421,15 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - <!-- rule: driver-queue-green-archived --> Before a resume, the driver checks the step PR. It looks up the open PR of `feat/{feature-id}` with `gh pr list --json`. The driver queues the step if the PR base is the initiative branch and the PR lists a check. Every check must pass, and no PR file may sit under `plan/current/`. The driver then writes `ready` and prints `I-C Run: Queued: step {n} PR #{k} is open, green, and archived, so the driver wrote ready`. Any other case keeps the resume rule above. The merge queue still checks the archive before the merge (0000674 ADR-0362).
 - <!-- rule: driver-refresh-worktree --> The driver restarts a step in its existing worktree. It first fast-forwards that worktree onto the initiative ref if the step holds no commit of its own. It prints `I-C Run: Refreshed: step {n} worktree moved to the initiative branch`. A worktree with a commit of its own stays as it is. If git refuses the fast-forward, the driver stops. The stop line starts `I-C Run: Blocked: step {n} worktree could not move to the initiative branch` and ends with the git error (0000599).
 
+#### Approval to a stopped step
+
+<!-- rule: rm-approval-route --> The coordinator commits a human approval for a stopped step. The commit goes on the step's `feat/{feature-id}` branch, in the step worktree, before the restart (0000650, ADR-0368).
+- One commit holds the proposal status change and the `Resolved:` line in `plan/current/build-log.md`.
+- The step finds a committed record on resume and edits nothing itself.
+- A PR into the initiative branch does not deliver an approval, because the step worktree predates the PR.
+- An uncommitted approval fails too. Auto mode refuses a step that commits a line another session wrote.
+- If the commit fails, the coordinator reports the git error and does not restart the step.
+
 #### Pause
 
 A pause stops an initiative at phase ends and keeps each step's state (0000555). It covers the initiative and each running step.
