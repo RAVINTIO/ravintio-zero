@@ -16,11 +16,13 @@ feature: "0000642-skill-evaluation-suite"
 
 ## Context
 
-A skill edit has no before-and-after score. Backlog entry 0000174 asks for a runner over fixed briefs. A run needs paid `claude -p` calls, which count as a new service. The chart of initiative 0000613 decided that the runner runs locally on request, never in CI, on the maintainer's Claude account.
+A skill edit has no before-and-after score. Backlog entry 0000174 asks for a runner over fixed briefs. A run needs paid `claude -p` calls, which count as a new service. The chart of initiative 0000613 decided that the runner runs locally on request. It never runs in CI, and it uses the maintainer's Claude account.
 
 ## Decision
 
-`ravintio-zero/scripts/eval-run.mjs` clones the repo once for each fixed brief and runs the `claude` command in the clone. It scores the run from `workflow-metrics.mjs`: 100 minus 20 for each breach, with a floor of 0. A failed run scores 0. The runner exits 2 when the environment sets `CI` or `GITHUB_ACTIONS`, and when the maintainer omits `--yes`. No workflow job runs it.
+`ravintio-zero/scripts/eval-run.mjs` clones the repo once for each fixed brief and runs the `claude` command in the clone. It scores the run from `workflow-metrics.mjs`. The score is 100 minus 20 for each breach, with a floor of 0. A failed run scores 0.
+
+The runner exits 2 when the environment sets `CI` or `GITHUB_ACTIONS`. It also exits 2 when the maintainer omits `--yes`. No workflow job runs it.
 
 ## Alternatives Considered
 

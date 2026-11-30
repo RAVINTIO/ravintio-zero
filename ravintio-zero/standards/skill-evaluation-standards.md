@@ -42,7 +42,10 @@ Each brief starts a full pipeline run, so each one costs paid model calls.
 The runner scores each run from `ravintio-zero/scripts/workflow-metrics.mjs`. The metrics are in `workflow-governance-standards.md`.
 
 - The score is 100 minus 20 for each breach, with a floor of 0.
-- A failed run scores 0. A run fails when the command exits non-zero, times out, or leaves no run folder with a `build-log.md`.
+- A failed run scores 0. A run fails in any of these cases:
+  - The command exits non-zero.
+  - The command times out.
+  - The run leaves no run folder with a `build-log.md`.
 - The run folder is a new folder in the clone's `plan/_archive/`, or `plan/current/` if the run did not ship.
 
 The score tracks workflow breaches. It does not grade the quality of the built feature.
