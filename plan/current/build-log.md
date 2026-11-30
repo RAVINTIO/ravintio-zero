@@ -68,8 +68,8 @@ Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 00
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:08:53Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T02:59:08Z` |
+| Wall clock | `51` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -86,3 +86,7 @@ Backlog: pulled in 0000650 (entry folder deleted in the brief commit). Listed 00
 - RED: U-SKILL (content, 2026-11-30T02:09:34Z)
 - Done: U-SKILL (content, inline, none, 2026-11-30T02:09:34Z)
 Deviation: the failing run of U-TEST covered the rules of U-STD and U-SKILL. The agent logged their RED lines after the edit, because the mark script needs one before Done. Their times do not show the order.
+Baseline: base commit, 548 feature suites and 19 regression suites passed, 0 failed. Recorded in plan/current/baseline-failures.md.
+Tests run: REQ-001: test-0000655-req-001-approval-route.sh (2026-11-30T02:59:08Z)
+Tests run: REQ-002: test-0000655-req-001-approval-route.sh (2026-11-30T02:59:08Z)
+Tests run: full suite: 549 passed, 0 failed (2026-11-30T02:59:08Z)
