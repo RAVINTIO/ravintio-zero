@@ -111,14 +111,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T03:02:06Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T03:33:30Z` |
+| Wall clock | `31` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: 551 passed, 0 failed (2026-11-30T03:33:30Z)
+- Baseline check: no new failing suite
+- Skipped: docs edit subagent (the changed docs pass prose-check with exit 0)
+- Complete: P3 (2026-11-30T03:33:30Z)
 
 ---
 
