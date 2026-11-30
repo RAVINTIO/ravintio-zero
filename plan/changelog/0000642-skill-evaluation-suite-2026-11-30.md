@@ -2,7 +2,7 @@
 
 **Feature:** Skill evaluation suite
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 301
 
 ## What changed
 
