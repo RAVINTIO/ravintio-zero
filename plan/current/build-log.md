@@ -59,7 +59,7 @@ Complete: P0 (2026-11-30T02:06:57Z)
 | Parallel task batches | `0` |
 | Notes | ADR-0368 proposed |
 
-- Decision: reserved ADR 0367, proposed
+- Decision: reserved ADR 0367, proposed, renumbered to 0368 at the base merge
 - Test impact: the plan lists two activate suites whose fake gh needs a check
 - Complete: P1 (2026-11-30T02:09:23Z)
 
@@ -68,8 +68,8 @@ Complete: P0 (2026-11-30T02:06:57Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T02:09:23Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-11-30T03:01:38Z` |
+| Wall clock | `52` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -90,6 +90,43 @@ Complete: P0 (2026-11-30T02:06:57Z)
 - RED: U3 living docs (docs, 2026-11-30T02:11:58Z)
 - GREEN: U3 living docs (docs, 2026-11-30T02:11:58Z)
 - Done: U3 living docs (docs, inline, none, 2026-11-30T02:11:58Z)
+
+- Batches: U1 and U2 planned in batch 1 and ran in sequence inline, because each unit is one small change. U3 ran in batch 2.
+- Tests run: full suite: 550 passed, 0 failed (2026-11-30T03:01:38Z)
+- Complete: P2 (2026-11-30T03:01:38Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T03:01:38Z` |
+| End | `2026-11-30T03:02:30Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Baseline: 0 failures on the base commit (2026-11-30T03:01:38Z)
+- OS gap: local macos, CI ubuntu, windows
+- Skipped: docs edit pass subagent (the pass ran inline, no change needed, prose-check exit 0)
+- Complete: P3 (2026-11-30T03:02:30Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T03:02:30Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
