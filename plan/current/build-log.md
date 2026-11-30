@@ -25,7 +25,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-11-30T04:32:33Z` |
 | End | `2026-11-30T04:33:15Z` |
-| Wall clock | `` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -46,3 +46,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (first-run path): Not applicable, the hook holds no state. [source: draft-accepted (initiative)]
 - Scope Lock (error path): An unlisted bare name blocks. A cd with an unknown argument leaves later targets unchecked. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): Not applicable, each call reads the design afresh. [source: draft-accepted (initiative)]
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T04:33:15Z` |
+| End | `2026-11-30T04:34:44Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Inline: the plan is small, with two units on one file. ADR 0371 reserved. Consistency check clean. |
