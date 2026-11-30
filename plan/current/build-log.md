@@ -1,0 +1,78 @@
+---
+title: "Build Log - 0000643-langfuse-skill-evaluation"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000643-langfuse-skill-evaluation
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000643-langfuse-skill-evaluation` |
+| Pipeline start | `2026-11-30T08:09:07Z` |
+| Tool | `Claude Code` |
+| Primary model | `sonnet` |
+| Cheaper model | `haiku` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T08:09:07Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000613 step 30 |
+
+Run mode: autonomous (2026-11-30T08:09:07Z)
+
+Baseline: started 2026-11-30T08:09:07Z, output /tmp/claude-501/ravintio-zero-0000643/baseline.log
+
+Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+
+Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at start
+
+Decision not applicable (initiative chart): When to write `ready`: applies at ship
+
+Decision applied (initiative chart): A test pins text that the step edits
+
+Decision applied (initiative chart): Pack edits
+
+Decision applied (initiative chart): A docs unit has no failing test, so build-log-check.mjs finds no RED: or GREEN: for it
+
+Decision applied (initiative chart): A full local suite run passes the tool time limit
+
+Decision applied (initiative chart): mktemp fails or a suite workspace path is empty
+
+Decision applied (initiative chart): Confirmation: Langfuse keys and model calls (0000254)
+
+Queue item flaky-late-reply-wait: filed as backlog entry 0000699, committed 7cbb535a
+
+Queue item step-guard-evasion: filed as backlog entry 0000700, committed 7cbb535a
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
