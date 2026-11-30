@@ -42,3 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.181.0 plus minor bump gives 0.182.0
 - Backlog: entry 0000649 pulled in, folder deleted in the brief commit
 - Queue: no item names step 37
+- Scope Lock (happy path): The design lists a root file and the hook allows the write. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): Not applicable, the hook holds no state. [source: draft-accepted (initiative)]
+- Scope Lock (error path): An unlisted bare name blocks. A cd with an unknown argument leaves later targets unchecked. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Not applicable, each call reads the design afresh. [source: draft-accepted (initiative)]
