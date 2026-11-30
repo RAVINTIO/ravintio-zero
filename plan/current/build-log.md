@@ -84,3 +84,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U-002 (code, 2026-11-30T04:36:46Z)
 - Done: U-002 (code, inline, low, 2026-11-30T04:36:46Z)
 - Tests run: REQ-002: test-0000661-req-002-gate-write-path-after-cd.sh and the gate-write suites (2026-11-30T04:36:46Z)
+- RED: U-003 (docs, 2026-11-30T04:37:06Z)
+- GREEN: U-003 (docs, 2026-11-30T04:37:06Z)
+- Done: U-003 (docs, inline, low, 2026-11-30T04:37:06Z)
