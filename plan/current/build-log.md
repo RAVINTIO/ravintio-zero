@@ -87,6 +87,9 @@ Complete: P0 (2026-11-30T02:06:57Z)
 - GREEN: U2 roadmap rule text (docs, 2026-11-30T02:11:50Z)
 - Done: U2 roadmap rule text (docs, inline, none, 2026-11-30T02:11:50Z)
 - Tests run: REQ-003: test-0000659-req-003-rule-text.sh, test-0000399-req-003-004-question-rule.sh, test-0000493-req-004-handoff-text.sh (2026-11-30T02:11:50Z)
+- RED: U3 living docs (docs, 2026-11-30T02:11:58Z)
+- GREEN: U3 living docs (docs, 2026-11-30T02:11:58Z)
+- Done: U3 living docs (docs, inline, none, 2026-11-30T02:11:58Z)
 
 ---
 
