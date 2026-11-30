@@ -81,7 +81,7 @@ Complete: P1 (2026-11-30T05:48:09Z)
 |-------|-------|
 | Start | `2026-11-30T05:48:28Z` |
 | End | `2026-11-30T07:41:18Z` |
-| Wall clock | `115` |
+| Wall clock | `113` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -115,7 +115,7 @@ Complete: P2 (2026-11-30T07:41:18Z)
 |-------|-------|
 | Start | `2026-11-30T07:41:26Z` |
 | End | `2026-11-30T07:42:23Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -126,3 +126,35 @@ Complete: P2 (2026-11-30T07:41:18Z)
 Tests run: full suite: 583 passed, 0 failed, run at the P2 close (2026-11-30T07:42:23Z)
 
 Complete: P3 (2026-11-30T07:42:23Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-11-30T07:42:39Z` |
+| End | `2026-11-30T07:42:39Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+Complete: P4 (2026-11-30T07:42:39Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `118` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
