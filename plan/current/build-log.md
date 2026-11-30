@@ -92,3 +92,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | U-001 to U-003 run inline in one context. The three units depend on each other, so no batch splits. |
 
 - In progress: U-001 style test (2026-11-30T04:35:50Z)
+- RED: U-001 style test (2026-11-30T04:36:18Z)
+- GREEN: U-001 style test (2026-11-30T04:36:18Z)
+- Done: U-001 style test (test, inline, none, 2026-11-30T04:36:18Z)
