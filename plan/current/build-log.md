@@ -41,6 +41,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Sentinel `plan/.orchestrator-active` written alone.
 - Decisions: none name step 35
 - Pre-flight: step branch `feat/0000657-retrospective-in-every-step` cut by the driver. The only commit is `afdd750f`, the queue item below.
+- Decision: the base merge brought ADR 0367 from step 25, so the agent renumbered ADR 0367 to 0369
 - Queue item ready-reply-needs-ready-file: committed as backlog entry 0000686 (afdd750f). The prose check required one reworded sentence in the entry.
 - Resume: `plan/current/build-log.md` was missing, with no archive and no PR. The step restarted at P0.
 - Backlog pickup: entries 0000651 and 0000686 pulled in and their folders deleted, index regenerated (initiative step)
