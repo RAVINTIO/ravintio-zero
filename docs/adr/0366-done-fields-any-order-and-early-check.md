@@ -1,7 +1,7 @@
 ---
 title: "ADR 0366: Done fields in any order and an early unit check"
 summary: "Rule 7 finds inline or docs in any Done field, and build-log-mark.mjs refuses an unproven unit."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000653-rule-7-done-field-order"
