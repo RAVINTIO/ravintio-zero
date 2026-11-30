@@ -19,7 +19,7 @@ REF="$ZERO_DIR/pipeline-reference.md"
 
 # The section from a heading to the next "---" rule.
 section() { awk -v h="$1" '$0 == h {on=1; next} on && /^---$/ {exit} on {print}' "$2"; }
-lacks_re() { printf '%s\n' "$2" | grep -qE -- "$1" && echo no || echo yes; }
+lacks_re() { printf '%s\n' "$2" | grep -E -- "$1" >/dev/null && echo no || echo yes; }
 
 ORCH_SEC="$(orch_section '## Phases and Response Prefixes')"
 REF_SEC="$(section '## Phase Indicators' "$REF")"
@@ -42,7 +42,7 @@ for label in orchestrator pipeline-reference; do
   assert_contains '`{prefix} {Status}: {one-liner}`' "$SEC" \
     "req-005 (a): $label states the one status form"
   for s in "${STATUSES[@]}"; do
-    assert_equals "yes" "$(printf '%s\n' "$SEC" | grep -qE "\`P[0-4] [A-Za-z]+: $s: " && echo yes || echo no)" \
+    assert_equals "yes" "$(printf '%s\n' "$SEC" | grep -E "\`P[0-4] [A-Za-z]+: $s: " >/dev/null && echo yes || echo no)" \
       "req-005 (a): $label shows $s in the colon form"
   done
   assert_equals "yes" "$(lacks_re '(Starting|Resuming|Complete|Blocked|Skipped), ' "$(printf '%s\n' "$SEC" | grep -oE '`[^`]*`')")" \

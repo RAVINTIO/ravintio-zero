@@ -59,7 +59,7 @@ echo "--- Output never echoes input ---"
 run_check "$(printf 'ok\nok\nClaude-Session: SECRETTOKEN123\n')"
 assert_contains "line 3" "$ERR" "stderr names line 3"
 assert_contains "check-attribution:" "$ERR" "stderr names the script"
-if printf '%s%s' "$OUT" "$ERR" | grep -q "SECRETTOKEN123\|Claude-Session"; then
+if printf '%s%s' "$OUT" "$ERR" | grep "SECRETTOKEN123\|Claude-Session" >/dev/null; then
   echo "  FAIL: output echoes input text"; FAIL=$((FAIL+1))
 else
   echo "  PASS: output holds no input text"

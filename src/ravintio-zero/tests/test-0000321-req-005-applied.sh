@@ -16,8 +16,8 @@ for f in "$REPO"/plan/backlog/*/entry.md; do
   [ -f "$f" ] || continue
   COUNT=$((COUNT + 1))
   FM=$(awk 'NR==1 && $0=="---"{n=1; next} n==1 && $0=="---"{exit} n==1{print}' "$f")
-  printf '%s\n' "$FM" | grep -q '^priority:' || MISSING=$((MISSING + 1))
-  printf '%s\n' "$FM" | grep -q '^theme:' || MISSING=$((MISSING + 1))
+  printf '%s\n' "$FM" | grep '^priority:' >/dev/null || MISSING=$((MISSING + 1))
+  printf '%s\n' "$FM" | grep '^theme:' >/dev/null || MISSING=$((MISSING + 1))
 done
 assert_equals "yes" "$([ "$COUNT" -gt 0 ] && echo yes || echo no)" "the backlog holds entries"
 assert_equals "0" "$MISSING" "every entry holds priority and theme"
