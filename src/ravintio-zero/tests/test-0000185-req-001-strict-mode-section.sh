@@ -17,8 +17,8 @@ check() {
 }
 
 sec="$(awk '/^## Strict Orchestrator Mode$/{f=1;next} /^## /{f=0} f' "$OPS")"
-has() { printf '%s\n' "$sec" | grep -qF -- "$1"; }
-hasi() { printf '%s\n' "$sec" | grep -qi -- "$1"; }
+has() { printf '%s\n' "$sec" | grep -F -- "$1" >/dev/null; }
+hasi() { printf '%s\n' "$sec" | grep -i -- "$1" >/dev/null; }
 
 ok=1
 if [ -n "$sec" ] && has 'plan/.orchestrator-strict' && has 'plan/.orchestrator-ack' \

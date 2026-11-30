@@ -31,9 +31,9 @@ check "req-003 AC-1: template holds Run speed, End, Wall clock, Total wall clock
 sec="$(orch_section "## Phase Invocation")"
 ok=1
 if [ -n "$sec" ] \
-  && printf '%s\n' "$sec" | grep -qF 'End' \
-  && printf '%s\n' "$sec" | grep -qF 'Wall clock' \
-  && printf '%s\n' "$sec" | grep -qi 'completes'; then ok=0; fi
+  && printf '%s\n' "$sec" | grep -F 'End' >/dev/null \
+  && printf '%s\n' "$sec" | grep -F 'Wall clock' >/dev/null \
+  && printf '%s\n' "$sec" | grep -i 'completes' >/dev/null; then ok=0; fi
 check "req-003 AC-2: Phase Invocation fills End and Wall clock when a phase completes" "$ok"
 
 # AC-3: ship Steps 3 and 5 name wall-clock time, Step 5 names run speed and not recorded
@@ -41,10 +41,10 @@ s3="$(awk '/^### Step 3/{f=1;next} /^### /{f=0} f' "$SHIP")"
 s5="$(awk '/^### Step 5/{f=1;next} /^### /{f=0} f' "$SHIP")"
 ok=1
 if [ -n "$s3" ] && [ -n "$s5" ] \
-  && printf '%s\n' "$s3" | grep -qi 'wall-clock' \
-  && printf '%s\n' "$s5" | grep -qi 'wall-clock' \
-  && printf '%s\n' "$s5" | grep -qi 'run speed' \
-  && printf '%s\n' "$s5" | grep -qF 'not recorded'; then ok=0; fi
+  && printf '%s\n' "$s3" | grep -i 'wall-clock' >/dev/null \
+  && printf '%s\n' "$s5" | grep -i 'wall-clock' >/dev/null \
+  && printf '%s\n' "$s5" | grep -i 'run speed' >/dev/null \
+  && printf '%s\n' "$s5" | grep -F 'not recorded' >/dev/null; then ok=0; fi
 check "req-003 AC-3: ship Steps 3 and 5 list wall-clock time, run speed, not recorded" "$ok"
 
 print_summary

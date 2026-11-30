@@ -9,7 +9,7 @@
 - `gate-write` accepts a design path entry with no `/` and a file extension, such as `product.yml`. It matches the file at the repo root only.
 - `gate-write` resolves a write target after a `cd` in the same Bash command.
 - Two test suites, `test-0000661-req-001-gate-write-bare-root-file.sh` and `test-0000661-req-002-gate-write-path-after-cd.sh`, in both pack trees.
-- ADR-0371, and updates to `hook-enforcement.md`, `docs/architecture-overview.md`, and `docs/decisions-index.md`.
+- ADR-0372, and updates to `hook-enforcement.md`, `docs/architecture-overview.md`, and `docs/decisions-index.md`.
 
 ## Why
 

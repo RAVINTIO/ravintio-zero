@@ -13,7 +13,7 @@ source "$SCRIPT_DIR/helpers/assert.sh"
 ZERO_DIR="$SCRIPT_DIR/.."
 SHIP="$ZERO_DIR/skills/ravintio-ship/SKILL.md"
 
-has() { printf '%s\n' "$2" | grep -qF -- "$1" && echo yes || echo no; }
+has() { printf '%s\n' "$2" | grep -F -- "$1" >/dev/null && echo yes || echo no; }
 line() { grep -n -F -- "$1" "$2" | head -1 | cut -d: -f1; }
 
 echo ""

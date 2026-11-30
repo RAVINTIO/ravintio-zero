@@ -6,12 +6,12 @@ version: "0.1.0"
 component: "ravintio-zero"
 feature: "0000661-gate-write-bare-root-filename"
 ---
-# ADR-0371 - gate-write accepts a root file and resolves a path after cd
+# ADR-0372 - gate-write accepts a root file and resolves a path after cd
 
 **Status:** proposed
 **Component:** ravintio-zero
 **Feature:** 0000661-gate-write-bare-root-filename
-**File:** `docs/adr/0371-gate-write-root-file-and-cd.md`
+**File:** `docs/adr/0372-gate-write-root-file-and-cd.md`
 **Date:** 2026-11-30
 
 ## Context

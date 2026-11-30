@@ -17,7 +17,7 @@ for phrase in 'Generated with [Claude Code]' 'Co-Authored-By' 'Claude-Session:';
   if grep -qF -- "$phrase" "$BOOT"; then echo "  PASS: templates/standard-boot.md names $phrase"
   else echo "  FAIL: templates/standard-boot.md lacks $phrase"; FAIL=$((FAIL+1)); fi
 done
-if grep -i 'PR description\|PR bod' "$BOOT" | grep -qi 'attribut'; then
+if grep -i 'PR description\|PR bod' "$BOOT" | grep -i 'attribut' >/dev/null; then
   echo "  PASS: templates/standard-boot.md bans attribution in PR descriptions"
 else
   echo "  FAIL: templates/standard-boot.md does not ban attribution in PR descriptions"; FAIL=$((FAIL+1))
@@ -31,7 +31,7 @@ assert_rule shp-commit-no-attribution 'PR descriptions' 'attribute'
 assert_rule shp-pr-title-body 'Generated with [Claude Code]' 'Co-Authored-By' 'Claude-Session:' 'PR bodies' 'attribution'
 
 # Section 3 no longer limits the ban to commit messages
-if rule_text shp-commit-no-attribution | head -1 | grep -q '^Commit messages MUST NOT'; then
+if rule_text shp-commit-no-attribution | head -1 | grep '^Commit messages MUST NOT' >/dev/null; then
   echo "  FAIL: commit-standards section 3 limits the ban to commit messages"; FAIL=$((FAIL+1))
 else
   echo "  PASS: commit-standards section 3 is not limited to commit messages"

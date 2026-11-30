@@ -18,7 +18,7 @@ check_doc() {
   local f="$1" p="$2" fails=0 gate phrase
   gate="$(grep -i 'gate-write' "$p")"
   # The wrong wording is gone from lines that describe gate-write
-  if printf '%s\n' "$gate" | grep -q 'Blocks writes to `src/`'; then
+  if printf '%s\n' "$gate" | grep 'Blocks writes to `src/`' >/dev/null; then
     echo "  FAIL: REQ-007 $f still says gate-write blocks writes to src/"; fails=$((fails+1))
   else
     echo "  PASS: REQ-007 $f has no 'Blocks writes to src/' wording"
@@ -30,7 +30,7 @@ check_doc() {
   fi
   # The right wording is present
   for phrase in "every in-project path" ".orchestrator-active" "outside the project"; do
-    if printf '%s\n' "$gate" | grep -q -- "$phrase" || grep -A8 'How gate-write interacts' "$p" | grep -q -- "$phrase"; then
+    if printf '%s\n' "$gate" | grep -- "$phrase" >/dev/null || grep -A8 'How gate-write interacts' "$p" | grep -- "$phrase" >/dev/null; then
       echo "  PASS: REQ-007 $f states '$phrase'"
     else
       echo "  FAIL: REQ-007 $f lacks '$phrase'"; fails=$((fails+1))

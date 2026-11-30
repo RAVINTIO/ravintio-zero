@@ -85,7 +85,7 @@ for mode in fail block stall; do
   run_driver "$R" "$mode"
   assert_equals "1" "$CODE" "req-012 (a): $mode exits 1"
   assert_equals "1" "$(printf '%s\n' "$OUT" | grep -c 'I-C Run: Blocked:')" "req-012 (a): $mode prints one Blocked line"
-  assert_equals "yes" "$(printf '%s\n' "$OUT" | grep 'I-C Run: Blocked:' | grep -q 'Log: plan/.initiative-logs/step-1.log$' && echo yes || echo no)" "req-012 (a): $mode line ends with the log path"
+  assert_equals "yes" "$(printf '%s\n' "$OUT" | grep 'I-C Run: Blocked:' | grep 'Log: plan/.initiative-logs/step-1.log$' >/dev/null && echo yes || echo no)" "req-012 (a): $mode line ends with the log path"
   assert_equals "yes" "$([ -f "$R/plan/.initiative-logs/step-1.log" ] && echo yes || echo no)" "req-012 (a): $mode log exists"
 done
 

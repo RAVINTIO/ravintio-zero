@@ -58,7 +58,7 @@ fi
 echo "=== AC-3: no heading ==="
 printf '# Log\n\n### P2: Implement\n\n---\n' > "$TMP/nosum.md"
 node "$MARK" RED U4 --log "$TMP/nosum.md" > /dev/null
-if tail -1 "$TMP/nosum.md" | grep -q '^- RED: U4'; then
+if tail -1 "$TMP/nosum.md" | grep '^- RED: U4' >/dev/null; then
   _pass_line "AC-3: the line goes at the end"
 else
   _fail_line "AC-3: the line goes at the end"; FAIL=$((FAIL+1))

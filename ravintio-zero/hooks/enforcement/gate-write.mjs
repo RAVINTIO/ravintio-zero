@@ -14,7 +14,7 @@
  *   2. design.md must exist → block with exit 2 if absent
  *   3. Target path must match a component path prefix in design.md → block if not.
  *      An entry with no "/" and a file extension, such as product.yml, names a file at
- *      the repo root and matches that file only (0000661 ADR-0371).
+ *      the repo root and matches that file only (0000661 ADR-0372).
  *
  * Bash calls (0000393 ADR-001): the same checks run on each write target found in
  * tool_input.command. A character tokenizer finds redirects (> >> >| &> &>>),
@@ -22,7 +22,7 @@
  * heredoc bodies. Limits: a target built from a variable, backtick or $(...) passes
  * because its value is unknown. cp, mv, dd, and writes made by scripts are not read.
  * A cd with a plain word argument sets the folder for later targets in the same command
- * (0000661 ADR-0371). A cd with an expansion or no argument makes later relative targets
+ * (0000661 ADR-0372). A cd with an expansion or no argument makes later relative targets
  * unknown, so they pass.
  *
  * Receives: JSON on stdin conforming to the RAVINTIO common envelope (ADR-002)
@@ -93,7 +93,7 @@ function extractComponentPaths(content) {
     // Match: "- path", "* path", "- `path`", "| path |" table rows
     const m = line.match(/^[\s*\-|]+`?([^\s`|,{}]+)`?/);
     // An entry with no "/" counts only when it reads as a file name, such as product.yml
-    // (0000661 ADR-0371). A header word or a label such as "In:" does not.
+    // (0000661 ADR-0372). A header word or a label such as "In:" does not.
     if (m?.[1] && !m[1].startsWith("{") && (m[1].includes("/") || BARE_FILE_RE.test(m[1]))) {
       // A bare entry is a root file. Mark it before the strip so "dir/" stays a folder.
       const rootFile = !m[1].includes("/");
@@ -108,7 +108,7 @@ function matchesComponentPath(relPath, componentPaths) {
   const normTarget = norm(relPath);
   return componentPaths.some(({ path, rootFile }) => {
     const normCp = norm(path);
-    // A bare entry is a root file, so only an exact match counts (0000661 ADR-0371).
+    // A bare entry is a root file, so only an exact match counts (0000661 ADR-0372).
     if (rootFile) return normTarget === normCp;
     // prefix match: target starts with component path (with separator)
     return normTarget === normCp || normTarget.startsWith(normCp + "/");
@@ -315,7 +315,7 @@ function sedFiles(args) {
 // Write targets of one Bash command string (0000393 ADR-001).
 // A cd with a plain word argument sets the folder for later targets in the same
 // command. A cd with an expansion, no argument, or a flag makes later relative targets
-// unknown, so they pass like any unknown target (0000661 ADR-0371). A cd inside a
+// unknown, so they pass like any unknown target (0000661 ADR-0372). A cd inside a
 // subshell still counts for the rest of the command, which is a known limit.
 function shellTargets(command) {
   const out = [];

@@ -20,7 +20,7 @@ check() {
 }
 
 sec="$(awk -v h="$HEADING" '$0==h{f=1;next} /^## /{f=0} f' "$OPS")"
-has() { printf '%s\n' "$sec" | grep -qF -- "$1"; }
+has() { printf '%s\n' "$sec" | grep -F -- "$1" >/dev/null; }
 
 ok=1
 if [ -n "$sec" ] && has '**Roadmap:**' && has '**Roadmap initiative:**' \
@@ -33,7 +33,7 @@ if [ -n "$sec" ] && has '**Initiative states:**'; then
   ok=0
   for pair in 'proposed:Drafting' 'charted:I-A Chart' 'active:I-B Activate' 'delivered:I-E Delivery' 'blocked:exception stop'; do
     st="${pair%%:*}"; sg="${pair#*:}"
-    printf '%s\n' "$sec" | grep -F -- "$st" | grep -qF -- "$sg" || ok=1
+    printf '%s\n' "$sec" | grep -F -- "$st" | grep -F -- "$sg" >/dev/null || ok=1
   done
 fi
 check "req-001 AC-2: glossary lists the five states with the stage that sets each" "$ok"

@@ -34,7 +34,7 @@ assert_rule shp-pr-title-body "PR bodies carry no AI attribution"
 
 # 0000169 req-001: the skill names the banned line in prose, so only a line
 # that starts with the footer counts as a template.
-if printf '%s\n' "$SHIP_CONTENT" | grep -qE '^(🤖 )?Generated with'; then
+if printf '%s\n' "$SHIP_CONTENT" | grep -E '^(🤖 )?Generated with' >/dev/null; then
   echo "  FAIL: req-001: an attribution footer template survives in ravintio-ship"
   ((FAIL++)) || true
 else

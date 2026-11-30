@@ -23,7 +23,7 @@ assert_rule piv-implement-model-tiers 'recommended_model' 'fails twice' 'retry' 
 
 echo "=== (b) model frontmatter and installed copies ==="
 for s in test-writer implementer refactor; do
-  assert_equals "yes" "$(sed -n '1,8p' "$ZERO_DIR/skills/ravintio-$s/SKILL.md" | grep -q '^model: haiku$' && echo yes || echo no)" "ravintio-$s sets model: haiku"
+  assert_equals "yes" "$(sed -n '1,8p' "$ZERO_DIR/skills/ravintio-$s/SKILL.md" | grep '^model: haiku$' >/dev/null && echo yes || echo no)" "ravintio-$s sets model: haiku"
 done
 # Ship archives plan/current/, so read the build log from either place.
 BL=$(cat "$ROOT_DIR"/plan/current/build-log.md "$ROOT_DIR"/plan/_archive/0000151-*/build-log.md 2>/dev/null | grep -c 'skill-level `model`')

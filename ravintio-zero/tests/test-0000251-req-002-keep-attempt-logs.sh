@@ -79,7 +79,7 @@ echo ""
 echo "=== req-002 (d): the stop line names the attempt logs ==="
 STOP="$(printf '%s\n' "$OUT" | grep 'I-C Run: Blocked:' | head -1)"
 assert_contains "Earlier: $LOGS/step-1.attempt-1.log, $LOGS/step-1.attempt-2.log" "$STOP" "req-002 (d): both attempts are named in order"
-assert_equals "yes" "$(printf '%s' "$STOP" | grep -q "Log: $LOGS/step-1.log\$" && echo yes || echo no)" "req-002 (d): the line still ends with the current log"
+assert_equals "yes" "$(printf '%s' "$STOP" | grep "Log: $LOGS/step-1.log\$" >/dev/null && echo yes || echo no)" "req-002 (d): the line still ends with the current log"
 
 echo ""
 echo "=== req-002 (e): a regular file at an attempt path moves the number up ==="

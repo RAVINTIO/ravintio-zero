@@ -28,7 +28,7 @@ section() { awk -v h="$2" 'index($0,h)==1{f=1;next} f&&/^#{1,3} /{f=0} f' "$1"; 
 REF="$ZERO_DIR/skills/ravintio-orchestrator/references/orchestrator-run-speed.md"
 sec="$(section "$ORCH" '### Design Confirmation')"
 ok=1
-if printf '%s\n' "$sec" | grep -qF '`plan/.run-speed`' \
+if printf '%s\n' "$sec" | grep -F '`plan/.run-speed`' >/dev/null \
   && grep -qF '`references/orchestrator-run-speed.md`' "$ORCH" \
   && grep -qF 'Standard:' "$REF" && grep -qF 'Fast:' "$REF" \
   && grep -qF 'Run speed: {fast | standard}' "$REF"; then ok=0; fi
@@ -48,10 +48,10 @@ check "req-001 AC-2: missing or unknown is standard, roadmap names Speed" "$ok"
 # AC-3: ship Step 8 and the orchestrator cleanup rules delete the file
 csec="$(section "$REF" '## Cleanup')"
 ok=1
-if section "$SHIP" '### Step 8' | grep -qF '`plan/.run-speed`' \
-  && printf '%s\n' "$csec" | grep -qF 'interrupted-ship cleanup' \
-  && printf '%s\n' "$csec" | grep -qF 'stale run-mode check' \
-  && printf '%s\n' "$csec" | grep -qF 'Ship Step 8'; then ok=0; fi
+if section "$SHIP" '### Step 8' | grep -F '`plan/.run-speed`' >/dev/null \
+  && printf '%s\n' "$csec" | grep -F 'interrupted-ship cleanup' >/dev/null \
+  && printf '%s\n' "$csec" | grep -F 'stale run-mode check' >/dev/null \
+  && printf '%s\n' "$csec" | grep -F 'Ship Step 8' >/dev/null; then ok=0; fi
 check "req-001 AC-3: ship and cleanup rules delete plan/.run-speed" "$ok"
 
 # plan/.run-mode keeps its two values

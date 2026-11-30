@@ -62,7 +62,7 @@ Decision applied (initiative chart): Widening: `gate-write` accepts a component 
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | Inline: the plan is small, with two units on one file. ADR 0371 reserved. Consistency check clean. |
+| Notes | Inline: the plan is small, with two units on one file. ADR 0372 reserved. Consistency check clean. |
 
 - Complete: P1 (2026-11-30T04:34:44Z)
 ### P2: Implement

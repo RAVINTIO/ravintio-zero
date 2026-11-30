@@ -76,7 +76,7 @@ check_lines() {
 check_paths() {
   local path re ok
   while IFS= read -r path; do
-    printf '%s\n' "$path" | grep -qi -- planifest || continue
+    printf '%s\n' "$path" | grep -i -- planifest >/dev/null || continue
     ok=1
     for re in ${PATH_ALLOWLIST[@]+"${PATH_ALLOWLIST[@]}"}; do
       [[ "$path" =~ $re ]] && ok=0

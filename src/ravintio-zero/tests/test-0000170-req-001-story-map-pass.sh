@@ -27,7 +27,7 @@ check "req-001 AC-1: template holds Backbone heading and header row" "$ok"
 # artifact table names the map
 assert_rule piv-story-map-order '`ravintio-zero/templates/story-map.template.md`'
 ok=1
-grep '^|' "$SKILL" | grep -qF 'plan/current/story-map.md' && ok=0
+grep '^|' "$SKILL" | grep -F 'plan/current/story-map.md' >/dev/null && ok=0
 check "req-001 AC-2: artifact table names the map" "$ok"
 
 # AC-3: story mapping pass text states order, dispositions, and one question

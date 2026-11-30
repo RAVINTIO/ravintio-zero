@@ -24,7 +24,7 @@ SHIP_CONTENT="$(cat "$SHIP")"
 ORCH_CONTENT="$(orch_combined "$ZERO_DIR/skills/ravintio-orchestrator")"
 ORCH_CONTENT="$(cat "$ORCH_CONTENT")"
 
-has() { printf '%s\n' "$2" | grep -qF -- "$1" && echo yes || echo no; }
+has() { printf '%s\n' "$2" | grep -F -- "$1" >/dev/null && echo yes || echo no; }
 
 TABLE="$(orch_section '## Phase Invocation (P1 to P4)')"
 STOPS="$(orch_section '## Exception Stops')"
