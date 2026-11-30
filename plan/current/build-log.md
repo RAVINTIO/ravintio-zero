@@ -178,6 +178,12 @@ Complete: P2 (2026-11-30T09:10:02Z)
 
 Postmortem: plan/postmortems/2026-11-30-guard-fix-widened-two-forms.md REQ-001 REQ-002 REQ-005 (2026-11-30T09:27:30Z)
 
+- Tests run: full suite: 576 passed, 0 failed (2026-11-30T10:00:55Z)
+
+OS gap: local macos, CI ubuntu, windows
+
+Human stop: step 30 waits at P3 for the human to set the Langfuse keys and approve the paid model calls. The chart row names this stop. The step ships after the live run, or after the human waives it. (2026-11-30T10:00:55Z)
+
 ---
 
 ## Summary (filled at ship, P4)
