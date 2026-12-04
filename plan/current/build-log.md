@@ -117,8 +117,8 @@ Complete: P2 (2026-12-04T07:34:08Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-04T07:34:08Z` |
-| End | `{{p3end}}` |
-| Wall clock | `{{p3wall}}` |
+| End | `2026-12-04T08:08:25Z` |
+| Wall clock | `34` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -129,4 +129,24 @@ Complete: P2 (2026-12-04T07:34:08Z)
 Docs edit pass: cycle 1 of 3 ended with prose-check exit 0. It split lists in docs/how-zero-works.md into 29 and 27 steps. It also edited ADR 0381 and the README row order. (2026-12-04T07:35:32Z)
 
 OS gap: local macos, CI ubuntu, windows
+
+Tests run: full suite: 607 passed, 0 failed (2026-12-04T08:08:25Z)
+
+Complete: P3 (2026-12-04T08:08:25Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T08:08:25Z` |
+| End | `{{p4end}}` |
+| Wall clock | `{{p4wall}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step order, with the archive after green CI |
 
