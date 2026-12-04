@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Last updated: 0000641-local-web-console
+Last updated: 0000642-skill-evaluation-suite
 
 ## What this repo is
 
@@ -117,6 +117,10 @@ The repo workflow `.github/workflows/ravintio.yml` holds a top-level `concurrenc
 The pipeline measures its own workflow as well as the product. Phase skills write four fixed marker lines to the build log: `Rework:`, `Blocked:`, `Requirement change:`, and `Gate revised:`. Ship adds a fifth, `CI duration:`, when the CI wait ends, read with `gh run view`. At ship, `scripts/workflow-metrics.mjs` counts them in the archived build log and loop-state files. It reports the longest CI run against the 420-second target. It compares each count against a threshold in `standards/workflow-governance-standards.md` (0000472 ADR-0308). It also reports units and rework by class and tier from the `Done:` lines, and never blocks on that report (0000386).
 
 Ship adds the resulting `## Workflow governance` section to `build-report.md` and the PR description. A breach shows in both places and never stops ship. If the script fails, ship writes `Workflow governance: not measured` with the reason.
+
+### Skill evaluation
+
+A maintainer scores a skill change with `scripts/eval-run.mjs`. The runner clones the repo once for each fixed brief in `scripts/eval-briefs/` and runs `claude -p` in the clone. It scores the run folder from `workflow-metrics.mjs`. The score is 100 minus 20 for each breach, with a floor of 0. A failed run scores 0. The suite runs locally on request, on the maintainer's Claude account. It exits 2 when the environment sets `CI` or `GITHUB_ACTIONS`. It also exits 2 when the maintainer omits `--yes`. No workflow job runs it. `standards/skill-evaluation-standards.md` documents the options and the score (0000642 ADR-0374).
 
 ### Initiatives
 
