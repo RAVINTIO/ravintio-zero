@@ -1,12 +1,13 @@
 # Install Langfuse locally
 
-Use this guide to run Langfuse v3 on your own machine with Docker Compose. The skill evaluation runner sends its traces and scores to this instance. You need no Langfuse account and you pay nothing to Langfuse.
+Use this guide to run Langfuse v4 on your own machine with Docker Compose. The skill evaluation runner sends its traces and scores to this instance. You need no Langfuse account and you pay nothing to Langfuse.
 
 Langfuse supports this setup for local use and a single test machine only. It is not a production setup.
 
 ## Before you start
 
 - Install git and Docker Desktop.
+- Install Node.js 22 or later. The Langfuse packages of the runner need it.
 - Check that Docker Compose is version 2.24.4 or later. The port override in this guide needs it.
 
   ```
@@ -117,18 +118,22 @@ If your Docker Compose release is older than 2.24.4, edit the left side of each 
 
 ## Create the project and keys at start-up
 
-To skip the sign-up clicks, add these lines to `.env`. Choose your own values and do not quote them.
+This step is optional. It skips the sign-up clicks, and it lets the runner load the keys from `.env` later.
 
-```
+You choose the values of the start-up keys. Langfuse accepts the values that you give and creates each item at start-up if it does not exist yet. The script below generates random values with `openssl rand -hex 16` and appends them to `.env`. Replace the email address first. Run the script once, because a second run adds each line again.
+
+```bash
+cat >> .env <<EOF
 LANGFUSE_INIT_ORG_ID=ravintio
 LANGFUSE_INIT_PROJECT_ID=ravintio-zero
-LANGFUSE_INIT_PROJECT_PUBLIC_KEY=pk-lf-...
-LANGFUSE_INIT_PROJECT_SECRET_KEY=sk-lf-...
-LANGFUSE_INIT_USER_EMAIL=...
-LANGFUSE_INIT_USER_PASSWORD=...
+LANGFUSE_INIT_PROJECT_PUBLIC_KEY=pk-lf-$(openssl rand -hex 16)
+LANGFUSE_INIT_PROJECT_SECRET_KEY=sk-lf-$(openssl rand -hex 16)
+LANGFUSE_INIT_USER_EMAIL=you@example.com
+LANGFUSE_INIT_USER_PASSWORD=$(openssl rand -hex 16)
+EOF
 ```
 
-Langfuse creates each item at start-up if it does not exist yet. This step is optional.
+To sign in to the web page, copy the value of `LANGFUSE_INIT_USER_PASSWORD` from `.env`. Do not quote any of these values.
 
 ## Start Langfuse
 
@@ -143,23 +148,42 @@ Open `http://localhost:37300`. If you skipped the start-up keys, click **Sign up
 
 ## Connect the runner
 
-Set these values in the shell that runs the evaluation runner. The `read` commands keep each key out of the shell history.
+Run every command in this section from the root of this repo, not from the `langfuse` folder. The commands work in zsh and in bash. Use one shell window for all of them.
 
-```
-read -rsp "Public key: " LANGFUSE_PUBLIC_KEY; export LANGFUSE_PUBLIC_KEY
-read -rsp "Secret key: " LANGFUSE_SECRET_KEY; export LANGFUSE_SECRET_KEY
-export LANGFUSE_BASEURL=http://localhost:37300
-```
+1. Set the keys and the server address. Choose one of the two blocks.
 
-The runner passes these three variables to the `langfuse` package. The package reads the server address from `LANGFUSE_BASEURL`. The runner refuses to start if the variable is unset.
+   If you created the keys at start-up, load them from the Langfuse `.env` file. No key appears on screen. If you installed Langfuse in another folder, change the path.
 
-Install the package once before the first run:
+   ```bash
+   export LANGFUSE_PUBLIC_KEY="$(grep '^LANGFUSE_INIT_PROJECT_PUBLIC_KEY=' "$HOME/langfuse/.env" | cut -d= -f2-)"
+   export LANGFUSE_SECRET_KEY="$(grep '^LANGFUSE_INIT_PROJECT_SECRET_KEY=' "$HOME/langfuse/.env" | cut -d= -f2-)"
+   export LANGFUSE_BASE_URL=http://localhost:37300
+   ```
 
-```
-npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse
-```
+   If you created the keys on the web page, paste each key at its prompt. The shell does not show the text, and the shell history does not keep it.
 
-Then run the runner with the `--langfuse` option. See the skill evaluation standards for the options.
+   ```bash
+   printf 'Public key: '; read -rs LANGFUSE_PUBLIC_KEY; echo
+   printf 'Secret key: '; read -rs LANGFUSE_SECRET_KEY; echo
+   export LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY
+   export LANGFUSE_BASE_URL=http://localhost:37300
+   ```
+
+2. Install the packages once before the first run.
+
+   ```bash
+   npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse
+   ```
+
+3. Run the briefs. Each brief starts a full pipeline run with paid model calls on your Claude account.
+
+   ```bash
+   node ravintio-zero/scripts/eval-run.mjs --yes --langfuse
+   ```
+
+The runner passes the three variables to the Langfuse JavaScript SDK. The SDK reads the server address from `LANGFUSE_BASE_URL`. The runner refuses to start if the variable is unset. If Langfuse rejects any event or an upload fails, the runner prints the server message and exits 1.
+
+In the web page, open the project. **Tracing** lists one trace for each brief with its scores. **Experiments** groups the traces by skill commit and model. See the skill evaluation standards for the other runner options.
 
 Keep the keys in the environment. Never put them in a file in this repo, in a chat, or in a log.
 
@@ -173,5 +197,7 @@ Keep the keys in the environment. Never put them in a file in this repo, in a ch
 
 ## Sources
 
-- Langfuse Docker Compose guide: https://langfuse.com/self-hosting/docker-compose
-- Langfuse headless initialization: https://langfuse.com/self-hosting/administration/headless-initialization
+- [Langfuse Docker Compose guide](https://langfuse.com/self-hosting/deployment/docker-compose)
+- [Langfuse headless initialization](https://langfuse.com/self-hosting/administration/headless-initialization)
+- [Langfuse Docker Compose file on `main`](https://github.com/langfuse/langfuse/blob/main/docker-compose.yml)
+- [Langfuse JavaScript SDK](https://github.com/langfuse/langfuse-js)

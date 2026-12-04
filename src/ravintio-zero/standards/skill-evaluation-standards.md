@@ -95,19 +95,23 @@ The command reads `results.json` in each folder. It prints each rubric item for 
 
 ## Send traces to Langfuse
 
-Pass `--langfuse` to send one trace for each brief to a Langfuse server. Each trace carries the tags `skill:{name}`, `commit:{sha}`, and `model:{name}`, and one Langfuse score for each rubric item that holds a value. The runner also fills the dataset `ravintio-skill-evaluation`, with one dataset run for each skill commit and model.
+Pass `--langfuse` to send one trace for each brief to a Langfuse v4 server. Each trace carries the tags `skill:{name}`, `commit:{sha}`, and `model:{name}`, and one Langfuse score for each rubric item that holds a value. Each trace is an experiment item over the dataset `ravintio-skill-evaluation`, with one experiment for each skill commit and model. Traces go over OpenTelemetry to `/api/public/otel/v1/traces`, and scores go to `/api/public/scores`.
 
 1. Install Langfuse with the local install guide in `docs/langfuse-local-install.md`.
-2. Install the package once with `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse`.
-3. Export `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASEURL`.
+2. Install the packages once with `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse`.
+3. Export `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`.
 
-`--langfuse` needs `LANGFUSE_BASEURL`. If it is unset or empty, the runner exits 2 before any model call. The package would otherwise send the keys to Langfuse Cloud. The runner also exits 2 if the value starts with `http://` and the host is not `localhost`, `127.0.0.1`, or `[::1]`.
+`--langfuse` needs Node.js 22 or later.
 
-The runner reads the keys from the environment only. It never prints or writes a key. It redacts a key in any error line. If a key is missing, the runner exits 2 before it starts any command. A failed upload prints one line and keeps the scores and `results.json`.
+`--langfuse` needs `LANGFUSE_BASE_URL`. If it is unset or empty, the runner exits 2 before any model call. The packages would otherwise send the keys to Langfuse Cloud. The runner also exits 2 if the value starts with `http://` and the host is not `localhost`, `127.0.0.1`, or `[::1]`.
 
-The `claude` command gets a copy of the environment without `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASEURL`. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
+The runner reads the keys from the environment only. It never prints or writes a key. It redacts a key in any error line. If a key is missing, the runner exits 2 before it starts any command.
 
-The runner loads the `langfuse` package from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks the package, the runner exits 2 and asks you to run `npm ci`.
+If Langfuse rejects any event or an upload fails, the runner prints one line with the server message and exits 1. The score table and `results.json` stay in the output folder.
+
+The `claude` command gets a copy of the environment without `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
+
+The runner loads the Langfuse and OpenTelemetry packages from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks one, the runner exits 2 and asks you to run `npm ci`.
 
 ## Trusted input
 
