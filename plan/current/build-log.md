@@ -126,3 +126,7 @@ Complete: P2 (2026-12-04T07:34:08Z)
 | Parallel task batches | `1` |
 | Notes | the full suite runs in a clean clone on the final head |
 
+Docs edit pass: cycle 1 of 3 ended with prose-check exit 0. It split lists in docs/how-zero-works.md into 29 and 27 steps. It also edited ADR 0381 and the README row order. (2026-12-04T07:35:32Z)
+
+OS gap: local macos, CI ubuntu, windows
+
