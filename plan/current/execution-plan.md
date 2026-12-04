@@ -19,7 +19,7 @@ None.
 
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
-| NFR-001 | Maintainability | The doc stays short | The manifest word limit | `docs-check.mjs check` |
+| NFR-001 | Maintainability | The doc stays short | The manifest limit of 800 words | `docs-check.mjs check` |
 
 ## API Summary
 
