@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Last updated: 0000624-setup-ignores-initiative-ack
+Last updated: 0000627-plan-names-both-test-trees
 
 ## What this repo is
 
@@ -304,7 +304,7 @@ Set `RAVINTIO_TEST_QUIET=1` to hide PASS lines and banners. The runner then keep
 
 A suite that checks what a skill, standard, or template says reads the rule by its anchor. It calls `assert_rule` or `rule_text` with key terms, so a reword that keeps the anchor and the terms breaks no suite. `helpers/anchor-conversions.txt` lists each suite the pack has converted and each suite that checks structure with its reason. `test-0000579-req-001-anchor-conversion-guard.sh` reads that list and fails a converted suite that calls no helper. It also copies the pack and adds a word before each sentence end in every anchored rule. It then reruns a sample of the converted suites from the copy (0000579). The boot templates carry no anchors, because setup copies them into installed files. The byte caps on the orchestrator `SKILL.md` count its text without anchors.
 
-The plan skill runs a test impact scan with one cause for each kind of edit, in `skills/ravintio-plan/references/test-impact-causes.md`. The `Anchor edit` cause covers a rule anchor added to a file. The first grep finds suites that count bytes of the file with `wc -c`. The second finds the files that setup renders into installs. The third finds ratchet suites that count `assert_` lines. Seven suites cap the scan at 22 lines, so a new cause raises each cap on purpose (0000620 ADR-0358).
+The plan skill runs a test impact scan with one cause for each kind of edit, in `skills/ravintio-plan/references/test-impact-causes.md`. The `Anchor edit` cause covers a rule anchor added to a file. The first grep finds suites that count bytes of the file with `wc -c`. The second finds the files that setup renders into installs. The third finds ratchet suites that count `assert_` lines. Seven suites cap the scan at 22 lines, so a new cause raises each cap on purpose (0000620 ADR-0358). The `New test file` cause also names the `src/ravintio-zero/tests/` copy as a second write target. `sync-installed.mjs --check` fails on a test in one tree only. The new text sits on the existing line, so the scan keeps its 22 lines (0000627).
 
 The PowerShell suites run `setup.ps1` in temporary projects. Both runners read `RAVINTIO_SHARD=i/n` and run only shard i of n (0000409). In CI, the `windows-powershell-shard` job runs the `.ps1` suites under Windows PowerShell 5.1 in 4 parallel shards, and no shard cancels another. Helpers print per-case timing. `run-tests.ps1` also prints `[timing] setup.ps1 total: {ms} ms over {n} cases` before its summary. Suites append each setup time to the file that `RAVINTIO_TIMING_FILE` names, and the runner deletes it at the end. The `bash-suites-shard` job runs `run-tests.sh` on `ubuntu-latest` in 4 shards with `RAVINTIO_REQUIRE_PWSH=1`. So it runs every Bash suite, runs the `.ps1` suites under `pwsh`, and fails if `pwsh` is missing. The `bash-suites` and `windows-powershell (powershell)` summary jobs carry the required check names and pass only when every shard passed.
 

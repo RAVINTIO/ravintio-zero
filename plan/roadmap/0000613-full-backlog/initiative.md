@@ -167,7 +167,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | 0.160.0 | merged | setup | |
 | 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
-| 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | | pending | scan | 7 |
+| 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | 0.161.0 | merged | scan | 7 |
 | 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | | pending | scan | 14 |
 | 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | | pending | build-log | 4 |
 | 17 | 0000630-marker-insert-position | Marker script inserts inside the phase block | 0000593 | minor | | pending | build-log | 16 |
@@ -206,3 +206,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 8 | #275 | tag v0.158.0 | 0.158.0 | 2026-11-29T11:51:14Z |
 | 19 | #276 | tag v0.159.0 | 0.159.0 | 2026-11-29T13:33:26Z |
 | 11 | #277 | tag v0.160.0 | 0.160.0 | 2026-11-29T13:44:43Z |
+| 14 | #278 | tag v0.161.0 | 0.161.0 | 2026-11-29T14:03:10Z |
