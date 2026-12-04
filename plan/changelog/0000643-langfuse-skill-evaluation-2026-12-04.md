@@ -2,7 +2,7 @@
 
 **Feature:** Langfuse skill evaluation
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 304
 
 ## What changed
 
