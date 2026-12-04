@@ -39,7 +39,7 @@ Run mode: autonomous (2026-12-04T06:57:45Z)
 
 Run speed: standard (2026-12-04T06:57:45Z)
 
-Baseline: started 2026-12-04T06:57:30Z, output $RAVINTIO_STEP_TMP/baseline.log
+Baseline: started 2026-12-04T06:57:21Z, output $RAVINTIO_STEP_TMP/baseline.log
 
 Adoption mode: standard-iterative (signal: `plan/_archive/` holds prior runs)
 

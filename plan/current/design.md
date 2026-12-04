@@ -73,4 +73,4 @@ None
 - `custom-006`: the exact setup refresh command has standing approval.
 
 ## Confirmation
-Human confirmed this design before proceeding: draft-accepted (initiative) // Date and Time confirmed: 04 Dec 2026 @ 06:59 AM UTC
+Human confirmed this design before proceeding: draft-accepted (initiative) // Date and Time confirmed: 04 Dec 2026 @ 06:58 a.m. UTC
