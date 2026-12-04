@@ -170,7 +170,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
 | 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | 0.161.0 | merged | scan | 7 |
 | 15 | 0000628-scan-cause-renumbered-list | Plan scan cause for a renumbered list | 0000594 | minor | | pending | scan | 14 |
-| 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | | pending | build-log | 4 |
+| 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | 0.163.0 | merged | build-log | 4 |
 | 17 | 0000630-marker-insert-position | Marker script inserts inside the phase block | 0000593 | minor | | pending | build-log | 16 |
 | 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | 0.156.0 | merged | p0-text | 13 |
 | 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | 0.159.0 | merged | p0-text | 18 |
@@ -209,3 +209,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 11 | #277 | tag v0.160.0 | 0.160.0 | 2026-11-29T13:44:43Z |
 | 14 | #278 | tag v0.161.0 | 0.161.0 | 2026-11-29T14:03:10Z |
 | 2 | #270 | tag v0.162.0 | 0.162.0 | 2026-11-29T19:31:42Z |
+| 16 | #281 | tag v0.163.0 | 0.163.0 | 2026-11-29T20:18:47Z |
