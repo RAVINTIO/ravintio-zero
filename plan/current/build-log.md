@@ -261,6 +261,35 @@ Deviation: `gate-write` now checks each target in the folder with the subshell r
 
 Postmortem: plan/postmortems/2026-12-04-restore-allowed-new-writes.md REQ-001 REQ-002 REQ-004 REQ-005 REQ-007 (2026-12-04T04:06:55Z)
 
+- Tests run: full suite in a clean clone: 578 passed, 0 failed, and 19 regression suites passed (2026-12-04T04:39:16Z)
+
+OS gap: local macos, CI ubuntu, windows
+
+Human stop: step 30 waits at P3 for the human's live run against the local Langfuse v4 server. It makes paid model calls. Run these commands in zsh. The repo root here is the step worktree, which holds the branch.
+
+```bash
+cd /Users/martinmayer/d/ravintio/zero/plan/.initiative-worktrees/step-30
+curl -sf http://localhost:37300/api/public/health
+export LANGFUSE_PUBLIC_KEY="$(grep '^LANGFUSE_INIT_PROJECT_PUBLIC_KEY=' "$HOME/langfuse/.env" | cut -d= -f2-)"
+export LANGFUSE_SECRET_KEY="$(grep '^LANGFUSE_INIT_PROJECT_SECRET_KEY=' "$HOME/langfuse/.env" | cut -d= -f2-)"
+export LANGFUSE_BASE_URL=http://localhost:37300
+npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse
+node ravintio-zero/scripts/eval-run.mjs --yes --langfuse
+echo "exit $?"
+```
+
+If the keys came from the web page, replace the two `grep` lines with these lines:
+
+```bash
+printf 'Public key: '; read -rs LANGFUSE_PUBLIC_KEY; echo
+printf 'Secret key: '; read -rs LANGFUSE_SECRET_KEY; echo
+export LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY
+```
+
+The run passes if it prints `exit 0`. **Tracing** then shows one trace for each brief with its scores. **Experiments** shows one experiment. (2026-12-04T04:39:16Z)
+
+Blocked: P3 human stop, the live run on the local Langfuse v4 server (2026-12-04T04:39:16Z)
+
 ---
 
 ## Summary (filled at ship, P4)
