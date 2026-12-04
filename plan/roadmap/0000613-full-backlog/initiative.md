@@ -191,7 +191,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 34 | 0000655-route-approval-to-stopped-step | Route a human approval to a stopped step | 0000650 | minor | 0.178.0 | merged | driver | 9 |
 | 35 | 0000657-retrospective-in-every-step | Ship writes a retrospective in every step | 0000651 | minor | 0.180.0 | merged | ship | 23 |
 | 36 | 0000659-activate-waits-for-first-check | Activation waits for the first CI check | 0000652 | minor | 0.179.0 | merged | activate | 6 |
-| 37 | 0000661-gate-write-bare-root-filename | gate-write accepts a bare root filename | 0000649 | minor |  | pending | p0-text | 22 |
+| 37 | 0000661-gate-write-bare-root-filename | gate-write accepts a bare root filename | 0000649 | minor | 0.183.0 | merged | p0-text | 22 |
 
 ## Merges
 
@@ -229,3 +229,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 35 | #296 | tag v0.180.0 | 0.180.0 | 2026-11-30T03:57:16Z |
 | 22 | #297 | tag v0.181.0 | 0.181.0 | 2026-11-30T04:24:50Z |
 | 26 | #298 | tag v0.182.0 | 0.182.0 | 2026-11-30T05:36:46Z |
+| 37 | #299 | tag v0.183.0 | 0.183.0 | 2026-11-30T06:09:45Z |
