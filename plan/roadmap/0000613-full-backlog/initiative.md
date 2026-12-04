@@ -11,7 +11,7 @@ status: "charted"  # proposed | charted | active | delivered | blocked
 
 **Status:** charted
 
-**Position:** 1
+**Position:** 2
 
 **Step CI fixes:** stop
 
@@ -154,7 +154,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000614-step-temp-variable | Step scratch uses RAVINTIO_STEP_TMP | 0000608 | minor | | pending | driver | |
+| 1 | 0000614-step-temp-variable | Step scratch uses RAVINTIO_STEP_TMP | 0000608 | minor | 0.155.0 | merged | driver | |
 | 2 | 0000615-queue-refuses-unarchived-plan | Queue refuses a step PR with plan/current | 0000607 | minor | | pending | queue | |
 | 3 | 0000616-queue-resolves-living-docs | Queue resolves living doc conflicts | 0000598 | minor | | pending | queue | 2 |
 | 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | 0.153.0 | merged | build-log | |
@@ -200,3 +200,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 4 | #268 | tag v0.153.0 | 0.153.0 | 2026-11-29T09:57:54Z |
 | 13 | #269 | tag v0.154.0 | 0.154.0 | 2026-11-29T10:10:15Z |
+| 1 | #271 | tag v0.155.0 | 0.155.0 | 2026-11-29T10:32:23Z |

@@ -27,6 +27,7 @@ trap 'exit 130' INT HUP
 make_workspace() {
   local dir
   dir="$(mktemp -d -t ravintio_0000245_req002_XXXXXX)"
+  require_workspace "$dir"
   TMPS+=("$dir")
   cp -r "$ZERO_DIR" "$dir/ravintio-zero"
   git init "$dir" >/dev/null 2>&1

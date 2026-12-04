@@ -145,7 +145,7 @@
 //     "I-C Run: Cleared: step {n} ready file of a merged step" for each. It keeps the file while a live
 //     pid sits in the step's running file, or when the removal fails, and prints "I-C Run: Kept: step
 //     {n} {reason}". It removes no other control file (0000509, ADR-0340).
-//   - The driver gives each step session a private temp folder, {worktree}/.t. It sets TMPDIR and
+//   - The driver gives each step session a private temp folder, {worktree}/.t. It sets TMPDIR, RAVINTIO_STEP_TMP, and
 //     GIT_CEILING_DIRECTORIES to that folder. It passes no sandbox settings, because the sandbox blocked
 //     git push over SSH and mktemp in every step session. If the folder path leaves under 20 characters below the 104-character Unix socket limit, the driver stops with
 //     "I-C Run: Blocked:". RAVINTIO_TEMP_PATH_LIMIT replaces the limit. After the queue merges a step, the driver removes its worktree, which removes
@@ -663,7 +663,7 @@ function privateTemp(cwd) {
     throw new Stop(`I-C Run: Blocked: the temp folder path ${dir} is too long for a Unix socket. Use a shorter repo path. It must stay under ${SOCKET_LIMIT - SOCKET_ROOM} characters`.slice(0, MAX_LINE));
   }
   mkdirSync(dir, { recursive: true, mode: 0o700 });
-  return { dir, env: { TMPDIR: dir, GIT_CEILING_DIRECTORIES: dir } };
+  return { dir, env: { TMPDIR: dir, GIT_CEILING_DIRECTORIES: dir, RAVINTIO_STEP_TMP: dir } };
 }
 
 // Runs one claude -p session for the step. With a session id it adds --resume and the continue
