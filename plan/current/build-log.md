@@ -109,3 +109,8 @@ Complete: P1 (2026-12-04T05:21:30Z)
 
 Departure: P2 units U1 to U5 run inline without the test-writer, implementer, and refactor subagents. Each unit writes its failing test first. One fresh-context review covers the code before P2 closes.
 - Done: U1 (code, inline, none, 2026-12-04T05:25:03Z)
+- RED: U2 (2026-12-04T05:25:10Z)
+- GREEN: U2 (2026-12-04T05:25:28Z)
+- Done: U2 (content, inline, none, 2026-12-04T05:25:28Z)
+- Tests run: REQ-008: test-0000644-req-008-latest-release-rule.sh (2026-12-04T05:25:28Z)
+- In progress: U3 (2026-12-04T05:25:28Z)

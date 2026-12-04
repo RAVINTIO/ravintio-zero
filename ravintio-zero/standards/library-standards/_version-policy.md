@@ -1,6 +1,6 @@
 # Library Version Policy
 
-> Applies to all agents scaffolding dependency manifests. Follow these rules before writing any dependency manifest.
+> Applies to all agents that add or choose a dependency. Follow these rules before you write a dependency manifest, a Compose file, or a runbook.
 
 ---
 
@@ -8,7 +8,16 @@
 
 ### 1. Target the latest stable release
 
-Use the latest stable version of each library at the time of scaffolding. Do not pin to an old major unless `quirks.md` documents a specific compatibility constraint.
+<!-- rule: lib-latest-stable -->
+Use the latest stable release of every dependency that a step adds or chooses, in any phase. The rule covers these:
+- libraries
+- services
+- Docker images
+- external tools
+- the versions that a runbook installs
+
+<!-- rule: lib-no-old-major -->
+If code or a runbook targets an older major, move it to the latest. Never pin the old major or use a vendor's migration bridge. The one exception is a compatibility constraint that `quirks.md` documents.
 
 ### 2. Exact or tilde pinning: no `^latest` or floating ranges
 
