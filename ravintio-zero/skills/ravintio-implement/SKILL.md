@@ -148,7 +148,7 @@ Living docs at `docs/` describe the current system state. Update them, do not re
 | Decisions index | `docs/decisions-index.md` | Always |
 | API index | `docs/api-index.md` | When a component exposes an API |
 
-Stamp each living doc with `Last updated: {feature-id}`. Read the matching template before writing a living doc for the first time. If `docs/` is absent, fail with a clear message and do not proceed.
+<!-- rule: docs-impl-manifest --> Before each edit under `docs/`, read the doc's manifest in `docs/manifest/`. Refuse an edit outside its `scope`, and put that content where `out_of_scope` says. State only what is true now, in Simplified Technical English. For a new doc, write the manifest first. Read the matching template before you write a living doc for the first time. If `docs/` is absent, fail with a clear message and do not proceed.
 
 Docs rules:
 

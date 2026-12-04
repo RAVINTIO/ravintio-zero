@@ -142,7 +142,7 @@ No ADR for decisions already mandated by the requirements, direct consequences o
 - <!-- rule: shp-plan-adr-write --> Write the ADR to `docs/adr/{NNNN}-{slug}.md` with status `proposed`. Ship sets it to `accepted`. Name its component in the `Component` field.
 - <!-- rule: shp-plan-oldest-shell --> If an ADR picks a shell feature, add a line `Oldest shell: {shell and version}` and check that the feature exists there. Check 9 enforces it.
 - Consequences include at least one positive and one negative.
-- <!-- rule: shp-plan-adr-superseded --> If a decision supersedes a prior ADR, the new ADR names the one it replaces. Mark the prior one `Superseded by {number}`. Nobody deletes an ADR.
+- <!-- rule: shp-plan-adr-superseded --> If a decision supersedes a prior ADR, the new ADR names the one it replaces. Add a `## Revision` section to the prior one that says `Superseded by {number}`. Never edit its original text. Nobody deletes an ADR.
 
 ## Gate
 
