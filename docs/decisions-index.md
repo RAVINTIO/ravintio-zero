@@ -394,3 +394,4 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0378](adr/0378-doc-manifests-and-docs-check.md) | Doc manifests and the docs check | accepted |
 | [ADR-0379](adr/0379-docs-write-rule-inside-gate-write.md) | The docs write rule lives in gate-write | accepted |
 | [ADR-0380](adr/0380-ship-checks-doc-updates-and-append-only-adrs.md) | Ship checks doc updates and append-only ADRs | accepted |
+| [ADR-0381](adr/0381-process-reference-triggered-by-flow-sources.md) | A process reference that the flow sources trigger | accepted |

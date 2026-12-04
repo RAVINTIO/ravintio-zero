@@ -1,7 +1,7 @@
 ---
 title: "ADR 0381: A process reference that the flow sources trigger"
 summary: "docs/how-zero-works.md is a governed reference doc. A change to a flow skill or to roadmap-standards.md requires a doc update in the same PR."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
