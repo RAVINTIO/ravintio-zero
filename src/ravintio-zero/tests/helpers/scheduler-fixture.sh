@@ -39,6 +39,7 @@ ls "$d/live" | wc -l | tr -d ' ' >> "$d/live.counts"
 {
   echo "cwd=$(pwd -P)"
   echo "branch=$(git rev-parse --abbrev-ref HEAD)"
+  echo "head=$(git rev-parse HEAD)"
   echo "STEP=${RAVINTIO_INITIATIVE_STEP:-}"
   echo "QUEUE=${RAVINTIO_INITIATIVE_QUEUE:-}"
   echo "ROOT=${RAVINTIO_INITIATIVE_ROOT:-}"

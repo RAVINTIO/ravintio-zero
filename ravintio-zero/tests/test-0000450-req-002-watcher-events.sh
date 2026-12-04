@@ -103,7 +103,7 @@ echo 1 > "$R/plan/.initiative-control/step-2/running"
 mkdir -p "$R/plan/.initiative-worktrees/step-2/plan/current"
 watch "$R"
 assert_not_contains "step 1," "$OUT" "no concurrent heartbeat for a merged step"
-assert_contains "heartbeat: step 2," "$OUT" "an unmerged running step still prints"
+assert_contains "heartbeat: step 2:" "$OUT" "an unmerged running step still prints"
 
 echo ""
 echo "=== The heartbeat carries the merged count ==="
