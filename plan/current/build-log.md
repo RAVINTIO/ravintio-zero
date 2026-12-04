@@ -329,6 +329,8 @@ Deviation: The agent merged the initiative branch before the PR. ADR-0375 became
 
 Complete: P4 (2026-12-04T04:51:26Z)
 
+CI duration: 422s (run 47269673564, 2026-12-04T04:59:39Z)
+
 ---
 
 ## Summary (filled at ship, P4)
