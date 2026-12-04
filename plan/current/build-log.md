@@ -96,3 +96,9 @@ Complete: P1 (2026-12-04T06:59:15Z)
 - Done: docs (content, inline, none, 2026-12-04T07:01:10Z)
 - Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh (2026-12-04T07:01:10Z)
 - Tests run: REQ-002: test-0000646-req-001-how-zero-works.sh (2026-12-04T07:01:10Z)
+- Rework: REQ-001: the fact review found 8 steps that the sources do not support, so the agent rewrote them (2026-12-04T07:04:39Z)
+- Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh (2026-12-04T07:04:39Z)
+
+Review: a primary-tier (opus) subagent checked the doc against the sources.
+
+The word limit rose from 700 to 800 under the step 32 chart row on manifest limits.

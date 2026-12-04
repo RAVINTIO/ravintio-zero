@@ -10,7 +10,7 @@ sections:
   - "A feature run"
   - "An initiative"
 limits:
-  words: 700
+  words: 800
   list_items: 30
 owner: ravintio-implement
 update_when:
