@@ -177,7 +177,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | 0.168.0 | merged | p0-text | 19 |
 | 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | | pending | p0-text | 20 |
 | 22 | 0000635-commit-p3-reports | Commit P3 reports as each one lands | 0000595 | minor | | pending | p0-text | 21 |
-| 23 | 0000636-ship-literal-add-paths | Ship archive writes literal git add paths | 0000589 | minor | | pending | ship | |
+| 23 | 0000636-ship-literal-add-paths | Ship archive writes literal git add paths | 0000589 | minor | 0.174.0 | merged | ship | |
 | 24 | 0000637-empty-input-criterion | Empty-input prompt in the requirement template | 0000602 | minor | 0.173.0 | merged | template | |
 | 25 | 0000638-refuse-boot-file-link | Setup refuses a link at a boot file path | 0000592 | minor | | pending | setup | 11 |
 | 26 | 0000639-grep-q-pipefail-check | Style test for grep -q under pipefail | 0000597 | minor | | pending | alone | 1-25 |
@@ -220,3 +220,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 17 | #288 | tag v0.171.0 | 0.171.0 | 2026-11-29T22:35:05Z |
 | 12 | #286 | tag v0.172.0 | 0.172.0 | 2026-11-29T22:59:57Z |
 | 24 | #291 | tag v0.173.0 | 0.173.0 | 2026-11-29T23:33:58Z |
+| 23 | #290 | tag v0.174.0 | 0.174.0 | 2026-11-29T23:46:34Z |
