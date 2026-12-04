@@ -11,7 +11,7 @@ status: "charted"  # proposed | charted | active | delivered | blocked
 
 **Status:** charted
 
-**Position:** 30
+**Position:** 31
 
 **Step CI fixes:** allowed
 
@@ -61,12 +61,13 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | Step | Name | Kind | Purpose |
 |------|------|------|---------|
 | 1-29 | none | none | none |
-| 30 | `langfuse` npm package | library | Send traces and scores from the evaluation runner |
-| 30 | Langfuse web and worker images | service | Self-hosted Langfuse v3 in Docker Compose on the maintainer's machine |
-| 30 | Postgres image | service | Langfuse v3 storage |
-| 30 | ClickHouse image | service | Langfuse v3 trace storage |
-| 30 | Redis image | service | Langfuse v3 queue and cache |
-| 30 | MinIO image | service | Langfuse v3 blob storage |
+| 30 | `@langfuse/client` 6.2.0, `@langfuse/otel` 6.2.0, and `@langfuse/tracing` 6.2.0 npm packages | library | Send traces and scores from the evaluation runner |
+| 30 | `@opentelemetry/api` 1.9.1, `core` 2.12.1, `sdk-trace-base` 2.12.1, `sdk-trace-node` 2.12.1, `exporter-trace-otlp-http` 0.223.2, and `otlp-exporter-base` 0.223.2 npm packages | library | Export the traces over OpenTelemetry |
+| 30 | Langfuse web, worker, and AI gateway images | service | Self-hosted Langfuse v4 in Docker Compose on the maintainer's machine |
+| 30 | Postgres image | service | Langfuse v4 storage |
+| 30 | ClickHouse image | service | Langfuse v4 trace storage |
+| 30 | Redis image | service | Langfuse v4 queue and cache |
+| 30 | MinIO image | service | Langfuse v4 blob storage |
 | 31 | none | none | none |
 | 32 | none | none | none |
 | 33 | none | none | none |
@@ -184,7 +185,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 27 | 0000640-codex-end-to-end-test | Codex end-to-end setup test | 0000221 | minor | 0.186.0 | merged | setup | 26 |
 | 28 | 0000641-local-web-console | Optional local web console | 0000605 | minor | 0.184.0 | merged | console | 26 |
 | 29 | 0000642-skill-evaluation-suite | Skill evaluation suite | 0000174 | minor | 0.185.0 | merged | eval | 26 |
-| 30 | 0000643-langfuse-skill-evaluation | Langfuse skill evaluation | 0000254 | minor | | pending | eval | 29 |
+| 30 | 0000643-langfuse-skill-evaluation | Langfuse skill evaluation | 0000254 | minor | 0.187.0 | merged | eval | 29 |
 | 31 | 0000644-governed-living-docs | Governed living docs with doc manifests | 0000645 | minor |  | pending | alone | 1-30 |
 | 32 | 0000646-how-zero-works | How Zero works process reference | 0000647 | minor |  | pending | docs | 31 |
 | 33 | 0000653-rule-7-done-field-order | Rule 7 reads Done fields in any order | 0000648 | minor | 0.176.0 | merged | build-log | 17 |
@@ -233,3 +234,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 28 | #300 | tag v0.184.0 | 0.184.0 | 2026-11-30T07:09:22Z |
 | 29 | #301 | tag v0.185.0 | 0.185.0 | 2026-11-30T07:59:38Z |
 | 27 | #302 | tag v0.186.0 | 0.186.0 | 2026-11-30T08:25:14Z |
+| 30 | #304 | tag v0.187.0 | 0.187.0 | 2026-12-04T05:08:24Z |
