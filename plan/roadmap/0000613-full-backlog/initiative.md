@@ -187,7 +187,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 30 | 0000643-langfuse-skill-evaluation | Langfuse skill evaluation | 0000254 | minor | | pending | eval | 29 |
 | 31 | 0000644-governed-living-docs | Governed living docs with doc manifests | 0000645 | minor |  | pending | alone | 1-30 |
 | 32 | 0000646-how-zero-works | How Zero works process reference | 0000647 | minor |  | pending | docs | 31 |
-| 33 | 0000653-rule-7-done-field-order | Rule 7 reads Done fields in any order | 0000648 | minor |  | pending | build-log | 17 |
+| 33 | 0000653-rule-7-done-field-order | Rule 7 reads Done fields in any order | 0000648 | minor | 0.176.0 | merged | build-log | 17 |
 | 34 | 0000655-route-approval-to-stopped-step | Route a human approval to a stopped step | 0000650 | minor |  | pending | driver | 9 |
 | 35 | 0000657-retrospective-in-every-step | Ship writes a retrospective in every step | 0000651 | minor |  | pending | ship | 23 |
 | 36 | 0000659-activate-waits-for-first-check | Activation waits for the first CI check | 0000652 | minor |  | pending | activate | 6 |
@@ -222,3 +222,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 24 | #291 | tag v0.173.0 | 0.173.0 | 2026-11-29T23:33:58Z |
 | 23 | #290 | tag v0.174.0 | 0.174.0 | 2026-11-29T23:46:34Z |
 | 21 | #289 | tag v0.175.0 | 0.175.0 | 2026-11-29T23:59:53Z |
+| 33 | #293 | tag v0.176.0 | 0.176.0 | 2026-11-30T01:57:22Z |
