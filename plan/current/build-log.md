@@ -88,4 +88,5 @@ Complete: P1 (2026-12-04T06:59:15Z)
 | MCP calls | `0` |
 | Parallel task batches | `2` |
 | Notes | two units in sequence, because the test must fail before the doc exists |
-
+- RED: test (test, 2026-12-04T06:59:51Z)
+- RED: docs (content, 2026-12-04T06:59:51Z)
