@@ -8,6 +8,8 @@
  *
  * Enforces these checks on in-project targets before allowing a Write or Edit (ADR-004):
  *   0. plan/current/** needs the plan/.orchestrator-active sentinel (REQ-007, ADR-003)
+ *   0b. A file under docs/ needs its manifest, in a repo that holds
+ *      docs/manifest/manifest.schema.json (0000644 ADR-0379). The block names the manifest.
  *   1. Always-permitted paths (plan/, docs/, CLAUDE.md, AGENTS.md) → pass.
  *      plan/backlog/ and plan/roadmap/ fall under plan/, so they pass between runs
  *      with no sentinel and no design.md.
@@ -40,6 +42,7 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
+import { manifestRelFor, SCHEMA_REL } from "./docs-rules.mjs";
 import { readStdin } from "./read-stdin.mjs";
 
 // Always-permitted: planning/doc artefacts and RAVINTIO internal files
@@ -433,6 +436,19 @@ function checkTarget(cwd, rawTarget) {
         "[RAVINTIO] No orchestrator sentinel at plan/.orchestrator-active. " +
         "Load the ravintio-orchestrator skill and complete P0 Discovery before " +
         "writing plan artefacts.\n"
+      );
+    }
+  }
+
+  // Check 0b — a governed doc needs its manifest (0000644 ADR-0379). It runs before the
+  // permitted paths, so it can only add a block. The manifest path keeps the target's case.
+  if (normRel.startsWith("docs/") && existsSync(join(cwd, SCHEMA_REL))) {
+    const doc = absTarget.replace(/\\/g, "/").split("/").slice(-relTarget.split("/").length).join("/");
+    const manifest = manifestRelFor(doc);
+    if (manifest && !existsSync(join(cwd, manifest))) {
+      block(
+        `[RAVINTIO] '${doc}' has no doc manifest. Write ${manifest} first, ` +
+        "with the fields in docs/manifest/manifest.schema.json.\n"
       );
     }
   }

@@ -114,3 +114,8 @@ Departure: P2 units U1 to U5 run inline without the test-writer, implementer, an
 - Done: U2 (content, inline, none, 2026-12-04T05:25:28Z)
 - Tests run: REQ-008: test-0000644-req-008-latest-release-rule.sh (2026-12-04T05:25:28Z)
 - In progress: U3 (2026-12-04T05:25:28Z)
+- RED: U3 (2026-12-04T05:25:47Z)
+- GREEN: U3 (2026-12-04T05:30:31Z)
+- Done: U3 (code, inline, none, 2026-12-04T05:30:31Z)
+- Tests run: REQ-003: test-0000644-req-003-write-hook.sh and every gate-write suite (2026-12-04T05:30:31Z)
+- In progress: U4 (2026-12-04T05:30:31Z)
