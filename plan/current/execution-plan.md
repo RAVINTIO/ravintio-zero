@@ -27,6 +27,8 @@ Each file follows the naming convention `req-{NNN}-{kebab-slug}.md` and the [Req
 | [req-004-no-key-in-files-or-logs.md](requirements/req-004-no-key-in-files-or-logs.md) | No Langfuse key reaches a tracked file, an output file, or a log |
 | [req-005-gate-write-subshell-restore.md](requirements/req-005-gate-write-subshell-restore.md) | `gate-write` restores the folder when a subshell closes |
 | [req-006-install-guide-and-docs.md](requirements/req-006-install-guide-and-docs.md) | The install guide, its link, and the standards update |
+| [req-007-rejected-upload-fails.md](requirements/req-007-rejected-upload-fails.md) | A rejected or failed upload exits 1 with the server message |
+| [req-008-install-runbook-shells.md](requirements/req-008-install-runbook-shells.md) | The runbook works in zsh and bash |
 
 ## Non-Functional Requirements
 
@@ -38,7 +40,7 @@ Each file follows the naming convention `req-{NNN}-{kebab-slug}.md` and the [Req
 
 ## API Summary
 
-This feature adds no HTTP endpoint. The reporter calls the Langfuse SDK. The SDK sends to the server named by `LANGFUSE_BASEURL`.
+This feature adds no HTTP endpoint. The reporter calls the Langfuse SDK. It sends to the server named by `LANGFUSE_BASE_URL`: traces to `/api/public/otel/v1/traces` and scores to `/api/public/scores`.
 
 ## Data Model Summary
 
@@ -46,7 +48,7 @@ This feature adds no HTTP endpoint. The reporter calls the Langfuse SDK. The SDK
 |--------|----------------|------------|--------------|
 | `results.json` | ravintio-zero | skill, skillCommit, model, ref, briefs | One file per output folder |
 | Langfuse trace | Langfuse server | name, tags, scores | One per brief |
-| Langfuse dataset | Langfuse server | name `ravintio-skill-evaluation`, items, runs | One item per brief |
+| Langfuse dataset | Langfuse server | name `ravintio-skill-evaluation`, items, experiments | One item per brief |
 
 ## Component Interactions
 
@@ -55,7 +57,7 @@ flowchart LR
     A[eval-run.mjs] -->|claude -p json| B[claude]
     A -->|results.json| C[eval-compare.mjs]
     A -->|reportRun| D[eval-langfuse]
-    D -->|langfuse SDK| E[Langfuse server]
+    D -->|Langfuse SDK and OTLP| E[Langfuse server]
 ```
 
 ## Test impact
@@ -103,12 +105,24 @@ Unit names: U-001 reporter (REQ-001). U-002 runner options (REQ-002). U-003 comp
 
 Every unit writes under both `src/ravintio-zero/` and `ravintio-zero/`.
 
+## Rerun plan for Langfuse v4
+
+The 2026-12-04 requirement change reruns P1 to P3. The table below replaces the concurrency plan above for the rerun. The units run in order in one context. Each one depends on the client shape that the unit before it fixes.
+
+| Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
+|------|-----------|--------|-------|-------------------|------------------|
+| U-007 | none | `eval-langfuse/` (`index.mjs`, `sdk.mjs`, `package.json`, lock file) and the REQ-001 test | 1 | It fixes the client shape | npm registry |
+| U-008 | U-007 | `eval-run.mjs`, the REQ-002, REQ-004, and REQ-007 tests | 2 | It uses the client shape | none |
+| U-009 | U-008 | `docs/langfuse-local-install.md`, the standard, the overview, ADR-0375, `component.yml`, and the REQ-006 and REQ-008 tests | 3 | It describes the final behaviour | none |
+
+Test impact for the rerun: the REQ-001, REQ-002, REQ-004, and REQ-006 suites of this feature pin the version 3 client and the old variable name. `test-0000642-req-001-002-runner.sh` reads the runner output. New test files need entries wherever `run-tests.sh` lists suites.
+
 ## Assumptions
 
 | ID | Assumption | Impact if Wrong |
 |----|-----------|----------------|
-| A-001 | The SDK reads `LANGFUSE_BASEURL` and no `LANGFUSE_HOST`. | Traces go to the wrong host. |
-| A-002 | A fake client can stand in for the SDK in tests. | The tests need a local HTTP stub. |
+| A-001 | The SDK reads `LANGFUSE_BASE_URL`. | Traces go to the wrong host. |
+| A-002 | A local stub server stands in for Langfuse in tests. | Only the live run shows a fault. |
 | A-003 | The verification report holds an Outcome column in every run. | The criteria item reads null. |
 
 ## Open Questions

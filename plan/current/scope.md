@@ -14,7 +14,9 @@ version: "0.1.0"
 
 ## In Scope
 
-- A reporter that sends one tagged trace per brief, with a score per rubric item, to a self-hosted Langfuse.
+- A reporter that sends one tagged trace per brief, with a score per rubric item, to a self-hosted Langfuse v4.
+- A non-zero exit when Langfuse rejects an event or an upload fails.
+- Runbook commands that work in zsh and bash.
 - Runner options `--skill`, `--model`, `--ref`, `--langfuse`, and `--langfuse-module`, and a `results.json` in each output folder.
 - A comparison command that prints two result sets side by side.
 - Tests that show no Langfuse key reaches a tracked file, an output file, or a log.
@@ -26,6 +28,7 @@ version: "0.1.0"
 
 - Any CI job that runs the runner.
 - Langfuse Cloud.
+- Langfuse v3, and any `LANGFUSE_MIGRATION_V4_WRITE_MODE` bridge.
 - A change to the three fixed briefs.
 - A build of entries 0000699 and 0000700.
 

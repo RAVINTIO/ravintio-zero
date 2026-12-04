@@ -7,7 +7,7 @@
 - Discovery: see `plan/current/discovery.md` (raw discovery findings. Do not embed them here. This document records confirmed decisions only)
 - Track: full
 - Version: 0.185.0 to 0.186.0 (minor, the queue sets it at merge)
-- Decisions: Langfuse keys and model calls need the human at P3 (chart row for step 30). Queue items name three more units: the `gate-write` subshell fix, the Langfuse install doc, and two backlog entries already filed.
+- Decisions: Langfuse keys and model calls need the human at P3 (chart row for step 30). Queue items name more units: the `gate-write` subshell fix, the Langfuse install doc, the move to Langfuse v4, and two runbook fixes. Two more queue items filed backlog entries. On 2026-12-04 the human chose Langfuse v4 after the live run (build log `Resolved:` line).
 
 ## Product Layer
 - User stories:
@@ -16,9 +16,9 @@
   - US-003: As a maintainer, I keep every Langfuse key in my environment, so that no key reaches a tracked file, a log, or agent context.
   - US-004: As a maintainer, I follow one install guide, so that Langfuse runs on my own machine with Docker Compose.
   - US-005: As a maintainer, I rely on `gate-write` to check a write after a subshell `cd` against the real folder. It then allows only what the design lists.
-- Acceptance criteria confirmed: 8
-- Constraints: the runner runs locally on request and never in CI. The `langfuse` package loads only when the maintainer passes `--langfuse`. The default run never loads it. Keys come from `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASEURL`. The subshell change narrows the guard and widens nothing.
-- Integrations: the `langfuse` npm package (3.39.2), a self-hosted Langfuse v3 server on the maintainer's machine, and the `claude` command line
+- Acceptance criteria confirmed: 8, plus the REQ-007 and REQ-008 criteria from the 2026-12-04 queue items
+- Constraints: the runner runs locally on request and never in CI. The Langfuse and OpenTelemetry packages load only when the maintainer passes `--langfuse`. The default run never loads them. Keys come from `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`. A rejected or failed upload exits 1. The subshell change narrows the guard and widens nothing.
+- Integrations: the version 6 Langfuse JavaScript SDK with OpenTelemetry, a self-hosted Langfuse v4 server on the maintainer's machine, and the `claude` command line
 
 ## Architecture Layer
 - Latency target: not constrained. A run takes as long as the model takes.
@@ -30,7 +30,7 @@
 - Cost boundary: each run costs paid model calls on the maintainer's account. The runner prints the brief count and needs `--yes`. The cost per brief appears in the trace and in the comparison.
 
 ## Engineering Layer
-- Stack: Node.js ES modules, Bash tests, one npm package (`langfuse`) kept in its own folder
+- Stack: Node.js ES modules, Bash tests, and the Langfuse and OpenTelemetry npm packages kept in their own folder. `--langfuse` needs Node.js 22 or later.
 - Components: `ravintio-zero` (one component). It gains `scripts/eval-langfuse/` (reporter and `package.json`), `scripts/eval-compare.mjs`, new runner options, and an install guide in `docs/`.
 - Data ownership: the runner owns its output folder and its `results.json`. Langfuse owns the traces. The runner writes to Langfuse only through the reporter.
 - Deployment: pack files in `src/ravintio-zero/`, mirrored to `ravintio-zero/`. Langfuse runs in Docker Compose outside this repo.
@@ -51,6 +51,8 @@
   - REQ-004: no Langfuse key appears in a tracked file, an output file, or a log.
   - REQ-005: `gate-write` restores the folder from before a subshell when the subshell closes (queue item `gate-write-subshell-cd`).
   - REQ-006: `docs/langfuse-local-install.md`, a link from the architecture overview, and the standards update (queue item `langfuse-install-doc`).
+  - REQ-007: a rejected or failed upload exits 1 with the server message (queue item `langfuse-v4-otel`).
+  - REQ-008: the "Connect the runner" commands work in zsh and bash (queue item `langfuse-runbook-zsh-and-folder`).
   - Queue items `flaky-late-reply-wait` and `step-guard-evasion`: filed as backlog entries 0000699 and 0000700 with no build.
 - Out:
   - Any CI job that runs the runner.
@@ -61,19 +63,20 @@
 
 ## Assumptions
 - The `claude -p --output-format json` result holds `total_cost_usd`, `num_turns`, and `usage` - impact if wrong: the rubric items for cost, tokens, and turns read as missing. The live run at P3 shows it.
-- The SDK reads `LANGFUSE_BASEURL` and no `LANGFUSE_HOST` - impact if wrong: traces go to the wrong host. The install doc names the variable the SDK reads.
-- A fake client can stand in for the SDK in tests - impact if wrong: the tests need a local HTTP stub.
+- The SDK reads `LANGFUSE_BASE_URL` - impact if wrong: traces go to the wrong host. The reporter also passes the address to the SDK itself.
+- A local stub server stands in for Langfuse in tests - impact if wrong: only the live run at P3 shows a fault.
 
 ## Risks
 - The human sets no keys, so no live trace exists. Likelihood medium, impact medium. The step waits at P3 and the tests cover the reporter with a fake client.
 - A key leaks into a log. Likelihood low, impact high. REQ-004 tests the runner output and the tracked files.
 - The subshell fix blocks a command that passed before. Likelihood low, impact low. The change only narrows the guard.
-- A new npm package adds supply-chain exposure. Likelihood low, impact medium. The step pins the version and commits the lock file. Nothing installs until the maintainer runs `npm ci` in the folder.
+- The npm packages add supply-chain exposure. Likelihood low, impact medium. The step pins exact versions and commits the lock file. Nothing installs until the maintainer runs `npm ci` in the folder.
+- CI installs no package, so CI skips the stub tests that need the real SDK. Likelihood high, impact medium. The step runs them locally with the packages installed.
 
 ## Dependencies
 - Upstream: step 29 (merged) for the runner and the briefs.
 - Downstream: step 31 adds manifests to docs. It needs one for `docs/langfuse-local-install.md`.
-- Approved dependencies: the `langfuse` npm package (library), the Langfuse web and worker images, and the Postgres, ClickHouse, Redis, and MinIO images (services). The chart approved each for step 30.
+- Approved dependencies: the Langfuse and OpenTelemetry JavaScript packages (libraries). The services are the Langfuse v4 images with Postgres, ClickHouse, Redis, and MinIO. The chart approved step 30's Langfuse set. The human's 2026-12-04 decision moves it to version 4.
 
 ## Active Skills
 None
@@ -87,6 +90,8 @@ None
 | REQ-004 - no key in files or logs | ravintio-implement | test over tracked files and output |
 | REQ-005 - gate-write subshell restore | ravintio-implement | hook with a test in both trees |
 | REQ-006 - install guide and standards | ravintio-implement | docs unit |
+| REQ-007 - rejected upload fails | ravintio-implement | script with a test |
+| REQ-008 - runbook shells | ravintio-implement | docs unit with a test |
 
 ## Repo Instructions
 - custom-001 local git only, custom-002 prefer subagent decomposition, custom-004 ship pushes and raises the PR, custom-006 standing setup refresh approval. None change this step.

@@ -19,7 +19,7 @@ version: "0.1.0"
 | Brief | A fixed feature request in `scripts/eval-briefs/` that the runner gives to the pipeline. | fixed brief | ravintio-zero |
 | Rubric item | One scored measure of a run: `workflow`, `criteria`, `tool_calls`, `tokens`, or `cost_usd`. | score item | ravintio-zero |
 | Trace | One Langfuse record of one brief run. | none | ravintio-zero |
-| Dataset run | A Langfuse group of traces for one skill commit and one model. | experiment run | ravintio-zero |
+| Experiment | A Langfuse group of traces for one skill commit and one model, over the dataset. | experiment run | ravintio-zero |
 | Skill commit | The last commit in the clone that touched the skill's folder. | none | ravintio-zero |
 | Results file | `results.json` in a runner output folder. It holds the full result of one run. | none | ravintio-zero |
 | Reporter | The module in `scripts/eval-langfuse/` that sends traces and scores. | none | ravintio-zero |

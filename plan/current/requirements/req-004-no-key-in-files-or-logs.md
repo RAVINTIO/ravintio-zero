@@ -18,7 +18,7 @@ As a maintainer, I keep every Langfuse key in my environment, so that no key rea
 ## Functional Requirements
 - The reporter and the runner read the keys from the environment only. They accept no key as an argument.
 - The runner never prints, logs, or writes a key value. This covers the table, the error lines, `results.json`, and `claude-output.txt`.
-- The reporter replaces each key value in an error message with `[redacted]` before it prints the message.
+- The reporter replaces each key value, and the Basic authorisation value built from the keys, with `[redacted]` before it prints a message.
 - No tracked file holds a string that matches a Langfuse key. A key starts with `pk-lf-` or `sk-lf-` and continues with eight or more hex digits or hyphens.
 - The install guide shows keys as `pk-lf-...` and `sk-lf-...` only.
 
@@ -31,7 +31,7 @@ As a maintainer, I keep every Langfuse key in my environment, so that no key rea
   - Given a client whose upload error message holds both key values
   - When the runner reports to Langfuse
   - Then the printed line holds `[redacted]` and neither value
-  - And the exit code stays 0
+  - And the exit code is 1
 - [ ] AC-3: no key in tracked files
   - Given the tracked files of the repo
   - When a test greps them for the key pattern

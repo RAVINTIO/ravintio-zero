@@ -46,7 +46,7 @@ One wave. All six features ship together.
 
 | From | To | Method | Contract |
 |------|-----|--------|----------|
-| eval runner | Langfuse server | HTTPS or HTTP through the `langfuse` package | One trace per brief with tags, scores, and a dataset run item |
+| eval runner | Langfuse server | HTTPS or HTTP through the Langfuse SDK and OTLP | One experiment trace per brief with tags and scores |
 | eval runner | `claude` command line | process, `claude -p --output-format json` | Result JSON with cost, tokens, and turns |
 
 ## Stack
@@ -90,7 +90,7 @@ One wave. All six features ship together.
 - Local only. Never in CI. Keys stay in the environment.
 
 ### Assumptions
-- The SDK reads `LANGFUSE_BASEURL`. The `claude -p --output-format json` result carries cost and usage.
+- The SDK reads `LANGFUSE_BASE_URL`. The `claude -p --output-format json` result carries cost and usage.
 
 ## Scenario Paths
 

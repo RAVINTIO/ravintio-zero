@@ -194,6 +194,46 @@ Queue item langfuse-runbook-zsh-and-folder: becomes REQ-008 of this step
 
 Deviation: P3 reopens as a rerun from P1. The verification report, security report, and acceptance evidence describe the v3 reporter, so this rerun replaces them. (2026-12-04T03:49:01Z)
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T03:49:00Z` |
+| End | `2026-12-04T03:50:31Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | rerun for the Langfuse v4 requirement change |
+
+Deviation: The chart approved the `langfuse` package and Langfuse v3 images. The step now uses `@langfuse/client`, `@langfuse/otel`, and `@langfuse/tracing` 6.2.0, the OpenTelemetry packages in the chart's dependency rows, and the Langfuse v4 images. The agent checked each name and version against the npm registry and rewrote the step 30 dependency rows. (2026-12-04T03:50:31Z)
+
+Deviation: `@opentelemetry/api` is 1.9.1 and not the latest 1.10.0, and the exporter packages are 0.223.2 and not 0.302.0. `@langfuse/otel` 6.2.0 requires `@opentelemetry/core` 2 and exporters below 0.300.0, and `core` 2.12.1 requires `api` below 1.10.0. (2026-12-04T03:50:31Z)
+
+Deviation: ADR-0375, REQ-001, REQ-002, REQ-004, REQ-006, the design, and the plan artifacts now name Langfuse v4, `LANGFUSE_BASE_URL`, and exit code 1 for a failed upload. The agent updated ADR-0375 in place, because it has not shipped. (2026-12-04T03:50:31Z)
+
+Gate accepted: P1 is self-confirmed in an autonomous initiative step.
+
+Complete: P1 (2026-12-04T03:50:31Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T03:50:31Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | rerun; units run in order in one context |
+
+- In progress: U-007 (2026-12-04T03:50:31Z)
+
 ---
 
 ## Summary (filled at ship, P4)

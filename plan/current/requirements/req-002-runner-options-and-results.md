@@ -24,7 +24,7 @@ As a maintainer, I name the skill, the model, and the ref, so that each run carr
 - The runner reads the criteria count from `verification-report.md` in the run folder. It counts table rows whose Outcome cell reads `verified` as met, and every row with an Outcome cell as the total.
 - The runner writes `results.json` in the output folder. It holds the skill, skill commit, model, ref, and one object per brief with `name`, `score`, `note`, `criteria`, `toolCalls`, `tokens`, and `costUsd`.
 - With `--langfuse`, the runner checks the keys and loads the client before it runs any brief. If a key is missing or the package is absent, it exits 2 with no model call. The message names the missing variables and never prints a value.
-- After the table prints, the runner reports to Langfuse. A report failure prints one line with no key value and does not change the exit code.
+- After the table prints, the runner reports to Langfuse. A report failure prints a line with no key value and exits 1, as REQ-007 describes.
 
 ## Acceptance Criteria
 - [ ] AC-1: options reach the clone, the command, and the results file

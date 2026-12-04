@@ -61,12 +61,13 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | Step | Name | Kind | Purpose |
 |------|------|------|---------|
 | 1-29 | none | none | none |
-| 30 | `langfuse` npm package | library | Send traces and scores from the evaluation runner |
-| 30 | Langfuse web and worker images | service | Self-hosted Langfuse v3 in Docker Compose on the maintainer's machine |
-| 30 | Postgres image | service | Langfuse v3 storage |
-| 30 | ClickHouse image | service | Langfuse v3 trace storage |
-| 30 | Redis image | service | Langfuse v3 queue and cache |
-| 30 | MinIO image | service | Langfuse v3 blob storage |
+| 30 | `@langfuse/client` 6.2.0, `@langfuse/otel` 6.2.0, and `@langfuse/tracing` 6.2.0 npm packages | library | Send traces and scores from the evaluation runner |
+| 30 | `@opentelemetry/api` 1.9.1, `core` 2.12.1, `sdk-trace-base` 2.12.1, `sdk-trace-node` 2.12.1, `exporter-trace-otlp-http` 0.223.2, and `otlp-exporter-base` 0.223.2 npm packages | library | Export the traces over OpenTelemetry |
+| 30 | Langfuse web, worker, and AI gateway images | service | Self-hosted Langfuse v4 in Docker Compose on the maintainer's machine |
+| 30 | Postgres image | service | Langfuse v4 storage |
+| 30 | ClickHouse image | service | Langfuse v4 trace storage |
+| 30 | Redis image | service | Langfuse v4 queue and cache |
+| 30 | MinIO image | service | Langfuse v4 blob storage |
 | 31 | none | none | none |
 | 32 | none | none | none |
 | 33 | none | none | none |

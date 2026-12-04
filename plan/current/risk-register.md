@@ -20,14 +20,16 @@ version: "0.1.0"
 | R-001 | security | A Langfuse key reaches a tracked file, a log, or an output file. | low | high | The reporter reads keys from the environment only and redacts them in errors. REQ-004 tests the output and the tracked files. | open |
 | R-002 | operational | The maintainer sets no keys, so no live trace exists at P3. | medium | medium | The step waits at P3 for the human. The reporter tests use a fake client. | open |
 | R-003 | technical | The `claude -p` JSON output lacks cost or usage fields. | medium | low | A missing field becomes null. The live run at P3 shows the real shape. | open |
-| R-004 | security | The new `langfuse` package adds supply-chain exposure. | low | medium | The folder pins one version and commits a lock file. The default run never loads the package. | open |
+| R-004 | security | The Langfuse and OpenTelemetry packages add supply-chain exposure. | low | medium | The folder pins exact versions and commits a lock file. The default run never loads them. | open |
 | R-005 | technical | The `gate-write` fix blocks a command that passed before. | low | low | The change only narrows the guard. Tests cover the three subshell forms, the case form, and the redirect form. A redirect after `)` now blocks if either folder is outside the design. | open |
+| R-007 | technical | CI installs no package, so a break in `sdk.mjs` passes CI. | high | medium | The stub tests run the real SDK locally, and the human runs the live eval at P3. | open |
+| R-008 | technical | `@opentelemetry/api` stays on 1.9.1, one release behind, because `@opentelemetry/core` 2 rejects 1.10. | high | low | The next Langfuse SDK release that accepts newer OpenTelemetry packages lifts the pin. | open |
 | R-006 | technical | A pinned test or the pack mirror check fails on the new files. | medium | low | The plan lists each pin in the test impact table. The suite runs before P3. | open |
 
 ## Assumptions Logged as Risks
 
 | ID | Assumption | Impact if Wrong | Status |
 |----|-----------|----------------|--------|
-| A-001 | The SDK reads `LANGFUSE_BASEURL` and no `LANGFUSE_HOST`. | Traces go to the wrong host. The guide names the variable the SDK reads. | open |
-| A-002 | A fake client can stand in for the SDK in tests. | The tests need a local HTTP stub. | open |
+| A-001 | The SDK reads `LANGFUSE_BASE_URL`. | Traces go to the wrong host. The reporter also passes the address to the SDK. | open |
+| A-002 | A local stub server stands in for Langfuse in tests. | Only the live run shows a fault. | open |
 | A-003 | The verification report holds an Outcome column in every run. | The criteria item reads null. | open |

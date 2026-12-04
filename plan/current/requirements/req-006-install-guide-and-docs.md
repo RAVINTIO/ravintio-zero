@@ -16,8 +16,8 @@ version: "0.1.0"
 As a maintainer, I follow one guide, so that Langfuse runs on my own machine with Docker Compose.
 
 ## Functional Requirements
-- `docs/langfuse-local-install.md` holds the draft from the queue item. It holds no history and no change record.
-- The guide names the variables that the installed `langfuse` package reads. The package at 3.39.2 reads `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASEURL`. The guide sets `LANGFUSE_BASEURL`.
+- `docs/langfuse-local-install.md` describes a Langfuse version 4 install with the Docker Compose file on the Langfuse `main` branch. It keeps the port table. It holds no history and no change record.
+- The guide names the variables that the version 6 SDK reads: `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`.
 - `docs/architecture-overview.md` links the guide where it names the evaluation runner.
 - `ravintio-zero/standards/skill-evaluation-standards.md` documents `--skill`, `--model`, `--ref`, `--langfuse`, `eval-compare.mjs`, `results.json`, the rubric items, and the three variables. Both trees hold the file.
 - The architecture overview describes the reporter and the comparison command.
@@ -28,7 +28,7 @@ As a maintainer, I follow one guide, so that Langfuse runs on my own machine wit
 - [ ] AC-1: the guide names the right variable
   - Given the guide
   - When a test reads it
-  - Then it holds `LANGFUSE_BASEURL` and no `LANGFUSE_HOST`
+  - Then it holds `LANGFUSE_BASE_URL`, and no `LANGFUSE_HOST` and no `LANGFUSE_BASEURL`
 - [ ] AC-2: the overview links the guide
   - Given `docs/architecture-overview.md`
   - When a test reads it
