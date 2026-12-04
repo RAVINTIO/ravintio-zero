@@ -111,6 +111,8 @@ To anchor a rule, put `<!-- rule: <id> -->` at the start of its line or item. Us
 
 ## 9. Test scope per phase
 
+A repo names its baseline and full-suite command in the optional `baselineCommand` key of `product.yml`. `scripts/baseline-command.mjs` prints it, or prints the pack suite command when the key is absent. P0, P2, and P3 run that command.
+
 A TDD cycle runs the new test and the tests that cover the files the unit changed. The agent starts one full suite run in the background after the last requirement turns green, and fixes any failure before P2 completes. Each cycle appends a `Tests run:` line to the build log.
 
 At P0, the run records the suites that fail on the base commit in `plan/current/baseline-failures.md`, with `scripts/baseline-failures.mjs record`. At P3, `scripts/baseline-failures.mjs check` prints each failed suite as `inherited:` or `new:` and exits 1 on a new one. P3 stops only on a new suite and lists the inherited ones in the build report.
@@ -121,4 +123,4 @@ P3 runs the suite in a clean clone of `HEAD` with `scripts/clean-clone-test.mjs`
 
 ## 10. Scratch files
 
-<!-- rule: scratch-under-tmpdir --> A test or agent writes scratch files under `$TMPDIR` and never to a hard-coded `/tmp` path. In a step session, `$TMPDIR` is `{worktree}/.t`. The test runner sets `$TMPDIR` to a private folder for every suite. A suite that makes a temp folder removes it with a `trap` on `EXIT`, and exits on `TERM`, `INT`, and `HUP` so that trap runs. No script removes a path by name in a shared temp folder. A test fails any pack script that does (0000583 ADR-0352).
+<!-- rule: scratch-under-tmpdir --> A test or agent writes scratch files under `$TMPDIR` and never to a hard-coded `/tmp` path. In a step session, the driver sets `$RAVINTIO_STEP_TMP` and `$TMPDIR` to `{worktree}/.t`. The Claude Code Bash tool replaces `$TMPDIR` but keeps `$RAVINTIO_STEP_TMP`, so an agent puts its scratch under `$RAVINTIO_STEP_TMP` when it has a value. The test runner makes its run folder under that variable and sets `GIT_CEILING_DIRECTORIES` to the run folder (0000614 ADR-0352). A suite that makes a workspace calls `require_workspace` from `helpers/assert.sh`, so an empty `mktemp` result stops the suite. The test runner sets `$TMPDIR` to a private folder for every suite. A suite that makes a temp folder removes it with a `trap` on `EXIT`, and exits on `TERM`, `INT`, and `HUP` so that trap runs. No script removes a path by name in a shared temp folder. A test fails any pack script that does (0000583 ADR-0352).

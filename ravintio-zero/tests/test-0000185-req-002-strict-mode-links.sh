@@ -21,12 +21,12 @@ check() {
 
 ok=1
 if grep -F '| Orchestrator sentinel and strict mode |' "$GS" \
-  | grep -qF '(project-operations.md#strict-orchestrator-mode)'; then ok=0; fi
+  | grep -F '(project-operations.md#strict-orchestrator-mode)' >/dev/null; then ok=0; fi
 check "req-002 AC-1: getting-started strict mode row links to the strict mode section" "$ok"
 
 ok=1
 if [ -f "$README" ] && grep -F '| `--strict-orchestrator` |' "$README" \
-  | grep -qF '(ravintio-zero/project-operations.md#strict-orchestrator-mode)'; then ok=0; fi
+  | grep -F '(ravintio-zero/project-operations.md#strict-orchestrator-mode)' >/dev/null; then ok=0; fi
 check "req-002 AC-2: README --strict-orchestrator row links to the strict mode section" "$ok"
 
 ok=1

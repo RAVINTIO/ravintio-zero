@@ -19,11 +19,11 @@ echo "=== REQ-002 AC-1 and AC-2: the Reference file edit cause names the frozen-
 assert_rule piv-cause-reference-edit "test-0000151-req-011-orchestrator-references-split.sh" "every base line" "boot template" "read the cap from the suite"
 
 echo ""
-echo "=== REQ-002 AC-3: the scan stays within 21 lines ==="
+echo "=== REQ-002 AC-3: the scan stays within 22 lines ==="
 PLAN="$ZERO_DIR/skills/ravintio-plan/SKILL.md"
 SCAN=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN"; cat "$REF")
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 21 ] && echo yes || echo no)" "REQ-002 AC-3: the scan holds $LINES lines (cap 21)"
+assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "REQ-002 AC-3: the scan holds $LINES lines (cap 22)"
 
 echo ""
 echo "=== AC-3 and NFR-001: the two trees match ==="

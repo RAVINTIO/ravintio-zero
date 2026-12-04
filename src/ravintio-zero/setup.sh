@@ -240,6 +240,11 @@ write_boot_file() {
   local path="$1"
   local content="$2"
 
+  # A link at the boot file path would send the template to its target (0000638).
+  if [ -L "$path" ]; then
+    echo "  ! Refused: $(basename "$path") is a link, boot file not written"
+    return 0
+  fi
   mkdir -p "$(dirname "$path")"
   preserve_developer_boot_file "$path" "$content"
   if [ ! -f "$path" ]; then
@@ -335,6 +340,8 @@ append_override_instructions() {
   # $1 = boot file relative to the project root (may be empty), $2 = skills dir.
   local boot_file=""
   [ -n "${1:-}" ] && boot_file="$PROJECT_ROOT/$1"
+  # A link at the boot file path would send the block to its target (0000638).
+  [ -n "$boot_file" ] && [ -L "$boot_file" ] && boot_file=""
   local skills_dir="${2:-}"
   local instr_dir="$PROJECT_ROOT/ravintio-overrides/instructions"
   local start_marker="<!-- ravintio-overrides:instructions:start -->"
@@ -1045,7 +1052,25 @@ initialize_repo() {
       cp "$gitignore_src" "$gitignore_dest"
       echo "  + .gitignore (copied)"
     else
-      echo "  - .gitignore (already exists at root, skipped)"
+      # Append the pack's required ignore lines that the consumer file lacks (0000624).
+      # The list must match REQUIRED_IGNORE_LINES in setup.ps1.
+      local required_ignore_lines=("plan/.initiative-ack" "plan/.prefix-misses.log")
+      local added_lines=() ignore_line
+      for ignore_line in "${required_ignore_lines[@]}"; do
+        if ! grep -qxF -- "$ignore_line" "$gitignore_dest"; then
+          # Start on a fresh line when the file has no final newline.
+          if [ -s "$gitignore_dest" ] && [ -n "$(tail -c 1 "$gitignore_dest")" ]; then
+            printf '\n' >> "$gitignore_dest"
+          fi
+          printf '%s\n' "$ignore_line" >> "$gitignore_dest"
+          added_lines+=("$ignore_line")
+        fi
+      done
+      if [ "${#added_lines[@]}" -gt 0 ]; then
+        echo "  + .gitignore (added required lines: ${added_lines[*]})"
+      else
+        echo "  - .gitignore (already holds the required lines)"
+      fi
     fi
   else
     echo "  ! Warning: .gitignore not found in the ravintio-zero directory ($gitignore_src)"
@@ -1263,6 +1288,16 @@ out/
   elif ! grep -q "RAVINTIO - Token Reduction" "$PROJECT_ROOT/$ignore_file"; then
     echo "$ignore_content" >> "$PROJECT_ROOT/$ignore_file"
     echo "  + $ignore_file (appended RAVINTIO ignore rules)"
+  fi
+}
+
+# Writes the doc manifests schema, the README, and a starter manifest for each
+# doc that has none (0000644 ADR-0378). init never overwrites a manifest.
+init_doc_manifests() {
+  echo ""
+  echo "  Doc Manifests"
+  if ! command -v node >/dev/null 2>&1 || ! node "$SCRIPT_DIR/scripts/docs-check.mjs" init --root "$PROJECT_ROOT"; then
+    echo "  ! Warning: could not write the doc manifests, continuing" >&2
   fi
 }
 
@@ -1733,6 +1768,7 @@ echo "RAVINTIO Setup"
 echo "========================================"
 
 initialize_repo
+init_doc_manifests
 activate_guardrails
 
 # Write strict-mode sentinel if --strict-orchestrator flag was passed (REQ-008)

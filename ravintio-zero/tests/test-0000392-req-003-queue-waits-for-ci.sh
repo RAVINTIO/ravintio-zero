@@ -7,6 +7,7 @@ export MQ_POLL_MS=20
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/queue-archive.sh"
 
 TOOL="$SCRIPT_DIR/../scripts/merge-queue.mjs"
 WORK="$(mktemp -d)"
@@ -96,6 +97,7 @@ CHART
     for n in 1 2; do
       git checkout -q -b "feat/s$n" initiative/x
       echo "step $n" > "step-$n.txt"
+      add_step_archive $n
       git add -A && git commit -q -m "feat: step $n" && git push -q origin "feat/s$n"
     done
     git checkout -q initiative/x

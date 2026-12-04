@@ -23,12 +23,12 @@ assert_equals "0" "$CODE" "AC-1: RED exits 0"
 run_mark green "U1 thing" --log "$TMP/log.md"
 assert_equals "0" "$CODE" "AC-1: a lower-case kind exits 0"
 LAST_TWO="$(tail -2 "$TMP/log.md")"
-if printf '%s\n' "$LAST_TWO" | head -1 | grep -Eq "^- RED: U1 thing \($TIME_RE\)$"; then
+if printf '%s\n' "$LAST_TWO" | head -1 | grep -E "^- RED: U1 thing \($TIME_RE\)$" >/dev/null; then
   _pass_line "AC-1: the RED line has the unit and a clock time"
 else
   _fail_line "AC-1: the RED line has the unit and a clock time"; FAIL=$((FAIL+1))
 fi
-if printf '%s\n' "$LAST_TWO" | tail -1 | grep -Eq "^- GREEN: U1 thing \($TIME_RE\)$"; then
+if printf '%s\n' "$LAST_TWO" | tail -1 | grep -E "^- GREEN: U1 thing \($TIME_RE\)$" >/dev/null; then
   _pass_line "AC-1: the GREEN line has the unit and a clock time"
 else
   _fail_line "AC-1: the GREEN line has the unit and a clock time"; FAIL=$((FAIL+1))
@@ -37,7 +37,7 @@ fi
 echo "=== AC-2: Done line ==="
 run_mark Done "U1 thing" --class code --tier inline --effort none --log "$TMP/log.md"
 assert_equals "0" "$CODE" "AC-2: Done exits 0"
-if tail -1 "$TMP/log.md" | grep -Eq "^- Done: U1 thing \(code, inline, none, $TIME_RE\)$"; then
+if tail -1 "$TMP/log.md" | grep -E "^- Done: U1 thing \(code, inline, none, $TIME_RE\)$" >/dev/null; then
   _pass_line "AC-2: the Done line has the dispatch standard form"
 else
   _fail_line "AC-2: the Done line has the dispatch standard form"; FAIL=$((FAIL+1))

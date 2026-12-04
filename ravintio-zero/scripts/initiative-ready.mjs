@@ -88,4 +88,12 @@ try {
   }
   fail(`could not write the ready file (${err.code ?? 'error'})`);
 }
+// Read the file back before the Ready line, so a session never reports a file that is not there.
+let back;
+try {
+  back = fs.readFileSync(file, 'utf8').trim();
+} catch {
+  back = '';
+}
+if (back !== opts.pr) fail('the ready file does not read back as the PR number');
 process.stdout.write(`I-D Advance: Ready: PR #${opts.pr}\n`);

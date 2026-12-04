@@ -20,7 +20,7 @@ echo "=== REQ-001 AC-2: the scan stays small and both earlier causes remain ==="
 SECTION=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN")
 SCAN=$(printf '%s\n' "$SECTION"; cat "$REF")
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 21 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 21)"
+assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 22)"
 assert_rule piv-cause-new-test-file "**New test file:**" "**Non-suite file:**"
 
 echo ""

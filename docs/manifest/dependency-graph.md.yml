@@ -1,0 +1,14 @@
+doc: docs/dependency-graph.md
+type: reference
+scope: This doc shows what each part of the pack depends on.
+out_of_scope:
+  - "Behaviour belongs in docs/architecture-overview.md."
+  - "Reasons for a decision belong in docs/adr/."
+sections:
+  - "Component dependency diagram"
+  - "Edges that matter"
+limits:
+  words: 2500
+  list_items: 20
+owner: ravintio-implement
+update_when: []

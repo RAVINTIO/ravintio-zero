@@ -8,13 +8,17 @@
 //   RED, GREEN   - {KIND}: {unit} ({time}), or {KIND}: {unit} ({class}, {time}) with --class
 //   Done         - Done: {unit} ({class}, {tier}, {effort}, {time}). The three flags are required.
 // The kind is not case sensitive. The default log is plan/current/build-log.md.
-// The line goes before a "## Summary" heading when the log has one, else at the end.
+// The line goes above the "---" divider that precedes a "## Summary" heading, so it stays inside
+// the newest phase block (0000630 ADR-0364). With no divider it goes before the heading.
+// With no heading it goes at the end.
 // A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind,
-// a missing unit, a missing Done flag, a log that does not exist, or a symlinked log.
+// a missing unit, a missing Done flag, a class outside the five unit classes, an inline or docs
+// unit with no earlier RED and GREEN line (0000653), a log that does not exist, or a symlinked log.
 
 import { readFileSync, writeFileSync, lstatSync } from 'node:fs';
 
 const KINDS = { red: 'RED', green: 'GREEN', done: 'Done' };
+const CLASSES = ['content', 'code', 'test', 'config', 'docs'];
 
 function refuse(message) {
   process.stderr.write(`build-log-mark: ${message}\n`);
@@ -51,6 +55,7 @@ if (kind === 'Done') {
   for (const need of ['class', 'tier', 'effort']) {
     if (!flags[need]) refuse(`Done needs --${need}`);
   }
+  if (!CLASSES.includes(flags.class)) refuse(`the class ${flags.class} is not one of ${CLASSES.join(', ')}`);
   line = `- Done: ${unit} (${flags.class}, ${flags.tier}, ${flags.effort}, ${time})`;
 } else {
   line = `- ${kind}: ${unit} (${flags.class ? `${flags.class}, ` : ''}${time})`;
@@ -65,11 +70,25 @@ try {
   refuse(`cannot read ${log}`);
 }
 
+if (kind === 'Done' && (flags.tier === 'inline' || flags.class === 'docs')) {
+  // An inline or docs unit needs both markers before Done, as check 7 of build-log-check.mjs requires (0000653).
+  const escaped = unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const word of ['RED', 'GREEN']) {
+    if (!new RegExp(`^\\s*(?:[-*]\\s*)?${word}:\\s*${escaped}\\s+\\(`, 'm').test(text)) {
+      refuse(`${flags.tier === 'inline' ? 'an inline' : 'a docs'} unit needs a "${word}: ${unit}" line before Done`);
+    }
+  }
+}
+
 const lines = text.split('\n');
 const at = lines.findIndex((l) => /^## Summary/.test(l));
 if (at >= 0) {
   let insert = at;
   while (insert > 0 && lines[insert - 1].trim() === '') insert--;
+  if (insert > 0 && lines[insert - 1].trim() === '---') {
+    insert--;
+    while (insert > 0 && lines[insert - 1].trim() === '') insert--;
+  }
   lines.splice(insert, 0, line);
   writeFileSync(log, lines.join('\n'));
 } else {

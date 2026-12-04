@@ -1,0 +1,11 @@
+doc: docs/adr/
+type: decision record
+scope: Each file records one architecture decision.
+out_of_scope:
+  - "The current state of the system belongs in the other docs."
+sections: []
+limits:
+  words: 5000
+  list_items: 50
+owner: ravintio-plan
+update_when: []

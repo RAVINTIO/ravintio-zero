@@ -87,9 +87,7 @@ Read this file before you act on its topic.
 
 ## Test impact scan
 
-<!-- rule: piv-plan-impact-scan --> Run this scan before you write the execution plan. For each cause in the reference file that the run triggers, grep `ravintio-zero/tests/` and the repo's own test folders. Take those folders from the stack declaration, or use `tests/`, `test/`, and `__tests__/`. List every match under `## Test impact` in the execution plan, in the unit that edits the file. For each test you list, grep `ravintio-zero/tests/regression/` for a file with the same name, and list the match.
-
-Read `references/test-impact-causes.md` for the causes and what to grep for each.
+<!-- rule: piv-plan-impact-scan --> Run this scan before you write the execution plan. For each cause in the reference file that the run triggers, grep `ravintio-zero/tests/` and the repo's own test folders. Take those folders from the stack declaration, or use `tests/`, `test/`, and `__tests__/`. List every match under `## Test impact` in the execution plan, in the unit that edits the file. For each test you list, grep `ravintio-zero/tests/regression/` for a file with the same name, and list the match. Read `references/test-impact-causes.md` for the causes and what to grep for each.
 
 <!-- rule: piv-plan-impact-none-found --> If a grep matches nothing, write `none found` in the row.
 
@@ -144,7 +142,7 @@ No ADR for decisions already mandated by the requirements, direct consequences o
 - <!-- rule: shp-plan-adr-write --> Write the ADR to `docs/adr/{NNNN}-{slug}.md` with status `proposed`. Ship sets it to `accepted`. Name its component in the `Component` field.
 - <!-- rule: shp-plan-oldest-shell --> If an ADR picks a shell feature, add a line `Oldest shell: {shell and version}` and check that the feature exists there. Check 9 enforces it.
 - Consequences include at least one positive and one negative.
-- <!-- rule: shp-plan-adr-superseded --> If a decision supersedes a prior ADR, the new ADR names the one it replaces. Mark the prior one `Superseded by {number}`. Nobody deletes an ADR.
+- <!-- rule: shp-plan-adr-superseded --> If a decision supersedes a prior ADR, the new ADR names the one it replaces. Add a `## Revision` section to the prior one that says `Superseded by {number}`. Never edit its original text. Nobody deletes an ADR.
 
 ## Gate
 
@@ -156,6 +154,7 @@ The plan phase ends at one human gate. Before presenting the gate summary:
 
 <!-- rule: plan-audit-refresh -->
 4. If a requirement targets advisories or dependency versions, re-run the dependency audit before the plan gate. Use the repo's own audit command from the stack declaration. Log `Audit: re-run at P1 ({result})` in the build log. If the fix needs a library outside the `Approved dependencies` list, stop at the plan gate with the dependency exception stop: `{prefix} Blocked: new dependency {name} is not on the approved list. Approve it or choose an approved alternative.`
+5. <!-- rule: plan-latest-version --> For each new or changed dependency, confirm from its registry that the version is the latest stable release. Log `Version: {name} {version} latest at {registry} ({time})` in the build log. `ravintio-zero/standards/library-standards/_version-policy.md` holds the rule.
 
 Then present the artifact set summary and stop for human confirmation. Agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`.
 

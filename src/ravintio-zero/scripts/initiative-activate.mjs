@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // initiative-activate.mjs: runs I-B Activate in order after one confirmation.
 // Usage: node ravintio-zero/scripts/initiative-activate.mjs [draft-path] [--yes] [--dry-run]
+// Env: RAVINTIO_ACTIVATE_CHECK_WAIT (seconds, default 120) and RAVINTIO_ACTIVATE_CHECK_POLL (seconds, default 5) set the wait for a first check.
 // Runs only git and gh. Never force-pushes. Merges only into initiative/* branches.
 // A rerun after a stop resumes at the PR step. Prints the driver and watcher commands.
 
@@ -45,9 +46,20 @@ function fmStatus(text) {
 // Find the draft: an explicit path, or the single charted draft in plan/roadmap/.
 function findDraft() {
   if (positional.length > 0) {
-    let p = path.resolve(root, positional[0]);
+    const named = path.resolve(root, positional[0]);
+    if (fs.existsSync(named) && fs.lstatSync(named).isSymbolicLink()) block(`refused a symlinked draft path: ${positional[0]}`);
+    let p = named;
     if (fs.existsSync(p) && fs.statSync(p).isFile()) p = path.dirname(p);
-    if (!fs.existsSync(path.join(p, "initiative.md"))) block(`no initiative.md at ${positional[0]}`);
+    const file = path.join(p, "initiative.md");
+    if (!fs.existsSync(file)) block(`no initiative.md at ${positional[0]}`);
+    if (fs.lstatSync(p).isSymbolicLink() || fs.lstatSync(file).isSymbolicLink()) {
+      block(`refused a symlinked draft path: ${positional[0]}`);
+    }
+    const rel = path.relative(fs.realpathSync(root), fs.realpathSync(p));
+    if (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+      block(`draft path is outside the repo root: ${positional[0]}`);
+    }
+    if (fmStatus(fs.readFileSync(file, "utf8")) !== "charted") block(`the draft at ${positional[0]} is not charted`);
     return p;
   }
   const dir = path.join(root, "plan", "roadmap");
@@ -73,7 +85,7 @@ if (draftDir) {
 } else if (onActivateBranch) {
   idSlug = onActivateBranch[1];
 } else {
-  block("no charted draft in plan/roadmap/");
+  block("no charted draft in plan/roadmap/. For an early initiative branch, pass the draft path: node ravintio-zero/scripts/initiative-activate.mjs --yes {draft path}");
 }
 if (!/^\d{7}-[a-z0-9][a-z0-9-]*$/.test(idSlug)) block(`bad initiative folder name: ${idSlug}`);
 
@@ -104,14 +116,9 @@ if (fs.existsSync(activeFile) && !onActivateBranch) {
 const localFeat = git("rev-parse", "--verify", "-q", `refs/heads/${featBranch}`).ok;
 let resume = false;
 if (remoteHasBranch) {
-  if (localFeat || onActivateBranch) {
-    resume = true;
-  } else {
-    const f = git("fetch", "-q", "origin", initBranch);
-    const hasDraft = f.ok && git("cat-file", "-e", `FETCH_HEAD:${draftRel}/initiative.md`).ok;
-    if (!hasDraft) block(`${initBranch} already exists on origin and holds no draft to activate`);
-    resume = true;
-  }
+  // An early branch holds no draft. The local draft found above supplies the chart (0000619).
+  if (!localFeat && !onActivateBranch) must(git("fetch", "-q", "origin", initBranch), `fetching ${initBranch}`);
+  resume = true;
 }
 
 const plan = [
@@ -119,7 +126,7 @@ const plan = [
   `on ${featBranch}: write plan/current-initiative/initiative.md with status active, delete ${draftRel}/`,
   `commit and push ${featBranch}`,
   `gh pr create --base ${initBranch} --title "${title}"`,
-  "gh pr checks --watch",
+  "wait for a first check, then gh pr checks --watch",
   "gh pr merge --squash --delete-branch",
 ];
 
@@ -153,22 +160,29 @@ if (!resume) {
 }
 
 // Step 2: write the active initiative on the feature branch.
+// Read the draft before the switch. A switch removes a draft that the old branch tracks.
+const draftFile = path.join(draftDir || path.join(root, draftRel), "initiative.md");
+const draftText = draftDir && fs.existsSync(draftFile) ? fs.readFileSync(draftFile, "utf8") : null;
 const current = git("rev-parse", "--abbrev-ref", "HEAD").out;
 if (current !== featBranch) {
   if (localFeat) must(git("checkout", "-q", featBranch), `checking out ${featBranch}`);
   else must(git("checkout", "-q", "-b", featBranch, `refs/remotes/origin/${initBranch}`), `cutting ${featBranch}`);
 }
-const draftFile = path.join(root, draftRel, "initiative.md");
-if (fs.existsSync(draftFile)) {
-  const text = fs
-    .readFileSync(draftFile, "utf8")
+if (draftText !== null) {
+  const text = draftText
     .replace(/^status:\s*"?charted"?/m, 'status: "active"')
     .replace(/^(\*\*Status:\*\*)\s*charted/m, "$1 active");
   fs.mkdirSync(path.dirname(activeFile), { recursive: true });
   fs.writeFileSync(activeFile, text);
-  must(git("rm", "-r", "-q", "--", draftRel), `deleting ${draftRel}`);
+  // Remove the draft folder from the branch only when the branch tracks it.
+  if (git("ls-files", "--", draftRel).out) must(git("rm", "-r", "-q", "--", draftRel), `deleting ${draftRel}`);
   must(git("add", "--", "plan/current-initiative/initiative.md"), "staging the active initiative");
   must(git("commit", "-q", "-m", title), "committing the activation");
+  // An untracked draft in the standard folder now lives in the activation commit.
+  const standard = path.join(root, draftRel);
+  if (draftDir === standard && fs.existsSync(standard) && !git("ls-files", "--", draftRel).out) {
+    fs.rmSync(standard, { recursive: true });
+  }
 }
 must(git("push", "-u", "origin", featBranch), `pushing ${featBranch}`);
 
@@ -185,7 +199,27 @@ if (!/^\d+$/.test(prNumber)) {
 }
 console.log(`${PREFIX} PR #${prNumber} open`);
 
-// Step 4: wait for checks, then merge. The merge only targets initiative/*.
+// Step 4: wait for a first check, then watch the checks, then merge. The merge only targets initiative/*.
+// A watch that starts before any check exists can return early, so poll for one first (0000659).
+function envSeconds(name, fallback) {
+  const raw = process.env[name];
+  return raw !== undefined && /^\d+$/.test(raw) ? Number(raw) : fallback;
+}
+const waitSeconds = envSeconds("RAVINTIO_ACTIVATE_CHECK_WAIT", 120);
+const pollSeconds = Math.max(1, envSeconds("RAVINTIO_ACTIVATE_CHECK_POLL", 5));
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const checkCount = () => {
+  const r = gh("pr", "checks", prNumber, "--json", "name", "--jq", "length");
+  return r.ok && /^\d+$/.test(r.out) ? Number(r.out) : 0;
+};
+const started = Date.now();
+while (checkCount() < 1) {
+  const left = waitSeconds * 1000 - (Date.now() - started);
+  if (left <= 0) {
+    block(`PR #${prNumber} shows no check after ${waitSeconds} seconds. CI may have failed to start. Nothing merged.`);
+  }
+  sleep(Math.min(pollSeconds * 1000, left));
+}
 if (!gh("pr", "checks", prNumber, "--watch").ok) block(`checks failed on PR #${prNumber}`);
 if (!initBranch.startsWith("initiative/")) block("refusing to merge into a non-initiative branch");
 must(gh("pr", "merge", prNumber, "--squash", "--delete-branch"), `merging PR #${prNumber}`);

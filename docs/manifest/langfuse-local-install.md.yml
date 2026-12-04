@@ -1,0 +1,22 @@
+doc: docs/langfuse-local-install.md
+type: how-to
+scope: This doc tells the maintainer how to run Langfuse on one machine for the evaluation runner, ravintio-zero/scripts/eval-run.mjs.
+out_of_scope:
+  - "How the runner scores a brief belongs in docs/architecture-overview.md."
+sections:
+  - "Before you start"
+  - "Get the code"
+  - "Create the secrets"
+  - "Move the ports"
+  - "Create the project and keys at start-up"
+  - "Start Langfuse"
+  - "Connect the runner"
+  - "Stop and upgrade"
+  - "Sources"
+limits:
+  words: 1800
+  list_items: 15
+owner: ravintio-implement
+update_when:
+  - "ravintio-zero/scripts/eval-run.mjs"
+  - "src/ravintio-zero/scripts/eval-langfuse/package.json"

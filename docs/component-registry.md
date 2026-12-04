@@ -1,7 +1,5 @@
 # Component Registry
 
-Last updated: 0000558-plan-only-push-short-ci
-
 ## Registry
 
 | ID | Name | Type | Domain | Status | Summary | Docs |

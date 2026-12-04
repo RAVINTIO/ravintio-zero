@@ -14,6 +14,7 @@ STYLE_FILE=".claude/output-styles/ravintio-writing.md"
 make_workspace() {
   local dir
   dir=$(mktemp -d -t ravintio_0000389_setup_test_XXXXXX)
+  require_workspace "$dir"
   cp -r "$ZERO_DIR" "$dir/ravintio-zero"
   commit_workspace_pack "$dir"
   echo "$dir"

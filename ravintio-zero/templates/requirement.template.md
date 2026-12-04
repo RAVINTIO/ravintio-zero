@@ -23,6 +23,8 @@ As a [role], I [action], so that [outcome].
 
 ## Acceptance Criteria
 <!-- Each criterion is one checkbox line with indented Given, When, and Then bullets. And and But continue the step above. The limit of three criteria counts checkbox lines, not steps. -->
+<!-- rule: piv-template-empty-input -->
+<!-- For each list output, write one criterion for the empty list. Put the empty list in Given and the exact output in Then. -->
 <!-- rule: piv-template-ac-lines -->
 - [ ] AC-{n}: {short name}
   - Given {starting state}

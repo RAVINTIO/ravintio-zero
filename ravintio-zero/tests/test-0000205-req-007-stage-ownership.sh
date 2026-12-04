@@ -18,8 +18,8 @@ for row in "I-A Chart:\` | \`ravintio-initiative\`" "I-B Activate:\` | \`ravinti
 done
 assert_contains "### The three parts" "$STD" "req-007 AC-1: the standards hold the three-part section"
 assert_rule rm-run-sequence "7. **I-E Delivery.**"
-assert_equals "no" "$(printf '%s\n' "$ORCH" | grep -qF "Chart runs on" && echo yes || echo no)" "req-007 AC-1: the orchestrator holds no I-A procedure"
-assert_equals "no" "$(printf '%s\n' "$ORCH" | grep -qF "Activate turns a charted" && echo yes || echo no)" "req-007 AC-1: the orchestrator holds no I-B procedure"
-assert_equals "no" "$(printf '%s\n' "$ORCH" | grep -qF "Archive the initiative" && echo yes || echo no)" "req-007 AC-1: the orchestrator holds no I-E procedure"
+assert_equals "no" "$(printf '%s\n' "$ORCH" | grep -F "Chart runs on" >/dev/null && echo yes || echo no)" "req-007 AC-1: the orchestrator holds no I-A procedure"
+assert_equals "no" "$(printf '%s\n' "$ORCH" | grep -F "Activate turns a charted" >/dev/null && echo yes || echo no)" "req-007 AC-1: the orchestrator holds no I-B procedure"
+assert_equals "no" "$(printf '%s\n' "$ORCH" | grep -F "Archive the initiative" >/dev/null && echo yes || echo no)" "req-007 AC-1: the orchestrator holds no I-E procedure"
 
 print_summary

@@ -71,10 +71,10 @@ printf '{"type":"system"}\n' > "$R/plan/.initiative-logs/step-5.attempt-1.log"
 printf '{"type":"system"}\n' > "$R/plan/.initiative-logs/step-3.log"
 node -e "const f=require('fs');f.utimesSync(process.argv[1],new Date('2026-01-01T00:00:00Z'),new Date('2026-01-01T00:00:00Z'));f.utimesSync(process.argv[2],new Date('2026-01-01T00:10:00Z'),new Date('2026-01-01T00:10:00Z'));f.utimesSync(process.argv[3],new Date('2026-01-01T00:20:00Z'),new Date('2026-01-01T00:20:00Z'))" "$R/plan/.initiative-logs/step-3.log" "$R/plan/.initiative-logs/step-5.attempt-1.log" "$R/plan/.initiative-logs/step-5.log"
 watch "$R" --now "2026-01-01T00:30:00Z"
-assert_contains "heartbeat: step 5," "$OUT" "AC-2: the heartbeat names step 5, not the chart position 6"
+assert_contains "heartbeat: step 5:" "$OUT" "AC-2: the heartbeat names step 5, not the chart position 6"
 
 R="$(make_repo d)"
 watch "$R" --now "2026-01-01T00:30:00Z"
-assert_contains "heartbeat: step 6," "$OUT" "AC-2: with no step log the heartbeat falls back to the chart position"
+assert_contains "heartbeat: step 6:" "$OUT" "AC-2: with no step log the heartbeat falls back to the chart position"
 
 print_summary

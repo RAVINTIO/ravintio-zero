@@ -1,0 +1,39 @@
+doc: docs/architecture-overview.md
+type: explanation
+scope: This doc explains how RAVINTIO Zero works: its pipeline, install flow, enforcement, and tests.
+out_of_scope:
+  - "Reasons for a decision belong in docs/adr/."
+  - "Component edges belong in docs/dependency-graph.md."
+  - "History belongs in plan/_archive/ and plan/changelog/."
+sections:
+  - "What this repo is"
+  - "Pipeline"
+  - "Story map and Gherkin criteria"
+  - "Resume findings"
+  - "Run modes"
+  - "Release sizing"
+  - "Install lifecycle"
+  - "CI concurrency"
+  - "Workflow governance"
+  - "Skill evaluation"
+  - "Initiatives"
+  - "Install flow"
+  - "Writing standard"
+  - "Archetypes and overrides"
+  - "Prose checks"
+  - "Setup-config record"
+  - "Living docs"
+  - "Enforcement model"
+  - "Upgrade cleanup"
+  - "Re-run safety"
+  - "Tests"
+  - "Version derivation"
+limits:
+  words: 14000
+  list_items: 40
+owner: ravintio-implement
+update_when:
+  - "src/ravintio-zero/hooks/**"
+  - "src/ravintio-zero/setup.sh"
+  - "src/ravintio-zero/setup.ps1"
+  - "src/ravintio-zero/setup/**"

@@ -13,7 +13,9 @@
 #
 # The runner removes every RAVINTIO_ variable from the environment of each suite (0000315), so a
 # suite gives the same result in any session. The initiative driver sets RAVINTIO_INITIATIVE_STEP
-# in every step session, and the hooks read it. A suite that needs a variable sets it for its own
+# in every step session, and the hooks read it. The runner also unsets RAVINTIO_INITIATIVE_ROOT,
+# RAVINTIO_INITIATIVE_CONTROL, and RAVINTIO_INITIATIVE_QUEUE before any suite runs, so a fixture stub never writes
+# into the live control folder of the step that runs the tests (0000621). A suite that needs a variable sets it for its own
 # call. The runner sets RAVINTIO_TEMP_PATH_LIMIT=4096 for each suite, because fixture repos sit in a long
 # temp path (0000583). Three variables pass through: RAVINTIO_PWSH, RAVINTIO_TIMING_FILE, and RAVINTIO_TEST_QUIET. The
 # last one only changes how much a suite prints, and assert.sh reads it. A suite that starts a
@@ -23,7 +25,7 @@
 # If a suite changes one, the run fails and names the path. Ignored files are not compared.
 
 set -uo pipefail
-unset RAVINTIO_INITIATIVE_STEP
+unset RAVINTIO_INITIATIVE_STEP RAVINTIO_INITIATIVE_ROOT RAVINTIO_INITIATIVE_CONTROL RAVINTIO_INITIATIVE_QUEUE
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGRESSION_DIR="$SCRIPT_DIR/regression"
@@ -83,11 +85,21 @@ fi
 remove_suite_marker() { [ -z "$SUITE_MARKER" ] || rm -f "$SUITE_MARKER"; }
 
 # Private temp folder (0000583 ADR-0352): every suite gets TMPDIR set to a folder that only this run
-# owns. It sits under the caller's TMPDIR, or under the system default when none is set. It never sits
-# inside the repo, because a suite that expects a folder outside a git repository would then fail.
-# The runner removes only the folder it made, and never a path by name in a shared folder.
-RUN_TMP="$(mktemp -d -t ravintio_run_XXXXXX 2>/dev/null)" || RUN_TMP=""
-[ -z "$RUN_TMP" ] || export TMPDIR="$RUN_TMP"
+# owns. It sits under RAVINTIO_STEP_TMP when that variable names an existing folder (0000614). Claude
+# Code's Bash tool replaces TMPDIR, so a step session passes its folder in that variable. Otherwise it
+# sits under the caller's TMPDIR, or under the system default when none is set. The runner sets
+# GIT_CEILING_DIRECTORIES to the folder, so a suite that expects a folder outside a git repository
+# sees none, also when the folder sits inside a worktree. The runner removes only the folder it made,
+# and never a path by name in a shared folder.
+if [ -n "${RAVINTIO_STEP_TMP:-}" ] && [ -d "$RAVINTIO_STEP_TMP" ]; then
+  RUN_TMP="$(mktemp -d "${RAVINTIO_STEP_TMP%/}/ravintio_run_XXXXXX" 2>/dev/null)" || RUN_TMP=""
+else
+  RUN_TMP="$(mktemp -d -t ravintio_run_XXXXXX 2>/dev/null)" || RUN_TMP=""
+fi
+if [ -n "$RUN_TMP" ]; then
+  export TMPDIR="$RUN_TMP"
+  export GIT_CEILING_DIRECTORIES="$RUN_TMP"
+fi
 remove_run_tmp() { [ -z "$RUN_TMP" ] || rm -rf "$RUN_TMP"; }
 trap 'remove_suite_marker; remove_run_tmp; remove_git_isolation' EXIT
 
@@ -110,6 +122,7 @@ FAILED_SUITES=()
 # data file needs an entry in this list.
 KNOWN_NON_SUITES=(
   "README.md"                              # how to run the tests
+  "e2e/codex-setup-e2e.sh"                # on-demand Codex test with model calls, never run by the runner (0000640)
   "run-tests.sh"                           # this runner
   "run-tests.ps1"                          # the PowerShell-only runner (0000036 ADR-002)
   "test-gate-write-windows.mjs"            # called by test-gate-write-windows.sh
@@ -118,6 +131,14 @@ KNOWN_NON_SUITES=(
   "test-0000164-req-002-gate-write-documented-scope.mjs" # called by the req-002 .sh suite
   "test-0000164-req-006-gate-write-symlink-cases.mjs"    # called by the req-006 .sh suite
   "test-0000393-req-001-gate-write-shell.mjs"            # called by the 0000393 req-001 .sh suite
+  "test-0000661-req-001-gate-write-bare-root-file.mjs"   # called by the 0000661 req-001 .sh suite
+  "test-0000661-req-002-gate-write-path-after-cd.mjs"    # called by the 0000661 req-002 .sh suite
+  "helpers/docs-fixture.mjs"                              # shared fixture for the 0000644 docs suites
+  "test-0000644-req-001-manifests-and-structure.mjs"      # called by the 0000644 req-001 .sh suite
+  "test-0000644-req-002-history-and-sentence-rules.mjs"   # called by the 0000644 req-002 .sh suite
+  "test-0000644-req-003-write-hook.mjs"                   # called by the 0000644 req-003 .sh suite
+  "test-0000644-req-004-ship-checks.mjs"                  # called by the 0000644 req-004 .sh suite
+  "test-0000643-req-005-gate-write-subshell.mjs"          # called by the 0000643 req-005 .sh suite
   "regression/test-gate-write-windows.mjs" # the regression copy of the same
   "regression/regression-manifest.json"    # the promoted-suite list
   "regression/.gitkeep"                    # keeps the folder in git
@@ -129,7 +150,9 @@ KNOWN_NON_SUITES=(
   "helpers/version.sh"                     # version comparison for the 0000160 req-004 and 0000164 req-011 suites
   "helpers/driver-args.sh"                 # claude arguments the driver passes, for the driver suites (0000354 REQ-004)
   "helpers/scheduler-fixture.sh"           # git repo and stub fixtures for the concurrent driver suites (0000379)
+  "helpers/sandbox-serial.sh"           # serial-driver fixture for the 0000621 step sandbox suites
   "helpers/unguarded-jobs.sh"              # lists workflow jobs with no guard and no marker (0000355 REQ-003)
+  "helpers/queue-archive.sh"             # queue archive helper for the merge queue suites
   "helpers/assert.ps1"                     # PowerShell assert helpers (0000036 ADR-002)
   "helpers/setup-workspace.ps1"            # temporary projects for the setup.ps1 suites
   "fixtures/0000038-hook-filter/README.md"              # what the 0000038 fixtures hold

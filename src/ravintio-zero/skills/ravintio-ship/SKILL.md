@@ -59,13 +59,16 @@ node ravintio-zero/scripts/build-log-check.mjs plan/current/build-log.md
 
 <!-- rule: shp-build-log-check-stop --> Stop if it exits non-zero, in both run modes. Fix each finding it names, then rerun. A phase with no block needs a `Skipped: P{n}` line in the log. A `Resolved:` line or a reworked requirement with no `Postmortem:` line is a finding. Run `ravintio-postmortem` for it, as the exception stops describe. Never archive a log that fails.
 
+<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1 in both run modes. Update each doc that it lists as `NOT updated`, then rerun.
+
 ### Step 4: Archive
 
 1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on.
 2. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
-3. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`. The archive links to `docs/adr/` and holds no copy.
+3. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy.
 4. <!-- rule: shp-archive-copy --> Copy all of `plan/current/` to the archive path, then delete it with `git rm -r -q plan/current` from the repo root. Use that literal path, with no `cd` and no glob, because the Claude Code safety check refuses a plain recursive delete. Never use an atomic move.
 5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
+   - Write each `git add` path as a literal. Never pass a path as a shell variable. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.
    - <!-- rule: orc-ship-stage-by-path --> In an active initiative, stage by explicit path: `plan/current/`, `plan/changelog/`, `plan/_archive/`, and each link update. Never stage a `plan/backlog/` entry the step did not write. The initiative skill queues those, and they stay untracked.
    - <!-- rule: rm-ship-untracked-backlog --> Run `git status --porcelain plan/backlog` in the step's worktree. In a step worktree, every untracked entry there is one the step filed. Stage each one by explicit path and commit it, so the squash carries it. The driver keeps a worktree that holds untracked backlog entries and stops the queue (ADR-0325).
 
@@ -85,7 +88,7 @@ node ravintio-zero/scripts/build-log-check.mjs plan/current/build-log.md
 
 <!-- rule: shp-no-fabrication --> Source every metric from the build log. Never infer or fabricate. If the build log shows no evidence of routing or parallelism, treat it as not applied.
 
-<!-- rule: rm-ship-retro --> Last, run `ravintio-retrospective` in run mode. It writes the record to `plan/retrospectives/`. Append `Retrospective: {path}` to `build-report.md`, or `Retrospective: none` if the skill wrote no record. A missing retrospective never blocks ship.
+<!-- rule: rm-ship-retro --> Last, run `ravintio-retrospective` in run mode. It writes the record to `plan/retrospectives/`. Append `Retrospective: {path}` to `build-report.md`. An initiative step needs a record. If the skill writes none, stop with `I-D Advance: Blocked: no retrospective record for the step`. Outside an initiative, append `Retrospective: none ({reason})` if the skill wrote no record. A missing record outside an initiative never blocks ship.
 
 ### Step 6: Version bump
 
@@ -215,7 +218,7 @@ Each unit commits its own files by path, one commit at a time, per `## Fast batc
 
 <!-- rule: shp-initiative-pr-number --> After `gh pr create`, the agent sets `**PR:**` to the PR number, commits, and pushes it before it waits on CI and before the squash. It never commits after the squash. Before the CI poll it runs `gh pr view {n} --json mergeable`. If the value is `CONFLICTING`, it merges the initiative branch into the PR branch and pushes, because GitHub runs no checks on a conflicting PR.
 
-<!-- rule: rm-ship-initiative-ready --> The step never edits the chart and never merges. It writes `ready` only after every check on the closing push passed. A pending or failed check means no `ready`. After green CI, it hands the PR to the merge queue, as I-D Advance describes. If `RAVINTIO_INITIATIVE_QUEUE` is `1`, it runs `node ravintio-zero/scripts/initiative-ready.mjs --pr {n}`, which writes the PR number to `$RAVINTIO_INITIATIVE_CONTROL/ready` and prints `I-D Advance: Ready: PR #{n}`, and ends. Otherwise it runs `node ravintio-zero/scripts/merge-queue.mjs run --step {step} --pr {n}`.
+<!-- rule: rm-ship-initiative-ready --> The step never edits the chart and never merges. It writes `ready` only after every check on the closing push passed. A pending or failed check means no `ready`. After green CI, it hands the PR to the merge queue, as I-D Advance describes. If `RAVINTIO_INITIATIVE_QUEUE` is `1`, it runs `node ravintio-zero/scripts/initiative-ready.mjs --pr {n}`, which writes the PR number to `$RAVINTIO_INITIATIVE_CONTROL/ready` and prints `I-D Advance: Ready: PR #{n}`, and ends. Writing `ready` is the last action of the step. The helper reads the file back and fails on a mismatch. A failed read-back means `I-D Advance: Blocked: ready file not written for PR #{n}`, never `Ready:`. Otherwise it runs `node ravintio-zero/scripts/merge-queue.mjs run --step {step} --pr {n}`.
 
 <!-- rule: rm-ship-initiative-plain-merge --> The queue merges with this plain line. `{n}` is the literal PR number from the `gh pr create` output. A merge line takes no command substitution, variables, or pipes, or `merge-guard` cannot confirm the squash and blocks it.
 

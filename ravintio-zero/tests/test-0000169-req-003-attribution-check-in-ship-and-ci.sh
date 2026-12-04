@@ -16,7 +16,7 @@ section() { awk -v h="$1" '
     $0 == h { on = 1; lvl = index(h, " "); next }
     on && /^#+ / { if (index($0, " ") <= lvl) exit }
     on { print }' "$2"; }
-has() { printf '%s\n' "$2" | grep -qF -- "$1" && echo yes || echo no; }
+has() { printf '%s\n' "$2" | grep -F -- "$1" >/dev/null && echo yes || echo no; }
 line() { printf '%s\n' "$2" | grep -n -F -- "$1" | head -1 | cut -d: -f1; }
 
 echo ""

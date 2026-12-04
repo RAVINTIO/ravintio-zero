@@ -32,7 +32,9 @@ case "$1 $2" in
     [ -n "${FAKE_GH_FAIL_CREATE:-}" ] && { echo "boom" >&2; exit 1; }
     touch "$GH_LOG.pr"; echo "https://example.test/o/r/pull/7"; exit 0 ;;
   "pr list") [ -f "$GH_LOG.pr" ] && echo 7; exit 0 ;;
-  "pr checks") [ -n "${FAKE_GH_CHECKS_FAIL:-}" ] && exit 1; exit 0 ;;
+  "pr checks")
+    case "$*" in *--json*) echo 1; exit 0 ;; esac
+    [ -n "${FAKE_GH_CHECKS_FAIL:-}" ] && exit 1; exit 0 ;;
   "pr merge") exit 0 ;;
 esac
 exit 0

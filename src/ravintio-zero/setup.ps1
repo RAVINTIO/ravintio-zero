@@ -300,6 +300,11 @@ function Write-RavintioBootFile {
     param($RelPath, $Content)
 
     $fullPath = Join-Path $ProjectRoot $RelPath
+    # A link at the boot file path would send the template to its target (0000638).
+    if (Test-LinkAtPath $fullPath) {
+        Write-Host "  ! Refused: $([System.IO.Path]::GetFileName($fullPath)) is a link, boot file not written"
+        return
+    }
     $dir = Split-Path -Parent $fullPath
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
     Save-DeveloperBootFile -FullPath $fullPath -Content $Content
@@ -1196,7 +1201,27 @@ function Initialize-RavintioRepo {
             Write-Host "  + .gitignore (copied)"
         }
         else {
-            Write-Host "  - .gitignore (already exists at root, skipped)"
+            # Append the pack's required ignore lines that the consumer file lacks (0000624).
+            # The list must match required_ignore_lines in setup.sh.
+            $REQUIRED_IGNORE_LINES = @("plan/.initiative-ack", "plan/.prefix-misses.log")
+            $existingLines = @(Get-Content -Path $gitignoreDest)
+            $addedLines = @()
+            foreach ($ignoreLine in $REQUIRED_IGNORE_LINES) {
+                if ($existingLines -notcontains $ignoreLine) {
+                    $rawText = Get-Content -Path $gitignoreDest -Raw
+                    if ($rawText -and -not $rawText.EndsWith("`n")) {
+                        Add-Content -Path $gitignoreDest -Value ""
+                    }
+                    Add-Content -Path $gitignoreDest -Value $ignoreLine
+                    $addedLines += $ignoreLine
+                }
+            }
+            if ($addedLines.Count -gt 0) {
+                Write-Host "  + .gitignore (added required lines: $($addedLines -join ' '))"
+            }
+            else {
+                Write-Host "  - .gitignore (already holds the required lines)"
+            }
         }
     }
     else {
@@ -1511,6 +1536,8 @@ function Append-OverrideInstructions {
     $startMarker = '<!-- ravintio-overrides:instructions:start -->'
     $endMarker   = '<!-- ravintio-overrides:instructions:end -->'
     $bootPath = if ($BootFilePath) { Join-Path $ProjectRoot $BootFilePath } else { $null }
+    # A link at the boot file path would send the block to its target (0000638).
+    if ($bootPath -and (Test-LinkAtPath $bootPath)) { $bootPath = $null }
 
     # Drop stale blocks from every installed skill and the boot file
     if ($SkillsDir -and (Test-Path $SkillsDir)) {
@@ -1975,11 +2002,23 @@ if ($NoStrictOrchestrator) {
     $StrictOrchestrator = $true
     Write-Host "  = plan/.orchestrator-strict kept (strict mode stays on. Use --no-strict-orchestrator to turn it off)"
 }
+# Writes the doc manifests schema, the README, and a starter manifest for each
+# doc that has none (0000644 ADR-0378). init never overwrites a manifest.
+function Initialize-DocManifests {
+    Write-Host ""
+    Write-Host "  Doc Manifests"
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        & node (Join-Path (Join-Path $ScriptDir 'scripts') 'docs-check.mjs') init --root $ProjectRoot | Out-Host
+        if ($LASTEXITCODE -eq 0) { return }
+    }
+    Write-Host "  ! Warning: could not write the doc manifests, continuing"
+}
 
 Write-Host "RAVINTIO Setup"
 Write-Host ("=" * 40)
 
 Initialize-RavintioRepo
+Initialize-DocManifests
 Invoke-RavintioGuardrails
 
 # Write strict-mode sentinel if --strict-orchestrator flag was passed (REQ-008)

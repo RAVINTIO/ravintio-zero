@@ -8,17 +8,29 @@
  *
  * Enforces these checks on in-project targets before allowing a Write or Edit (ADR-004):
  *   0. plan/current/** needs the plan/.orchestrator-active sentinel (REQ-007, ADR-003)
+ *   0b. A file under docs/ needs its manifest, in a repo that holds
+ *      docs/manifest/manifest.schema.json (0000644 ADR-0379). The block names the manifest.
  *   1. Always-permitted paths (plan/, docs/, CLAUDE.md, AGENTS.md) → pass.
  *      plan/backlog/ and plan/roadmap/ fall under plan/, so they pass between runs
  *      with no sentinel and no design.md.
  *   2. design.md must exist → block with exit 2 if absent
- *   3. Target path must match a component path prefix in design.md → block if not
+ *   3. Target path must match a component path prefix in design.md → block if not.
+ *      An entry with no "/" and a file extension, such as product.yml, names a file at
+ *      the repo root and matches that file only (0000661 ADR-0372).
  *
  * Bash calls (0000393 ADR-001): the same checks run on each write target found in
  * tool_input.command. A character tokenizer finds redirects (> >> >| &> &>>),
  * `tee` arguments, and `sed -i` file arguments. It tracks quotes, backslashes and
  * heredoc bodies. Limits: a target built from a variable, backtick or $(...) passes
  * because its value is unknown. cp, mv, dd, and writes made by scripts are not read.
+ * A cd with a plain word argument sets the folder for later targets in the same command
+ * (0000661 ADR-0372). A cd with an expansion or no argument makes later relative targets
+ * unknown, so they pass. A subshell restores the folder when it closes (0000643 REQ-005).
+ * A `case` pattern changes no folder, and a redirect after `)` is checked in both the
+ * folder inside the parentheses and the folder outside them. Each target is also checked in the
+ * folder that ignores every parenthesis, so the restore never allows a command that blocked before.
+ * Known limit: a `cd` inside a brace group or a function body does not change the folder.
+ * The first word of that command is `{` or the function name, so the tracker never sees the `cd`.
  *
  * Receives: JSON on stdin conforming to the RAVINTIO common envelope (ADR-002)
  * or the raw Claude Code PreToolUse hook input.
@@ -28,8 +40,9 @@
  */
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { basename, dirname, join, normalize, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
+import { manifestRelFor, SCHEMA_REL } from "./docs-rules.mjs";
 import { readStdin } from "./read-stdin.mjs";
 
 // Always-permitted: planning/doc artefacts and RAVINTIO internal files
@@ -43,6 +56,9 @@ const ALWAYS_PERMITTED_FILES = [
 
 // Headings that introduce the component paths list in design.md (ADR-004)
 const PATHS_SECTION_RE = /^##\s+(Component Paths|Scope)\s*$/im;
+
+// A bare entry names a file at the repo root: a word, a dot, and an extension.
+const BARE_FILE_RE = /^[\w-][\w.-]*\.[A-Za-z0-9]+$/;
 
 function norm(p) {
   return normalize(p).normalize("NFC").replace(/\\/g, "/").toLowerCase();
@@ -84,8 +100,12 @@ function extractComponentPaths(content) {
     if (/^##\s/.test(line)) break; // stop at next h2
     // Match: "- path", "* path", "- `path`", "| path |" table rows
     const m = line.match(/^[\s*\-|]+`?([^\s`|,{}]+)`?/);
-    if (m?.[1] && !m[1].startsWith("{") && m[1].includes("/")) {
-      paths.push(m[1].replace(/\/$/, "")); // strip trailing slash for normalised comparison
+    // An entry with no "/" counts only when it reads as a file name, such as product.yml
+    // (0000661 ADR-0372). A header word or a label such as "In:" does not.
+    if (m?.[1] && !m[1].startsWith("{") && (m[1].includes("/") || BARE_FILE_RE.test(m[1]))) {
+      // A bare entry is a root file. Mark it before the strip so "dir/" stays a folder.
+      const rootFile = !m[1].includes("/");
+      paths.push({ path: m[1].replace(/\/$/, ""), rootFile }); // strip trailing slash for normalised comparison
     }
   }
 
@@ -94,8 +114,10 @@ function extractComponentPaths(content) {
 
 function matchesComponentPath(relPath, componentPaths) {
   const normTarget = norm(relPath);
-  return componentPaths.some((cp) => {
-    const normCp = norm(cp);
+  return componentPaths.some(({ path, rootFile }) => {
+    const normCp = norm(path);
+    // A bare entry is a root file, so only an exact match counts (0000661 ADR-0372).
+    if (rootFile) return normTarget === normCp;
     // prefix match: target starts with component path (with separator)
     return normTarget === normCp || normTarget.startsWith(normCp + "/");
   });
@@ -237,6 +259,15 @@ function parseShell(src) {
     }
     if (OPERATOR_CHARS.has(c)) {
       endCommand();
+      if (c === "(") commands.push({ paren: "open" });
+      else if (c === ")") {
+        // Flag a redirect right after the close, as in (cd d; x) > f or (cd d; x) 2> f.
+        // shellTargets checks its target in the folder inside and the folder outside.
+        let k = i + 1;
+        while (src[k] === " " || src[k] === "\t") k++;
+        while (src[k] >= "0" && src[k] <= "9") k++;
+        commands.push({ paren: "close", redirect: src[k] === ">" || src.startsWith("&>", k) });
+      }
       if ((c === "&" || c === "|") && src[i + 1] === c) i++;
       else if (c === "|" && src[i + 1] === "&") i++;
       i++;
@@ -298,24 +329,79 @@ function sedFiles(args) {
   return hasScript ? operands : operands.slice(1);
 }
 
+// Reserved words that can sit before `case` or `esac` in one simple command.
+const CASE_LEADERS = new Set(["then", "do", "else", "elif", "if", "while", "until", "!", "{", "time"]);
+
 // Write targets of one Bash command string (0000393 ADR-001).
+// A cd with a plain word argument sets the folder for later targets in the same
+// command. A cd with an expansion, no argument, or a flag makes later relative targets
+// unknown, so they pass like any unknown target (0000661 ADR-0372). A subshell restores
+// the folder from before it when it closes, so a cd inside parentheses lasts until the
+// closing parenthesis (0000643 REQ-005). Inside `case ... esac` a parenthesis ends a pattern
+// and changes no folder, so the paren markers do nothing there. A redirect after `)` is
+// checked in the folder inside the parentheses and in the folder outside them.
+// The tokenizer cannot read every shell form, such as a `)` inside `${...}`. So each target is also
+// placed in a second folder that ignores every parenthesis. The command passes only if both pass,
+// which means the restore can add a block and never remove one.
+// Known limit: a `cd` inside a brace group or a function body is not tracked, because the
+// first word of that command is `{` or the function name. The version before 0000643 had the
+// same limit.
 function shellTargets(command) {
   const out = [];
+  let dir = ""; // folder relative to the call's cwd, or null when unknown
+  let flat = ""; // the same, with every parenthesis ignored
+  const saved = []; // folders from before each open subshell
+  let inner; // folder inside a subshell that just closed, for a redirect that follows it
+  let caseDepth = 0; // open `case` commands, inside which the paren markers do nothing
+  const placeIn = (folder, t) => {
+    if (isAbsolute(t.text)) return t;
+    if (folder === null) return null;
+    return folder === "" ? t : { ...t, text: join(folder, t.text) };
+  };
+  const add = (t) => out.push(placeIn(dir, t), placeIn(flat, t));
+  const change = (folder, a) => {
+    if (folder === null) return null;
+    return isAbsolute(a.text) ? a.text : join(folder, a.text);
+  };
   for (const cmd of parseShell(command)) {
-    for (const t of cmd.targets) out.push(t);
+    if (cmd.paren && caseDepth > 0) continue;
+    if (cmd.paren === "open") {
+      saved.push(dir);
+      inner = undefined;
+      continue;
+    }
+    if (cmd.paren === "close") {
+      inner = cmd.redirect ? dir : undefined;
+      if (saved.length) dir = saved.pop();
+      continue;
+    }
+    for (const t of cmd.targets) add(t);
+    if (inner !== undefined) for (const t of cmd.targets) out.push(placeIn(inner, t));
+    inner = undefined;
     let idx = 0;
     while (idx < cmd.words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd.words[idx].text)) idx++;
+    // Reserved words such as `then` can come before `case` or `esac` in one simple command.
+    let lead = idx;
+    while (lead < cmd.words.length && CASE_LEADERS.has(cmd.words[lead].text)) lead++;
+    const first = cmd.words[lead];
+    if (first && first.text === "case") caseDepth++;
+    else if (first && first.text === "esac" && !first.quoted && !first.unknown && caseDepth > 0) caseDepth--;
     const word = cmd.words[idx];
     if (!word) continue;
     const name = basename(word.text);
     const args = cmd.words.slice(idx + 1);
-    if (name === "tee") {
-      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") out.push(a);
+    if (name === "cd") {
+      const a = args[0];
+      const plain = args.length === 1 && !a.unknown && a.text !== "" && !a.text.startsWith("-") && !a.text.startsWith("~");
+      dir = plain ? change(dir, a) : null;
+      flat = plain ? change(flat, a) : null;
+    } else if (name === "tee") {
+      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") add(a);
     } else if (name === "sed") {
-      for (const a of sedFiles(args)) out.push(a);
+      for (const a of sedFiles(args)) add(a);
     }
   }
-  return out.filter((t) => !t.unknown && t.text !== "" && t.text !== "-");
+  return out.filter((t) => t && !t.unknown && t.text !== "" && t.text !== "-");
 }
 
 
@@ -350,6 +436,19 @@ function checkTarget(cwd, rawTarget) {
         "[RAVINTIO] No orchestrator sentinel at plan/.orchestrator-active. " +
         "Load the ravintio-orchestrator skill and complete P0 Discovery before " +
         "writing plan artefacts.\n"
+      );
+    }
+  }
+
+  // Check 0b — a governed doc needs its manifest (0000644 ADR-0379). It runs before the
+  // permitted paths, so it can only add a block. The manifest path keeps the target's case.
+  if (normRel.startsWith("docs/") && existsSync(join(cwd, SCHEMA_REL))) {
+    const doc = absTarget.replace(/\\/g, "/").split("/").slice(-relTarget.split("/").length).join("/");
+    const manifest = manifestRelFor(doc);
+    if (manifest && !existsSync(join(cwd, manifest))) {
+      block(
+        `[RAVINTIO] '${doc}' has no doc manifest. Write ${manifest} first, ` +
+        "with the fields in docs/manifest/manifest.schema.json.\n"
       );
     }
   }

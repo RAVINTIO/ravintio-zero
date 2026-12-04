@@ -70,7 +70,7 @@ mkdir -p "$TMP/e/plan/backlog"
 OUT=$(node "$RESERVE" --init --file "$TMP/e/plan/backlog/.next-id" 2>&1)
 assert_equals "0000001" "$OUT" "AC-1: init in an empty repo starts at 0000001"
 SEED=$(tr -d '\n' < "$ROOT_DIR/plan/backlog/.next-id" 2>/dev/null)
-assert_equals "yes" "$(printf '%s' "$SEED" | grep -qE '^[0-9]{7}$' && [ "$((10#$SEED))" -ge 210 ] && echo yes || echo no)" "AC-3: the shipped seed is seven digits and at least 0000210"
+assert_equals "yes" "$(printf '%s' "$SEED" | grep -E '^[0-9]{7}$' >/dev/null && [ "$((10#$SEED))" -ge 210 ] && echo yes || echo no)" "AC-3: the shipped seed is seven digits and at least 0000210"
 
 echo "=== req-003: docs call the counter ==="
 SKILL="$ZERO_DIR/skills/ravintio-file-backlog/SKILL.md"

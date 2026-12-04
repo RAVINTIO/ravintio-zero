@@ -39,7 +39,7 @@ echo "=== req-002: Write-SetupConfigOverride path ==="
 assert_contains "plan" "$(echo "$BODY" | grep -o "plan[\\\\/]state" | head -1)" \
   "req-002: Write-SetupConfigOverride references plan/state (or plan\\state)"
 
-if echo "$BODY" | grep -q "ravintio-overrides"; then
+if echo "$BODY" | grep "ravintio-overrides" >/dev/null; then
   FOUND_OLD="yes"
 else
   FOUND_OLD="no"
@@ -75,7 +75,7 @@ assert_equals "$EXPECTED_ORDER" "$FIELD_ORDER" \
   "req-002: here-string/JSON block declares tool, flags, writtenAt in bash order"
 
 # ADR-001 decision 6 drops backendUrl from the record entirely.
-if echo "$BODY" | grep -q "backendUrl"; then
+if echo "$BODY" | grep "backendUrl" >/dev/null; then
   FOUND_BACKEND_URL="yes"
 else
   FOUND_BACKEND_URL="no"

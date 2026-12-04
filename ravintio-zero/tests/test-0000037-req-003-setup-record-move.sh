@@ -57,12 +57,12 @@ assert_equals "\"claude-code\"" "$(read_record_field "$RECORD" tool)" \
 # The flags array holds whatever setup flags the human last chose, such as
 # --strict-orchestrator. The suite pins its shape, not its contents.
 TRACKED_FLAGS="$(read_record_field "$RECORD" flags)"
-assert_equals "yes" "$(printf '%s' "$TRACKED_FLAGS" | grep -qE '^\[("--[a-z-]+"(, *"--[a-z-]+")*)?\]$' && echo yes || echo no)" \
+assert_equals "yes" "$(printf '%s' "$TRACKED_FLAGS" | grep -E '^\[("--[a-z-]+"(, *"--[a-z-]+")*)?\]$' >/dev/null && echo yes || echo no)" \
   "req-003 (a): the record has a flags array of setup flags"
 assert_equals "missing" "$(read_record_field "$RECORD" backendUrl)" \
   "req-003 (a): the record has no backendUrl key"
 WRITTEN_AT="$(read_record_field "$RECORD" writtenAt)"
-assert_equals "yes" "$(printf '%s' "$WRITTEN_AT" | grep -qE '^"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"$' && echo yes || echo no)" \
+assert_equals "yes" "$(printf '%s' "$WRITTEN_AT" | grep -E '^"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"$' >/dev/null && echo yes || echo no)" \
   "req-003 (a): the record has a UTC writtenAt"
 
 # ── (b): the old folder is gone ───────────────────────────────────────────
