@@ -300,6 +300,11 @@ function Write-RavintioBootFile {
     param($RelPath, $Content)
 
     $fullPath = Join-Path $ProjectRoot $RelPath
+    # A link at the boot file path would send the template to its target (0000638).
+    if (Test-LinkAtPath $fullPath) {
+        Write-Host "  ! Refused: $([System.IO.Path]::GetFileName($fullPath)) is a link, boot file not written"
+        return
+    }
     $dir = Split-Path -Parent $fullPath
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
     Save-DeveloperBootFile -FullPath $fullPath -Content $Content
@@ -1531,6 +1536,8 @@ function Append-OverrideInstructions {
     $startMarker = '<!-- ravintio-overrides:instructions:start -->'
     $endMarker   = '<!-- ravintio-overrides:instructions:end -->'
     $bootPath = if ($BootFilePath) { Join-Path $ProjectRoot $BootFilePath } else { $null }
+    # A link at the boot file path would send the block to its target (0000638).
+    if ($bootPath -and (Test-LinkAtPath $bootPath)) { $bootPath = $null }
 
     # Drop stale blocks from every installed skill and the boot file
     if ($SkillsDir -and (Test-Path $SkillsDir)) {

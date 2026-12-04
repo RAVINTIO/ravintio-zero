@@ -179,7 +179,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 22 | 0000635-commit-p3-reports | Commit P3 reports as each one lands | 0000595 | minor | | pending | p0-text | 21 |
 | 23 | 0000636-ship-literal-add-paths | Ship archive writes literal git add paths | 0000589 | minor | 0.174.0 | merged | ship | |
 | 24 | 0000637-empty-input-criterion | Empty-input prompt in the requirement template | 0000602 | minor | 0.173.0 | merged | template | |
-| 25 | 0000638-refuse-boot-file-link | Setup refuses a link at a boot file path | 0000592 | minor | | pending | setup | 11 |
+| 25 | 0000638-refuse-boot-file-link | Setup refuses a link at a boot file path | 0000592 | minor | 0.177.0 | merged | setup | 11 |
 | 26 | 0000639-grep-q-pipefail-check | Style test for grep -q under pipefail | 0000597 | minor | | pending | alone | 1-25 |
 | 27 | 0000640-codex-end-to-end-test | Codex end-to-end setup test | 0000221 | minor | | pending | setup | 26 |
 | 28 | 0000641-local-web-console | Optional local web console | 0000605 | minor | | pending | console | 26 |
@@ -223,3 +223,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 23 | #290 | tag v0.174.0 | 0.174.0 | 2026-11-29T23:46:34Z |
 | 21 | #289 | tag v0.175.0 | 0.175.0 | 2026-11-29T23:59:53Z |
 | 33 | #293 | tag v0.176.0 | 0.176.0 | 2026-11-30T01:57:22Z |
+| 25 | #292 | tag v0.177.0 | 0.177.0 | 2026-11-30T02:11:21Z |
