@@ -3,7 +3,7 @@
 > Change record. Index of all ADRs across all features. Updated after every pipeline run.
 > Do not archive this file. Update it in place.
 
-Last updated: 0000633-monitor-expiry-rearm
+Last updated: 0000623-seven-digit-adr-collisions
 
 ---
 
