@@ -26,7 +26,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T08:09:07Z` |
-| End | `2026-11-30T08:12:00Z` |
+| End | `2026-11-30T08:11:34Z` |
 | Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
@@ -77,7 +77,7 @@ Design confirmed: draft-accepted (initiative)
 
 Version: 0.185.0 to 0.186.0 (minor, the queue sets it at merge)
 
-Complete: P0 (2026-11-30T08:12:00Z)
+Complete: P0 (2026-11-30T08:11:34Z)
 
 ### P1: Plan
 
