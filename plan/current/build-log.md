@@ -92,11 +92,11 @@ Complete: P1 (2026-12-04T05:21:30Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-04T05:21:30Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-04T06:27:05Z` |
+| Wall clock | `65` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
@@ -133,3 +133,28 @@ Departure: P2 units U1 to U5 run inline without the test-writer, implementer, an
 - Tests run: REQ-007: test-0000644-req-007-existing-docs-pass.sh (2026-12-04T05:44:35Z)
 
 Deviation: the existing docs needed no split. Each passes within one file. U6 logs RED for a docs unit, and its check is test-0000644-req-007.
+
+- Improve: REQ-004: cycle 1: ship read uncommitted files: ship reads commits and fails a removed schema: suite pass (2026-12-04T06:27:05Z)
+- Improve: REQ-005: cycle 1: init followed a nested link: init refuses links and --staged reads the index: suite pass (2026-12-04T06:27:05Z)
+- Improve: REQ-001: cycle 1: --files form, uppercase extension, and slow patterns: paths normalised and patterns bounded: suite pass (2026-12-04T06:27:05Z)
+- Improve: REQ-003: cycle 1: a look-alike manifest folder passed: the exemption matches case: suite pass (2026-12-04T06:27:05Z)
+- Tests run: full suite: 606 passed, 0 failed (2026-12-04T06:27:05Z)
+Complete: P2 (2026-12-04T06:27:05Z)
+
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T06:27:05Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+OS gap: local macos, CI ubuntu, windows
