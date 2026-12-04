@@ -41,25 +41,41 @@ export function oneLine(text, env) {
   return line.length > MESSAGE_LIMIT ? `${line.slice(0, MESSAGE_LIMIT)}...` : line;
 }
 
-// Returns a message when the base URL would send the keys to Langfuse Cloud or over remote http. Else null.
-// The message never holds the URL value, because a URL can carry a credential.
+// Returns a message when the base URL is unusable, carries a credential, or would send the keys to
+// Langfuse Cloud or over remote http. Else null. The check reads the parsed URL, because forms such
+// as http:host parse as http://host. The message never holds the URL value.
 export function baseUrlProblem(env) {
   const value = env.LANGFUSE_BASE_URL;
   if (!value) {
     return 'LANGFUSE_BASE_URL is not set. The Langfuse packages would otherwise send the keys to Langfuse Cloud. Set it to your Langfuse server.';
   }
-  if (value.trim().toLowerCase().startsWith('http://')) {
-    let host = '';
-    try {
-      host = new URL(value.trim()).hostname;
-    } catch {
-      host = '';
-    }
-    if (!LOOPBACK_HOSTS.includes(host)) {
-      return 'LANGFUSE_BASE_URL uses http:// with a host that is not localhost, 127.0.0.1, or [::1]. The runner would send the keys in cleartext. Use https:// or a local server.';
-    }
+  let url;
+  try {
+    url = new URL(value.trim());
+  } catch {
+    return 'LANGFUSE_BASE_URL is not a URL. Set it to a value such as http://localhost:37300.';
+  }
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && LOOPBACK_HOSTS.includes(url.hostname))) {
+    return 'LANGFUSE_BASE_URL must use https://, or http:// with localhost, 127.0.0.1, or [::1]. The runner would otherwise send the keys in cleartext.';
+  }
+  if (url.username || url.password) {
+    return 'LANGFUSE_BASE_URL holds a user name or a password. Remove it. The runner signs in with the keys only.';
   }
   return null;
+}
+
+// These variables would add headers or certificates to the upload, or make the SDK logger print a key.
+// loadClient hides them while it builds the client, and then restores them.
+const SDK_SETTINGS = /^(OTEL_EXPORTER_OTLP_|LANGFUSE_(LOG_LEVEL|DEBUG)$)/;
+
+async function withoutSdkSettings(build) {
+  const hidden = Object.entries(process.env).filter(([name]) => SDK_SETTINGS.test(name));
+  for (const [name] of hidden) delete process.env[name];
+  try {
+    return await build();
+  } finally {
+    for (const [name, value] of hidden) process.env[name] = value;
+  }
 }
 
 // A bare package name would also resolve from every parent folder, so check the own install first.
@@ -72,17 +88,19 @@ function requireOwnInstall() {
 
 // The import error stays out of the message, because it can echo a path or a value from env.
 export async function loadClient(env, modulePath) {
-  let mod;
-  try {
-    if (!modulePath) requireOwnInstall();
-    mod = await import(pathToFileURL(modulePath || join(HERE, 'sdk.mjs')).href);
-  } catch {
-    throw new Error(`The Langfuse packages did not load. ${INSTALL_HINT}`);
-  }
-  return mod.createClient({
-    publicKey: env.LANGFUSE_PUBLIC_KEY,
-    secretKey: env.LANGFUSE_SECRET_KEY,
-    baseUrl: String(env.LANGFUSE_BASE_URL || '').trim().replace(/\/+$/, ''),
+  return withoutSdkSettings(async () => {
+    let mod;
+    try {
+      if (!modulePath) requireOwnInstall();
+      mod = await import(pathToFileURL(modulePath || join(HERE, 'sdk.mjs')).href);
+    } catch {
+      throw new Error(`The Langfuse packages did not load. ${INSTALL_HINT}`);
+    }
+    return mod.createClient({
+      publicKey: env.LANGFUSE_PUBLIC_KEY,
+      secretKey: env.LANGFUSE_SECRET_KEY,
+      baseUrl: new URL(String(env.LANGFUSE_BASE_URL).trim()).href.replace(/\/+$/, ''),
+    });
   });
 }
 
@@ -96,8 +114,12 @@ function scoresFor(row) {
   return items.filter(([, value]) => value !== null && value !== undefined);
 }
 
-// A 207 response holds the counts and the server messages. A 202 response holds neither.
+// A 202 response reads { message: 'Accepted' }. A 207 response holds the counts and the server
+// messages. Any other body, such as a page from a proxy, proves no stored score.
 function rejectionOf(response) {
+  if (response?.message !== 'Accepted' && typeof response?.accepted !== 'number') {
+    return 'The score upload got no score result. Check that LANGFUSE_BASE_URL names a Langfuse server.';
+  }
   const errors = Array.isArray(response?.errors) ? response.errors : [];
   const rejected = Number(response?.rejected) || errors.length;
   if (rejected === 0) return null;

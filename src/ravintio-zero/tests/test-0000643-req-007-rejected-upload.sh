@@ -64,7 +64,7 @@ createServer((req, res) => {
   req.on('end', () => {
     const path = req.url.split('?')[0];
     const mode = readFileSync(modeFile, 'utf8').trim();
-    appendFileSync(logFile, `${req.method} ${path} ${req.headers['x-langfuse-ingestion-version'] || '-'}\n`);
+    appendFileSync(logFile, `${req.method} ${path} ${req.headers['x-langfuse-ingestion-version'] || '-'}${req.headers['x-vendor-token'] ? ' vendor-token' : ''}\n`);
     const send = (status, body) => {
       res.writeHead(status, { 'content-type': 'application/json' });
       res.end(JSON.stringify(body));
@@ -80,6 +80,7 @@ createServer((req, res) => {
       return send(200, {});
     }
     if (path === '/api/public/scores') {
+      if (mode === 'empty') return send(200, {});
       if (mode === 'reject207') return send(207, { accepted: 9, rejected: 1, errors: [{ message: 'STUB-SCORE-REJECTED' }] });
       return send(202, { message: 'Accepted' });
     }
@@ -138,6 +139,8 @@ assert_equals "1" "$(code)" "AC-1: a 207 with a rejected score exits 1"
 assert_contains "STUB-SCORE-REJECTED" "$(errors)" "AC-1: the server message prints"
 assert_contains "| 01-brief | 100 |" "$(cat "$TMP_ROOT/stdout")" "AC-1: the table still prints"
 assert_equals "yes" "$([ -s "$TMP_ROOT/out-fake-reject/results.json" ] && echo yes || echo no)" "AC-1: results.json stays"
+run fake-empty empty --langfuse-module "$FAKE"
+assert_equals "1" "$(code)" "F-11: a 200 with no score result exits 1"
 run fake-ok ok --langfuse-module "$FAKE"
 assert_equals "0" "$(code)" "AC-3: an accepted score batch exits 0"
 
@@ -157,6 +160,13 @@ assert_contains "POST /api/public/v2/datasets" "$REQUESTS" "real client: the dat
 assert_contains "POST /api/public/dataset-items" "$REQUESTS" "real client: the dataset items are created"
 assert_not_contains "/api/public/ingestion" "$REQUESTS" "real client: nothing goes to the ingestion route"
 assert_not_contains "dataset-run-items" "$REQUESTS" "real client: nothing goes to the old run item route"
+
+export OTEL_EXPORTER_OTLP_HEADERS="x-vendor-token=other" LANGFUSE_LOG_LEVEL=debug LANGFUSE_DEBUG=true
+run real-env ok
+unset OTEL_EXPORTER_OTLP_HEADERS LANGFUSE_LOG_LEVEL LANGFUSE_DEBUG
+assert_equals "0" "$(code)" "F-02: the run with other SDK settings exits 0"
+assert_not_contains "vendor-token" "$(cat "$TMP_ROOT/requests")" "F-02: no header meant for another collector reaches Langfuse"
+assert_not_contains "$PK" "$(cat "$TMP_ROOT/stdout" "$TMP_ROOT/stderr")" "F-13: a debug log level prints no key"
 
 run real-reject reject207
 assert_equals "1" "$(code)" "AC-1: the real client exits 1 on a 207 with a rejected score"

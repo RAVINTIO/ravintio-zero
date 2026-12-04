@@ -17,6 +17,7 @@ As a maintainer, I see the runner fail when Langfuse rejects an upload, so that 
 
 ## Functional Requirements
 - If the score response reports a rejected score, the runner exits 1 and prints the server message for it.
+- If the score response holds no score result, the runner exits 1.
 - If a dataset, trace, or score request fails, the runner exits 1 and prints the server message.
 - If the OTLP response reports rejected spans, or fewer traces leave the process than the run has rows, the runner exits 1.
 - The score table and `results.json` stay in the output folder after a failed upload.

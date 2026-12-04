@@ -39,6 +39,7 @@ dir="plan/_archive/run-$$"
 mkdir -p "$dir"
 printf '# Build Log\n\n### P0: Discovery\n\n' > "$dir/build-log.md"
 env | grep '^LANGFUSE_'
+env | grep '^OTEL_'
 echo "KEEP_ME=${KEEP_ME:-unset}"
 if [ -n "${STUB_ECHO:-}" ]; then echo "echoed ${STUB_ECHO}"; fi
 echo '{"total_cost_usd":0.1,"num_turns":3,"usage":{"input_tokens":1}}'
@@ -98,6 +99,11 @@ assert_not_contains "$(printf '%s:%s' "$PK" "$SK" | base64 | tr -d '\n')" "$LEAK
 CHILD_OUT="$(cat "$TMP_ROOT/out-a/01-brief/claude-output.txt")"
 assert_not_contains "LANGFUSE_" "$CHILD_OUT" "S-004: the child process sees no LANGFUSE_ variable"
 assert_contains "KEEP_ME=yes" "$CHILD_OUT" "S-004: the child process still sees other variables"
+LANGFUSE_INIT_PROJECT_SECRET_KEY="$SK" OTEL_EXPORTER_OTLP_HEADERS="authorization=$SK" OTEL_SERVICE_NAME=kept run d
+CHILD_OUT="$(cat "$TMP_ROOT/out-d/01-brief/claude-output.txt")"
+assert_not_contains "LANGFUSE_" "$CHILD_OUT" "F-05: the child sees no other LANGFUSE_ variable"
+assert_not_contains "OTEL_EXPORTER_OTLP_HEADERS" "$CHILD_OUT" "F-05: the child sees no OTEL variable that holds a key"
+assert_contains "OTEL_SERVICE_NAME=kept" "$CHILD_OUT" "F-05: the child keeps an OTEL variable with no key"
 STUB_ECHO="$PK and $SK" run c
 SCRUBBED="$(cat "$TMP_ROOT/out-c/01-brief/claude-output.txt")"
 assert_contains "echoed [redacted] and [redacted]" "$SCRUBBED" "S-004: the output scrub still redacts a key that the child prints"

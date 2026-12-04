@@ -251,6 +251,16 @@ Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md 
 
 - Docs edit pass: 1 cycle. It split long sentences and a three-item sentence in `docs/langfuse-local-install.md`, ADR-0375, and `docs/architecture-overview.md`. `prose-check.mjs` exited 0 on the three files. (2026-12-04T03:58:28Z)
 
+- Rework: REQ-005: security findings F-06 to F-08, forms that the restore newly allowed (2026-12-04T04:06:55Z)
+- Rework: REQ-001: security findings F-01, F-02, F-03, F-11, and F-13 on the address check, the SDK settings, and the success check (2026-12-04T04:06:55Z)
+- Rework: REQ-002: security findings F-05 and F-10 on the child environment and dot brief names (2026-12-04T04:06:55Z)
+- Rework: REQ-004: security findings F-04 and F-05 on the claim about the child process (2026-12-04T04:06:55Z)
+- Rework: REQ-007: security finding F-11, a score response with no result passed (2026-12-04T04:06:55Z)
+
+Deviation: `gate-write` now checks each target in the folder with the subshell restore and in the folder without it. The queue item asked for a restore only. The restore alone allowed forms that the earlier hook blocked, and the item also said to widen nothing. A write after a subshell `cd` that blocked before can still block. (2026-12-04T04:06:55Z)
+
+Postmortem: plan/postmortems/2026-12-04-restore-allowed-new-writes.md REQ-001 REQ-002 REQ-004 REQ-005 REQ-007 (2026-12-04T04:06:55Z)
+
 ---
 
 ## Summary (filled at ship, P4)

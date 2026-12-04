@@ -101,7 +101,7 @@ Pass `--langfuse` to send one trace for each brief to a Langfuse v4 server. Each
 2. Install the packages once with `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse`.
 3. Export `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`.
 
-`--langfuse` needs Node.js 22 or later.
+`--langfuse` needs Node.js 22 or later. While it builds the client, the runner ignores the `OTEL_EXPORTER_OTLP_` variables, `LANGFUSE_LOG_LEVEL`, and `LANGFUSE_DEBUG`. The runner refuses a server address that holds a user name or a password.
 
 `--langfuse` needs `LANGFUSE_BASE_URL`. If it is unset or empty, the runner exits 2 before any model call. The packages would otherwise send the keys to Langfuse Cloud. The runner also exits 2 if the value starts with `http://` and the host is not `localhost`, `127.0.0.1`, or `[::1]`.
 
@@ -109,12 +109,12 @@ The runner reads the keys from the environment only. It never prints or writes a
 
 If Langfuse rejects any event or an upload fails, the runner prints one line with the server message and exits 1. The score table and `results.json` stay in the output folder.
 
-The `claude` command gets a copy of the environment without `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL`. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
+The `claude` command gets a copy of the environment without any `LANGFUSE_` variable, and without an `OTEL_` variable that holds a key. It runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
 
 The runner loads the Langfuse and OpenTelemetry packages from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks one, the runner exits 2 and asks you to run `npm ci`.
 
 ## Trusted input
 
 - The option `--langfuse-module {path}` imports and runs that file as code, with both keys in its environment. Name only a file you trust. The tests use it.
-- Treat the briefs folder as trusted input. The runner skips a brief that is a symlink or has an empty name. It exits 2 if it skips every brief.
+- Treat the briefs folder as trusted input. The runner skips a brief that is a symlink or has an empty or dot name. It exits 2 if it skips every brief.
 - Treat the `--repo` project as trusted input. The runner runs `claude` in a clone of it, with that project's own settings, hooks, and `CLAUDE.md`.

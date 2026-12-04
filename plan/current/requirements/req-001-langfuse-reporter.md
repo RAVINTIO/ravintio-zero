@@ -24,6 +24,8 @@ As a maintainer, I run the runner with `--langfuse`, so that each brief yields o
 - `reportRun` adds one score for each rubric item that a row holds. The items are `workflow`, `criteria`, `tool_calls`, `tokens`, and `cost_usd`. It skips an item that is null.
 - `reportRun` creates the dataset `ravintio-skill-evaluation` and one dataset item per brief. The experiment name is `{skill}@{commit7}-{model}`.
 - `reportRun` flushes the traces and sends the scores before it returns the count of traces.
+- `baseUrlProblem` reads the parsed URL. It refuses `http://` on a host that is not loopback, and a URL with a user name or password.
+- While it builds the client, `loadClient` hides the `OTEL_EXPORTER_OTLP_` variables, `LANGFUSE_LOG_LEVEL`, and `LANGFUSE_DEBUG`.
 - `package.json` in the folder pins each package to an exact version. The folder holds a lock file.
 
 ## Acceptance Criteria

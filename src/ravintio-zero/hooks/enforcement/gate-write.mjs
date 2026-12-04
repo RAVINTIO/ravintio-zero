@@ -25,7 +25,8 @@
  * (0000661 ADR-0372). A cd with an expansion or no argument makes later relative targets
  * unknown, so they pass. A subshell restores the folder when it closes (0000643 REQ-005).
  * A `case` pattern changes no folder, and a redirect after `)` is checked in both the
- * folder inside the parentheses and the folder outside them.
+ * folder inside the parentheses and the folder outside them. Each target is also checked in the
+ * folder that ignores every parenthesis, so the restore never allows a command that blocked before.
  * Known limit: a `cd` inside a brace group or a function body does not change the folder.
  * The first word of that command is `{` or the function name, so the tracker never sees the `cd`.
  *
@@ -336,19 +337,28 @@ const CASE_LEADERS = new Set(["then", "do", "else", "elif", "if", "while", "unti
 // closing parenthesis (0000643 REQ-005). Inside `case ... esac` a parenthesis ends a pattern
 // and changes no folder, so the paren markers do nothing there. A redirect after `)` is
 // checked in the folder inside the parentheses and in the folder outside them.
+// The tokenizer cannot read every shell form, such as a `)` inside `${...}`. So each target is also
+// placed in a second folder that ignores every parenthesis. The command passes only if both pass,
+// which means the restore can add a block and never remove one.
 // Known limit: a `cd` inside a brace group or a function body is not tracked, because the
 // first word of that command is `{` or the function name. The version before 0000643 had the
 // same limit.
 function shellTargets(command) {
   const out = [];
   let dir = ""; // folder relative to the call's cwd, or null when unknown
+  let flat = ""; // the same, with every parenthesis ignored
   const saved = []; // folders from before each open subshell
   let inner; // folder inside a subshell that just closed, for a redirect that follows it
   let caseDepth = 0; // open `case` commands, inside which the paren markers do nothing
-  const place = (t) => {
+  const placeIn = (folder, t) => {
     if (isAbsolute(t.text)) return t;
-    if (dir === null) return null;
-    return dir === "" ? t : { ...t, text: join(dir, t.text) };
+    if (folder === null) return null;
+    return folder === "" ? t : { ...t, text: join(folder, t.text) };
+  };
+  const add = (t) => out.push(placeIn(dir, t), placeIn(flat, t));
+  const change = (folder, a) => {
+    if (folder === null) return null;
+    return isAbsolute(a.text) ? a.text : join(folder, a.text);
   };
   for (const cmd of parseShell(command)) {
     if (cmd.paren && caseDepth > 0) continue;
@@ -362,13 +372,8 @@ function shellTargets(command) {
       if (saved.length) dir = saved.pop();
       continue;
     }
-    for (const t of cmd.targets) out.push(place(t));
-    if (inner !== undefined) {
-      const keep = dir;
-      dir = inner;
-      for (const t of cmd.targets) out.push(place(t));
-      dir = keep;
-    }
+    for (const t of cmd.targets) add(t);
+    if (inner !== undefined) for (const t of cmd.targets) out.push(placeIn(inner, t));
     inner = undefined;
     let idx = 0;
     while (idx < cmd.words.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd.words[idx].text)) idx++;
@@ -385,12 +390,12 @@ function shellTargets(command) {
     if (name === "cd") {
       const a = args[0];
       const plain = args.length === 1 && !a.unknown && a.text !== "" && !a.text.startsWith("-") && !a.text.startsWith("~");
-      if (!plain) dir = null;
-      else if (dir !== null) dir = isAbsolute(a.text) ? a.text : join(dir, a.text);
+      dir = plain ? change(dir, a) : null;
+      flat = plain ? change(flat, a) : null;
     } else if (name === "tee") {
-      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") out.push(place(a));
+      for (const a of args) if (!a.text.startsWith("-") || a.text === "-") add(a);
     } else if (name === "sed") {
-      for (const a of sedFiles(args)) out.push(place(a));
+      for (const a of sedFiles(args)) add(a);
     }
   }
   return out.filter((t) => t && !t.unknown && t.text !== "" && t.text !== "-");

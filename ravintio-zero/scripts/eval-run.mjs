@@ -8,7 +8,7 @@
  *                          [--langfuse] [--langfuse-module path]
  *
  * Each brief file in the briefs folder gets a fresh clone of the repo in {out}/{brief}/repo.
- * The runner skips a brief that is a symlink or has an empty name (a file called .md). If it
+ * The runner skips a brief that is a symlink or has an empty or dot name (such as .md). If it
  * skips every brief, it exits 2. The briefs folder and the --repo project are trusted input.
  * The runner checks that --ref names a commit, checks out that commit detached (default HEAD), then runs
  * `claude -p {prompt} --output-format json` there. It adds `--model {name}` when --model is
@@ -48,9 +48,10 @@
  * a file you trust. Without it, the packages load from eval-langfuse/node_modules only.
  *
  * The suite runs locally on request and never in CI. The runner reads and writes no credential
- * of its own. The command gets a copy of the environment without the Langfuse variables,
- * so it uses the maintainer's own login and never sees a Langfuse key. The output scrub is a
- * second layer. It matches the exact key text, so it does not cover an encoded key.
+ * of its own. The command gets a copy of the environment without any LANGFUSE_ variable, and
+ * without an OTEL_ variable that holds a key. So it uses the maintainer's own login. It runs as
+ * the same user, so it could still read the parent process or the Langfuse .env file. The output
+ * scrub is a second layer. It matches the exact key text, so it does not cover an encoded key.
  *
  * Exit codes:
  *   0 - every brief got a score, a failed run included
@@ -77,8 +78,8 @@ const DEFAULT_SKILL = "ravintio-orchestrator";
 const DEFAULT_MODEL = "default";
 const DEFAULT_REF = "HEAD";
 const KEY_VARIABLES = ["LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"];
-// The command needs no Langfuse setting, so the child environment drops each one, old address name included.
-const CHILD_HIDDEN = [...KEY_VARIABLES, "LANGFUSE_BASE_URL", "LANGFUSE_BASEURL"];
+// Brief files whose name without .md is empty, ".", or "..". Each would put the clone outside its own folder.
+const UNUSABLE_NAMES = [".md", "..md", "...md"];
 const USAGE_FIELDS = ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"];
 const EMPTY_ITEMS = { criteria: null, toolCalls: null, tokens: null, costUsd: null };
 
@@ -141,7 +142,7 @@ export function scoreFromBreaches(breaches) {
 function listBriefs(dir) {
   if (!existsSync(dir)) refuse(`briefs folder not found: ${dir}`);
   const entries = readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.name.endsWith(".md"));
-  const usable = entries.filter((entry) => entry.isFile() && entry.name !== ".md");
+  const usable = entries.filter((entry) => entry.isFile() && !UNUSABLE_NAMES.includes(entry.name));
   return {
     skipped: entries.length - usable.length,
     briefs: usable
@@ -239,6 +240,16 @@ function scrubKeys(text) {
   return result;
 }
 
+// The command needs no Langfuse setting, so the child gets no LANGFUSE_ variable. It keeps its own
+// OpenTelemetry settings, except one that holds a key.
+function childEnvironment() {
+  const [publicKey, secretKey] = KEY_VARIABLES.map((name) => process.env[name]);
+  const secrets = [publicKey, secretKey].filter(Boolean);
+  if (publicKey && secretKey) secrets.push(Buffer.from(`${publicKey}:${secretKey}`).toString("base64"));
+  return Object.fromEntries(Object.entries(process.env).filter(([name, value]) =>
+    !name.startsWith("LANGFUSE_") && !(name.startsWith("OTEL_") && secrets.some((secret) => value.includes(secret)))));
+}
+
 function skillCommitOf(clone, skill) {
   const log = spawnSync("git", ["-C", clone, "log", "-1", "--format=%H", "--", `ravintio-zero/skills/${skill}`], { encoding: "utf8" });
   const touched = log.status === 0 ? log.stdout.trim() : "";
@@ -265,8 +276,7 @@ function runBrief(brief, opts, repoRoot) {
   const before = archiveNames(clone);
   const prompt = PREAMBLE + readFileSync(brief.path, "utf8");
   const args = ["-p", prompt, "--output-format", "json", ...(opts.modelGiven ? ["--model", opts.model] : []), ...opts.claudeArgs];
-  const childEnv = { ...process.env };
-  for (const name of CHILD_HIDDEN) delete childEnv[name];
+  const childEnv = childEnvironment();
   const ran = spawnSync(opts.claude, args, {
     cwd: clone,
     env: childEnv,
@@ -307,10 +317,10 @@ async function main() {
   const { briefs, skipped } = listBriefs(briefDir);
   if (briefs.length === 0) {
     refuse(skipped > 0
-      ? `skipped all ${skipped} briefs in ${briefDir}, because each is a symlink or has an empty name`
+      ? `skipped all ${skipped} briefs in ${briefDir}, because each is a symlink or has an empty or dot name`
       : `no brief files in ${briefDir}`);
   }
-  if (skipped > 0) process.stderr.write(`eval-run: skipped ${skipped} brief${skipped === 1 ? "" : "s"} that ${skipped === 1 ? "is a symlink or has" : "are symlinks or have"} an empty name\n`);
+  if (skipped > 0) process.stderr.write(`eval-run: skipped ${skipped} brief${skipped === 1 ? "" : "s"} that ${skipped === 1 ? "is a symlink or has" : "are symlinks or have"} an empty or dot name\n`);
   if (!opts.yes) {
     refuse(`${briefs.length} briefs would run. Each brief starts a full pipeline run with paid model calls on your Claude account. Pass --yes to run them.`);
   }

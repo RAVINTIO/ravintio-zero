@@ -66,6 +66,11 @@ out('base_localhost', problem('http://localhost:37300'));
 out('base_ipv4', problem('http://127.0.0.1:3000'));
 out('base_ipv6', problem('http://[::1]:3000'));
 out('base_https_remote', problem('https://langfuse.example.test'));
+for (const [index, value] of ['http:evil.example.test', 'http:/evil.example.test', 'ht\ttp://evil.example.test', '\u0001http://evil.example.test', 'ftp://localhost', 'not a url'].entries()) {
+  out('base_form_' + index, baseUrlProblem({ LANGFUSE_BASE_URL: value }) !== null);
+}
+const userinfo = baseUrlProblem({ LANGFUSE_BASE_URL: 'https://admin:hunter2@langfuse.example.test' });
+out('base_credentials', [userinfo !== null, String(userinfo).includes('hunter2')]);
 
 const client = await loadClient(env, fakePath);
 out('options', client.options);
@@ -127,6 +132,10 @@ assert_equals 'null' "$(field base_localhost)" "baseUrlProblem: http://localhost
 assert_equals 'null' "$(field base_ipv4)" "baseUrlProblem: http://127.0.0.1 is allowed"
 assert_equals 'null' "$(field base_ipv6)" "baseUrlProblem: http://[::1] is allowed"
 assert_equals 'null' "$(field base_https_remote)" "baseUrlProblem: a remote https:// URL is allowed"
+for index in 0 1 2 3 4 5; do
+  assert_equals 'true' "$(field base_form_$index)" "F-01: unsafe or unreadable URL form $index is a problem"
+done
+assert_equals '[true,false]' "$(field base_credentials)" "F-03: a URL with a password is refused, and the message holds no password"
 
 # loadClient
 assert_equals '{"publicKey":"pk-abc","secretKey":"sk-xyz","baseUrl":"http://localhost:3000"}' "$(field options)" "loadClient: builds the client from the variables"

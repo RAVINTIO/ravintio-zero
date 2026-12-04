@@ -65,6 +65,17 @@ check(2, bash(dsg, "(cd plan; if true; then case a in a) cd ..;; esac; fi; echo 
 check(2, bash(dsg, "(cd src/comp; case a in a) echo y;; esac); echo x > a.txt").status, "S-001 the close after esac restores the folder, exit 2");
 check(2, bash(dsg, "(cd plan; case a in a) case b in b) cd ..;; esac;; esac; echo x > a.txt)").status, "S-001 a nested case does not pop the folder, exit 2");
 
+// AC-4: the subshell rule never allows a command that the folder tracking without it blocks (F-06 to F-08).
+for (const [label, command] of [
+  ["esac as a second pattern", "cd plan; (cd ..; case z in y|esac) true;; esac; echo x > a.txt)"],
+  ["esac as a bracketed pattern", "cd plan; (cd ..; case z in (esac) true;; esac; echo x > a.txt)"],
+  ["a ) inside a parameter expansion", "cd plan; (cd ..; v=x; echo ${v#*)}; echo x > a.txt)"],
+  ["a ) inside a substitution pattern", "cd plan; (cd ..; v=x; echo ${v/)/}; echo x > a.txt)"],
+  ["a ) inside an expansion in a command substitution", "cd plan; echo $(cd ..; v=x; echo ${v%)}; echo x > a.txt)"],
+  ["a case after time -p", "cd plan; (cd ..; time -p case a in a) true;; esac; echo x > a.txt)"],
+]) check(2, bash(planDsg, command).status, `AC-4 req-005 ${label} still blocks, exit 2`);
+check(2, bash(dsg, "(cd other); echo x > src/comp/a.txt").status, "AC-4 req-005 a command that blocked without the restore still blocks, exit 2");
+
 const root = repoRoot();
 const hook = readFileSync(GATE_WRITE, "utf8");
 const adr = root ? readFileSync(join(root, "docs", "adr", "0372-gate-write-root-file-and-cd.md"), "utf8") : "";

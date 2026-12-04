@@ -20,7 +20,7 @@ feature: "0000661-gate-write-bare-root-filename"
 
 ## Decision
 
-An entry with no `/` matches the file of that name at the repo root and nothing else. `shellTargets` tracks the folder set by `cd` with a plain word argument and resolves later targets against it. A `cd` with an expansion, no argument, or `-` leaves later targets unchecked. A `cd` inside a subshell lasts until the subshell closes. A `case` pattern changes no folder, and a redirect after `)` checks the folder inside the parentheses and the folder outside them. The hook still allows only paths the design lists.
+An entry with no `/` matches the file of that name at the repo root and nothing else. `shellTargets` tracks the folder set by `cd` with a plain word argument and resolves later targets against it. A `cd` with an expansion, no argument, or `-` leaves later targets unchecked. A `cd` inside a subshell lasts until the subshell closes. A `case` pattern changes no folder, and a redirect after `)` checks the folder inside the parentheses and the folder outside them. The tokenizer cannot read every shell form. So the hook also checks each target in the folder that ignores every parenthesis, and the command passes only if both checks pass (0000643). The hook still allows only paths the design lists.
 
 ## Alternatives Considered
 
