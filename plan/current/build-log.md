@@ -194,19 +194,9 @@ Queue item langfuse-runbook-zsh-and-folder: becomes REQ-008 of this step
 
 Deviation: P3 reopens as a rerun from P1. The verification report, security report, and acceptance evidence describe the v3 reporter, so this rerun replaces them. (2026-12-04T03:49:01Z)
 
-### P1: Plan
+#### Rerun of phase 1: Plan
 
-| Field | Value |
-|-------|-------|
-| Start | `2026-12-04T03:49:00Z` |
-| End | `2026-12-04T03:50:31Z` |
-| Wall clock | `2` |
-| Model tier | primary |
-| Skills loaded | ravintio-orchestrator |
-| Agents spawned | `1` |
-| MCP calls | `0` |
-| Parallel task batches | `0` |
-| Notes | rerun for the Langfuse v4 requirement change |
+Rerun for the Langfuse v4 requirement change. It started at 2026-12-04T03:49:00Z and spawned one research agent.
 
 Deviation: The chart approved the `langfuse` package and Langfuse v3 images. The step now uses `@langfuse/client`, `@langfuse/otel`, and `@langfuse/tracing` 6.2.0, the OpenTelemetry packages in the chart's dependency rows, and the Langfuse v4 images. The agent checked each name and version against the npm registry and rewrote the step 30 dependency rows. (2026-12-04T03:50:31Z)
 
@@ -218,19 +208,9 @@ Gate accepted: P1 is self-confirmed in an autonomous initiative step.
 
 Complete: P1 (2026-12-04T03:50:31Z)
 
-### P2: Implement
+#### Rerun of phase 2: Implement
 
-| Field | Value |
-|-------|-------|
-| Start | `2026-12-04T03:50:31Z` |
-| End | `2026-12-04T03:57:19Z` |
-| Wall clock | `8` |
-| Model tier | primary |
-| Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
-| MCP calls | `0` |
-| Parallel task batches | `0` |
-| Notes | rerun; units run in order in one context |
+Rerun from 2026-12-04T03:50:31Z. The units ran in order in one context.
 
 - In progress: U-007 (2026-12-04T03:50:31Z)
 
@@ -261,19 +241,11 @@ Deviation: The agent tried to check the reporter against a second, throwaway Lan
 
 Complete: P2 (2026-12-04T03:57:19Z)
 
-### P3: Validate and Accept
+#### Rerun of phase 3: Validate and Accept
 
-| Field | Value |
-|-------|-------|
-| Start | `2026-12-04T03:57:19Z` |
-| End | `` |
-| Wall clock | `` |
-| Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `2` |
-| MCP calls | `0` |
-| Parallel task batches | `1` |
-| Notes | rerun; security review and docs edit pass at the primary tier, resolved to sonnet |
+Rerun from 2026-12-04T03:57:19Z. A security review and a docs edit pass ran as agents at the primary tier, resolved to sonnet.
+
+Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md (2026-12-04T03:58:47Z)
 
 Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md REQ-001 REQ-002 (2026-12-04T03:57:59Z)
 
