@@ -80,11 +80,11 @@ Complete: P1 (2026-12-04T06:59:15Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-04T06:59:15Z` |
-| End | `{{p2end}}` |
-| Wall clock | `{{p2wall}}` |
+| End | `2026-12-04T07:34:08Z` |
+| Wall clock | `34` |
 | Model tier | primary / cheaper |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `2` |
 | Notes | two units in sequence, because the test must fail before the doc exists |
@@ -141,8 +141,8 @@ Complete: P3 (2026-12-04T08:08:25Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-04T08:08:25Z` |
-| End | `{{p4end}}` |
-| Wall clock | `{{p4wall}}` |
+| End | `2026-12-04T08:08:43Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -150,3 +150,20 @@ Complete: P3 (2026-12-04T08:08:25Z)
 | Parallel task batches | `0` |
 | Notes | initiative step order, with the archive after green CI |
 
+Complete: P4 (2026-12-04T08:08:43Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `71 minutes` |
+| Total agents spawned | `2` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `none` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
