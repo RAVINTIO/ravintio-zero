@@ -2,7 +2,7 @@
 
 **Feature:** Governed living docs with doc manifests
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 305
 
 ## What changed
 
