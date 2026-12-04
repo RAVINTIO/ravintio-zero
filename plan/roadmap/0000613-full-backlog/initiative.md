@@ -11,9 +11,9 @@ status: "charted"  # proposed | charted | active | delivered | blocked
 
 **Status:** charted
 
-**Position:** 2
+**Position:** 3
 
-**Step CI fixes:** stop
+**Step CI fixes:** allowed
 
 **Concurrency:** 4
 
@@ -26,6 +26,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 - Entries 0000590 and 0000596 ask for the same plan change, so step 14 builds both.
 - The confirmation approves the guard widening for 0000586 in `## Decisions`.
 - On 2026-11-28 the human added steps 31 and 32 for governed living docs. The human chose to keep ADRs in `docs/adr/` under a `decision record` manifest.
+- On 2026-11-29 the human changed `**Step CI fixes:**` from `stop` to `allowed`, after step 2 stopped on a CI failure inside its own scope.
 - On 2026-11-29 the human added steps 33 to 37 for entries 0000648 to 0000652, and approved the `gate-write` widening in 0000649.
 - The confirmation approves the sharpened outcome for 0000174 below. It is now the `## Wanted outcome` section of that entry.
 
@@ -36,7 +37,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 ## Stop conditions
 
 - A step prints `Blocked:` or `Question:`, or exits without merging after its resumes.
-- CI fails on a step PR. `**Step CI fixes:**` is `stop`.
+- CI fails twice on one step PR after the step's own fix, or the fix needs a change outside the step's scope.
 - A planned human stop in step 27 or step 30.
 - A replay conflict at delivery that no admin fold clears.
 
@@ -155,7 +156,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000614-step-temp-variable | Step scratch uses RAVINTIO_STEP_TMP | 0000608 | minor | 0.155.0 | merged | driver | |
-| 2 | 0000615-queue-refuses-unarchived-plan | Queue refuses a step PR with plan/current | 0000607 | minor | | pending | queue | |
+| 2 | 0000615-queue-refuses-unarchived-plan | Queue refuses a step PR with plan/current | 0000607 | minor | 0.162.0 | merged | queue | |
 | 3 | 0000616-queue-resolves-living-docs | Queue resolves living doc conflicts | 0000598 | minor | | pending | queue | 2 |
 | 4 | 0000617-build-log-marker-order | Build log check rejects out-of-order markers | 0000609 | minor | 0.153.0 | merged | build-log | |
 | 5 | 0000618-cleanup-keeps-dirty-worktrees | Cleanup keeps worktrees with unsaved work | 0000610 | minor | | pending | cleanup | |
@@ -207,3 +208,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 19 | #276 | tag v0.159.0 | 0.159.0 | 2026-11-29T13:33:26Z |
 | 11 | #277 | tag v0.160.0 | 0.160.0 | 2026-11-29T13:44:43Z |
 | 14 | #278 | tag v0.161.0 | 0.161.0 | 2026-11-29T14:03:10Z |
+| 2 | #270 | tag v0.162.0 | 0.162.0 | 2026-11-29T19:31:42Z |
