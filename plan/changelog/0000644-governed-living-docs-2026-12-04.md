@@ -35,7 +35,11 @@ Nothing limited what a doc held, so docs filled with change records and long pro
 
 ## Validation results
 
-Pending until P3.
+- The full suite passed in a clean clone: 587 feature suites and 19 regression suites, with no failure.
+- The static checks and `docs-check.mjs ship` exit 0.
+- Execution checks in a scratch consumer repo passed for setup, the write rule, the check, and ship.
+- The code review found 2 high and 3 medium issues, and the step fixed each. No critical or high finding stays open.
+- No live agent run followed the new skill text.
 
 ## Skipped phases
 

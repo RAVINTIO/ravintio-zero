@@ -166,3 +166,7 @@ Blocked call: gate-write refused a scratch script under `.t/`, so the execution 
 Full suite: the clean-clone run at the end of P2 covers the code. Later commits change docs and plan records only. CI runs it again.
 
 Complete: P3 (2026-12-04T06:30:15Z)
+Queue item langfuse-runbook-manifest: applied in docs/manifest/langfuse-local-install.md.yml, type how-to, naming eval-run.mjs
+
+Queue item favour-latest-releases: applied in _version-policy.md and ravintio-plan/SKILL.md
+
