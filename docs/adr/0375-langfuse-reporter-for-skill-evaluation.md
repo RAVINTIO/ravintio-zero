@@ -22,7 +22,7 @@ A Langfuse v4 server accepts traces over OpenTelemetry only. Its `/api/public/in
 
 ## Decision
 
-The reporter targets Langfuse v4 with version 6 of the Langfuse JavaScript SDK. The packages live in their own folder, `ravintio-zero/scripts/eval-langfuse/`, with exact versions in `package.json` and a lock file. `sdk.mjs` in that folder is the only module that imports them, and it loads only when the maintainer passes `--langfuse`.
+The reporter targets Langfuse v4 with version 6 of the Langfuse JavaScript SDK. The packages live in their own folder, `ravintio-zero/scripts/eval-langfuse/`. That folder pins exact versions in `package.json` and holds a lock file. Only `sdk.mjs` in that folder imports the packages. The runner loads it only when the maintainer passes `--langfuse`.
 
 Traces go to `/api/public/otel/v1/traces` through an OpenTelemetry exporter. Each brief is one experiment item over the dataset `ravintio-skill-evaluation`. Scores go to `/api/public/scores`. The pack sets no `LANGFUSE_MIGRATION_V4_WRITE_MODE` bridge.
 
@@ -61,7 +61,7 @@ Each run writes `results.json` in its output folder. The comparison command read
 
 **Risks:**
 - CI installs no package, so a break in `sdk.mjs` shows only in a local run.
-- `@opentelemetry/api` stays one release behind, because the newest `@opentelemetry/core` that the SDK accepts rejects it.
+- `@opentelemetry/api` stays one release behind. The SDK limits the `@opentelemetry/core` version, and the newest allowed one rejects the latest `api`.
 
 ## Related ADRs
 

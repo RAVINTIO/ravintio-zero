@@ -277,6 +277,8 @@ Complete: P2 (2026-12-04T03:57:19Z)
 
 Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md REQ-001 REQ-002 (2026-12-04T03:57:59Z)
 
+- Docs edit pass: 1 cycle. It split long sentences and a three-item sentence in `docs/langfuse-local-install.md`, ADR-0375, and `docs/architecture-overview.md`. `prose-check.mjs` exited 0 on the three files. (2026-12-04T03:58:28Z)
+
 ---
 
 ## Summary (filled at ship, P4)

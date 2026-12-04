@@ -185,7 +185,7 @@ The runner passes the three variables to the Langfuse JavaScript SDK. The SDK re
 
 In the web page, open the project. **Tracing** lists one trace for each brief with its scores. **Experiments** groups the traces by skill commit and model. See the skill evaluation standards for the other runner options.
 
-Keep the keys in the environment. Never put them in a file in this repo, in a chat, or in a log.
+Keep the keys in the environment. Never put them in a file in this repo. Keep them out of chats and logs.
 
 ## Stop and upgrade
 
