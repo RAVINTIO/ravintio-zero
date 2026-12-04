@@ -63,3 +63,5 @@ Design confirmation: draft-accepted (initiative)
 
 Pulled in backlog entry 0000645 and deleted its folder.
 
+Queue item eval-run-ignores-source-plan: filed as backlog entry 0000724
+
