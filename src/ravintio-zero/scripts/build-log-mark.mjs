@@ -8,7 +8,9 @@
 //   RED, GREEN   - {KIND}: {unit} ({time}), or {KIND}: {unit} ({class}, {time}) with --class
 //   Done         - Done: {unit} ({class}, {tier}, {effort}, {time}). The three flags are required.
 // The kind is not case sensitive. The default log is plan/current/build-log.md.
-// The line goes before a "## Summary" heading when the log has one, else at the end.
+// The line goes above the "---" divider that precedes a "## Summary" heading, so it stays inside
+// the newest phase block (0000630 ADR-0364). With no divider it goes before the heading.
+// With no heading it goes at the end.
 // A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind,
 // a missing unit, a missing Done flag, a log that does not exist, or a symlinked log.
 
@@ -70,6 +72,10 @@ const at = lines.findIndex((l) => /^## Summary/.test(l));
 if (at >= 0) {
   let insert = at;
   while (insert > 0 && lines[insert - 1].trim() === '') insert--;
+  if (insert > 0 && lines[insert - 1].trim() === '---') {
+    insert--;
+    while (insert > 0 && lines[insert - 1].trim() === '') insert--;
+  }
   lines.splice(insert, 0, line);
   writeFileSync(log, lines.join('\n'));
 } else {
