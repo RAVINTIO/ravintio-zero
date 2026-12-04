@@ -246,6 +246,19 @@ Complete: P1 (2026-12-04T03:50:31Z)
 - Rework: REQ-001: the live run showed that Langfuse v4 rejects the version 3 trace events (2026-12-04T03:54:45Z)
 - Rework: REQ-002: a failed report left the exit code at 0, so the live run passed with no trace stored (2026-12-04T03:54:45Z)
 
+- RED: U-009 (docs, 2026-12-04T03:57:05Z) the REQ-006 and REQ-008 suites failed against the version 3 guide
+- GREEN: U-009 (docs, 2026-12-04T03:57:05Z) the REQ-006 and REQ-008 suites passed
+- Done: U-009 (docs, primary, high, 2026-12-04T03:57:05Z)
+
+- Tests run: REQ-001: test-0000643-req-001-reporter.sh (2026-12-04T03:57:05Z)
+- Tests run: REQ-002: test-0000643-req-002-runner-options.sh (2026-12-04T03:57:05Z)
+- Tests run: REQ-004: test-0000643-req-004-no-key.sh (2026-12-04T03:57:05Z)
+- Tests run: REQ-006: test-0000643-req-006-docs.sh (2026-12-04T03:57:05Z)
+- Tests run: REQ-007: test-0000643-req-007-rejected-upload.sh with the packages installed (2026-12-04T03:57:05Z)
+- Tests run: REQ-008: test-0000643-req-008-runbook-shells.sh with bash and zsh (2026-12-04T03:57:05Z)
+
+Deviation: The agent tried to check the reporter against a second, throwaway Langfuse v4 stack built from the guide. Docker Desktop has 2 GB of memory. The second stack failed to start, and the ClickHouse container of the human's own stack restarted once while it ran. The agent removed the throwaway stack and its volumes. The human's stack then answered the health check as `OK` on version 4.93.0. No real server has received the new reporter yet. (2026-12-04T03:57:05Z)
+
 ---
 
 ## Summary (filled at ship, P4)
