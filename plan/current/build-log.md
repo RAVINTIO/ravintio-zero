@@ -104,3 +104,25 @@ Review: a primary-tier (opus) subagent checked the doc against the sources.
 The word limit rose from 700 to 800 under the step 32 chart row on manifest limits.
 
 Postmortem: plan/postmortems/2026-12-04-process-reference-steps-without-source.md (2026-12-04T07:05:10Z) REQ-001
+
+Baseline: 587 feature suites and 19 regression suites passed, 0 failed (2026-12-04T07:30:28Z)
+Tests run: full suite: 607 passed, 0 failed (2026-12-04T07:34:08Z)
+
+Complete: P2 (2026-12-04T07:34:08Z)
+
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T07:34:08Z` |
+| End | `{{p3end}}` |
+| Wall clock | `{{p3wall}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | the full suite runs in a clean clone on the final head |
+
