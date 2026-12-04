@@ -290,6 +290,8 @@ The run passes if it prints `exit 0`. **Tracing** then shows one trace for each 
 
 Blocked: P3 human stop, the live run on the local Langfuse v4 server (2026-12-04T04:39:16Z)
 
+- Resolved: P3 human stop. On 2026-12-04 the agent ran the live eval for the human against the local Langfuse v4.93.0 server. The runner exited 0, so Langfuse accepted every event. The three briefs scored 80, each with 1 breach, and cost 3.14 USD in all. The v4 read API returns 404 in events_only mode, so the human checks Tracing in the web page (2026-12-04T04:45:55Z)
+
 ---
 
 ## Summary (filled at ship, P4)
