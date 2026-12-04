@@ -170,3 +170,39 @@ Queue item langfuse-runbook-manifest: applied in docs/manifest/langfuse-local-in
 
 Queue item favour-latest-releases: applied in _version-policy.md and ravintio-plan/SKILL.md
 
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T06:30:40Z` |
+| End | `2026-12-04T06:30:40Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 31 |
+
+Skips: none
+
+Complete: P4 (2026-12-04T06:30:40Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `74 minutes` |
+| Total agents spawned | `2` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `none` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
