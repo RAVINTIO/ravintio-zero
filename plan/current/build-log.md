@@ -163,8 +163,8 @@ Complete: P2 (2026-11-30T09:10:02Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-11-30T09:10:25Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-04T04:49:17Z` |
+| Wall clock | `5499` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -302,6 +302,12 @@ Postmortem: plan/postmortems/2026-12-04-eval-scored-runs-that-built-nothing.md (
 
 - Tests run: REQ-006: test-0000643-req-006-docs.sh (2026-12-04T04:48:13Z)
 - Tests run: REQ-008: test-0000643-req-008-runbook-shells.sh (2026-12-04T04:48:13Z)
+
+Docs edit pass: 1 cycle on `docs/langfuse-local-install.md`, one primary tier agent (`sonnet`). It rewrote the new warning paragraph to state that the runner passes no permission setting, to say a brief can stop, and to name `{brief}/claude-output.txt`. `prose-check.mjs` exit code 0. (2026-12-04T04:49:17Z)
+
+Gate accepted: P3 evidence is in `plan/current/acceptance-evidence.md` for the PR review.
+
+Complete: P3 (2026-12-04T04:49:17Z)
 
 ---
 
