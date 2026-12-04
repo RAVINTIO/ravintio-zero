@@ -36,26 +36,28 @@
  *   {brief}/claude-output.txt   the output of the command for each brief
  *
  * With --langfuse, the runner checks LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY and loads the
- * client before any brief runs. It also needs LANGFUSE_BASEURL. It exits 2 when the variable is
- * unset or empty, because the package would then send the keys to Langfuse Cloud. It also exits 2
+ * client before any brief runs. It also needs LANGFUSE_BASE_URL. It exits 2 when the variable is
+ * unset or empty, because the packages would then send the keys to Langfuse Cloud. It also exits 2
  * when the value starts with http:// and the host is not localhost, 127.0.0.1, or [::1].
  * The runner reads the keys from the environment only and never prints, logs, or writes a value.
- * The reporter loads only when you pass --langfuse. A failed report prints one line to stderr
- * and leaves the exit code at 0.
+ * The reporter loads only when you pass --langfuse. If Langfuse rejects any event or an upload
+ * fails, the runner prints one line with the server message to stderr and exits 1. The score table
+ * and results.json stay in the output folder. --langfuse needs Node.js 22 or later.
  *
  * --langfuse-module imports and runs the file as code with the full environment, so name only
- * a file you trust. Without it, the package loads from eval-langfuse/node_modules only.
+ * a file you trust. Without it, the packages load from eval-langfuse/node_modules only.
  *
  * The suite runs locally on request and never in CI. The runner reads and writes no credential
- * of its own. The command gets a copy of the environment without the three Langfuse variables,
+ * of its own. The command gets a copy of the environment without the Langfuse variables,
  * so it uses the maintainer's own login and never sees a Langfuse key. The output scrub is a
  * second layer. It matches the exact key text, so it does not cover an encoded key.
  *
  * Exit codes:
  *   0 - every brief got a score, a failed run included
- *   1 - the runner could not clone, read the briefs, or write the output folder
+ *   1 - the runner could not clone, read the briefs, or write the output folder, or the Langfuse
+ *       report failed
  *   2 - refusal: CI environment, no --yes, no usable briefs, a missing Langfuse key, package,
- *       or LANGFUSE_BASEURL, an unsafe LANGFUSE_BASEURL, or a usage error
+ *       or LANGFUSE_BASE_URL, an unsafe LANGFUSE_BASE_URL, or a usage error
  *
  * Node.js built-ins only. The Langfuse client loads on request.
  */
@@ -75,8 +77,8 @@ const DEFAULT_SKILL = "ravintio-orchestrator";
 const DEFAULT_MODEL = "default";
 const DEFAULT_REF = "HEAD";
 const KEY_VARIABLES = ["LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"];
-// The command needs no Langfuse setting, so the child environment drops all three.
-const CHILD_HIDDEN = [...KEY_VARIABLES, "LANGFUSE_BASEURL"];
+// The command needs no Langfuse setting, so the child environment drops each one, old address name included.
+const CHILD_HIDDEN = [...KEY_VARIABLES, "LANGFUSE_BASE_URL", "LANGFUSE_BASEURL"];
 const USAGE_FIELDS = ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"];
 const EMPTY_ITEMS = { criteria: null, toolCalls: null, tokens: null, costUsd: null };
 
@@ -343,7 +345,8 @@ async function main() {
     try {
       await langfuse.reporter.reportRun(langfuse.client, { skill: opts.skill, skillCommit: skillCommit || "unknown", model: opts.model, rows });
     } catch (err) {
-      process.stderr.write(`eval-run: Langfuse report failed: ${langfuse.reporter.redact(err && err.message ? err.message : err, process.env)}\n`);
+      process.stderr.write(`eval-run: Langfuse report failed: ${langfuse.reporter.oneLine(err && err.message ? err.message : err, process.env)}\n`);
+      process.exitCode = 1;
     }
   }
 }

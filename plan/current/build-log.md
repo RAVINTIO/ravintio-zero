@@ -234,6 +234,18 @@ Complete: P1 (2026-12-04T03:50:31Z)
 
 - In progress: U-007 (2026-12-04T03:50:31Z)
 
+- RED: U-007 (code, 2026-12-04T03:54:45Z)
+- GREEN: U-007 (code, 2026-12-04T03:54:45Z)
+- Done: U-007 (code, primary, high, 2026-12-04T03:54:45Z)
+- In progress: U-008 (2026-12-04T03:54:45Z)
+- RED: U-008 (code, 2026-12-04T03:54:45Z)
+- GREEN: U-008 (code, 2026-12-04T03:54:45Z)
+- Done: U-008 (code, primary, high, 2026-12-04T03:54:45Z)
+- In progress: U-009 (2026-12-04T03:54:45Z)
+
+- Rework: REQ-001: the live run showed that Langfuse v4 rejects the version 3 trace events (2026-12-04T03:54:45Z)
+- Rework: REQ-002: a failed report left the exit code at 0, so the live run passed with no trace stored (2026-12-04T03:54:45Z)
+
 ---
 
 ## Summary (filled at ship, P4)

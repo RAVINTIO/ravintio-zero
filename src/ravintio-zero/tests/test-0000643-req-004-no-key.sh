@@ -18,7 +18,7 @@ trap 'rm -rf "$TMP_ROOT"' EXIT
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.test
 export GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.test
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
-unset CI GITHUB_ACTIONS LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY LANGFUSE_BASEURL
+unset CI GITHUB_ACTIONS LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY LANGFUSE_BASE_URL LANGFUSE_BASEURL
 
 REPO="$TMP_ROOT/repo"
 git init -q -b main "$REPO"
@@ -49,16 +49,21 @@ chmod +x "$STUB"
 # A fake client. With FAKE_FAIL set, its upload error holds both key values.
 FAKE="$TMP_ROOT/fake-langfuse.mjs"
 cat > "$FAKE" <<'FAKE'
-export class Langfuse {
-  constructor(options) { this.options = options; this.count = 0; }
-  async createDataset() {
-    if (process.env.FAKE_FAIL) throw new Error('upload failed for ' + this.options.publicKey + ' and ' + this.options.secretKey);
-  }
-  trace() { this.count += 1; return { id: 'trace-' + this.count }; }
-  score() {}
-  async createDatasetItem() {}
-  async createDatasetRunItem() {}
-  async flushAsync() {}
+export function createClient(options) {
+  let count = 0;
+  return {
+    async createDataset() {
+      if (process.env.FAKE_FAIL) {
+        const basic = Buffer.from(options.publicKey + ':' + options.secretKey).toString('base64');
+        throw new Error('upload failed for ' + options.publicKey + ' and ' + options.secretKey + ' with Basic ' + basic);
+      }
+    },
+    async createDatasetItem(arg) { return { id: arg.id, datasetId: 'ds-1', input: arg.input }; },
+    async recordItem() { count += 1; return { traceId: 'trace-' + count }; },
+    async flushTraces() {},
+    async createScores() { return { message: 'Accepted' }; },
+    async shutdown() {},
+  };
 }
 FAKE
 
@@ -67,7 +72,7 @@ PK="pk-lf-""0123abcd-4567"
 SK="sk-lf-""89ef0123-abcd"
 
 run() {
-  LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" LANGFUSE_BASEURL="http://localhost:37300" KEEP_ME=yes \
+  LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" LANGFUSE_BASE_URL="http://localhost:37300" LANGFUSE_BASEURL="http://localhost:37300" KEEP_ME=yes \
     node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" --yes --langfuse --langfuse-module "$FAKE" \
     > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
   echo $? > "$TMP_ROOT/code"
@@ -82,11 +87,12 @@ assert_not_contains "$SK" "$LEAK" "AC-1: the secret key appears in no output"
 
 # AC-2: a failing client prints one redacted line.
 FAKE_FAIL=1 run b
-assert_equals "0" "$(cat "$TMP_ROOT/code")" "AC-2: the exit code stays 0"
+assert_equals "1" "$(cat "$TMP_ROOT/code")" "AC-2: the exit code is 1"
 assert_contains "[redacted]" "$(cat "$TMP_ROOT/stderr")" "AC-2: the line holds [redacted]"
 LEAK="$(cat "$TMP_ROOT/stdout" "$TMP_ROOT/stderr" "$TMP_ROOT/out-b/results.json" "$TMP_ROOT/out-b/01-brief/claude-output.txt")"
 assert_not_contains "$PK" "$LEAK" "AC-2: no public key after a failure"
 assert_not_contains "$SK" "$LEAK" "AC-2: no secret key after a failure"
+assert_not_contains "$(printf '%s:%s' "$PK" "$SK" | base64 | tr -d '\n')" "$LEAK" "AC-2: no Basic authorisation value after a failure"
 
 # S-004: the child sees no LANGFUSE_ variable, and it still sees other variables.
 CHILD_OUT="$(cat "$TMP_ROOT/out-a/01-brief/claude-output.txt")"
