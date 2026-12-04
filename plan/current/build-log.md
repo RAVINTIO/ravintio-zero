@@ -102,3 +102,5 @@ Complete: P1 (2026-12-04T06:59:15Z)
 Review: a primary-tier (opus) subagent checked the doc against the sources.
 
 The word limit rose from 700 to 800 under the step 32 chart row on manifest limits.
+
+Postmortem: plan/postmortems/2026-12-04-process-reference-steps-without-source.md (2026-12-04T07:05:10Z) REQ-001
