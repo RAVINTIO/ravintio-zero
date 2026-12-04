@@ -1,0 +1,23 @@
+doc: docs/how-zero-works.md
+type: reference
+scope: This doc lists the steps of a feature run and of an initiative, as Zero works.
+out_of_scope:
+  - "Components and how they work belong in docs/architecture-overview.md."
+  - "Reasons for a decision belong in docs/adr/."
+  - "History and plans belong in plan/."
+  - "Advice and rules belong in the skills and standards of the pack."
+sections:
+  - "A feature run"
+  - "An initiative"
+limits:
+  words: 700
+  list_items: 30
+owner: ravintio-implement
+update_when:
+  - "src/ravintio-zero/skills/ravintio-orchestrator/**"
+  - "src/ravintio-zero/skills/ravintio-plan/**"
+  - "src/ravintio-zero/skills/ravintio-implement/**"
+  - "src/ravintio-zero/skills/ravintio-validate-and-accept/**"
+  - "src/ravintio-zero/skills/ravintio-ship/**"
+  - "src/ravintio-zero/skills/ravintio-initiative/**"
+  - "src/ravintio-zero/standards/roadmap-standards.md"

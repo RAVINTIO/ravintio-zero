@@ -13,3 +13,4 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 - `docs/decisions-index.md`
 - `docs/dependency-graph.md`
 - `docs/langfuse-local-install.md`
+- `docs/how-zero-works.md`
