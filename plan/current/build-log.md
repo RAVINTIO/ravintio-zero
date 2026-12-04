@@ -184,6 +184,8 @@ OS gap: local macos, CI ubuntu, windows
 
 Human stop: step 30 waits at P3 for the human to set the Langfuse keys and approve the paid model calls. The chart row names this stop. The step ships after the live run, or after the human waives it. (2026-11-30T10:00:55Z)
 
+- Resolved: P3 human stop. On 2026-12-04 the human ran the live eval. All three briefs scored 100, but Langfuse v4.93.0 rejected the v3 SDK trace events. The human chose to move step 30 to Langfuse v4 and its OpenTelemetry SDK, then run the eval again (2026-12-04T03:43:54Z)
+
 ---
 
 ## Summary (filled at ship, P4)
