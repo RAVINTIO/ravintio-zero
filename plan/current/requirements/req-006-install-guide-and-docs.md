@@ -21,7 +21,7 @@ As a maintainer, I follow one guide, so that Langfuse runs on my own machine wit
 - `docs/architecture-overview.md` links the guide where it names the evaluation runner.
 - `ravintio-zero/standards/skill-evaluation-standards.md` documents `--skill`, `--model`, `--ref`, `--langfuse`, `eval-compare.mjs`, `results.json`, the rubric items, and the three variables. Both trees hold the file.
 - The architecture overview describes the reporter and the comparison command.
-- ADR-0375 records the reporter decision.
+- ADR-0377 records the reporter decision.
 - The build report notes that `docs/langfuse-local-install.md` needs a how-to manifest from step 31.
 
 ## Acceptance Criteria

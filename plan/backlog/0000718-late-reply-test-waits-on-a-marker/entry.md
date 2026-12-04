@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000699 - The late-reply test waits on a marker, not a fixed sleep"
+title: "Backlog Entry: 0000718 - The late-reply test waits on a marker, not a fixed sleep"
 summary: "test-0000320-req-004-final-reply-prefix.sh sleeps 0.12 seconds and failed once in CI under load, which stopped the merge queue on PR #292."
 status: "open"
 priority: "medium"
 theme: "tests"
 ---
-# Backlog Entry: 0000699 - The late-reply test waits on a marker, not a fixed sleep
+# Backlog Entry: 0000718 - The late-reply test waits on a marker, not a fixed sleep
 
 **Source feature:** none (human request)
 

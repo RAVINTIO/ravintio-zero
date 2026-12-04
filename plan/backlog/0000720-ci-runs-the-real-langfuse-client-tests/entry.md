@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000702 - CI runs the real Langfuse client tests"
+title: "Backlog Entry: 0000720 - CI runs the real Langfuse client tests"
 summary: "CI installs no package, so the stub server tests that run the real Langfuse client skip there."
 status: "open"
 priority: "medium"
 theme: "eval"
 ---
-# Backlog Entry: 0000702 - CI runs the real Langfuse client tests
+# Backlog Entry: 0000720 - CI runs the real Langfuse client tests
 
 **Source feature:** 0000643-langfuse-skill-evaluation
 

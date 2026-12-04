@@ -42,6 +42,6 @@ First missed chance to catch it: the first live run. Its pass line named the exi
 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
-| corrective | Score only a run folder that the brief run wrote, and settle permissions and isolation for a brief | filed | pack maintainer | `ravintio-zero/scripts/eval-run.mjs` | A test with an inherited run folder and a command that writes nothing | 0000704 |
-| preventive | Add the inherited run folder case to the runner tests | filed | pack maintainer | `ravintio-zero/tests/` | The same test fails before the fix | 0000704 |
+| corrective | Score only a run folder that the brief run wrote, and settle permissions and isolation for a brief | filed | pack maintainer | `ravintio-zero/scripts/eval-run.mjs` | A test with an inherited run folder and a command that writes nothing | 0000722 |
+| preventive | Add the inherited run folder case to the runner tests | filed | pack maintainer | `ravintio-zero/tests/` | The same test fails before the fix | 0000722 |
 | detective | Warn the reader to check `claude-output.txt` before trusting a score | done | step 30 | `docs/langfuse-local-install.md` | Docs edit pass | the commit that adds this record |

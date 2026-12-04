@@ -22,5 +22,5 @@ summary: "The backbone of activities and steps, with the requirement that covers
 
 ## Gaps
 
-- Fix the late-reply test wait: the queue item files it as backlog entry 0000699 with no build.
-- Stop a step from rewording past a guard: the queue item files it as backlog entry 0000700 with no build.
+- Fix the late-reply test wait: the queue item files it as backlog entry 0000718 with no build.
+- Stop a step from rewording past a guard: the queue item files it as backlog entry 0000719 with no build.

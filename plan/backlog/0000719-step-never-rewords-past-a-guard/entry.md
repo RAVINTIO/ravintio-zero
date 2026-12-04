@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000700 - A step never rewords a command to get past a guard"
+title: "Backlog Entry: 0000719 - A step never rewords a command to get past a guard"
 summary: "Step 27 of initiative 0000613 split a word to get past a merge-guard block. Auto mode denied it, but no RAVINTIO rule stopped the attempt."
 status: "open"
 priority: "high"
 theme: "guards"
 ---
-# Backlog Entry: 0000700 - A step never rewords a command to get past a guard
+# Backlog Entry: 0000719 - A step never rewords a command to get past a guard
 
 **Source feature:** none (human request)
 

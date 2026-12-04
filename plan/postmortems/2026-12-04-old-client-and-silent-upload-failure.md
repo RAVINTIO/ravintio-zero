@@ -43,5 +43,5 @@ First missed chance to catch it: the P1 plan. It pinned a client without a check
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Move to the version 6 client, exit 1 on a rejected upload, and fix the guide commands | done | step 30 | `ravintio-zero/scripts/eval-langfuse/` and `docs/langfuse-local-install.md` | `test-0000643-req-007-rejected-upload.sh` and `test-0000643-req-008-runbook-shells.sh` | 37d509a8 and fa707c4f |
-| preventive | Ask the plan skill to check each new pin against the latest release and the target server | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/SKILL.md` | A suite that checks the plan skill holds the rule | 0000703 |
-| detective | Run the real client tests in CI | filed | pack maintainer | `.github/workflows/ravintio.yml` | The new CI job | 0000702 |
+| preventive | Ask the plan skill to check each new pin against the latest release and the target server | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/SKILL.md` | A suite that checks the plan skill holds the rule | 0000721 |
+| detective | Run the real client tests in CI | filed | pack maintainer | `.github/workflows/ravintio.yml` | The new CI job | 0000720 |

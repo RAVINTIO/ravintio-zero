@@ -138,7 +138,7 @@ Each row holds these values:
 - the tokens
 - the cost
 
-`scripts/eval-compare.mjs` reads two of those folders and prints each rubric item for both side by side. It needs no server. With `--langfuse`, the runner also sends one trace per brief to a Langfuse v4 server on the maintainer's machine. The reporter in `scripts/eval-langfuse/` holds the Langfuse JavaScript SDK and OpenTelemetry packages. It sends traces over OpenTelemetry and scores over the score API. The runner reads the keys from the environment and redacts them in errors. If Langfuse rejects an upload or the upload fails, the runner exits 1 (0000643 ADR-0375). The [local install guide](langfuse-local-install.md) shows how to start Langfuse with Docker Compose.
+`scripts/eval-compare.mjs` reads two of those folders and prints each rubric item for both side by side. It needs no server. With `--langfuse`, the runner also sends one trace per brief to a Langfuse v4 server on the maintainer's machine. The reporter in `scripts/eval-langfuse/` holds the Langfuse JavaScript SDK and OpenTelemetry packages. It sends traces over OpenTelemetry and scores over the score API. The runner reads the keys from the environment and redacts them in errors. If Langfuse rejects an upload or the upload fails, the runner exits 1 (0000643 ADR-0377). The [local install guide](langfuse-local-install.md) shows how to start Langfuse with Docker Compose.
 
 ### Initiatives
 

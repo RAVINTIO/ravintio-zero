@@ -29,4 +29,4 @@ Each brief scored 80 with 1 breach. The breach is `Rework loops per requirement 
 
 That count is not from a brief run. No session wrote a file, so `findRunFolder` scored the `plan/current` that each clone already held. That folder is step 30's own run. Its third REQ-001 rework line arrived with the v4 rework, which moved the score from 100 to 80.
 
-The v3 run at 03:23 has the same fault. Its three sessions also stopped at P0. So neither set of scores, criteria counts, or costs per brief measures a skill. The breach is not model variance, and step 30's runner change did not cause it. The fallback arrived with 0000642. Backlog entry 0000704 holds the fault, and this step doesn't fix it. The install guide now warns the reader.
+The v3 run at 03:23 has the same fault. Its three sessions also stopped at P0. So neither set of scores, criteria counts, or costs per brief measures a skill. The breach is not model variance, and step 30's runner change did not cause it. The fallback arrived with 0000642. Backlog entry 0000722 holds the fault, and this step doesn't fix it. The install guide now warns the reader.

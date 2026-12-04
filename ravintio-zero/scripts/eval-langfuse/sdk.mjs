@@ -1,4 +1,4 @@
-// The Langfuse v4 client behind index.mjs (0000643 ADR-0375). It is the only module that imports packages.
+// The Langfuse v4 client behind index.mjs (0000643 ADR-0377). It is the only module that imports packages.
 //
 // Traces go over OpenTelemetry to /api/public/otel/v1/traces, and scores go to /api/public/scores.
 // The Langfuse SDK logs a failed upload and drops it. This module records each export result and

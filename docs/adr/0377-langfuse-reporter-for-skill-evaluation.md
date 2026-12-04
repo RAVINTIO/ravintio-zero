@@ -1,17 +1,17 @@
 ---
-title: "ADR 0375: Langfuse reporter for skill evaluation"
+title: "ADR 0377: Langfuse reporter for skill evaluation"
 summary: "An optional reporter sends one trace per brief to a local Langfuse v4 over OpenTelemetry, and a file-based comparison needs no server."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000643-langfuse-skill-evaluation"
 ---
-# ADR-0375 - Langfuse reporter for skill evaluation
+# ADR-0377 - Langfuse reporter for skill evaluation
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000643-langfuse-skill-evaluation
 **Component:** ravintio-zero
-**File:** `docs/adr/0375-langfuse-reporter-for-skill-evaluation.md`
+**File:** `docs/adr/0377-langfuse-reporter-for-skill-evaluation.md`
 **Date:** 2026-11-30
 
 ## Context

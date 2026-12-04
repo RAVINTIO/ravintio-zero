@@ -57,9 +57,9 @@ Decision not applicable (initiative chart): `mktemp` fails or a suite workspace 
 
 Decision applied (initiative chart): Confirmation: Langfuse keys and model calls (0000254)
 
-Queue item flaky-late-reply-wait: filed as backlog entry 0000699, committed 7cbb535a
+Queue item flaky-late-reply-wait: filed as backlog entry 0000718, committed 7cbb535a
 
-Queue item step-guard-evasion: filed as backlog entry 0000700, committed 7cbb535a
+Queue item step-guard-evasion: filed as backlog entry 0000719, committed 7cbb535a
 
 Queue item gate-write-subshell-cd: becomes REQ-005 of this step
 
@@ -202,7 +202,7 @@ Deviation: The chart approved the `langfuse` package and Langfuse v3 images. The
 
 Deviation: `@opentelemetry/api` is 1.9.1 and not the latest 1.10.0, and the exporter packages are 0.223.2 and not 0.302.0. `@langfuse/otel` 6.2.0 requires `@opentelemetry/core` 2 and exporters below 0.300.0, and `core` 2.12.1 requires `api` below 1.10.0. (2026-12-04T03:50:31Z)
 
-Deviation: ADR-0375, REQ-001, REQ-002, REQ-004, REQ-006, the design, and the plan artifacts now name Langfuse v4, `LANGFUSE_BASE_URL`, and exit code 1 for a failed upload. The agent updated ADR-0375 in place, because it has not shipped. (2026-12-04T03:50:31Z)
+Deviation: ADR-0377, REQ-001, REQ-002, REQ-004, REQ-006, the design, and the plan artifacts now name Langfuse v4, `LANGFUSE_BASE_URL`, and exit code 1 for a failed upload. The agent updated ADR-0377 in place, because it has not shipped. (2026-12-04T03:50:31Z)
 
 Gate accepted: P1 is self-confirmed in an autonomous initiative step.
 
@@ -249,7 +249,7 @@ Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md 
 
 Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md REQ-001 REQ-002 (2026-12-04T03:57:59Z)
 
-- Docs edit pass: 1 cycle. It split long sentences and a three-item sentence in `docs/langfuse-local-install.md`, ADR-0375, and `docs/architecture-overview.md`. `prose-check.mjs` exited 0 on the three files. (2026-12-04T03:58:28Z)
+- Docs edit pass: 1 cycle. It split long sentences and a three-item sentence in `docs/langfuse-local-install.md`, ADR-0377, and `docs/architecture-overview.md`. `prose-check.mjs` exited 0 on the three files. (2026-12-04T03:58:28Z)
 
 - Rework: REQ-005: security findings F-06 to F-08, forms that the restore newly allowed (2026-12-04T04:06:55Z)
 - Rework: REQ-001: security findings F-01, F-02, F-03, F-11, and F-13 on the address check, the SDK settings, and the success check (2026-12-04T04:06:55Z)
@@ -296,7 +296,7 @@ Queue item step-30-finish: names the breach in the verification report, then run
 
 Observation: the v4 breach is 3 rework loops on REQ-001. The runner read it from the step's own `plan/current`, because no brief run in either live evaluation wrote a file. It is not model variance, and step 30's runner change did not cause it. (2026-12-04T04:48:13Z)
 
-Deviation: The install guide now warns that a brief run can stop on denied permissions and still receive a score. The runner fault arrived with 0000642 and is backlog entry 0000704. (2026-12-04T04:48:13Z)
+Deviation: The install guide now warns that a brief run can stop on denied permissions and still receive a score. The runner fault arrived with 0000642 and is backlog entry 0000722. (2026-12-04T04:48:13Z)
 
 Postmortem: plan/postmortems/2026-12-04-eval-scored-runs-that-built-nothing.md (2026-12-04T04:48:13Z)
 

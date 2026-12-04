@@ -53,12 +53,12 @@
   - REQ-006: `docs/langfuse-local-install.md`, a link from the architecture overview, and the standards update (queue item `langfuse-install-doc`).
   - REQ-007: a rejected or failed upload exits 1 with the server message (queue item `langfuse-v4-otel`).
   - REQ-008: the "Connect the runner" commands work in zsh and bash (queue item `langfuse-runbook-zsh-and-folder`).
-  - Queue items `flaky-late-reply-wait` and `step-guard-evasion`: filed as backlog entries 0000699 and 0000700 with no build.
+  - Queue items `flaky-late-reply-wait` and `step-guard-evasion`: filed as backlog entries 0000718 and 0000700 with no build.
 - Out:
   - Any CI job that runs the runner.
   - Any Langfuse Cloud use.
   - A change to the three briefs.
-  - A build of entries 0000699 and 0000700.
+  - A build of entries 0000718 and 0000700.
 - Deferred: a doc manifest for `docs/langfuse-local-install.md`. Step 31 adds manifests, and the build report notes that the file needs a how-to manifest. Live traces need the human's keys, so the live run waits at P3.
 
 ## Assumptions

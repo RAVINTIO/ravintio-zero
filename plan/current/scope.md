@@ -22,7 +22,7 @@ version: "0.1.0"
 - Tests that show no Langfuse key reaches a tracked file, an output file, or a log.
 - A `gate-write` fix that restores the folder when a subshell closes, with tests in both trees and an update to ADR-0372.
 - The Langfuse install guide in `docs/`, a link from the architecture overview, and an update to the evaluation standard.
-- Backlog entries 0000699 and 0000700, filed from the queue with no build.
+- Backlog entries 0000718 and 0000700, filed from the queue with no build.
 
 ## Out of Scope
 
@@ -30,7 +30,7 @@ version: "0.1.0"
 - Langfuse Cloud.
 - Langfuse v3, and any `LANGFUSE_MIGRATION_V4_WRITE_MODE` bridge.
 - A change to the three fixed briefs.
-- A build of entries 0000699 and 0000700.
+- A build of entries 0000718 and 0000700.
 
 ## Deferred
 

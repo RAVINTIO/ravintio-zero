@@ -72,7 +72,7 @@ One wave. All six features ship together.
 - Reporter, runner options, results file, comparison command, key hygiene tests, `gate-write` subshell fix, install guide, standards and overview updates.
 
 ### Out of Scope
-- Any CI job that runs the runner. Langfuse Cloud. A build of backlog entries 0000699 and 0000700.
+- Any CI job that runs the runner. Langfuse Cloud. A build of backlog entries 0000718 and 0000700.
 
 ### Deferred
 - A doc manifest for the install guide. It waits for step 31.

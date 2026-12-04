@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000703 - A plan checks each pin against the server it targets"
+title: "Backlog Entry: 0000721 - A plan checks each pin against the server it targets"
 summary: "A step pinned an old client package that the current server rejects, and no check before the live run found it."
 status: "open"
 priority: "medium"
 theme: "dependencies"
 ---
-# Backlog Entry: 0000703 - A plan checks each pin against the server it targets
+# Backlog Entry: 0000721 - A plan checks each pin against the server it targets
 
 **Source feature:** 0000643-langfuse-skill-evaluation
 

@@ -113,7 +113,7 @@ The 2026-12-04 requirement change reruns P1 to P3. The table below replaces the 
 |------|-----------|--------|-------|-------------------|------------------|
 | U-007 | none | `eval-langfuse/` (`index.mjs`, `sdk.mjs`, `package.json`, lock file) and the REQ-001 test | 1 | It fixes the client shape | npm registry |
 | U-008 | U-007 | `eval-run.mjs`, the REQ-002, REQ-004, and REQ-007 tests | 2 | It uses the client shape | none |
-| U-009 | U-008 | `docs/langfuse-local-install.md`, the standard, the overview, ADR-0375, `component.yml`, and the REQ-006 and REQ-008 tests | 3 | It describes the final behaviour | none |
+| U-009 | U-008 | `docs/langfuse-local-install.md`, the standard, the overview, ADR-0377, `component.yml`, and the REQ-006 and REQ-008 tests | 3 | It describes the final behaviour | none |
 
 Test impact for the rerun: the REQ-001, REQ-002, REQ-004, and REQ-006 suites of this feature pin the version 3 client and the old variable name. `test-0000642-req-001-002-runner.sh` reads the runner output. New test files need entries wherever `run-tests.sh` lists suites.
 

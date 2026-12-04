@@ -57,4 +57,4 @@ Earlier findings S-001 to S-018 from the first P3 run stay as that run closed th
 ## Recommendations
 
 1. Treat the briefs and the `--repo` project as trusted input, as the standard states.
-2. Run the real client tests in CI (backlog entry 0000702).
+2. Run the real client tests in CI (backlog entry 0000720).

@@ -1,4 +1,4 @@
-// Sends the results of one evaluation run to Langfuse v4 (0000643 ADR-0375).
+// Sends the results of one evaluation run to Langfuse v4 (0000643 ADR-0377).
 //
 // The folder holds the only npm dependencies in the pack. The default runner never loads this file.
 // The runner loads it when the maintainer passes --langfuse. sdk.mjs is the only module that imports
