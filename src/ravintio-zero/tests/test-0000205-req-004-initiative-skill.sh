@@ -39,6 +39,6 @@ ORCH_TEXT=$(cat "$ORCH")
 RESUME=$(orch_section "## Resume Detection")$'\n'$(orch_section "## Findings and checks")$'\n'$(orch_section "## Checks")
 assert_contains "ravintio-initiative" "$RESUME" "req-004 AC-3: Resume Detection names the initiative skill"
 assert_contains "never resumes an initiative" "$RESUME" "req-004 AC-3: the orchestrator never resumes an initiative"
-assert_equals "no" "$(printf '%s\n' "$RESUME" | grep -q "run I-E Delivery" && echo yes || echo no)" "req-004 AC-3: Resume Detection does not run I-E Delivery"
+assert_equals "no" "$(printf '%s\n' "$RESUME" | grep "run I-E Delivery" >/dev/null && echo yes || echo no)" "req-004 AC-3: Resume Detection does not run I-E Delivery"
 
 print_summary

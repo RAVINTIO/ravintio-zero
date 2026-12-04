@@ -46,7 +46,7 @@ run_design() {
 }
 
 assert_matches() {
-  if printf '%s' "$2" | grep -Eq "$1"; then assert_equals "ok" "ok" "$3"; else assert_equals "ok" "no match: $1" "$3"; fi
+  if printf '%s' "$2" | grep -E "$1" >/dev/null; then assert_equals "ok" "ok" "$3"; else assert_equals "ok" "no match: $1" "$3"; fi
 }
 
 LOG_REL="plan/.prefix-misses.log"

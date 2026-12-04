@@ -44,7 +44,7 @@ OUT="$(printf '%s\n' "${SKIPPED[@]}" "${LOOKALIKES[@]}" | bash "$GUARD" --root "
 RC=$?
 assert_equals "1" "$RC" "REQ-001 AC-1: the guard exits 1 on the look-alikes"
 for p in "${SKIPPED[@]}"; do
-  if printf '%s\n' "$OUT" | grep -qxF -- "$p:2"; then
+  if printf '%s\n' "$OUT" | grep -xF -- "$p:2" >/dev/null; then
     assert_equals "skipped" "reported" "REQ-001 AC-1: the guard skips $p"
   else
     assert_equals "skipped" "skipped" "REQ-001 AC-1: the guard skips $p"

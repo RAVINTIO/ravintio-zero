@@ -11,7 +11,7 @@ status: "charted"  # proposed | charted | active | delivered | blocked
 
 **Status:** charted
 
-**Position:** 26
+**Position:** 27
 
 **Step CI fixes:** allowed
 
@@ -180,7 +180,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 23 | 0000636-ship-literal-add-paths | Ship archive writes literal git add paths | 0000589 | minor | 0.174.0 | merged | ship | |
 | 24 | 0000637-empty-input-criterion | Empty-input prompt in the requirement template | 0000602 | minor | 0.173.0 | merged | template | |
 | 25 | 0000638-refuse-boot-file-link | Setup refuses a link at a boot file path | 0000592 | minor | 0.177.0 | merged | setup | 11 |
-| 26 | 0000639-grep-q-pipefail-check | Style test for grep -q under pipefail | 0000597 | minor | | pending | alone | 1-25 |
+| 26 | 0000639-grep-q-pipefail-check | Style test for grep -q under pipefail | 0000597 | minor | 0.182.0 | merged | alone | 1-25 |
 | 27 | 0000640-codex-end-to-end-test | Codex end-to-end setup test | 0000221 | minor | | pending | setup | 26 |
 | 28 | 0000641-local-web-console | Optional local web console | 0000605 | minor | | pending | console | 26 |
 | 29 | 0000642-skill-evaluation-suite | Skill evaluation suite | 0000174 | minor | | pending | eval | 26 |
@@ -228,3 +228,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 36 | #295 | tag v0.179.0 | 0.179.0 | 2026-11-30T03:30:38Z |
 | 35 | #296 | tag v0.180.0 | 0.180.0 | 2026-11-30T03:57:16Z |
 | 22 | #297 | tag v0.181.0 | 0.181.0 | 2026-11-30T04:24:50Z |
+| 26 | #298 | tag v0.182.0 | 0.182.0 | 2026-11-30T05:36:46Z |

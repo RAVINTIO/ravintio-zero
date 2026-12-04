@@ -15,8 +15,8 @@ trap 'rm -rf "$TMP_ROOT"' EXIT
 
 new_ws() { local w; w="$(mktemp -d "$TMP_ROOT/ws.XXXXXX")"; mkdir -p "$w/ravintio-zero/migrations" "$w/plan/state"; echo "$w"; }
 detect() { env -u RAVINTIO_INITIATIVE_STEP node "$SCRIPT" "$1" 2>/dev/null; }
-has() { if detect "$1" | grep -qxF -- "$2"; then assert_equals "y" "y" "$3"; else assert_equals "y" "n" "$3"; fi; }
-lacks() { if detect "$1" | grep -qxF -- "$2"; then assert_equals "n" "y" "$3"; else assert_equals "n" "n" "$3"; fi; }
+has() { if detect "$1" | grep -xF -- "$2" >/dev/null; then assert_equals "y" "y" "$3"; else assert_equals "y" "n" "$3"; fi; }
+lacks() { if detect "$1" | grep -xF -- "$2" >/dev/null; then assert_equals "n" "y" "$3"; else assert_equals "n" "n" "$3"; fi; }
 
 echo ""
 echo "=== AC-1 non-matching Detect is quiet ==="

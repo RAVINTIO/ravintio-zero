@@ -60,7 +60,7 @@ BAD=0
 while IFS= read -r cmd; do
   [ -n "$cmd" ] || continue
   ERR=$(cd "$WS/ravintio-zero/sub" && printf '%s' '{"tool_name":"Read","tool_input":{}}' | CLAUDE_PROJECT_DIR="$WS" bash -c "$cmd" 2>&1 >/dev/null); CODE=$?
-  if [ "$CODE" -ne 0 ] || printf '%s' "$ERR" | grep -q 'MODULE_NOT_FOUND'; then BAD=$((BAD+1)); echo "    failing: $cmd -> $CODE $ERR"; fi
+  if [ "$CODE" -ne 0 ] || printf '%s' "$ERR" | grep 'MODULE_NOT_FOUND' >/dev/null; then BAD=$((BAD+1)); echo "    failing: $cmd -> $CODE $ERR"; fi
 done <<< "$CMDS"
 assert_equals "0" "$BAD" "req-002 AC-1: every hook command runs from a subfolder"
 

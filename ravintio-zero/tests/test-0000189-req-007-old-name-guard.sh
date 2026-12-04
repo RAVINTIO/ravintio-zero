@@ -88,7 +88,7 @@ git -C "$TMP" init -q
 git -C "$TMP" add ravintio-zero/skills/demo/SKILL.md
 out="$(guard "$TMP")"; rc=$?
 ok=1
-if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -qF 'ravintio-zero/skills/demo/SKILL.md:2'; then ok=0; fi
+if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -F 'ravintio-zero/skills/demo/SKILL.md:2' >/dev/null; then ok=0; fi
 check "req-007 AC-2: a planted old name fails and names its file and line" "$ok"
 
 for planted in 'Lock: plan/.roadmap-runner.lock' 'Archive to plan/_archive/{id}-{slug}-roadmap-{date}/.'; do
@@ -96,7 +96,7 @@ for planted in 'Lock: plan/.roadmap-runner.lock' 'Archive to plan/_archive/{id}-
   git -C "$TMP" add ravintio-zero/skills/demo/SKILL.md
   out="$(guard "$TMP")"; rc=$?
   ok=1
-  if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -qF 'ravintio-zero/skills/demo/SKILL.md:2'; then ok=0; fi
+  if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -F 'ravintio-zero/skills/demo/SKILL.md:2' >/dev/null; then ok=0; fi
   check "0000192 req-003 AC-2: planted '$planted' fails and names its file and line" "$ok"
 done
 
@@ -132,7 +132,7 @@ printf 'line one\nSee plan/current-roadmap/.\n' > "$TMP/ravintio-zero/skills/dem
 git -C "$TMP" add ravintio-zero/skills/demo/SKILL.md
 out="$(PATH="$SHIM:$PATH" guard "$TMP")"; rc=$?
 ok=1
-if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -qF 'ravintio-zero/skills/demo/SKILL.md:2'; then ok=0; fi
+if [ "$rc" -ne 0 ] && printf '%s\n' "$out" | grep -F 'ravintio-zero/skills/demo/SKILL.md:2' >/dev/null; then ok=0; fi
 check "0000561 req-002 AC-2: a planted old name still fails when grep fails" "$ok"
 
 print_summary

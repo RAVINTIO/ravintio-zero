@@ -32,7 +32,7 @@ grep_has() { grep -q "$1" "$2" 2>/dev/null && echo "yes" || echo "no"; }
 grep_count() { local c; c=$(grep -ci "$1" "$2" 2>/dev/null || true); echo "${c:-0}"; }
 fn_has() {
   # grep inside one shell/PowerShell function body only (start pattern to closing brace)
-  sed -n "/$1/,/^}/p" "$3" | grep -q "$2" && echo "yes" || echo "no"
+  sed -n "/$1/,/^}/p" "$3" | grep "$2" >/dev/null && echo "yes" || echo "no"
 }
 
 make_workspace() {
@@ -122,7 +122,7 @@ assert_equals "yes" "$(grep_has "gh pr create" "$OVERRIDE_FILE")" \
   "(h): PR creation via gh pr create named as authorized"
 assert_equals "yes" "$(grep_has "human-only" "$OVERRIDE_FILE")" \
   "(h): human-only actions named"
-assert_equals "yes" "$(grep_count "main" "$OVERRIDE_FILE" | grep -q "^0$" && echo no || echo yes)" \
+assert_equals "yes" "$(grep_count "main" "$OVERRIDE_FILE" | grep "^0$" >/dev/null && echo no || echo yes)" \
   "(h): commits to main addressed in the wording"
 
 cd "$SCRIPT_DIR"

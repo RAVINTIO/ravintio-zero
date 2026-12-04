@@ -26,7 +26,7 @@ for f in "$ZERO_DIR/skills/ravintio-orchestrator/SKILL.md" "$ZERO_DIR/standards/
   esac
   # The standards list the prefixes in the stage table, and the skill points to it.
   has=no
-  printf '%s\n' "$t" | grep -qE '(^|[^A-Za-z0-9])R-[A-E]([^A-Za-z0-9]|$)' && has=yes
+  printf '%s\n' "$t" | grep -E '(^|[^A-Za-z0-9])R-[A-E]([^A-Za-z0-9]|$)' >/dev/null && has=yes
   assert_equals "no" "$has" "req-003 AC-1: $n has no R-A to R-E prefix"
 done
 

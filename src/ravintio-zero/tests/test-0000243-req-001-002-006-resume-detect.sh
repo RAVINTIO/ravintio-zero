@@ -26,7 +26,7 @@ detect() {
 has() {
   local ws="$1" line="$2" label="$3"
   shift 3
-  if detect "$ws" "$@" | grep -qxF -- "$line"; then
+  if detect "$ws" "$@" | grep -xF -- "$line" >/dev/null; then
     assert_equals "y" "y" "$label: prints '$line'"
   else
     assert_equals "y" "n" "$label: prints '$line'"
@@ -37,7 +37,7 @@ has() {
 lacks() {
   local ws="$1" line="$2" label="$3"
   shift 3
-  if detect "$ws" "$@" | grep -qxF -- "$line"; then
+  if detect "$ws" "$@" | grep -xF -- "$line" >/dev/null; then
     assert_equals "n" "y" "$label: omits '$line'"
   else
     assert_equals "n" "n" "$label: omits '$line'"

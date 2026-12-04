@@ -30,7 +30,7 @@ echo ""
 echo "=== req-001 AC-2: Blocked is reserved for exception stops ==="
 assert_rule orc-orch-question-status '`Question:`' "exception stop"
 assert_rule p0-start-product-id "P0 Discovery: Question: No declared product id"
-assert_equals "no" "$(rule_text p0-start-product-id | grep -qF 'P0 Discovery: Blocked: No declared product id' && echo yes || echo no)" \
+assert_equals "no" "$(rule_text p0-start-product-id | grep -F 'P0 Discovery: Blocked: No declared product id' >/dev/null && echo yes || echo no)" \
   "req-001 AC-2: the product id check no longer uses Blocked:"
 
 echo ""

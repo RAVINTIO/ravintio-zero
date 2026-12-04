@@ -23,7 +23,7 @@ REF_CONTENT="$(cat "$REF")"
 # The numbered Resume Detection item whose bold label is $1.
 ORCH_RESUME_REF="$ZERO_DIR/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md"
 item() { grep -hE "^[0-9]+\. \*\*$1\.\*\*" "$ORCH" "$ORCH_RESUME_REF"; }
-has() { printf '%s\n' "$2" | grep -qiF -- "$1" && echo yes || echo no; }
+has() { printf '%s\n' "$2" | grep -iF -- "$1" >/dev/null && echo yes || echo no; }
 
 RESTORE="$(rule_text resume-run-mode)"
 OPEN="$(rule_text resume-open)"

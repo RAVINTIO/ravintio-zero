@@ -140,7 +140,7 @@ assert_equals "0" "$rc" "req-006 AC-3: every pack mention in the skills is an ex
 hits=""
 for f in "$ZERO_DIR"/skills/*/SKILL.md; do
   fm="$(awk 'NR==1 && /^---$/ {f=1; next} f && /^---$/ {exit} f' "$f")"
-  if printf '%s\n' "$fm" | grep -qE '^(bundle_templates|bundle_standards):'; then
+  if printf '%s\n' "$fm" | grep -E '^(bundle_templates|bundle_standards):' >/dev/null; then
     hits="$hits ${f#"$ZERO_DIR"/}"
   fi
 done

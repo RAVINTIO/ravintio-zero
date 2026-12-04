@@ -73,7 +73,7 @@ assert_equals "2" "$RC" "ratchet-check: block exits 2"
 assert_contains "while a loop is active" "$ERR" "ratchet-check: plain reason on stderr"
 assert_equals "deny" "$(printf '%s' "$OUT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).hookSpecificOutput.permissionDecision))')" \
   "ratchet-check: stdout keeps the JSON deny"
-assert_equals "no" "$(printf '%s' "$ERR" | grep -q 'hookSpecificOutput' && echo yes || echo no)" \
+assert_equals "no" "$(printf '%s' "$ERR" | grep 'hookSpecificOutput' >/dev/null && echo yes || echo no)" \
   "ratchet-check: stderr is plain text, not JSON"
 STRONG=$'# Requirement: REQ-001 - Demo\n## Acceptance Criteria\n- [ ] criterion alpha holds\n- [ ] criterion beta holds\n- [ ] criterion gamma holds'
 run_hook ratchet-check.mjs "$PROJ/plan/current/requirements-doc.md" "$STRONG"

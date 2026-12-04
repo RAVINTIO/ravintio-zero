@@ -18,14 +18,14 @@ check() {
 
 ok=1
 if [ -f "$TPL" ] && grep -E '^\*\*Status:\*\*|^status:' "$TPL" \
-  | grep -qF -- 'proposed | charted | active | delivered | blocked'; then ok=0; fi
-if [ -f "$TPL" ] && grep -E '^\*\*Status:\*\*|^status:' "$TPL" | grep -qE 'draft|done'; then ok=1; fi
+  | grep -F -- 'proposed | charted | active | delivered | blocked' >/dev/null; then ok=0; fi
+if [ -f "$TPL" ] && grep -E '^\*\*Status:\*\*|^status:' "$TPL" | grep -E 'draft|done' >/dev/null; then ok=1; fi
 check "req-004 AC-1: template status field reads proposed | charted | active | delivered | blocked" "$ok"
 
 ok=0
 for pair in 'proposed:Drafting' 'charted:I-A Chart' 'active:I-B Activate' 'delivered:I-E Delivery' 'blocked:exception stop'; do
   st="${pair%%:*}"; sg="${pair#*:}"
-  rule_text rm-initiative-states | grep -F -- "\`$st\`" | grep -qF -- "$sg" || ok=1
+  rule_text rm-initiative-states | grep -F -- "\`$st\`" | grep -F -- "$sg" >/dev/null || ok=1
 done
 check "req-004 AC-2: roadmap-standards.md names each state with the stage that sets it" "$ok"
 
