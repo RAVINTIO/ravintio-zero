@@ -172,7 +172,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 16 | 0000629-pin-update-marker | Pin update marker needs no postmortem | 0000586 | minor | | pending | build-log | 4 |
 | 17 | 0000630-marker-insert-position | Marker script inserts inside the phase block | 0000593 | minor | | pending | build-log | 16 |
 | 18 | 0000631-sentinel-own-call | P0 writes the sentinel in its own call | 0000587 | minor | 0.156.0 | merged | p0-text | 13 |
-| 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | | pending | p0-text | 18 |
+| 19 | 0000632-design-first-root-paths | P0 writes design.md first with root paths | 0000588 | minor | 0.159.0 | merged | p0-text | 18 |
 | 20 | 0000633-monitor-expiry-rearm | Name the monitor expiry and re-arm | 0000591 | minor | | pending | p0-text | 19 |
 | 21 | 0000634-fast-baseline-command | Named fast baseline command | 0000603 | minor | | pending | p0-text | 20 |
 | 22 | 0000635-commit-p3-reports | Commit P3 reports as each one lands | 0000595 | minor | | pending | p0-text | 21 |
@@ -204,3 +204,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 18 | #273 | tag v0.156.0 | 0.156.0 | 2026-11-29T11:07:32Z |
 | 7 | #274 | tag v0.157.0 | 0.157.0 | 2026-11-29T11:35:48Z |
 | 8 | #275 | tag v0.158.0 | 0.158.0 | 2026-11-29T11:51:14Z |
+| 19 | #276 | tag v0.159.0 | 0.159.0 | 2026-11-29T13:33:26Z |
