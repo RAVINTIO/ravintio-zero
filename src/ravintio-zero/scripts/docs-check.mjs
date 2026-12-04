@@ -49,6 +49,17 @@ function walk(root, rel) {
 
 const docFiles = (root) => walk(root, "docs").filter((f) => manifestRelFor(f) !== null);
 
+const isMarkdown = (rel) => /\.md$/i.test(rel);
+
+// The staged text of a file, or null when the index lacks it.
+function readIndex(root, rel) {
+  try {
+    return git(root, ["show", `:${rel}`]);
+  } catch {
+    return null;
+  }
+}
+
 // The text of a regular file, or null. A link is never read.
 function read(root, rel) {
   try {
@@ -61,12 +72,12 @@ function read(root, rel) {
 
 const docOfManifest = (rel) => (rel === ADR_MANIFEST_REL ? ADR_DIR : `docs/${rel.slice("docs/manifest/".length, -".yml".length)}`);
 
-function loadManifests(root) {
+function loadManifests(root, textOf = read) {
   return walk(root, "docs/manifest")
     .filter((f) => f.endsWith(".yml"))
     .map((rel) => {
       const doc = docOfManifest(rel);
-      const text = read(root, rel);
+      const text = textOf(root, rel);
       const { value, errors } = parseManifest(text ?? "");
       if (value.doc && value.doc !== doc) errors.push(`doc must be ${doc}`);
       return { rel, doc, value, errors };
@@ -81,15 +92,18 @@ function enabled(root) {
 
 function runCheck(root, opts) {
   if (!enabled(root)) return 0;
-  let only = opts.files;
+  // Accept any form of a path, such as ./docs/a.md or an absolute path.
+  let only = opts.files?.map((f) => path.relative(root, path.resolve(root, f)).split(path.sep).join("/"));
+  // A staged check reads what the commit holds.
+  const textOf = opts.staged ? (r, rel) => readIndex(r, rel) ?? read(r, rel) : read;
   if (opts.staged) {
     try {
-      only = git(root, ["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]).split("\0").filter(Boolean);
+      only = git(root, ["diff", "--cached", "--name-only", "--no-renames", "-z"]).split("\0").filter(Boolean);
     } catch {
       fail("could not read the staged files");
     }
   }
-  const manifests = loadManifests(root);
+  const manifests = loadManifests(root, textOf);
   const byRel = new Map(manifests.map((m) => [m.rel, m]));
   const readme = read(root, README_REL) ?? "";
   const lines = [];
@@ -121,8 +135,8 @@ function runCheck(root, opts) {
       report(null, `${file} missing-manifest: add ${rel}`);
       continue;
     }
-    if (m.errors.length || !file.endsWith(".md")) continue;
-    const text = read(root, file);
+    if (m.errors.length || !isMarkdown(file)) continue;
+    const text = textOf(root, file);
     if (text === null) {
       report(null, `${file} not-a-file: a doc must be a regular file`);
       continue;
@@ -153,18 +167,23 @@ function appendOnly(before, after) {
 function runShip(root, opts) {
   if (!opts.base) fail("ship needs --base <ref>");
   if (opts.base.startsWith("-")) fail("the base ref must not start with a dash");
-  if (!enabled(root)) return 0;
   let mergeBase;
   let changes;
   try {
     mergeBase = git(root, ["merge-base", opts.base, "HEAD"]).trim();
     // Rename detection is off, so a rename reads as a deletion and an addition.
-    const fields = git(root, ["diff", "--no-renames", "--name-status", "-z", mergeBase, "--"]).split("\0");
+    // The diff reads commits, so an uncommitted edit changes nothing.
+    const fields = git(root, ["diff", "--no-renames", "--name-status", "-z", mergeBase, "HEAD", "--"]).split("\0");
     changes = [];
     for (let i = 0; i + 1 < fields.length; i += 2) changes.push({ status: fields[i], file: fields[i + 1] });
   } catch {
     fail(`could not diff against ${opts.base}`);
   }
+  if (changes.some((c) => c.file === SCHEMA_REL && c.status === "D")) {
+    console.log(`${SCHEMA_REL} schema-removed: the branch turns the doc rules off`);
+    return 1;
+  }
+  if (!enabled(root)) return 0;
   let bad = 0;
   let triggered = 0;
   const manifests = loadManifests(root);
@@ -186,18 +205,19 @@ function runShip(root, opts) {
   }
   if (!triggered) console.log("docs-check: no doc is triggered");
   for (const { status, file } of changes) {
-    if (!file.startsWith(ADR_DIR) || !file.endsWith(".md") || status === "A") continue;
+    if (!file.startsWith(ADR_DIR) || !isMarkdown(file) || status === "A") continue;
     let before;
     try {
       before = git(root, ["show", `${mergeBase}:${file}`]);
     } catch {
       continue; // not in the base
     }
-    const after = read(root, file);
+    // A type change, such as a file that becomes a link, is a rewrite.
+    const after = status === "D" ? null : git(root, ["show", `HEAD:${file}`]);
     if (after === null) {
       bad++;
       console.log(`${file} adr-removed: an ADR is never deleted or renamed`);
-    } else if (!appendOnly(before, after)) {
+    } else if (status === "T" || !appendOnly(before, after)) {
       bad++;
       console.log(`${file} adr-rewritten: keep the original text and add a "## Revision" section`);
     }
@@ -247,7 +267,7 @@ A manifest with \`mode: starter\` reports breaches as warnings. Rewrite the doc,
 function starter(doc, text) {
   const adr = doc === ADR_DIR;
   const list = (key, items) => (items.length ? `${key}:\n${items.map((i) => `  - ${JSON.stringify(i)}\n`).join("")}` : `${key}: []\n`);
-  const markdown = !adr && doc.endsWith(".md");
+  const markdown = !adr && isMarkdown(doc);
   return [
     `doc: ${doc}\n`,
     `type: ${adr ? "decision record" : "reference"}\n`,
@@ -265,7 +285,17 @@ function starter(doc, text) {
 
 // Writes a file that does not exist yet. Returns false when the path is taken.
 function create(root, rel, content) {
-  fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+  // Walk the folders one at a time, so init never writes through a link.
+  const parts = rel.split("/").slice(0, -1);
+  for (let i = 1; i <= parts.length; i++) {
+    const dir = path.join(root, ...parts.slice(0, i));
+    try {
+      fs.mkdirSync(dir);
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+    }
+    if (!fs.lstatSync(dir).isDirectory()) fail(`${parts.slice(0, i).join("/")} is a link or a file, so init stops`);
+  }
   try {
     fs.writeFileSync(path.join(root, rel), content, { flag: "wx" });
     return true;

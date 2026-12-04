@@ -43,4 +43,5 @@ check(0, run(off, "docs/x.md"), "AC-3 a repo with no schema file is not affected
 const designed = makeProject({ design: true, sentinel: true });
 put(designed, "docs/manifest/manifest.schema.json");
 check(2, run(designed, "docs/x.md"), "a confirmed design does not lift the rule");
+check(2, run(root, "docs/Manifest/zzz.md"), "the manifest folder exemption matches case");
 finish();

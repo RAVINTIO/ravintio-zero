@@ -14,12 +14,14 @@ export const TYPES = ["tutorial", "how-to", "reference", "explanation", "decisio
 const SCALARS = ["doc", "type", "scope", "owner", "mode"];
 const LISTS = ["out_of_scope", "sections", "update_when"];
 const LIMITS = ["words", "list_items"];
+const MAX_WILDCARDS = 4;
 const REQUIRED = ["doc", "type", "scope", "out_of_scope", "sections", "limits", "owner", "update_when"];
 
 /** The manifest path for a repo-relative doc path, or null when the path needs none. */
 export function manifestRelFor(rel) {
   const lower = rel.toLowerCase();
-  if (!lower.startsWith("docs/") || lower.startsWith("docs/manifest/")) return null;
+  // The manifest folder exemption matches case, so a look-alike folder still needs a manifest.
+  if (!lower.startsWith("docs/") || rel.startsWith("docs/manifest/")) return null;
   if (/(^|\/)\.(gitkeep|ds_store)$/.test(lower)) return null; // folder markers hold no text
   if (lower.startsWith(ADR_DIR)) return ADR_MANIFEST_REL;
   return `docs/manifest/${rel.slice(5)}.yml`;
@@ -83,6 +85,11 @@ export function parseManifest(text) {
   if (value.type && !TYPES.includes(value.type)) errors.push(`type must be one of: ${TYPES.join(", ")}`);
   if (value.limits) for (const key of LIMITS) if (!(value.limits[key] > 0)) errors.push(`missing limits.${key}`);
   if (value.mode && value.mode !== "starter") errors.push("mode must be starter");
+  // Each wildcard multiplies the work of a failed match.
+  if (value.update_when?.some((g) => (g.match(/\*+/g)?.length ?? 0) > MAX_WILDCARDS)) {
+    errors.push(`update_when holds a glob with too many wildcards, limit ${MAX_WILDCARDS}`);
+    value.update_when = [];
+  }
   return { value, errors };
 }
 
@@ -107,6 +114,14 @@ export function stripFrontmatter(text) {
 
 const ADR_ROW = /^\[ADR-\d{1,7}\]\((?:[^()\s]*\/)?adr\/[^()\s]+\)$/;
 const LIST_ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/;
+
+// Drops a closing run of # signs. A loop avoids a backtracking pattern.
+function headingText(raw) {
+  const text = raw.trim();
+  let end = text.length;
+  while (end > 0 && text[end - 1] === "#") end--;
+  return end === 0 || /\s/.test(text[end - 1]) ? text.slice(0, end).trimEnd() : text;
+}
 
 // Splits a doc into blocks: heading, para, item, and cell. Each holds its first
 // line number. Frontmatter, fenced code, and HTML comments hold literal text.
@@ -140,9 +155,9 @@ function blocksOf(text) {
       return;
     }
     let m;
-    if ((m = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {
+    if ((m = line.match(/^(#{1,6})\s(.*)$/))) {
       endLists();
-      blocks.push({ kind: "heading", level: m[1].length, line: n, text: m[2] });
+      blocks.push({ kind: "heading", level: m[1].length, line: n, text: headingText(m[2]) });
       open = null;
     } else if (/^\s*\|/.test(line)) {
       endLists();

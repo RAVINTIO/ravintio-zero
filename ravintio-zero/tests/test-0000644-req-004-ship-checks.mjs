@@ -70,4 +70,26 @@ r = check(world(), "ship", "--base", "no-such-ref");
 ok(r.code === 2, "an unknown base ref exits 2", r.out);
 r = check(world(), "ship", "--base", "--output=x");
 ok(r.code === 2, "a base ref that starts with a dash exits 2", r.out);
+
+// Review findings: ship reads commits, not the working tree.
+const stage = ["rm", "-q", "--cached", "docs/adr/0001-x.md"];
+root = world();
+git(root, ...stage);
+git(root, "commit", "-qm", "drop");
+r = ship(root);
+ok(r.code === 1 && r.out.includes("docs/adr/0001-x.md"), "an ADR removed from HEAD but left on disk fails", r.out);
+
+root = world();
+put(root, "docs/adr/0001-x.md", ADR.replace("Original", "Altered"));
+commit(root);
+put(root, "docs/adr/0001-x.md", ADR);
+r = ship(root);
+ok(r.code === 1 && r.out.includes("adr-rewritten"), "a committed rewrite fails when the disk copy is restored", r.out);
+
+root = world();
+rmSync(join(root, "docs/manifest/manifest.schema.json"));
+rmSync(join(root, "docs/adr/0001-x.md"));
+commit(root);
+r = ship(root);
+ok(r.code === 1 && r.out.includes("manifest.schema.json"), "a branch that deletes the schema fails ship", r.out);
 finish();

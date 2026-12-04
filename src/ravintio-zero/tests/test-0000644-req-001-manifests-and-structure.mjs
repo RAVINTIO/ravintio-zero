@@ -1,7 +1,7 @@
 // 0000644 req-001 (manifests and structure) and req-005 AC-1 and AC-2 (init).
-import { rmSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
-import { ok, put, repo, bare, check, manifest, finish } from "./helpers/docs-fixture.mjs";
+import { ok, put, repo, bare, check, git, manifest, finish } from "./helpers/docs-fixture.mjs";
 
 console.log("\n=== REQ-001: manifests and structure check ===");
 const good = { text: "# Title\n\n## Alpha\n\nThe tool reads files.\n\n## Beta\n\n- One item.\n- Two items.\n" };
@@ -73,4 +73,44 @@ ok(r.code === 1, "the owner's strict manifest stays after the second init", r.ou
 root = bare();
 r = check(root, "init");
 ok(r.code === 0 && check(root, "check").code === 0, "init in a repo with no docs passes the check", r.out);
+
+console.log("\n=== review findings ===");
+root = repo({ "docs/a.md": { text: "# T\n\n## Gamma\n" } });
+for (const form of ["./docs/a.md", join(root, "docs/a.md")]) {
+  r = check(root, "check", "--files", form);
+  ok(r.code === 1, `--files accepts ${form.startsWith("./") ? "a dot path" : "an absolute path"}`, r.out);
+}
+
+root = repo({ "docs/a.md": good });
+git(root, "init", "-q");
+put(root, "docs/a.md", "# T\n\n## Gamma\n");
+git(root, "add", "-A");
+put(root, "docs/a.md", good.text);
+r = check(root, "check", "--staged");
+ok(r.code === 1 && r.out.includes("Gamma"), "--staged reads the staged text", r.out);
+
+root = repo({ "docs/a.md": good });
+git(root, "init", "-q");
+git(root, "add", "-A");
+git(root, "commit", "-qm", "base");
+git(root, "rm", "-q", "docs/manifest/a.md.yml");
+r = check(root, "check", "--staged");
+ok(r.code === 1 && r.out.includes("missing-manifest"), "--staged sees a deleted manifest", r.out);
+
+root = bare();
+const outside = bare();
+put(root, "docs/sub/s.md", "# S\n");
+mkdirSync(join(root, "docs/manifest"));
+symlinkSync(outside, join(root, "docs/manifest/sub"));
+r = check(root, "init");
+ok(r.code === 2 && !existsSync(join(outside, "s.md.yml")), "init never writes through a linked folder", r.out);
+
+r = check(repo({ "docs/b.MD": { text: "# T\n\n## Nope\n" } }), "check");
+ok(r.code === 1 && r.out.includes("Nope"), "an uppercase extension gets the content rules", r.out);
+
+const started = Date.now();
+check(repo({ "docs/a.md": { text: `# T\n\n## a${" ".repeat(20000)}b\n` } }), "check");
+r = check(repo({ "docs/a.md": { text: "# T\n", updateWhen: [`${"*a".repeat(8)}z`] } }), "check");
+ok(r.code === 1 && r.out.includes("too many wildcards"), "a glob with many wildcards is invalid", r.out);
+ok(Date.now() - started < 5000, "long input stays fast");
 finish();
