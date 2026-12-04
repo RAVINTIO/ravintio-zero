@@ -23,7 +23,11 @@
 - A 207 with a rejected score, a 400 on the trace route, and a partial success each exit 1 with the server message.
 - Two briefs gave two traces with the skill, commit, and model tags and one shared experiment.
 - The guide override, read by `docker compose config` against the Compose file on Langfuse `main`, binds every host port to `127.0.0.1`.
-- Not verifiable here: a real Langfuse server and a real `claude -p` run. See the human stop.
+- Live run on 2026-12-04: the runner exited 0 against the human's Langfuse v4.93.0 server, at a cost of 3.14 USD.
+- Not verifiable here: the traces in the web page, because the v4 read API returns 404 in `events_only` mode.
+- **Failed:** no live brief run built anything. All sessions in both live runs stopped at P0 on denied permissions.
+- The runner scored the `plan/current` that each clone held (`ravintio-zero/scripts/eval-run.mjs`, `findRunFolder`). The scores of 100 and 80 measure no skill.
+- The fallback arrived with 0000642. Backlog entry 0000704 holds it, and `docs/langfuse-local-install.md` warns the reader.
 
 ## Deviations
 
@@ -45,4 +49,5 @@
 
 ## Human stop
 
-- The live run on a real Langfuse v4 server is open. The criterion "one Langfuse trace per brief, tagged with skill, commit, and model" stays open until then.
+- Resolved on 2026-12-04. The live upload passed. The criterion "one Langfuse trace per brief, tagged with skill, commit, and model" rests on the accepted upload and the REQ-001 capture test.
+- `step-30-finish` is the queue item for the close of this step.

@@ -181,6 +181,8 @@ Run every command in this section from the root of this repo, not from the `lang
    node ravintio-zero/scripts/eval-run.mjs --yes --langfuse
    ```
 
+   The runner gives `claude` no permission to write files or run scripts. If your own settings don't grant it, each brief stops before it builds anything. The runner can then score a run folder that the clone already held. Read `claude-output.txt` for each brief before you trust a score.
+
 The runner passes the three variables to the Langfuse JavaScript SDK. The SDK reads the server address from `LANGFUSE_BASE_URL`. The runner refuses to start if the variable is unset. If Langfuse rejects any event or an upload fails, the runner prints the server message and exits 1.
 
 In the web page, open the project. **Tracing** lists one trace for each brief with its scores. **Experiments** groups the traces by skill commit and model. See the skill evaluation standards for the other runner options.

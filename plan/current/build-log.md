@@ -292,6 +292,17 @@ Blocked: P3 human stop, the live run on the local Langfuse v4 server (2026-12-04
 
 - Resolved: P3 human stop. On 2026-12-04 the agent ran the live eval for the human against the local Langfuse v4.93.0 server. The runner exited 0, so Langfuse accepted every event. The three briefs scored 80, each with 1 breach, and cost 3.14 USD in all. The v4 read API returns 404 in events_only mode, so the human checks Tracing in the web page (2026-12-04T04:45:55Z)
 
+Queue item step-30-finish: names the breach in the verification report, then runs the P3 close, P4, the CI wait, and the `ready` file
+
+Observation: the v4 breach is 3 rework loops on REQ-001. The runner read it from the step's own `plan/current`, because no brief run in either live evaluation wrote a file. It is not model variance, and step 30's runner change did not cause it. (2026-12-04T04:48:13Z)
+
+Deviation: The install guide now warns that a brief run can stop on denied permissions and still receive a score. The runner fault arrived with 0000642 and is backlog entry 0000704. (2026-12-04T04:48:13Z)
+
+Postmortem: plan/postmortems/2026-12-04-eval-scored-runs-that-built-nothing.md (2026-12-04T04:48:13Z)
+
+- Tests run: REQ-006: test-0000643-req-006-docs.sh (2026-12-04T04:48:13Z)
+- Tests run: REQ-008: test-0000643-req-008-runbook-shells.sh (2026-12-04T04:48:13Z)
+
 ---
 
 ## Summary (filled at ship, P4)
