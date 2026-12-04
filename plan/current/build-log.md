@@ -103,3 +103,9 @@ Complete: P1 (2026-12-04T05:21:30Z)
 
 - In progress: U1 (2026-12-04T05:21:30Z)
 - In progress: U2 (2026-12-04T05:21:30Z)
+- RED: U1 (2026-12-04T05:24:56Z)
+- GREEN: U1 (2026-12-04T05:24:56Z)
+- Tests run: REQ-001: test-0000644-req-001, test-0000644-req-002, test-0000644-req-004 (2026-12-04T05:24:56Z)
+
+Departure: P2 units U1 to U5 run inline without the test-writer, implementer, and refactor subagents. Each unit writes its failing test first. One fresh-context review covers the code before P2 closes.
+- Done: U1 (code, inline, none, 2026-12-04T05:25:03Z)
