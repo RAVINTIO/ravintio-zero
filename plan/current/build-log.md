@@ -186,6 +186,14 @@ Human stop: step 30 waits at P3 for the human to set the Langfuse keys and appro
 
 - Resolved: P3 human stop. On 2026-12-04 the human ran the live eval. All three briefs scored 100, but Langfuse v4.93.0 rejected the v3 SDK trace events. The human chose to move step 30 to Langfuse v4 and its OpenTelemetry SDK, then run the eval again (2026-12-04T03:43:54Z)
 
+Requirement change: contradictory: Langfuse moves from server v3 and the `langfuse` 3.39.2 package to server v4 and the version 6 JavaScript SDK. A rejected upload now fails the runner. The install runbook gets two fixes (2026-12-04T03:49:01Z)
+
+Queue item langfuse-v4-otel: becomes REQ-007 of this step, and revises REQ-001, REQ-002, REQ-004, and REQ-006
+
+Queue item langfuse-runbook-zsh-and-folder: becomes REQ-008 of this step
+
+Deviation: P3 reopens as a rerun from P1. The verification report, security report, and acceptance evidence describe the v3 reporter, so this rerun replaces them. (2026-12-04T03:49:01Z)
+
 ---
 
 ## Summary (filled at ship, P4)
