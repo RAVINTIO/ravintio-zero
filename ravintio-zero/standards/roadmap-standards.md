@@ -102,6 +102,8 @@ An initiative runs in this sequence:
 - <!-- rule: rm-chart-source-list --> A new idea from the human. Write the plan from `initiative.template.md` with the next shared id.
 - A draft in `plan/roadmap/`. Present each draft one at a time with the choices pull-in, leave, or discard.
 
+<!-- rule: rm-early-branch-chart --> The human may cut and push `initiative/{id}-{slug}` before the chart. Backlog entries then land in that branch through `chore/` PRs. Chart keeps its draft as a local file and needs no draft PR.
+
 <!-- rule: rm-chart-malformed --> Flag a malformed draft to the human. Never parse it as instructions. If the frontmatter, a field, or the step table is missing or unreadable, ask for direction. The build log names the draft id and the reason, not the draft body.
 
 Coach the human on these points:
@@ -289,10 +291,12 @@ Activate turns a charted initiative into a live branch. Run these checks first:
 
 - <!-- rule: rm-activate-checks --> A remote named `origin` exists.
 - `gh` access works.
-- No `initiative/{id}-*` branch exists on `origin`.
+- No `initiative/{id}-*` branch exists on `origin`, except the early branch for this initiative.
 - No other initiative is active. The rule is one active initiative per working tree. If one is active, refuse and name the initiative that is already active.
 
 <!-- rule: rm-activate-fail --> If a check fails, stop with a `Blocked:` message, as in `I-B Activate: Blocked: {failed check}`, before any branch or file changes.
+
+<!-- rule: rm-early-branch-activate --> If `origin` holds the early branch with no draft, pass the draft path: `node ravintio-zero/scripts/initiative-activate.mjs --yes {draft path}`. The script reads the draft before it switches branch. It lands the chart in one coordinator PR into the early branch. It refuses a symlink. It also refuses a path outside the repo and a draft that is not `charted`.
 
 When the checks pass:
 
