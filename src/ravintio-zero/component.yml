@@ -2,7 +2,7 @@
 id: "ravintio-zero"
 name: "RAVINTIO Zero"
 feature: "0000397-pack-source-in-src"
-version: "0.185.0"
+version: "0.186.0"
 status: "active"
 type: "component-pack"
 domain: "developer-tooling"
@@ -95,6 +95,7 @@ responsibilities:
   - "Keep the pack source in src/ravintio-zero/ and a plain installed copy in ravintio-zero/, which hooks, the driver, and skills run, while consumer installs keep ravintio-zero/"
   - "Refresh the installed copy from the source with scripts/sync-installed.mjs, and check byte parity with its --check flag"
   - "Hold the plan Test impact scan causes in skills/ravintio-plan/references/test-impact-causes.md, with a Pack file edit cause that lists the handoff suite, tell P0 to list src/ravintio-zero/ in Component Paths for a pack file edit, add an Output order cause for suites that read changed lines or the last line, add a Hook change cause that lists four hook pins to grep for, and add a Path move cause that lists depth-based root lookups and path-keyed state files"
+  - "Run a real Codex session against the files that setup.sh codex writes, on request, with tests/e2e/codex-setup-e2e.sh, and keep it out of the runner and CI with a guard suite"
 
 exceptions:
   - "Does not generate application code. That is the implement phase's job in consumer projects."

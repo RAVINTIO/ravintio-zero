@@ -107,6 +107,25 @@ pwsh -NoProfile -File ravintio-zero/tests/run-tests.ps1
 Suites create their own temporary workspaces where they need isolation and
 clean up after themselves, so a run leaves your working tree unaffected.
 
+## On-demand Codex test
+
+`e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes up to 3 model calls on your OpenAI account. The runner lists the file as a known non-suite file and never runs it. CI never runs it either, and `test-0000640-codex-e2e-script.sh` checks that.
+
+```bash
+bash ravintio-zero/tests/e2e/codex-setup-e2e.sh
+```
+
+The script prints one `PASS:` or `FAIL:` line for each check and exits 1 if any check fails. It builds a git repo and a `CODEX_HOME` under `/tmp/ravintio-codex-e2e`. It puts a stub `gh` first on `PATH` and removes everything on exit. It never uses `--dangerously-bypass-hook-trust`. It copies your `auth.json` into the temp `CODEX_HOME` with mode 600 and never prints it. It never writes to your own Codex home.
+
+Without a trust record, the script checks the untrusted state. Codex skips the project hooks. The merge command runs, and the stub log records it. To check the trusted state, make a trust record once:
+
+1. Run `bash ravintio-zero/tests/e2e/codex-setup-e2e.sh --prepare`. It makes no model call and prints the next commands.
+2. Run the printed `codex` command. Use `/hooks` to trust the RAVINTIO hooks. Trust the project when Codex asks, then quit.
+3. Copy the `config.toml` in the temp `CODEX_HOME` to a file you keep, then delete the workspace.
+4. Run the script with `--trust-record {that file}`. The record fits one workspace path. Keep `--workdir` the same.
+
+Codex ties trust to the path and the hook text. If `setup.sh` or Codex changes either one, make the record again.
+
 ## CI
 
 CI splits the suites into shards that run in parallel. Both runners read

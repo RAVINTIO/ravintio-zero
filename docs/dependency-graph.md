@@ -1,6 +1,6 @@
 # Dependency Graph
 
-Last updated: 0000642-skill-evaluation-suite
+Last updated: 0000640-codex-end-to-end-test
 
 ## Component dependency diagram
 
