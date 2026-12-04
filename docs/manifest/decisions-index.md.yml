@@ -1,0 +1,14 @@
+doc: docs/decisions-index.md
+type: reference
+scope: This doc lists each decision record with its title and status.
+out_of_scope:
+  - "The content of a decision belongs in its ADR in docs/adr/."
+sections:
+  - "Where ADRs live"
+  - "All Architecture Decision Records"
+limits:
+  words: 12000
+  list_items: 10
+owner: ravintio-ship
+update_when:
+  - "docs/adr/*.md"

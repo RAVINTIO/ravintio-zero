@@ -1291,6 +1291,16 @@ out/
   fi
 }
 
+# Writes the doc manifests schema, the README, and a starter manifest for each
+# doc that has none (0000644 ADR-0378). init never overwrites a manifest.
+init_doc_manifests() {
+  echo ""
+  echo "  Doc Manifests"
+  if ! command -v node >/dev/null 2>&1 || ! node "$SCRIPT_DIR/scripts/docs-check.mjs" init --root "$PROJECT_ROOT"; then
+    echo "  ! Warning: could not write the doc manifests, continuing" >&2
+  fi
+}
+
 setup_tool() {
   local tool="$1"
   local tool_config="$SETUP_DIR/${tool}.sh"
@@ -1758,6 +1768,7 @@ echo "RAVINTIO Setup"
 echo "========================================"
 
 initialize_repo
+init_doc_manifests
 activate_guardrails
 
 # Write strict-mode sentinel if --strict-orchestrator flag was passed (REQ-008)

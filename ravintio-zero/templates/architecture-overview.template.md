@@ -1,9 +1,6 @@
 # Architecture Overview
 
-> Living document. Reflects current system state. Updated after every pipeline run.
-> Do not archive this file. Update it in place.
-
-Last updated: {feature-id}
+> This doc describes the system as it is. Its manifest in `docs/manifest/` fixes its scope.
 
 ## System Summary
 

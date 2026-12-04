@@ -1,20 +1,16 @@
 # Decisions Index
 
-> Living document. Index of all ADRs across all features. Updated after every pipeline run.
-> Do not archive this file. Update it in place.
+> This doc lists each decision record in `docs/adr/`.
 
-Last updated: {feature-id}
+## All decision records
 
-## All Architecture Decision Records
+| ADR | Title | Status |
+|-----|-------|--------|
+| [ADR-{NNNN}](adr/{NNNN}-{slug}.md) | {title} | accepted |
 
-| ADR | Title | Feature | Status | Summary |
-|-----|-------|---------|--------|---------|
-| ADR-001 | {title} | {feature-id} | active / superseded / amended | {one-line decision and consequence} |
-
-## Status Definitions
+## Status key
 
 | Status | Meaning |
 |--------|---------|
-| active | Decision stands; implementation follows it |
-| superseded | Replaced by a later ADR (reference provided in the ADR body) |
-| amended | Core decision unchanged but conditions or scope updated |
+| accepted | The decision stands |
+| superseded | A later ADR replaces it |

@@ -1,0 +1,13 @@
+doc: docs/component-registry.md
+type: reference
+scope: This doc lists each component of the repo with its type, status, and docs.
+out_of_scope:
+  - "Component behaviour belongs in docs/architecture-overview.md."
+sections:
+  - "Registry"
+  - "Status key"
+limits:
+  words: 400
+  list_items: 10
+owner: ravintio-implement
+update_when: []
