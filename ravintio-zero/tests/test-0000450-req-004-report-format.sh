@@ -8,7 +8,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-REPO_DIR="$ZERO_DIR/../.."
+REPO_DIR="$SCRIPT_DIR"
+while [ ! -f "$REPO_DIR/docs/decisions-index.md" ] && [ "$REPO_DIR" != "/" ]; do
+  REPO_DIR="$(dirname "$REPO_DIR")"
+done
 INDEX="$(cat "$REPO_DIR/docs/decisions-index.md" 2>/dev/null)"
 OVERVIEW="$(cat "$REPO_DIR/docs/architecture-overview.md" 2>/dev/null)"
 
