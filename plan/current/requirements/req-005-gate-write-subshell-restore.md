@@ -27,6 +27,7 @@ As a maintainer, I rely on `gate-write` to check a write after a subshell `cd` a
   - Given a design that lists `src/` and not `a.txt` at the root
   - When the command is `(cd src); echo x > a.txt`
   - Then the hook blocks the write with exit code 2
+  - And a `)` that closes no subshell, such as one inside `${...}`, never lets a new write pass
 - [ ] AC-2: a `cd` in the same shell still counts
   - Given a design that lists `src/`
   - When the command is `cd src && echo x > a.txt`
@@ -35,11 +36,6 @@ As a maintainer, I rely on `gate-write` to check a write after a subshell `cd` a
   - Given a design that lists `src/` and not `b.txt` at the root
   - When the command is `(cd src && echo x > a.txt); echo y > b.txt`
   - Then the hook checks `a.txt` as `src/a.txt` and blocks `b.txt` at the root
-
-- [ ] AC-4: the restore allows nothing new
-  - Given a command with a `)` that closes no subshell, such as one inside `${...}`
-  - When the folder without the restore holds a path outside the design
-  - Then the hook blocks the write with exit code 2
 
 ## Dependencies
 - ADR-0372 from feature 0000661.
