@@ -29,7 +29,7 @@ No doc lists the flow that a person follows. The flow lives in several skills an
 - `skills/ravintio-initiative/**`
 - `standards/roadmap-standards.md`
 
-The stack is Markdown, a YAML manifest, and a Bash test. The step adds no dependency.
+A Bash test checks the doc against its YAML manifest. The step adds no dependency.
 
 ## Alternatives Considered
 
