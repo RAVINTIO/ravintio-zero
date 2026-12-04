@@ -20,6 +20,7 @@ const REQUIRED = ["doc", "type", "scope", "out_of_scope", "sections", "limits", 
 export function manifestRelFor(rel) {
   const lower = rel.toLowerCase();
   if (!lower.startsWith("docs/") || lower.startsWith("docs/manifest/")) return null;
+  if (/(^|\/)\.(gitkeep|ds_store)$/.test(lower)) return null; // folder markers hold no text
   if (lower.startsWith(ADR_DIR)) return ADR_MANIFEST_REL;
   return `docs/manifest/${rel.slice(5)}.yml`;
 }
@@ -104,6 +105,7 @@ export function stripFrontmatter(text) {
   return m ? text.slice(m[0].length) : text.replace(/^﻿/, "");
 }
 
+const ADR_ROW = /^\[ADR-\d{1,7}\]\((?:[^()\s]*\/)?adr\/[^()\s]+\)$/;
 const LIST_ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/;
 
 // Splits a doc into blocks: heading, para, item, and cell. Each holds its first
@@ -146,9 +148,10 @@ function blocksOf(text) {
       endLists();
       open = null;
       if (/^[\s|:-]+$/.test(line)) return;
-      for (const cell of line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/)) {
-        blocks.push({ kind: "cell", line: n, text: cell.trim() });
-      }
+      const cells = line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim());
+      // A row that starts with an ADR link quotes that record, so its words only count.
+      const quoted = ADR_ROW.test(cells[0]);
+      for (const cell of cells) blocks.push({ kind: "cell", line: n, text: cell, quoted });
     } else if ((m = line.match(LIST_ITEM))) {
       const indent = m[1].length;
       while (stack.length && stack.at(-1).indent > indent) lists.push(stack.pop());
@@ -231,6 +234,7 @@ export function checkDocument(text, manifest) {
   for (const block of blocks) {
     const cleaned = clean(block.text);
     total += wordsIn(cleaned);
+    if (block.quoted) continue;
     const lineAt = (re) => {
       const k = block.text.split("\n").findIndex((l) => re.test(clean(l)));
       return block.line + Math.max(k, 0);

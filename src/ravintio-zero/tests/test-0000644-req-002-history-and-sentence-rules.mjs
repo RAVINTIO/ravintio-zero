@@ -42,4 +42,6 @@ ok(fm.code === 0, "AC-3 frontmatter passes", fm.out);
 const table = run("| A | B |\n|---|---|\n| new | ok |");
 ok(table.code === 1 && table.out.includes("docs/a.md:5"), "a table cell breach names its line", table.out);
 passes("This was previously changed.", "a decision record turns the content rules off", { type: "decision record", sections: [] });
+const index = run("| ADR | Title |\n|---|---|\n| [ADR-0001](adr/0001-x.md) | A new rule is changed on 2026-01-02 |");
+ok(index.code === 0, "an ADR index row quotes the record title", index.out);
 finish();

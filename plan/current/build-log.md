@@ -119,3 +119,17 @@ Departure: P2 units U1 to U5 run inline without the test-writer, implementer, an
 - Done: U3 (code, inline, none, 2026-12-04T05:30:31Z)
 - Tests run: REQ-003: test-0000644-req-003-write-hook.sh and every gate-write suite (2026-12-04T05:30:31Z)
 - In progress: U4 (2026-12-04T05:30:31Z)
+- RED: U4 (2026-12-04T05:31:06Z)
+- GREEN: U4 (2026-12-04T05:44:34Z)
+- Done: U4 (code, inline, none, 2026-12-04T05:44:34Z)
+- RED: U5 (2026-12-04T05:44:35Z)
+- GREEN: U5 (2026-12-04T05:44:35Z)
+- Done: U5 (content, inline, none, 2026-12-04T05:44:35Z)
+- RED: U6 (docs, 2026-12-04T05:44:35Z)
+- GREEN: U6 (docs, 2026-12-04T05:44:35Z)
+- Done: U6 (docs, inline, none, 2026-12-04T05:44:35Z)
+- Tests run: REQ-005: test-0000644-req-005-consumer-install.sh (2026-12-04T05:44:35Z)
+- Tests run: REQ-006: test-0000644-req-006-skill-rules.sh (2026-12-04T05:44:35Z)
+- Tests run: REQ-007: test-0000644-req-007-existing-docs-pass.sh (2026-12-04T05:44:35Z)
+
+Deviation: the existing docs needed no split. Each passes within one file. U6 logs RED for a docs unit, and its check is test-0000644-req-007.
