@@ -164,7 +164,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 8 | 0000621-working-step-sandbox | Opt-in step sandbox tested live | 0000611 | minor | 0.158.0 | merged | driver | 1 |
 | 9 | 0000622-restart-refreshes-stale-worktree | Restarted step refreshes a stale worktree | 0000599 | minor | | pending | driver | 8 |
 | 10 | 0000623-seven-digit-adr-collisions | ID collisions accept seven-digit ADR ids | 0000600 | minor | | pending | queue | 3 |
-| 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | | pending | setup | |
+| 11 | 0000624-setup-ignores-initiative-ack | Setup ignores the initiative ack in consumers | 0000604 | minor | 0.160.0 | merged | setup | |
 | 12 | 0000625-clean-clone-suite-gaps | Clean-clone suites set up what they need | 0000585 | minor | | pending | suites | |
 | 13 | 0000626-background-suite-timeout | Background suite runs pass a long timeout | 0000601 | minor | 0.154.0 | merged | p0-text | |
 | 14 | 0000627-plan-names-both-test-trees | Plan lists both test trees for a new test | 0000590, 0000596 | minor | | pending | scan | 7 |
@@ -205,3 +205,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 7 | #274 | tag v0.157.0 | 0.157.0 | 2026-11-29T11:35:48Z |
 | 8 | #275 | tag v0.158.0 | 0.158.0 | 2026-11-29T11:51:14Z |
 | 19 | #276 | tag v0.159.0 | 0.159.0 | 2026-11-29T13:33:26Z |
+| 11 | #277 | tag v0.160.0 | 0.160.0 | 2026-11-29T13:44:43Z |
