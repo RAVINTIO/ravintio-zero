@@ -88,7 +88,7 @@ Complete: P0 (2026-11-30T08:12:00Z)
 | Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | initiative step 30 |
@@ -167,9 +167,9 @@ Complete: P2 (2026-11-30T09:10:02Z)
 | Wall clock | `5499` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `3` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | initiative step 30 |
 
 - Rework: REQ-005: security findings S-001 and S-002 (case pattern, redirect after a subshell) (2026-11-30T09:16:10Z)
@@ -309,18 +309,38 @@ Gate accepted: P3 evidence is in `plan/current/acceptance-evidence.md` for the P
 
 Complete: P3 (2026-12-04T04:49:17Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T04:50:30Z` |
+| End | `2026-12-04T04:51:10Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 30 |
+
+Skips: none
+
+Deviation: The agent merged the initiative branch before the PR. ADR-0375 became ADR-0377. Backlog entries 0000699, 0000700, 0000702, 0000703, and 0000704 became 0000718 to 0000722. (2026-12-04T04:50:30Z)
+
+Complete: P4 (2026-12-04T04:51:26Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `5562 minutes` |
+| Total agents spawned | `8` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `P2, P3` |
+| Primary tier agent calls | `8` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `10` |
+| Phases skipped | `none` |
