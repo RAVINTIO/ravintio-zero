@@ -49,3 +49,7 @@ plan/.suite-running
 
 # Private step temp folder (0000583)
 .t/
+
+# Optional Langfuse reporter install (0000643). Run npm ci there on demand.
+ravintio-zero/scripts/eval-langfuse/node_modules/
+src/ravintio-zero/scripts/eval-langfuse/node_modules/

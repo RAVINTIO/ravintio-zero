@@ -1,5 +1,5 @@
 ---
-title: "ADR 371: gate-write accepts a root file and resolves a path after cd"
+title: "ADR 0372: gate-write accepts a root file and resolves a path after cd"
 summary: "A bare design entry names a root file, and a cd sets the folder for later targets."
 status: "accepted"
 version: "0.1.0"
@@ -20,7 +20,7 @@ feature: "0000661-gate-write-bare-root-filename"
 
 ## Decision
 
-An entry with no `/` matches the file of that name at the repo root and nothing else. `shellTargets` tracks the folder set by `cd` with a plain word argument and resolves later targets against it. A `cd` with an expansion, no argument, or `-` leaves later targets unchecked. The hook still allows only paths the design lists.
+An entry with no `/` matches the file of that name at the repo root and nothing else. `shellTargets` tracks the folder set by `cd` with a plain word argument and resolves later targets against it. A `cd` with an expansion, no argument, or `-` leaves later targets unchecked. A `cd` inside a subshell lasts until the subshell closes. A `case` pattern changes no folder, and a redirect after `)` checks the folder inside the parentheses and the folder outside them. The tokenizer cannot read every shell form. So the hook also checks each target in the folder that ignores every parenthesis, and the command passes only if both checks pass (0000643). The hook still allows only paths the design lists.
 
 ## Alternatives Considered
 
@@ -39,8 +39,8 @@ An entry with no `/` matches the file of that name at the repo root and nothing 
 
 **Positive:**
 - A root file in the design passes with no workaround.
-- A `cd` command checks the real path.
+- A target after `cd` resolves to its real path.
 
 **Negative:**
-- A `cd` inside a subshell changes the folder for later commands in the hook only.
 - The hook parses one more command word.
+- Known limit: a `cd` inside a brace group or a function body does not change the folder.
