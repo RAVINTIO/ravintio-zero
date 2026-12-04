@@ -1,0 +1,13 @@
+doc: docs/about.md
+type: reference
+scope: This doc names the product version and says what the product is.
+out_of_scope:
+  - "How the pipeline works belongs in docs/architecture-overview.md."
+  - "Release history belongs in plan/changelog/."
+sections:
+  - "What this is"
+limits:
+  words: 400
+  list_items: 10
+owner: ravintio-ship
+update_when: []

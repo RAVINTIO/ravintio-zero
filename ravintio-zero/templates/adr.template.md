@@ -56,3 +56,5 @@ version: "0.1.0"
 
 - <!-- rule: ob-adr-superseded --> Superseded by {number}
 
+<!-- An accepted ADR is append-only. A later change adds a "## Revision" section at the end and keeps the original text. -->
+

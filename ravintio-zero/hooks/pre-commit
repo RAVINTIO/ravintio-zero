@@ -46,4 +46,23 @@ if [ -n "$PROSE_SCRIPT" ] && command -v node >/dev/null 2>&1; then
     fi
 fi
 
+# Living docs check (0000644 ADR-0378). It runs only in a repo that holds the
+# manifest schema. A missing node or script skips the check.
+DOCS_SCRIPT=""
+for candidate in "$REPO_TOP/ravintio-zero/scripts/docs-check.mjs" "$REPO_TOP/src/ravintio-zero/scripts/docs-check.mjs"; do
+    if [ -f "$candidate" ]; then
+        DOCS_SCRIPT="$candidate"
+        break
+    fi
+done
+
+if [ -n "$DOCS_SCRIPT" ] && [ -f "$REPO_TOP/docs/manifest/manifest.schema.json" ] && command -v node >/dev/null 2>&1; then
+    OUT=$(cd "$REPO_TOP" && node "$DOCS_SCRIPT" check --staged 2>&1)
+    if [ $? -eq 1 ]; then
+        echo "$OUT"
+        echo "RAVINTIO: living docs breach. Fix it, or use git commit --no-verify to bypass."
+        exit 1
+    fi
+fi
+
 exit 0

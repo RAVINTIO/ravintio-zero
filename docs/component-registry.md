@@ -1,7 +1,5 @@
 # Component Registry
 
-Last updated: 0000640-codex-end-to-end-test
-
 ## Registry
 
 | ID | Name | Type | Domain | Status | Summary | Docs |

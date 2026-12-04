@@ -59,11 +59,13 @@ node ravintio-zero/scripts/build-log-check.mjs plan/current/build-log.md
 
 <!-- rule: shp-build-log-check-stop --> Stop if it exits non-zero, in both run modes. Fix each finding it names, then rerun. A phase with no block needs a `Skipped: P{n}` line in the log. A `Resolved:` line or a reworked requirement with no `Postmortem:` line is a finding. Run `ravintio-postmortem` for it, as the exception stops describe. Never archive a log that fails.
 
+<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1 in both run modes. Update each doc that it lists as `NOT updated`, then rerun.
+
 ### Step 4: Archive
 
 1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on.
 2. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
-3. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`. The archive links to `docs/adr/` and holds no copy.
+3. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy.
 4. <!-- rule: shp-archive-copy --> Copy all of `plan/current/` to the archive path, then delete it with `git rm -r -q plan/current` from the repo root. Use that literal path, with no `cd` and no glob, because the Claude Code safety check refuses a plain recursive delete. Never use an atomic move.
 5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
    - Write each `git add` path as a literal. Never pass a path as a shell variable. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.

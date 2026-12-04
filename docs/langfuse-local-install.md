@@ -8,7 +8,7 @@ Langfuse supports this setup for local use and a single test machine only. It is
 
 - Install git and Docker Desktop.
 - Install Node.js 22 or later. The Langfuse packages of the runner need it.
-- Check that Docker Compose is version 2.24.4 or later. The port override in this guide needs it.
+- Check that Docker Compose is version `2.24.4` or later. The port override in this guide needs it.
 
   ```
   docker compose version
@@ -114,7 +114,7 @@ The media upload endpoint goes in the override file, not in `.env`. The worker a
 | Redis | 37379 | 6379 |
 | Postgres | 37354 | 5432 |
 
-If your Docker Compose release is older than 2.24.4, edit the left side of each mapping in `docker-compose.yml` instead. The `.env` lines stay the same.
+If your Docker Compose release is older than `2.24.4`, edit the left side of each mapping in `docker-compose.yml` instead. The `.env` lines stay the same.
 
 ## Create the project and keys at start-up
 
