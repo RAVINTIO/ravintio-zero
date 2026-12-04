@@ -192,3 +192,6 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: node ravintio-zero/scripts/prose-check.mjs diff --base "origin/$BASE_REF"
+
+      - name: Check the living docs against their manifests
+        run: node ravintio-zero/scripts/docs-check.mjs check

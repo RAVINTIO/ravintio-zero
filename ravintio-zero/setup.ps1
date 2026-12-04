@@ -2002,11 +2002,23 @@ if ($NoStrictOrchestrator) {
     $StrictOrchestrator = $true
     Write-Host "  = plan/.orchestrator-strict kept (strict mode stays on. Use --no-strict-orchestrator to turn it off)"
 }
+# Writes the doc manifests schema, the README, and a starter manifest for each
+# doc that has none (0000644 ADR-0378). init never overwrites a manifest.
+function Initialize-DocManifests {
+    Write-Host ""
+    Write-Host "  Doc Manifests"
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        & node (Join-Path (Join-Path $ScriptDir 'scripts') 'docs-check.mjs') init --root $ProjectRoot | Out-Host
+        if ($LASTEXITCODE -eq 0) { return }
+    }
+    Write-Host "  ! Warning: could not write the doc manifests, continuing"
+}
 
 Write-Host "RAVINTIO Setup"
 Write-Host ("=" * 40)
 
 Initialize-RavintioRepo
+Initialize-DocManifests
 Invoke-RavintioGuardrails
 
 # Write strict-mode sentinel if --strict-orchestrator flag was passed (REQ-008)

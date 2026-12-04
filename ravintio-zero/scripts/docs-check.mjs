@@ -112,7 +112,8 @@ function runCheck(root, opts) {
       report(null, `${README_REL} readme-missing-doc: list \`${m.doc}\``);
     }
   }
-  const files = docFiles(root).filter((f) => !only || only.includes(f));
+  // A staged manifest rechecks the doc that it governs.
+  const files = docFiles(root).filter((f) => !only || only.includes(f) || only.includes(manifestRelFor(f)));
   for (const file of files) {
     const rel = manifestRelFor(file);
     const m = byRel.get(rel);
