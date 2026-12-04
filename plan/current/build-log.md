@@ -55,3 +55,37 @@ Design confirmation: draft-accepted (initiative)
 
 Complete: P0 (2026-12-04T06:58:05Z)
 
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T06:58:05Z` |
+| End | `2026-12-04T06:59:15Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | the artifacts are too small to split between subagents |
+
+Complete: P1 (2026-12-04T06:59:15Z)
+
+---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T06:59:15Z` |
+| End | `{{p2end}}` |
+| Wall clock | `{{p2wall}}` |
+| Model tier | primary / cheaper |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `2` |
+| Notes | two units in sequence, because the test must fail before the doc exists |
+
