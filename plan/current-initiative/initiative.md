@@ -11,7 +11,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 32
+**Position:** 38
 
 **Step CI fixes:** allowed
 
@@ -187,7 +187,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 29 | 0000642-skill-evaluation-suite | Skill evaluation suite | 0000174 | minor | 0.185.0 | merged | eval | 26 |
 | 30 | 0000643-langfuse-skill-evaluation | Langfuse skill evaluation | 0000254 | minor | 0.187.0 | merged | eval | 29 |
 | 31 | 0000644-governed-living-docs | Governed living docs with doc manifests | 0000645 | minor | 0.188.0 | merged | alone | 1-30 |
-| 32 | 0000646-how-zero-works | How Zero works process reference | 0000647 | minor |  | pending | docs | 31 |
+| 32 | 0000646-how-zero-works | How Zero works process reference | 0000647 | minor | 0.189.0 | merged | docs | 31 |
 | 33 | 0000653-rule-7-done-field-order | Rule 7 reads Done fields in any order | 0000648 | minor | 0.176.0 | merged | build-log | 17 |
 | 34 | 0000655-route-approval-to-stopped-step | Route a human approval to a stopped step | 0000650 | minor | 0.178.0 | merged | driver | 9 |
 | 35 | 0000657-retrospective-in-every-step | Ship writes a retrospective in every step | 0000651 | minor | 0.180.0 | merged | ship | 23 |
@@ -236,3 +236,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 27 | #302 | tag v0.186.0 | 0.186.0 | 2026-11-30T08:25:14Z |
 | 30 | #304 | tag v0.187.0 | 0.187.0 | 2026-12-04T05:08:24Z |
 | 31 | #305 | tag v0.188.0 | 0.188.0 | 2026-12-04T06:48:50Z |
+| 32 | #306 | tag v0.189.0 | 0.189.0 | 2026-12-04T08:24:47Z |

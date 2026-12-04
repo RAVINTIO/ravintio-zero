@@ -1,0 +1,67 @@
+---
+title: "How Zero works"
+summary: "The steps of a feature run and of an initiative."
+---
+# How Zero works
+
+## A feature run
+
+1. The human gives the orchestrator a feature brief, and the orchestrator starts P0.
+2. The orchestrator starts a test run on the base commit and records the failures it finds.
+3. The orchestrator writes its findings about the repository to `plan/current/discovery.md`.
+4. The orchestrator asks one question at a time and logs each answer in the build log.
+5. The human picks the run mode and speed, then confirms the design in `plan/current/design.md`.
+6. The plan skill writes one requirement file for each story and an execution plan in P1.
+7. The plan skill writes the story map and the scope.
+8. The plan skill writes the risk register and the glossary.
+9. The plan skill writes a proposed ADR in `docs/adr/` for each significant decision.
+10. The human accepts the P1 artifacts at the plan gate of a gated run.
+11. The test-writer skill writes one failing test for each requirement in P2.
+12. The implementer skill writes the minimum code that makes the failing test pass.
+13. The refactor skill produces cleaner code while the tests stay green.
+14. The implement skill writes the component docs and living docs that describe the code.
+15. The implement skill runs the full test suite and records the totals in the build log.
+16. The human accepts the implementation at the P2 gate of a gated run.
+17. The validation skill runs the checks in P3 and records each fix cycle in the build log.
+18. The validation skill runs the software and writes what it observes to a verification report.
+19. The validation skill reviews security and writes a report with a severity for each finding.
+20. The docs edit subagent fixes each edited user-facing doc until the prose check passes.
+21. The human accepts the P3 evidence in a gated run, or the validation skill records it.
+22. The ship skill writes the changelog in `plan/changelog/` in P4.
+23. The ship skill checks the build log and the docs, and stops on a failure.
+24. The ship skill moves `plan/current/` to `plan/_archive/` and marks the run's ADRs accepted.
+25. The ship skill writes a build report and a retrospective for the run.
+26. The ship skill writes the version to the version files and clears the run markers.
+27. The ship skill raises the pull request, unless the human of a gated run takes its description.
+28. The human reviews the pull request and merges it into `main`.
+29. The CI release job tags the merge commit with the version.
+
+## An initiative
+
+1. The initiative skill drafts a chart of steps and lanes in I-A Chart.
+2. The initiative skill adds the version bumps and the decisions to the chart.
+3. The human confirms the chart and so approves its decisions.
+4. The human approves the schema changes and dependencies of the chart with the same confirmation.
+5. The human approves each widening of a guard separately from the chart.
+6. The initiative skill cuts the initiative branch from `main` and pushes it in I-B Activate.
+7. The initiative skill lands the active chart on that branch through a coordinator pull request.
+8. The initiative skill starts the driver and the watch script as background tasks.
+9. The driver starts each step with a free lane and merged `After` steps in I-C Run.
+10. The step session runs one feature from P0 to P4 in its own worktree with no human present.
+11. The initiative skill reports progress and stops to the human.
+12. The initiative skill brings each open decision to the human.
+13. The step session raises a pull request into the initiative branch in I-D Advance.
+14. The step session waits for green CI, then archives its plan.
+15. The step session pushes the closing commit.
+16. The step session writes the pull request number to its `ready` file after CI passes again.
+17. The merge queue sets the version and squash-merges the step pull request.
+18. The merge queue tags the merge commit.
+19. The driver starts more steps as lanes free up, and exits when every step has merged.
+20. The driver starts no further steps after a step stops, and reports the stop line.
+21. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
+22. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
+23. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
+24. The initiative skill runs the history check and the full suite on the reshaped branch.
+25. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
+26. The human merges the initiative pull request with a merge commit.
+27. The initiative skill deletes the old branch and cleans up the driver folders.
