@@ -7,7 +7,13 @@
 ## What changed
 
 - Each file in `docs/` has a manifest in `docs/manifest/`. One `decision record` manifest governs `docs/adr/`.
-- `scripts/docs-check.mjs check` fails an unlisted heading, a passed limit, a history marker, a change word, a long sentence, or passive voice.
+- `scripts/docs-check.mjs check` fails on each of these:
+  - an unlisted heading
+  - a passed limit
+  - a history marker
+  - a change word
+  - a long sentence
+  - passive voice
 - `gate-write` refuses a write to a doc that has no manifest, and names the manifest.
 - `docs-check.mjs ship` fails a triggered doc that the branch leaves alone. It also fails a rewritten, deleted, or renamed ADR.
 - Pre-commit and CI run the check. Setup writes starter manifests, which only warn.
@@ -18,7 +24,7 @@
 
 ## Why
 
-Nothing limited what a doc held, so agents added change records, out-of-scope text, and long prose. Backlog entry 0000645 asked for the rules. Two queue items added the backlog entry and the version rule.
+Nothing limited what a doc held, so docs filled with change records and long prose. Backlog entry 0000645 asked for the rules. Two queue items added the backlog entry and the version rule.
 
 ## Deviations
 

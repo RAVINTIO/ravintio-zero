@@ -158,3 +158,5 @@ Complete: P2 (2026-12-04T06:27:05Z)
 | Notes | none |
 
 OS gap: local macos, CI ubuntu, windows
+
+Docs edit pass: 1 cycle, docs-edit loop. Changed docs/architecture-overview.md and the changelog (8 edits). prose-check exit 0.
