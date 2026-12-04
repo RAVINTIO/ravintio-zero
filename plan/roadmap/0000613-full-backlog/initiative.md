@@ -182,7 +182,7 @@ The human asked on 2026-11-28 to "Add all backlog entries to the initiative". Th
 | 25 | 0000638-refuse-boot-file-link | Setup refuses a link at a boot file path | 0000592 | minor | 0.177.0 | merged | setup | 11 |
 | 26 | 0000639-grep-q-pipefail-check | Style test for grep -q under pipefail | 0000597 | minor | 0.182.0 | merged | alone | 1-25 |
 | 27 | 0000640-codex-end-to-end-test | Codex end-to-end setup test | 0000221 | minor | | pending | setup | 26 |
-| 28 | 0000641-local-web-console | Optional local web console | 0000605 | minor | | pending | console | 26 |
+| 28 | 0000641-local-web-console | Optional local web console | 0000605 | minor | 0.184.0 | merged | console | 26 |
 | 29 | 0000642-skill-evaluation-suite | Skill evaluation suite | 0000174 | minor | | pending | eval | 26 |
 | 30 | 0000643-langfuse-skill-evaluation | Langfuse skill evaluation | 0000254 | minor | | pending | eval | 29 |
 | 31 | 0000644-governed-living-docs | Governed living docs with doc manifests | 0000645 | minor |  | pending | alone | 1-30 |
@@ -230,3 +230,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 22 | #297 | tag v0.181.0 | 0.181.0 | 2026-11-30T04:24:50Z |
 | 26 | #298 | tag v0.182.0 | 0.182.0 | 2026-11-30T05:36:46Z |
 | 37 | #299 | tag v0.183.0 | 0.183.0 | 2026-11-30T06:09:45Z |
+| 28 | #300 | tag v0.184.0 | 0.184.0 | 2026-11-30T07:09:22Z |
