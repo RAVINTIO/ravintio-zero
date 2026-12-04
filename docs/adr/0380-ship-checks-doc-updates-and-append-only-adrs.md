@@ -1,7 +1,7 @@
 ---
 title: "ADR 0380: Ship checks doc updates and append-only ADRs"
 summary: "Ship compares the branch with its merge base to find stale docs and rewritten ADRs."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

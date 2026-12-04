@@ -1,7 +1,7 @@
 ---
 title: "ADR 0379: The docs write rule lives in gate-write"
 summary: "gate-write refuses a doc with no manifest, so no tool needs new hook wiring."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

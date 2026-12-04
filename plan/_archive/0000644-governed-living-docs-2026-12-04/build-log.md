@@ -206,3 +206,5 @@ Complete: P4 (2026-12-04T06:30:40Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+
+CI duration: 496s (run 47282010918, 2026-12-04T06:39:55Z)

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0378: Doc manifests and the docs check"
 summary: "Each file in docs/ has a manifest in a strict YAML subset, and one rule module checks it."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

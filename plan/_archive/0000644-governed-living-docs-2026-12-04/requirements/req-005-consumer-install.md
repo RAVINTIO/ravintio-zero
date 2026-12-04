@@ -6,7 +6,7 @@ version: "0.1.0"
 ---
 # Requirement: REQ-005 - Consumer install
 
-**Skill:** [plan](../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
+**Skill:** [plan](../../../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000644-governed-living-docs
 **Source:** US-005
 **Priority:** must-have

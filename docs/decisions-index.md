@@ -391,3 +391,6 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0377](adr/0377-langfuse-reporter-for-skill-evaluation.md) | Langfuse reporter for skill evaluation | accepted |
 | [ADR-0375](adr/0375-codex-e2e-script-outside-the-runner.md) | The Codex end-to-end script sits outside the runner glob | accepted |
 | [ADR-0376](adr/0376-codex-e2e-trust-record-and-auth-copy.md) | Hand-made trust record and a copied sign-in in a temp CODEX_HOME | accepted |
+| [ADR-0378](adr/0378-doc-manifests-and-docs-check.md) | Doc manifests and the docs check | accepted |
+| [ADR-0379](adr/0379-docs-write-rule-inside-gate-write.md) | The docs write rule lives in gate-write | accepted |
+| [ADR-0380](adr/0380-ship-checks-doc-updates-and-append-only-adrs.md) | Ship checks doc updates and append-only ADRs | accepted |
