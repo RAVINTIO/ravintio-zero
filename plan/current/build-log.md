@@ -275,6 +275,8 @@ Complete: P2 (2026-12-04T03:57:19Z)
 | Parallel task batches | `1` |
 | Notes | rerun; security review and docs edit pass at the primary tier, resolved to sonnet |
 
+Postmortem: plan/postmortems/2026-12-04-old-client-and-silent-upload-failure.md REQ-001 REQ-002 (2026-12-04T03:57:59Z)
+
 ---
 
 ## Summary (filled at ship, P4)
