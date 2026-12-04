@@ -9,6 +9,7 @@
 //   - A counter file takes the higher number.
 //   - plan/backlog/index.md is rebuilt with backlog-index.mjs.
 //   - A living doc keeps the PR branch's `Last updated:` line and the table rows that either side added.
+//     Living docs are the four files in LIVING_DOCS and each component doc at src/{id}/docs/{name}.md (0000616).
 // Any other conflicted path, or a hunk the module cannot read, throws. The caller aborts the merge.
 //
 // regenerateSharedFiles({ root, subject }) runs after every base merge, clean or resolved (0000481, ADR-0313).
@@ -26,13 +27,20 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 export const COUNTERS = ['plan/backlog/.next-id', 'docs/adr/.next-id'];
 export const BACKLOG_INDEX = 'plan/backlog/index.md';
-export const LIVING_DOCS = ['docs/decisions-index.md', 'docs/architecture-overview.md'];
+export const LIVING_DOCS = [
+  'docs/decisions-index.md',
+  'docs/architecture-overview.md',
+  'docs/component-registry.md',
+  'docs/dependency-graph.md',
+];
+// A component doc: src/{id}/docs/{name}.md, one folder level below docs/ (0000616).
+const COMPONENT_DOC = /^src\/[^/]+\/docs\/[^/]+\.md$/;
 export const FEATURE_ID = 'plan/.feature-id';
 export const ALLOWLIST = [...COUNTERS, BACKLOG_INDEX, ...LIVING_DOCS, FEATURE_ID];
 
 /** True when the queue resolves this repo-relative path itself. */
 export function isShared(file) {
-  return ALLOWLIST.includes(file);
+  return ALLOWLIST.includes(file) || COMPONENT_DOC.test(file);
 }
 
 function git(root, args) {
