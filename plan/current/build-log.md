@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-04T05:16:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-04T05:20:03Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -64,4 +64,22 @@ Design confirmation: draft-accepted (initiative)
 Pulled in backlog entry 0000645 and deleted its folder.
 
 Queue item eval-run-ignores-source-plan: filed as backlog entry 0000724
+
+Complete: P0 (2026-12-04T05:20:03Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-04T05:20:03Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
