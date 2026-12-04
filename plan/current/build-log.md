@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-04T06:57:08Z` |
-| End | `{{end}}` |
-| Wall clock | `{{wall}}` |
+| End | `2026-12-04T06:58:05Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -48,4 +48,10 @@ Pre-flight: branch `feat/0000646-how-zero-works`, cut by the driver.
 Decision applied (initiative chart): The flow needs more steps than the manifest limit
 
 Track: light (accepted by the chart)
+
+Pulled in backlog entry 0000647 and deleted its folder.
+
+Design confirmation: draft-accepted (initiative)
+
+Complete: P0 (2026-12-04T06:58:05Z)
 
