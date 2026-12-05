@@ -108,6 +108,8 @@ Complete: P1 (2026-12-05T08:33:51Z)
 - Done: living-docs (docs, inline, none, 2026-12-05T08:45:52Z)
 - Note: living-docs has no executable check, so its RED and GREEN lines state no failing test run
 - Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:45:53Z)
+- Baseline recorded: 598 feature suites and 19 regression suites passed, 0 failed (2026-12-05T09:21:49Z)
+- Full suite started: 2026-12-05T09:21:55Z
 
 ---
 
