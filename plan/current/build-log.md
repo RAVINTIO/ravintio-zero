@@ -175,6 +175,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Postmortem: plan/postmortems/2026-12-05-resume-rule-design-rework.md (2026-12-05T10:11:19Z)
 - Postmortem: plan/postmortems/2026-12-05-stop-record-reworks.md (2026-12-05T10:11:19Z)
 - Complete: P4 (2026-12-05T10:11:19Z)
+- Blocked: PR #319 conflicts with the initiative branch in `docs/how-zero-works.md` and both `component.yml` copies, and the shared file list holds none of them. Option 1 approves the step to keep the lines of both sides, renumber the list, and merge. Option 2 leaves the merge to the coordinator. (2026-12-05T10:12:53Z)
 
 ---
 
