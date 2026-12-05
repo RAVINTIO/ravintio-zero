@@ -79,6 +79,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:24:38Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U1, U2, and U3 form one dependency chain, so no two units can run in parallel |
+
+- Backlog ids 0000775 and 0000776 reserved for discoveries in dispatched units.
+- In progress: REQ-001 test-writer (2026-12-05T04:24:38Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
