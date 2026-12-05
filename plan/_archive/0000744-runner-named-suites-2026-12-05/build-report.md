@@ -54,9 +54,9 @@ All 4 passed in the P2 and P3 runs. Backlog entry 0000791 records them.
 | `Blocked:` stops | 0 | 1 | ok |
 | Mid-pipeline design changes | 0 | 1 | ok |
 | Human corrections at gates | 0 | 2 | ok |
-| Longest CI run (seconds) | 404 (run 47509261175) | 420 | ok |
+| Longest CI run (seconds) | 426 (run 47510726563) | 420 | breach |
 
-Breaches: 0. The gate reports and does not block. Counts come from marker lines only.
+Breaches: 1. The gate reports and does not block. Counts come from marker lines only.
 
 ## Dispatch by class and tier
 
