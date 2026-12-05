@@ -84,8 +84,8 @@ Complete: P1 (2026-12-05T02:51:29Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T02:51:45Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-05T02:54:42Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -103,3 +103,6 @@ Complete: P1 (2026-12-05T02:51:29Z)
 - U-2 has no executable check, so its RED and GREEN lines record no test run.
 - GREEN: U-2 (docs, 2026-12-05T02:54:18Z)
 - Done: U-2 (docs, inline, none, 2026-12-05T02:54:18Z)
+- The full local suite did not run in P2, as the chart row on the tool time limit allows. CI runs it.
+
+Complete: P2 (2026-12-05T02:54:42Z)
