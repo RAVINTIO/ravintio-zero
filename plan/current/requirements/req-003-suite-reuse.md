@@ -19,6 +19,7 @@ As a step agent, I reuse the P2 suite run in P3, so that the step saves a run.
 
 - `clean-clone-test.mjs` prints `clean-clone-test: head {sha} command {JSON array}` to stdout before the command runs.
 - It prints `clean-clone-test: exit {code}` to stderr after the command ends.
+- If a signal ends the command, that line reads `clean-clone-test: exit signal {name}`.
 - `suite-reuse.mjs check {output}` exits 0 and prints `reuse: {sha}` only if every condition in AC-2 holds.
 - In every other case it exits 1 and prints `run: {reason}`. Bad usage exits 2.
 - The implement skill runs its full suite in a clean clone and logs `Suite output: {path}`.
@@ -33,9 +34,10 @@ As a step agent, I reuse the P2 suite run in P3, so that the step saves a run.
   - And stderr ends with the exit line
 - [ ] AC-2: P3 reuses only a matching, finished run
   - Given a saved output with a head line, the command `sh -c {baseline command}`, a `Feature suites:` line, and an exit line
-  - And the exit code is 0, or the output lists at least one failed suite
+  - And the exit code is 0, or it is 1 and the output lists a failed suite
+  - And no line shows that the run covered one shard only
   - And the exit line is last, or only a host trailer with the same code follows it
-  - When no tracked or untracked file outside `plan/current/` differs from the head commit
+  - When no tracked file, untracked file, or `HEAD` entry outside `plan/current/` differs from the head commit
   - Then the script exits 0
   - But a missing or false condition, or an added, renamed, or deleted file, makes it exit 1
 - [ ] AC-3: the skills use the check

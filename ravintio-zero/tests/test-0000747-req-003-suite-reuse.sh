@@ -68,6 +68,10 @@ assert_contains "to stderr" "$(cat "$OUTS/b.err")" "the command's stderr comes t
 assert_contains "OS gap:" "$(sed -n 1p "$OUTS/c.out")" "the OS gap line stays first"
 assert_equals "$(head_line "$SHA" true)" "$(sed -n 2p "$OUTS/c.out")" "the head line follows the OS gap line"
 
+(cd "$BASE" && node "$CLONE_SCRIPT" -- sh -c 'kill -TERM $$') > "$OUTS/d.out" 2> "$OUTS/d.err"; RC=$?
+assert_equals "1" "$RC" "a command that a signal ends returns 1"
+assert_equals "clean-clone-test: exit signal SIGTERM" "$(tail -n 1 "$OUTS/d.err")" "the exit line names the signal"
+
 # check dir args... runs suite-reuse.mjs in dir and sets RC and OUT.
 check() {
   local dir="$1"
@@ -133,6 +137,10 @@ write_log harness-late.log "$HEAD_OK" "$TOTALS" "$EXIT_OK" "$SENTINEL" "[exited 
 expect_run "$BASE" "$OUTS/harness-late.log" "a line between the exit line and the host trailer"
 write_log harness-only.log "$HEAD_OK" "$TOTALS" "" "[exited with code 0]"
 expect_run "$BASE" "$OUTS/harness-only.log" "a host trailer with no exit line"
+write_log shard.log "$HEAD_OK" "Shard 1 of 50" "$TOTALS" "$EXIT_OK"
+expect_run "$BASE" "$OUTS/shard.log" "a run of one shard"
+write_log killed.log "$HEAD_OK" "$TOTALS" "Failed suites:" "  test-fake.sh" "clean-clone-test: exit 137"
+expect_run "$BASE" "$OUTS/killed.log" "an exit code other than 0 or 1"
 expect_run "$BASE" "$OUTS/absent.log" "a missing file"
 write_log no-head.log "$SENTINEL" "$TOTALS" "$EXIT_OK"
 expect_run "$BASE" "$OUTS/no-head.log" "no head line"
@@ -234,6 +242,13 @@ new_world moved-in
 git -C "$W" mv doomed.txt plan/current/doomed.txt
 commit_all "$W"
 expect_run "$W" "$OUTS/pass.log" "a file moved into plan/current/"
+
+new_world head-moved
+printf 'four\n' >> "$W/tracked.txt"
+commit_all "$W"
+printf 'one\ntwo\nthree\n' > "$W/tracked.txt"
+git -C "$W" add tracked.txt
+expect_run "$W" "$OUTS/pass.log" "HEAD moved while the files match the tested commit"
 
 echo "=== AC-2: bad usage and output hygiene ==="
 check "$BASE"

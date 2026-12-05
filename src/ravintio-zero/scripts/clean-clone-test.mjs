@@ -16,7 +16,8 @@
 //
 // suite-reuse.mjs reads two more lines (0000747 REQ-003, ADR-0385). Before the
 // command, stdout gets "clean-clone-test: head {sha} command {JSON array}".
-// After the command ends, stderr gets "clean-clone-test: exit {code}".
+// After the command ends, stderr gets "clean-clone-test: exit {code}", or
+// "clean-clone-test: exit signal {name}" if a signal ends the command.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -93,7 +94,7 @@ function main() {
     process.stdout.write(`clean-clone-test: head ${sha} command ${JSON.stringify(cmd)}\n`);
     const res = spawnSync(cmd[0], cmd.slice(1), { cwd: clone, env, stdio: 'inherit' });
     code = res.status === null ? 1 : res.status;
-    process.stderr.write(`clean-clone-test: exit ${code}\n`);
+    process.stderr.write(`clean-clone-test: exit ${res.status === null ? `signal ${res.signal}` : code}\n`);
   } finally {
     cleanup();
   }

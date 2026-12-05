@@ -7,11 +7,12 @@
 // The script prints "reuse: {sha}" and exits 0 only if all of these hold:
 //   - The head line is line 1, or line 2 after an "OS gap:" line.
 //   - Its command is: sh -c {what baseline-command.mjs prints at the repo top}.
-//   - The output has a "Feature suites:" totals line.
+//   - The output has a "Feature suites:" totals line and no "Shard i of n" line.
 //   - The last line is the exit line. A host task file may add one trailer,
 //     "[exited with code N]", where N equals the code of the exit line.
-//   - The exit code is 0, or the output lists at least one failed suite.
+//   - The exit code is 0, or it is 1 and the output lists a failed suite.
 //   - No tracked or untracked file outside plan/current/ differs from {sha}.
+//     HEAD does not differ from {sha} there either.
 // In every other case it prints "run: {reason}" and exits 1. Bad usage exits 2.
 // It never prints lines from the output file.
 
@@ -54,6 +55,7 @@ function treeMoved(sha, top) {
   const changed = [
     ...list([...diff, sha, '--']),
     ...list([...diff, '--cached', sha, '--']),
+    ...list([...diff, sha, 'HEAD', '--']),
     ...list(['ls-files', '--others', '--exclude-standard', '-z']),
     // A lower-case tag or "S" marks a file whose edits git does not report.
     ...list(['ls-files', '-v', '-z']).filter((e) => /^[a-zS] /.test(e)).map((e) => e.slice(2)),
@@ -86,8 +88,10 @@ function check(file) {
 
   const text = lines.join('\n');
   need(hasTotalsLine(text), 'the output has no totals line, so the run did not finish');
+  need(!/^Shard \d+ of \d+$/m.test(text), 'the run covered one shard only');
   const exit = exitCode(lines);
   need(exit !== null, 'the output does not end with the exit line');
+  need(exit === '0' || exit === '1', 'the run ended with a code other than 0 or 1');
   need(exit === '0' || parseFailedSuites(text).length > 0, 'the run failed and lists no failed suite');
 
   try { run('git', ['cat-file', '-e', `${sha}^{commit}`], top); } catch { throw new Doubt('the tested commit is unknown here'); }
