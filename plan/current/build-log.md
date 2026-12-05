@@ -169,16 +169,41 @@ Complete: P3 (2026-12-05T06:12:39Z)
 
 ---
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T06:12:39Z` |
+| End | `2026-12-05T06:14:36Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
+
+- Queue: the one item for step 14 became backlog entry 0000781, after the renumber below.
+- Base merge before the PR, because step 0000739 merged. The conflicts were in `plan/backlog/.next-id`, `plan/backlog/index.md`, and both `component.yml` copies. The agent kept the higher counter, rebuilt the index, and kept both script names in the manifest line.
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Id collisions: ADR 0385 became 0386, backlog 0000775 became 0000781, and backlog 0000777 became 0000782.
+- Tests run: the two new suites and six related suites after the merge, 0 failed (2026-12-05T06:14:36Z)
+- The step follows the new ship order: ADR 0386 entered the decisions index before the docs check. `docs-check.mjs ship` passed.
+
+Complete: P4 (2026-12-05T06:14:36Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{{count}}` |
-| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
-| Total agents spawned | `{{count}}` |
-| Total MCP calls | `{{count}}` |
-| Phases using parallelism | `{{count}}` |
-| Primary tier agent calls | `{{count}}` |
-| Cheaper tier agent calls | `{{count}}` |
-| Self-corrections | `{{count}}` |
-| Phases skipped | `{{list or "none"}}` |
+| Total phases completed | `5` |
+| Total wall clock | `113` |
+| Total agents spawned | `6` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `6` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |
