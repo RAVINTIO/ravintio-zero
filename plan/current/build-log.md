@@ -143,3 +143,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Docs edit pass: one cycle, one fresh subagent, six edits in four files, prose-check exit 0 (2026-12-05T05:36:13Z)
 - Security review: one fresh subagent, 0 critical, 0 high, 2 medium, 4 low, none fixed yet (2026-12-05T05:37:28Z)
 - Deviation: the security subagent wrote a probe script by Bash heredoc into a new folder under /tmp, ran it, and removed the folder. It had not seen the open stop. The probe is not approval for the hand run, and its results are not P3 execution evidence. (2026-12-05T05:37:28Z)
+- Resolved: the human accepts the committed suites, which is option 2 of the stop. Mark the hand run of the driver not-verifiable. The driver suites and CI cover the change. (2026-12-05T08:29:12Z)
