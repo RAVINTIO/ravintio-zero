@@ -76,3 +76,26 @@ Complete: P0 (2026-12-05T05:38:39Z)
 | Notes | Three requirements and no ADR, because each rule is text in one component. No subagents, because the artifacts are short and depend on one another. |
 
 Complete: P1 (2026-12-05T05:39:06Z)
+
+---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T05:39:38Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | U-1 runs inline, because it adds agreed text. U-2 edits two living docs. No subagents, because both units are small and U-2 describes U-1. |
+- In progress: U-1 (2026-12-05T05:39:38Z)
+- RED: U-1 (2026-12-05T05:39:38Z)
+- GREEN: U-1 (2026-12-05T05:39:49Z)
+- Done: U-1 (content, inline, none, 2026-12-05T05:40:13Z)
+- Tests run: REQ-001: test-0000742-req-001-003-plan-rules.sh and 26 impact suites (2026-12-05T05:40:13Z)
+- Tests run: REQ-002: test-0000742-req-001-003-plan-rules.sh (2026-12-05T05:40:13Z)
+- Tests run: REQ-003: test-0000742-req-001-003-plan-rules.sh (2026-12-05T05:40:13Z)
