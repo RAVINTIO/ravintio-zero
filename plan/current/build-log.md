@@ -76,3 +76,30 @@ Complete: P0 (2026-12-05T02:49:54Z)
 | Notes | Three requirements and no ADR, because ADR-0358 already covers a cap raise. No subagents, because the artifacts are short and depend on one another. |
 
 Complete: P1 (2026-12-05T02:51:29Z)
+
+---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T02:51:45Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | U-1 runs inline, because it applies agreed text. U-2 edits one living doc. No subagents. |
+- RED: U-1 (2026-12-05T02:51:55Z)
+- GREEN: U-1 (2026-12-05T02:54:09Z)
+- Done: U-1 (content, inline, none, 2026-12-05T02:54:17Z)
+- Tests run: REQ-001: test-0000741-req-001-003-new-scan-causes.sh and 24 impact suites (2026-12-05T02:54:17Z)
+- Tests run: REQ-002: test-0000741-req-001-003-new-scan-causes.sh (2026-12-05T02:54:17Z)
+- Tests run: REQ-003: test-0000741-req-001-003-new-scan-causes.sh (2026-12-05T02:54:17Z)
+- Pin update: ten scan cap suites in both trees: the plan raises the cap from 22 to 25 lines (2026-12-05T02:54:17Z)
+- RED: U-2 (docs, 2026-12-05T02:54:18Z)
+- U-2 has no executable check, so its RED and GREEN lines record no test run.
+- GREEN: U-2 (docs, 2026-12-05T02:54:18Z)
+- Done: U-2 (docs, inline, none, 2026-12-05T02:54:18Z)

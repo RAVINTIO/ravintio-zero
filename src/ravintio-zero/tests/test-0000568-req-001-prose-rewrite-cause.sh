@@ -21,9 +21,9 @@ SCAN=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN"; cat "$REF")
 assert_rule piv-cause-prose-rewrite "Prose rewrite"
 
 echo ""
-echo "=== REQ-001 AC-4: the scan stays within 22 lines ==="
+echo "=== REQ-001 AC-4: the scan stays within 25 lines ==="
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "REQ-001 AC-4: the scan holds $LINES lines (cap 22)"
+assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "REQ-001 AC-4: the scan holds $LINES lines (cap 25)"
 
 echo ""
 echo "=== REQ-001 AC-5: the two trees match ==="
