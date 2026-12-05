@@ -15,7 +15,7 @@
 ## Test plan
 
 - The new suite `test-0000742-req-001-003-plan-rules.sh` passes.
-- The suites that name a touched file passed in a clean clone before the merge of step 0000739.
+- The suites that name a touched file passed in a clean clone after the merge of step 0000747.
 - CI runs the full suite.
 
 ## Acceptance evidence
@@ -55,11 +55,10 @@
 
 | Metric | Value | Threshold | Result |
 |--------|-------|-----------|--------|
-| Rework loops per requirement (highest) | 1 (REQ-002) | 2 | ok |
+| Rework loops per requirement (highest) | 1 (REQ-001) | 2 | ok |
 | `Blocked:` stops | 0 | 1 | ok |
 | Mid-pipeline design changes | 0 | 1 | ok |
 | Human corrections at gates | 0 | 2 | ok |
-| Longest CI run (seconds) | 423 (run 47488607501) | 420 | breach |
+| Longest CI run (seconds) | 497 (run 47490263256) | 420 | breach |
 
 Breaches: 1. The gate reports and does not block. Counts come from marker lines only.
-

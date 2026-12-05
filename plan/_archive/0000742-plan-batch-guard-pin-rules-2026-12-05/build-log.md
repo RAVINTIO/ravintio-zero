@@ -45,7 +45,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): When to write `ready`
 - Decision applied (initiative chart): A pinned dependency
 - Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no setup stop has occurred.
-- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
 - Adoption mode: standard-iterative (signal: `plan/_archive/` beside `src/`).
 - Queue: no item names step 9.
@@ -163,6 +163,10 @@ Postmortem: plan/postmortems/2026-12-05-living-doc-edit-broke-its-shape-suite.md
 Complete: P4 (2026-12-05T06:30:26Z)
 
 CI duration: 423s (run 47488607501, 2026-12-05T06:30:26Z)
+- Rework: REQ-001: PR 317 conflicted on two shared files after the local archive, because step 0000747 merged (2026-12-05T06:39:29Z)
+- Id collision: backlog entry 0000781 of this step became 0000784, because the base held 0000781.
+- Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T06:39:29Z)
+CI duration: 497s (run 47490263256, 2026-12-05T06:50:42Z)
 
 ---
 
@@ -177,5 +181,5 @@ CI duration: 423s (run 47488607501, 2026-12-05T06:30:26Z)
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `1` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `1` |
+| Self-corrections | `2` |
 | Phases skipped | `none` |

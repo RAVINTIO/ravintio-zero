@@ -25,6 +25,7 @@ The step added three plan rules, and every check passed on pull request 317. The
 - The Test impact scan listed no suite for the living docs unit (`plan/postmortems/2026-12-05-living-doc-edit-broke-its-shape-suite.md`).
 - `gate-write` blocked a Write of the PR body to the step scratch folder (build log, `Hook block:` line).
 - The longest CI run took 423 seconds against a threshold of 420 (build report, `## Workflow governance`).
+- Step 0000747 merged during the closing CI run, and the pull request conflicted on two shared files (`plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md`).
 
 ## Keep
 
