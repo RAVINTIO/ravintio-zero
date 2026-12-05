@@ -15,7 +15,7 @@ status: "open"
 
 ## Summary
 
-The step added three causes to the Test impact scan, and CI passed on its pull request. A sibling merge forced a second merge after the local archive.
+The step added three causes to the Test impact scan, and CI passed on its pull request. Sibling merges forced two more base merges after the first local archive.
 
 ## What helped
 
@@ -27,7 +27,7 @@ The step added three causes to the Test impact scan, and CI passed on its pull r
 - P3 waited about 30 minutes after P2 for the baseline run to end (build log, P2 `End` and P3 `Start`).
 - The ship docs check required `docs/how-zero-works.md`, which the plan did not list (build log, P4 `Deviation` line).
 - A suite and a sentence limit of that doc took three tries to meet (commits on PR 314).
-- Sibling merges put PR 314 in conflict twice on shared files (`plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md`).
+- Sibling merges put PR 314 in conflict three times on shared files (`plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md`).
 - The restored build log failed the early completion check, as entry 0000764 describes.
 
 ## Keep

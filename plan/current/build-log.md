@@ -140,8 +140,8 @@ Complete: P3 (2026-12-05T03:29:17Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T03:29:17Z` |
-| End | `2026-12-05T03:29:36Z` |
-| Wall clock | `0` |
+| End | `2026-12-05T04:02:30Z` |
+| Wall clock | `33` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -161,13 +161,13 @@ Complete: P4 (2026-12-05T03:29:36Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `41` |
+| Total wall clock | `73` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `1` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `0` |
+| Self-corrections | `2` |
 | Phases skipped | `none` |
 - Base merge before the archive, with no requirement rework. PR 314 read CONFLICTING, because steps 0000735 and 0000738 had merged. The agent merged the initiative branch. The one conflict was in `plan/backlog/index.md`. The agent rebuilt that file with `backlog-index.mjs`. (2026-12-05T03:32:37Z)
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
@@ -184,3 +184,5 @@ CI duration: 409s (run 47473895471, 2026-12-05T03:40:46Z)
 - Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T03:51:58Z)
 - CI duration: 402s on head 27edda9f (run 47474868831), green.
 - Early completion and pin findings: the log passed `build-log-check.mjs` before the first archive. On the restored log, it reports sibling commit times, as entry 0000764 describes. It also reports the pin line, because the restore holds no execution plan.
+- CI duration: 501s on head e01b6ef8 (run 47475709058), green.
+CI duration: 501s (run 47475709058, 2026-12-05T04:02:30Z)

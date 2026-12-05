@@ -24,6 +24,7 @@ Three runs lost time in CI or P2. The scan missed the suites that their changes 
 ## Deviations
 
 - The ship docs check asked for an update to `docs/how-zero-works.md`, which the plan did not list. Step 6 of that doc says that the execution plan holds the tests at risk.
+- Sibling merges put the PR in conflict on shared backlog files. The step merged the initiative branch three times. Its new backlog entry is 0000774.
 
 ## Validation results
 

@@ -140,8 +140,8 @@ Complete: P3 (2026-12-05T03:29:17Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T03:29:17Z` |
-| End | `2026-12-05T03:29:36Z` |
-| Wall clock | `0` |
+| End | `2026-12-05T04:02:30Z` |
+| Wall clock | `33` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -161,16 +161,28 @@ Complete: P4 (2026-12-05T03:29:36Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `41` |
+| Total wall clock | `73` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `1` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `0` |
+| Self-corrections | `2` |
 | Phases skipped | `none` |
 - Base merge before the archive, with no requirement rework. PR 314 read CONFLICTING, because steps 0000735 and 0000738 had merged. The agent merged the initiative branch. The one conflict was in `plan/backlog/index.md`. The agent rebuilt that file with `backlog-index.mjs`. (2026-12-05T03:32:37Z)
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
 - The step added no ADR and no backlog id. Both scripts ran clean.
 - Tests run: full suite not run locally. The impact suites and the process reference suite passed after the merge (2026-12-05T03:32:37Z)
 CI duration: 409s (run 47473895471, 2026-12-05T03:40:46Z)
+- Rework: REQ-001: PR 314 conflicted on two shared files after the local archive, because step 0000736 merged (2026-12-05T03:43:54Z)
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Id check after the merge: `renumberCollisions` returned an empty list, and the backlog index is current.
+- Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T03:43:54Z)
+- Tests run: REQ-001: the impact suites, the process reference suite, and the hook block suite after the merge (2026-12-05T03:43:54Z)
+- Rework: REQ-001: PR 314 conflicted again on the same two shared files, because step 0000734 merged (2026-12-05T03:51:58Z)
+- Id collision: backlog entry 0000770 of this step became 0000774, because the base held 0000770.
+- Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T03:51:58Z)
+- CI duration: 402s on head 27edda9f (run 47474868831), green.
+- Early completion and pin findings: the log passed `build-log-check.mjs` before the first archive. On the restored log, it reports sibling commit times, as entry 0000764 describes. It also reports the pin line, because the restore holds no execution plan.
+- CI duration: 501s on head e01b6ef8 (run 47475709058), green.
+CI duration: 501s (run 47475709058, 2026-12-05T04:02:30Z)
