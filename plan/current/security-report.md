@@ -6,7 +6,7 @@ version: "0.1.0"
 ---
 # Security Report - 0000735-watcher-relays-every-event
 
-**Skill:** [validate-and-accept](../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
+**Skill:** [validate-and-accept](../../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
 **Feature:** 0000735-watcher-relays-every-event
 **Version:** 0.190.0 (planned)
 

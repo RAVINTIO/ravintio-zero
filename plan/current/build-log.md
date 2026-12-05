@@ -158,3 +158,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+
+- CI duration: 484s (run 47467934843, 2026-12-05T02:39:01Z)
+- Tests run: full suite in CI: every Bash and PowerShell shard passed on head 6a9cd117 (2026-12-05T02:39:01Z)
