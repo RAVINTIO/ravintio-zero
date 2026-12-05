@@ -98,7 +98,7 @@ Every requirement must have a mapped test whose name includes the requirement ID
 ## Test scope
 
 <!-- rule: implement-affected-tests -->
-- **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite.
+- **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite. In the pack repo, name those suites to the runner, as `RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh {suite} {suite}`. Never run them in a hand-written loop, which lacks the runner's environment and time limit.
 
 <!-- rule: implement-full-suite-once -->
 - **One full suite run before P2 completes.** After the last requirement is GREEN, write docs before the suite starts. Commit your work. Then start one full suite run in the background as `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "{command}"`. `node ravintio-zero/scripts/baseline-command.mjs` prints `{command}`. Give the run a `timeout` of 7200000. Add no command after the clone command, because `suite-reuse.mjs` needs the exit line last. Keep the background output file outside the repo and add no redirect. If the host gives no task output file, save the output outside the repo. Then change no file until the run ends. After it ends, log `Suite output: {path}` in the build log. Fix any failure before you close P2.
