@@ -128,3 +128,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Parallel task batches | `0` |
 | Notes | one docs edit subagent, sonnet |
 
+- Skipped: typecheck and build have no command for pack text (2026-12-05T10:10:17Z)
+- OS gap: local macos, CI ubuntu, windows
+- Docs edit pass: one cycle. A fresh subagent split sentences in docs/architecture-overview.md and the changelog. prose-check exit 0 (2026-12-05T10:10:17Z)
+- Lint: docs-edit: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T10:10:17Z)
