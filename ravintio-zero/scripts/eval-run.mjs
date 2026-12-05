@@ -10,12 +10,20 @@
  * Each brief file in the briefs folder gets a fresh clone of the repo in {out}/{brief}/repo.
  * The runner skips a brief that is a symlink or has an empty or dot name (such as .md). If it
  * skips every brief, it exits 2. The briefs folder and the --repo project are trusted input.
- * The runner checks that --ref names a commit, checks out that commit detached (default HEAD), then runs
- * `claude -p {prompt} --output-format json` there. It adds `--model {name}` when --model is
- * given, and then your --claude-args. It finds the run folder the clone holds afterwards and
- * scores it from the output of workflow-metrics.mjs: 100 minus 20 for each breach, with a
- * floor of 0. A failed run scores 0. A run fails when the ref does not exist, the command
- * exits non-zero or times out, or no run folder with a build-log.md exists.
+ * The runner checks that --ref names a commit and checks out that commit detached (default HEAD).
+ * It then prepares the clone (0000734 ADR-0382):
+ *   - it removes plan/current, plan/current-initiative, and the run sentinels, and commits the removal
+ *   - after a removal, main is the only local branch and points at that commit
+ *   - it removes the origin remote, so the brief has no route back to the source repo
+ *   - it writes .claude/settings.local.json: the sandbox on, no start without it, no network domain,
+ *     and file edits accepted inside the clone only
+ * It runs `claude -p {prompt} --output-format json` there. It adds `--model {name}` when --model is
+ * given, then `--setting-sources project,local`, and then your --claude-args. It scores the run folder
+ * that the brief created, from the output of workflow-metrics.mjs: 100 minus 20 for each breach, with
+ * a floor of 0. A run folder is a new plan/_archive folder, or a plan/current that the brief wrote.
+ * Each needs a build-log.md that differs from the inherited one. A failed run scores 0. A run fails
+ * when the ref does not exist, the runner cannot prepare the clone, the command exits non-zero or
+ * times out, or the brief created no run folder.
  *
  * Options:
  *   --skill   the skill under test, default ravintio-orchestrator. It names the skill commit.
@@ -48,8 +56,8 @@
  * a file you trust. Without it, the packages load from eval-langfuse/node_modules only.
  *
  * The suite runs locally on request and never in CI. The runner reads and writes no credential
- * of its own. The command gets a copy of the environment without any LANGFUSE_ variable, and
- * without an OTEL_ variable that holds a key. So it uses the maintainer's own login. It runs as
+ * of its own. The command gets a copy of the environment without any LANGFUSE_, RAVINTIO_INITIATIVE_,
+ * or RAVINTIO_STEP_ variable, and without an OTEL_ variable that holds a key. So it uses the maintainer's own login. It runs as
  * the same user, so it could still read the parent process or the Langfuse .env file. The output
  * scrub is a second layer. It matches the exact key text, so it does not cover an encoded key.
  *
@@ -64,7 +72,7 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -82,6 +90,29 @@ const KEY_VARIABLES = ["LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"];
 const UNUSABLE_NAMES = [".md", "..md", "...md"];
 const USAGE_FIELDS = ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"];
 const EMPTY_ITEMS = { criteria: null, toolCalls: null, tokens: null, costUsd: null };
+// The paths that belong to an open run or an active initiative in the source repo.
+const RUN_STATE = [
+  "plan/current", "plan/current-initiative", "plan/.orchestrator-active", "plan/.orchestrator-ack",
+  "plan/.run-mode", "plan/.run-speed", "plan/.feature-id",
+];
+// Variables that tie a child to the run that started the runner.
+const DROPPED_PREFIXES = ["LANGFUSE_", "RAVINTIO_INITIATIVE_", "RAVINTIO_STEP_"];
+const SETTINGS_FILE = ".claude/settings.local.json";
+// Bash writes stay in the sandbox. The sandbox does not cover file edits, so the permissions do.
+const BRIEF_SETTINGS = {
+  sandbox: {
+    enabled: true,
+    failIfUnavailable: true,
+    autoAllowBashIfSandboxed: true,
+    allowUnsandboxedCommands: false,
+    network: { allowedDomains: [] },
+  },
+  permissions: {
+    defaultMode: "acceptEdits",
+    blockWritesOutsideWorkingDirectories: true,
+    allow: ["Skill", "Agent"],
+  },
+};
 
 const PREAMBLE =
   "Run the RAVINTIO pipeline autonomously from P0 to P4 for the feature brief below. " +
@@ -157,17 +188,67 @@ function archiveNames(repo) {
   return existsSync(dir) ? readdirSync(dir) : [];
 }
 
-// The run folder is a new plan/_archive/{run} that holds a build-log.md, else plan/current.
-function findRunFolder(repo, before) {
+function readBuildLog(dir) {
+  const file = join(dir, "build-log.md");
+  return existsSync(file) ? readFileSync(file, "utf8") : null;
+}
+
+// The run folder is a new plan/_archive/{run}, else plan/current, which the runner removed before the
+// brief started. Each needs a build-log.md that is not the inherited one, so a restored plan scores nothing.
+function findRunFolder(repo, before, inherited) {
+  const own = (dir) => {
+    const log = readBuildLog(dir);
+    return log !== null && log !== inherited;
+  };
   const archive = join(repo, "plan", "_archive");
   const fresh = archiveNames(repo)
     .filter((name) => !before.includes(name))
     .map((name) => join(archive, name))
-    .filter((dir) => existsSync(join(dir, "build-log.md")))
+    .filter(own)
     .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
   if (fresh.length > 0) return fresh[0];
   const current = join(repo, "plan", "current");
-  return existsSync(join(current, "build-log.md")) ? current : null;
+  return own(current) ? current : null;
+}
+
+const git = (clone, ...args) => spawnSync("git", ["-C", clone, ...args], { encoding: "utf8" });
+const lstatOrNull = (path) => lstatSync(path, { throwIfNoEntry: false }) ?? null;
+
+// Removes the inherited run state and commits the removal. main then becomes the only local branch,
+// so a brief that switches branch finds no run state. Returns false if any step fails.
+function clearRunState(clone) {
+  if (git(clone, "rm", "-r", "-q", "--ignore-unmatch", "--", ...RUN_STATE).status !== 0) return false;
+  if (git(clone, "diff", "--cached", "--quiet").status !== 0) {
+    const commit = git(clone, "-c", "user.name=ravintio-eval", "-c", "user.email=eval@localhost", "-c", "commit.gpgsign=false",
+      "-c", "core.hooksPath=/dev/null", "commit", "-q", "--no-verify", "-m", "eval: clear inherited run state");
+    if (commit.status !== 0) return false;
+    const heads = git(clone, "for-each-ref", "--format=%(refname:short)", "refs/heads").stdout.split("\n").filter(Boolean);
+    for (const head of heads.filter((name) => name !== "main")) {
+      if (git(clone, "branch", "-q", "-D", head).status !== 0) return false;
+    }
+    if (git(clone, "branch", "-q", "-f", "main", "HEAD").status !== 0) return false;
+  }
+  return RUN_STATE.every((path) => lstatOrNull(join(clone, path)) === null);
+}
+
+// Writes the sandbox and permission settings into the clone. It writes nothing through a symlink.
+function writeSettings(clone) {
+  const folder = lstatOrNull(join(clone, ".claude"));
+  const file = folder && folder.isDirectory() ? lstatOrNull(join(clone, SETTINGS_FILE)) : null;
+  if ((folder && !folder.isDirectory()) || (file && !file.isFile())) return false;
+  mkdirSync(join(clone, ".claude"), { recursive: true });
+  writeFileSync(join(clone, SETTINGS_FILE), `${JSON.stringify(BRIEF_SETTINGS, null, 2)}\n`);
+  mkdirSync(join(clone, ".git", "info"), { recursive: true });
+  appendFileSync(join(clone, ".git", "info", "exclude"), `\n/${SETTINGS_FILE}\n`);
+  return true;
+}
+
+// Prepares a checked-out clone for a brief. Returns a failure note, or null when the clone is ready.
+function prepareClone(clone) {
+  if (!clearRunState(clone)) return "cannot clear run state";
+  if (git(clone, "remote", "remove", "origin").status !== 0) return "cannot remove origin";
+  if (!writeSettings(clone)) return "unsafe clone settings path";
+  return null;
 }
 
 function scoreRun(runFolder) {
@@ -240,14 +321,14 @@ function scrubKeys(text) {
   return result;
 }
 
-// The command needs no Langfuse setting, so the child gets no LANGFUSE_ variable. It keeps its own
-// OpenTelemetry settings, except one that holds a key.
+// The command needs no Langfuse setting and belongs to no initiative step, so the child gets none of
+// those variables. It keeps its own OpenTelemetry settings, except one that holds a key.
 function childEnvironment() {
   const [publicKey, secretKey] = KEY_VARIABLES.map((name) => process.env[name]);
   const secrets = [publicKey, secretKey].filter(Boolean);
   if (publicKey && secretKey) secrets.push(Buffer.from(`${publicKey}:${secretKey}`).toString("base64"));
   return Object.fromEntries(Object.entries(process.env).filter(([name, value]) =>
-    !name.startsWith("LANGFUSE_") && !(name.startsWith("OTEL_") && secrets.some((secret) => value.includes(secret)))));
+    !DROPPED_PREFIXES.some((prefix) => name.startsWith(prefix)) && !(name.startsWith("OTEL_") && secrets.some((secret) => value.includes(secret)))));
 }
 
 function skillCommitOf(clone, skill) {
@@ -264,7 +345,7 @@ function runBrief(brief, opts, repoRoot) {
   const clone = join(dir, "repo");
   mkdirSync(dir, { recursive: true });
   const fail = (note, skillCommit = null) => ({ score: 0, note, ...EMPTY_ITEMS, skillCommit });
-  const cloned = spawnSync("git", ["clone", "--quiet", repoRoot, clone], { encoding: "utf8" });
+  const cloned = spawnSync("git", ["clone", "--quiet", "--no-hardlinks", repoRoot, clone], { encoding: "utf8" });
   if (cloned.status !== 0) return fail("clone failed");
   // The commit check stops a ref that names a file path, which checkout would accept as a pathspec.
   const resolved = spawnSync("git", ["-C", clone, "rev-parse", "--verify", "--end-of-options", `${opts.ref}^{commit}`], { encoding: "utf8" });
@@ -273,9 +354,13 @@ function runBrief(brief, opts, repoRoot) {
   const checkout = spawnSync("git", ["-C", clone, "checkout", "--quiet", "--detach", hash], { encoding: "utf8" });
   if (checkout.status !== 0) return fail("ref not found");
   const skillCommit = skillCommitOf(clone, opts.skill);
+  const inherited = readBuildLog(join(clone, "plan", "current"));
+  const problem = prepareClone(clone);
+  if (problem) return fail(problem, skillCommit);
   const before = archiveNames(clone);
   const prompt = PREAMBLE + readFileSync(brief.path, "utf8");
-  const args = ["-p", prompt, "--output-format", "json", ...(opts.modelGiven ? ["--model", opts.model] : []), ...opts.claudeArgs];
+  const args = ["-p", prompt, "--output-format", "json", ...(opts.modelGiven ? ["--model", opts.model] : []),
+    "--setting-sources", "project,local", ...opts.claudeArgs];
   const childEnv = childEnvironment();
   const ran = spawnSync(opts.claude, args, {
     cwd: clone,
@@ -287,7 +372,7 @@ function runBrief(brief, opts, repoRoot) {
   writeFileSync(join(dir, "claude-output.txt"), scrubKeys(`${ran.stdout || ""}${ran.stderr || ""}`));
   if (ran.error) return fail(ran.error.code === "ETIMEDOUT" ? "timed out" : "command failed to start", skillCommit);
   if (ran.status !== 0) return fail(`command exited ${ran.status}`, skillCommit);
-  const runFolder = findRunFolder(clone, before);
+  const runFolder = findRunFolder(clone, before, inherited);
   if (!runFolder) return fail("no run folder", skillCommit);
   const scored = scoreRun(runFolder);
   if (scored.failed) return fail(scored.note, skillCommit);

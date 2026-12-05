@@ -74,6 +74,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Complete: P1 (2026-12-05T01:18:36Z)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:18:43Z` |
+| End | `{unset}` |
+| Wall clock | `{unset}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `2` |
+| Notes | Two inline units in plan order. No subagent: U1 changes one script, and U2 depends on U1. |
+- RED: U1 (2026-12-05T01:19:15Z)
+- GREEN: U1 (2026-12-05T01:20:58Z)
+- Done: U1 (content, inline, none, 2026-12-05T01:20:58Z)
+- Tests run: REQ-001: test-0000734-req-001-eval-own-run.sh, test-0000642-req-001-002-runner.sh, test-0000643-req-002-runner-options.sh, test-0000643-req-004-no-key.sh, test-0000643-req-007-rejected-upload.sh (2026-12-05T01:21:06Z)
+
 ---
 
 ## Summary (filled at ship, P4)
