@@ -1,38 +1,38 @@
 ---
-title: "Iteration Log - 0000734-eval-scores-own-run"
-summary: "Execution log for the eval runner isolation step."
+title: "Changelog - 0000734-eval-scores-own-run"
+summary: "The eval runner isolates each brief clone and scores only the run that the brief created."
 status: "active"
 version: "0.1.0"
 ---
-# Iteration Log - 0000734-eval-scores-own-run
+# Changelog (0000734-eval-scores-own-run, 05 Dec 2026)
 
-**Skill:** [implement](../skills/ravintio-implement/SKILL.md)
-**Date:** 2026-12-05
+**Feature:** The eval runner scores only the brief's own run
+**Version:** set by the merge queue at merge
+**PR:** pending
 
-## Iteration Steps Completed
+## What changed
 
-| Phase | Status | Gate Result | Notes |
-|-------|--------|-------------|-------|
-| P0 - Discovery | pass | Design confirmed: yes | light track |
-| P1 - Plan | pass | All artifacts produced: yes | 1 ADR |
-| P2 - Implement | pass | Implementation complete: yes | no deviation |
+- Each brief clone starts with no inherited run state, no `origin` remote, and no reflog.
+- The runner writes sandbox and permission settings in the clone, and passes them on the command line.
+- The runner scores only a new run folder that the brief created. Otherwise the brief scores 0 with the note `no run folder`.
+- The child environment drops initiative variables, push tokens, and git location variables.
+- The runner follows no link that a brief plants in the output folder.
 
-## Requirement Changes During Run
+## Why
 
-| Change | Phase Active | Classification | Action Taken |
-|--------|-------------|----------------|-------------|
-| None | none | none | none |
+Six brief runs in two live evaluations stopped at P0 on denied permissions. The runner then scored the plan folder that each clone inherited (backlog entries 0000722 and 0000724, ADR-0382).
 
-## Self-Correct Log
+## Deviations
 
-`gate-write` blocked a command that wrote a scratch script to `.t/`. Nothing in the command ran. The agent then made the same edits with the edit tools.
+The P3 security review added hardening that the plan did not list. The requirements and ADR-0382 describe it.
 
-The P3 security review found 2 High and 3 Medium findings in the runner. The agent added failing tests and fixed them. One cycle passed.
+## Validation results
 
-## Quirks
+- A clean-clone full suite passed before the security fixes. Eleven targeted suites passed on the final commit.
+- The security review found 2 high findings, and the step fixed both. Three medium findings stay open (backlog entry 0000756).
+- No live eval ran. A real `claude` start with the clone settings stays unproven.
+- A brief clone holds no installed pack skill in this repo (backlog entry 0000754).
 
-A brief clone holds only tracked files, so it holds no installed skill in this repo. Backlog entry 0000754 records it.
+## Skipped phases
 
-## Recommended Improvements
-
-Run one live eval after delivery. Stub commands cannot show that a real `claude` start honours the clone settings.
+None.

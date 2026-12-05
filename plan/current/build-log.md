@@ -136,18 +136,37 @@ Rework: REQ-003: security review found settings that could fail open and open we
 - The full suite ran in a clean clone before the security fixes. Eleven targeted suites passed on the final commit. CI runs the full suite on the PR.
 - Complete: P3 (2026-12-05T03:05:46Z)
 
+Postmortem: plan/postmortems/2026-12-05-eval-runner-isolation-gaps.md REQ-001, REQ-002, REQ-003 (2026-12-05T03:06:30Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T03:05:30Z` |
+| End | `2026-12-05T03:06:30Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step. Ship steps run in order. |
+
+- Complete: P4 (2026-12-05T03:06:30Z)
+
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{unset}` |
-| Total wall clock | `{unset}` |
-| Total agents spawned | `{unset}` |
-| Total MCP calls | `{unset}` |
-| Phases using parallelism | `{unset}` |
-| Primary tier agent calls | `{unset}` |
-| Cheaper tier agent calls | `{unset}` |
-| Self-corrections | `{unset}` |
-| Phases skipped | `{unset}` |
+| Total phases completed | `5` |
+| Total wall clock | `112` |
+| Total agents spawned | `3` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `1` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
