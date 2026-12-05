@@ -98,11 +98,11 @@ Complete: P1 (2026-12-05T04:25:56Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:26:21Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-05T05:27:47Z` |
+| Wall clock | `61` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The three units run in order, because U-1 and U-2 share the validate skill. |
@@ -121,6 +121,16 @@ Complete: P1 (2026-12-05T04:25:56Z)
 - GREEN: U-3 (docs, 2026-12-05T04:36:05Z)
 - Done: U-3 (docs, inline, none, 2026-12-05T04:36:05Z)
 - P2 full suite: started in a clean clone (2026-12-05T04:36:17Z). The step uses the new P2 rule from this run on.
+- Baseline: 593 feature suites and 19 regression suites passed, with 0 failures.
+- Tests run: full suite: 612 passed, 1 failed (2026-12-05T05:27:47Z)
+- OS gap: local macos, CI ubuntu, windows
+- The P2 run read the failure `test-0000314-req-003-suite-keeps-step-logs.sh`. The new suite named its scratch folder `$LOGS`, which that guard reserves for the live step logs. The agent renamed the variable in the new suite and left the guard as it was.
+- Rework: REQ-003: the new suite used the variable name that the step log guard reserves (2026-12-05T05:27:47Z)
+- Tests run: REQ-003: test-0000747-req-003-suite-reuse.sh, test-0000314-req-003-suite-keeps-step-logs.sh, and test-0000164-req-008-no-process-substitution-loops.sh (2026-12-05T05:27:47Z)
+- The fix moved the tree, so P3 runs the full suite again.
+- Subagents: test-writer, implementer, refactor, and one improvement reviewer, each `sonnet` at effort high.
+
+Complete: P2 (2026-12-05T05:27:47Z)
 
 ---
 
