@@ -93,6 +93,27 @@ Complete: P1 (2026-12-05T04:25:56Z)
 
 ---
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:26:21Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The three units run in order, because U-1 and U-2 share the validate skill. |
+- RED: U-1 (2026-12-05T04:26:30Z)
+- GREEN: U-1 (2026-12-05T04:27:06Z)
+- Done: U-1 (content, inline, none, 2026-12-05T04:27:06Z)
+- Tests run: REQ-001: test-0000747-req-001-002-ship-and-live-run-text.sh and 20 impact suites (2026-12-05T04:27:06Z)
+- Tests run: REQ-002: test-0000747-req-001-002-ship-and-live-run-text.sh (2026-12-05T04:27:06Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |

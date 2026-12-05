@@ -83,6 +83,7 @@ Per-criterion outcomes:
 - `failed`: behaviour contradicts the criterion. This feeds the self-correct loop even with green tests.
 - <!-- rule: oa-validate-not-verifiable --> `not-verifiable`: recorded with the reason and surfaced at the gate
 - <!-- rule: piv-p3-unverified-status --> `unverified (docs only)`: the claim rests on documentation alone and no run observed it. It never counts as `verified`.
+- <!-- rule: p3-live-run-output --> **Live-run stop.** Each live-run stop names one output of the work under test that proves that work ran, such as a built file. An exit code is not that output. Read the output before you log the stop as passed, and name it in the `Resolved:` line. If the output is absent or empty, the stop has not passed.
 
 <!-- rule: piv-p3-missing-programs --> **Missing programs.** Run `command -v {program}` before a report says a program is missing. Then look in the common install folders, such as `/opt/homebrew/bin`, `/usr/local/bin`, and `~/.local/bin`. If a search finds the program, run it. A report that names a program as missing lists each command it ran.
 
