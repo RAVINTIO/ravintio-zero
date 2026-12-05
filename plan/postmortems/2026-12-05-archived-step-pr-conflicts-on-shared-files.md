@@ -23,6 +23,7 @@ The initiative branch moved after the step PR passed CI. The step had archived t
 | 2026-12-05T03:41:07Z | The step reserves a backlog id for the retrospective | commit `43fbbad1` |
 | 2026-12-05T03:41:24Z | The step restores the run records | commit `efd28816` |
 | 2026-12-05T03:41:36Z | The step merges the initiative branch and resolves two shared files | commit `60ac4504` |
+| 2026-12-05T03:51:29Z | Step 0000734 has merged, and the PR conflicts again on the same two files. The merge also renumbers entry 0000770 to 0000774 | the merge commits on PR 314 |
 
 First missed chance to catch it: before the archive commit. The initiative branch already held `6ed8e21c`.
 

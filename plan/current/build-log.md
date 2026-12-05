@@ -179,3 +179,8 @@ CI duration: 409s (run 47473895471, 2026-12-05T03:40:46Z)
 - Id check after the merge: `renumberCollisions` returned an empty list, and the backlog index is current.
 - Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T03:43:54Z)
 - Tests run: REQ-001: the impact suites, the process reference suite, and the hook block suite after the merge (2026-12-05T03:43:54Z)
+- Rework: REQ-001: PR 314 conflicted again on the same two shared files, because step 0000734 merged (2026-12-05T03:51:58Z)
+- Id collision: backlog entry 0000770 of this step became 0000774, because the base held 0000770.
+- Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T03:51:58Z)
+- CI duration: 402s on head 27edda9f (run 47474868831), green.
+- Early completion and pin findings: the log passed `build-log-check.mjs` before the first archive. On the restored log, it reports sibling commit times, as entry 0000764 describes. It also reports the pin line, because the restore holds no execution plan.
