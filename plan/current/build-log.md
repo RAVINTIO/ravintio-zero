@@ -125,6 +125,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-05T04:48:30Z)
 - Tests run: REQ-001: test-0000739-req-001-002, test-0000646-req-001, test-0000043-req-008, test-0000204-req-002, test-0000319-req-003, test-0000353-req-005-006, test-0000581-req-005, test-0000450-req-004, test-0000657-req-002, test-0000574-req-001, test-0000493-req-004, test-0000151-req-011, test-0000199-req-001-003, test-0000205-req-005, test-0000318-req-001-002, test-0000521-req-001-003, test-0000536-req-001-003, test-0000042-req-010, test-0000164-req-008 (2026-12-05T04:48:30Z)
 - Rework: U3: docs-check found how-zero-works.md over 800 words and one long sentence, so the agent trimmed both (2026-12-05T04:48:30Z)
+- Tests run: REQ-001: 131 suites that read a touched file, in a clean clone: 131 passed, 0 failed (2026-12-05T04:57:49Z)
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Rework: REQ-002: a Blocked line prints absolute paths from a raw error, and four failure paths have no case (2026-12-05T04:57:49Z)
+- In progress: REQ-002 rework (2026-12-05T04:57:49Z)
 
 ---
 
