@@ -124,3 +124,5 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Notes | one unit of shared text, so the step runs inline |
 - Cycle 1 (security review): a block message could name a design edit as a route. Fixed in hook-enforcement.md, and the suite passes.
 - Rework: REQ-001: the sanctioned route now excludes edits to a design, a hook, or a setting (2026-12-05T02:25:09Z)
+- Docs edit pass: one cycle. A fresh subagent rewrote the changelog bullets and made no edit to docs/how-zero-works.md. prose-check exit 0 (2026-12-05T02:26:06Z)
+- Skipped: lint and typecheck have no command for pack text. The prose check and the pack suites cover it.

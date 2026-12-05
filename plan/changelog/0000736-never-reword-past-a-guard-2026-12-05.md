@@ -6,12 +6,19 @@
 
 ## What changed
 
-- The orchestrator exception stops reference, the implement skill, and `hook-enforcement.md` say what a step does after a hook block.
-- A step never rewords, splits, encodes, or reorders a command to get past a block.
-- If a guard matches words inside file content, `hook-enforcement.md` names the Write tool as the route.
+- A step never rewords, splits, encodes, or reorders a command to get past a hook block.
+- The rule also covers a command that only writes text, where a hook matched a word in it.
+- A step takes a sanctioned route instead. If no sanctioned route fits, it logs `Blocked:` and stops.
+- A sanctioned route never lifts the block by editing a confirmed design, a hook, or a setting.
+- If a guard matches words inside file content, `hook-enforcement.md` names the Write tool as the route. On a host with no Write tool, the step uses the file edit tool.
+- That route covers file content only and never runs the blocked action.
+- These files hold the rule:
+  - `orchestrator-exception-stops.md`
+  - the implement skill
+  - `hook-enforcement.md`
 - A new stop message covers a block with no sanctioned route.
 - `docs/how-zero-works.md` lists the step.
-- One suite, `test-0000736-req-001-hook-block-rule.sh`, in both pack trees.
+- Both pack trees gain one suite, `test-0000736-req-001-hook-block-rule.sh`.
 
 ## Why
 
@@ -23,7 +30,7 @@ None.
 
 ## Validation results
 
-Recorded in the P3 reports of the run.
+The P3 reports of the run hold the results.
 
 ## Skipped phases
 
