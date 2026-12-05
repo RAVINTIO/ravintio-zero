@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000761 - The security review runs before the P3 full suite"
+title: "Backlog Entry: 0000769 - The security review runs before the P3 full suite"
 summary: "P3 starts the full suite beside the security review, so a security fix leaves the full run stale."
 status: "open"
 priority: "low"
 theme: "pipeline-speed"
 ---
-# Backlog Entry: 0000761 - The security review runs before the P3 full suite
+# Backlog Entry: 0000769 - The security review runs before the P3 full suite
 
 **Source feature:** 0000734-eval-scores-own-run
 

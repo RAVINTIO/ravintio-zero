@@ -59,7 +59,7 @@
   - REQ-002: clear inherited run state and the `origin` remote from each clone (0000722, 0000724).
   - REQ-003: run each brief sandboxed with the permissions it needs (0000722).
 - Out: a live eval run, the briefs, the score formula, and the Langfuse report
-- Deferred: the pack install in each clone (backlog entry 0000758). It blocks a meaningful live score.
+- Deferred: the pack install in each clone (backlog entry 0000766). It blocks a meaningful live score.
 
 ## Assumptions
 - Claude Code honours the sandbox keys in an untracked local settings file - impact if wrong: a live brief runs with fewer limits or cannot build. Only a live run shows it, and the chart bars one in this step.

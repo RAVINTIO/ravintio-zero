@@ -11,7 +11,7 @@
  * The runner skips a brief that is a symlink or has an empty or dot name (such as .md). If it
  * skips every brief, it exits 2. The briefs folder and the --repo project are trusted input.
  * The runner checks that --ref names a commit and checks out that commit detached (default HEAD).
- * It then prepares the clone (0000734 ADR-0383):
+ * It then prepares the clone (0000734 ADR-0384):
  *   - it removes plan/current, plan/current-initiative, and the run sentinels, and commits the removal
  *   - after a removal, main is the only local branch and points at that commit
  *   - it removes the origin remote, so the brief has no route back to the source repo

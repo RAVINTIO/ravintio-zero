@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000757 - A plan lists the attack cases of a less trusted process"
+title: "Backlog Entry: 0000765 - A plan lists the attack cases of a less trusted process"
 summary: "The plan phase asks for no abuse cases when a script runs a process that it must contain, so P3 review finds them late."
 status: "open"
 priority: "medium"
 theme: "plan"
 ---
-# Backlog Entry: 0000757 - A plan lists the attack cases of a less trusted process
+# Backlog Entry: 0000765 - A plan lists the attack cases of a less trusted process
 
 **Source feature:** 0000734-eval-scores-own-run
 

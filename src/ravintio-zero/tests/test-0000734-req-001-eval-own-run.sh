@@ -186,6 +186,6 @@ standard="$(cat "$SCRIPT_DIR/../standards/skill-evaluation-standards.md" 2>/dev/
 assert_contains "settings.local.json" "$standard" "docs: the standard names the clone settings file"
 assert_contains "no run folder" "$standard" "docs: the standard names the note"
 overview="$(cat "$(repo_root "$SCRIPT_DIR")/docs/architecture-overview.md" 2>/dev/null || true)"
-assert_contains "ADR-0383" "$overview" "docs: the overview names the decision"
+assert_contains "ADR-0384" "$overview" "docs: the overview names the decision"
 
 print_summary

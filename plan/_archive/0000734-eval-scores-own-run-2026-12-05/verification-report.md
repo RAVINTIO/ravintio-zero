@@ -17,7 +17,7 @@ The agent ran `ravintio-zero/scripts/eval-run.mjs` in two ways. No run called a 
 | REQ-002 AC-1 no inherited run state | Stub lists the clone at start on this worktree | verified | no run state path, 0 status lines, one branch `main` |
 | REQ-002 AC-2 no route back | Stub lists remotes and tries a push | verified | no remote, source refs unchanged |
 | REQ-002 AC-3 no initiative variables | Run from this step session | verified | 0 initiative or step variables in the child |
-| REQ-003 AC-1 settings in the clone | Stub copies the settings file | verified | the file holds the ADR-0383 values, and git ignores it |
+| REQ-003 AC-1 settings in the clone | Stub copies the settings file | verified | the file holds the ADR-0384 values, and git ignores it |
 | REQ-003 AC-2 user settings stay out | Stub records its arguments | verified | `--setting-sources project,local` precedes the user arguments |
 | REQ-003 AC-3 symlink refused | Source repo tracks `.claude` as a link | verified | score 0, the command never starts, nothing written through the link |
 | A real `claude` applies the sandbox and permission settings | No live run, as the chart decided | unverified (docs only) | the settings follow the Claude Code documentation for version 2.1.332 |

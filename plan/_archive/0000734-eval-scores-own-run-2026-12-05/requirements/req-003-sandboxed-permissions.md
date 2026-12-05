@@ -16,7 +16,7 @@ As a maintainer, I run each brief sandboxed with its permissions set, so that it
 
 ## Functional Requirements
 
-- The runner writes `.claude/settings.local.json` in the clone, with the settings that ADR-0383 lists.
+- The runner writes `.claude/settings.local.json` in the clone, with the settings that ADR-0384 lists.
 - It passes `--settings`, `--strict-mcp-config`, and `--setting-sources project,local` to the command.
 - It writes nothing through a symlink in the clone.
 

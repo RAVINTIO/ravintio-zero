@@ -20,18 +20,18 @@ version: "0.1.0"
 
 ## Why
 
-Six brief runs in two live evaluations stopped at P0 on denied permissions. The runner then scored the plan folder that each clone inherited (backlog entries 0000722 and 0000724, ADR-0383).
+Six brief runs in two live evaluations stopped at P0 on denied permissions. The runner then scored the plan folder that each clone inherited (backlog entries 0000722 and 0000724, ADR-0384).
 
 ## Deviations
 
-The P3 security review added hardening that the plan did not list. The requirements and ADR-0383 describe it.
+The P3 security review added hardening that the plan did not list. The requirements and ADR-0384 describe it.
 
 ## Validation results
 
 - A clean-clone full suite passed before the security fixes. Eleven targeted suites passed on the final commit.
-- The security review found 2 high findings, and the step fixed both. Three medium findings stay open (backlog entry 0000760).
+- The security review found 2 high findings, and the step fixed both. Three medium findings stay open (backlog entry 0000768).
 - No live eval ran. A real `claude` start with the clone settings stays unproven.
-- A brief clone holds no installed pack skill in this repo (backlog entry 0000758).
+- A brief clone holds no installed pack skill in this repo (backlog entry 0000766).
 
 ## Skipped phases
 

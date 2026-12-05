@@ -22,7 +22,7 @@ The step shipped the runner isolation and scoring fix in PR #313. Most of the wa
 
 - P2 took 68 minutes, mostly on two full suite runs that overlapped (build log P2 block).
 - The P3 full suite ran on a commit that the security fixes then replaced (build log P3 block).
-- A full run in the step worktree failed on a clone under `.t/` (backlog entry 0000759).
+- A full run in the step worktree failed on a clone under `.t/` (backlog entry 0000767).
 - Step 2 merged first and took one ADR number and three backlog ids (commit subject `0000734: Renumber colliding ids`).
 
 ## Keep
@@ -38,5 +38,5 @@ The step shipped the runner isolation and scoring fix in PR #313. Most of the wa
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Security review before the full suite | validate skill | `ravintio-zero/skills/ravintio-validate-and-accept/` | a P3 build log with one full run on the final commit | backlog entry 0000761 |
-| Abuse cases at plan time | plan skill | `ravintio-zero/skills/ravintio-plan/` | the plan consistency check | backlog entry 0000757 |
+| Security review before the full suite | validate skill | `ravintio-zero/skills/ravintio-validate-and-accept/` | a P3 build log with one full run on the final commit | backlog entry 0000769 |
+| Abuse cases at plan time | plan skill | `ravintio-zero/skills/ravintio-plan/` | the plan consistency check | backlog entry 0000765 |

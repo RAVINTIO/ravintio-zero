@@ -98,7 +98,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Hook note: `gate-write` blocked a command that wrote a scratch script under `.t/`. Nothing in it ran. The agent made the edits with the edit tools. Entry 0000669 covers the scratch path case.
 - Earlier in P2, one scratch script under `$RAVINTIO_STEP_TMP` edited `eval-run.mjs` in both trees. Both paths are in `## Component Paths`.
 - Tests run: full suite: 607 passed, 1 failed (2026-12-05T02:25:57Z)
-- Full suite failure: `test-0000031-req-001-rename.sh` counted a repo clone under `.t/`. It passed alone, and a probe clone under `.t/` made it fail again. Filed as backlog entry 0000759.
+- Full suite failure: `test-0000031-req-001-rename.sh` counted a repo clone under `.t/`. It passed alone, and a probe clone under `.t/` made it fail again. Filed as backlog entry 0000767.
 - Baseline recorded: 0 failures, in a clean clone of the base commit
 - Complete: P2 (2026-12-05T02:25:57Z)
 
@@ -117,7 +117,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `1` |
 | Notes | Clean-clone suite in the background. Security review and docs edit pass run as subagents. |
 
-- Docs edit pass: 1 cycle, final `prose-check.mjs` exit 0. Changes: the ADR-0383 summary and context, one sentence in the architecture overview, and the environment sentences in the evaluation standard.
+- Docs edit pass: 1 cycle, final `prose-check.mjs` exit 0. Changes: the ADR-0384 summary and context, one sentence in the architecture overview, and the environment sentences in the evaluation standard.
 - Agent: docs edit pass (primary, claude-sonnet-5-5)
 - Agent: security review (primary, claude-opus-5-5)
 

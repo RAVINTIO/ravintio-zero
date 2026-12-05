@@ -40,5 +40,5 @@ First missed chance to catch it: the plan phase, which could have listed what th
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Drop git location variables, write new plain result files, and score plain new run folders only | done | step 1 | `src/ravintio-zero/scripts/eval-run.mjs` | `test-0000734-req-001-eval-own-run.sh` | e93b5352 |
-| preventive | Add a plan rule that lists the abuse cases of a contained process | filed | plan skill | `plan/backlog/` | the plan consistency check | 0000757 |
+| preventive | Add a plan rule that lists the abuse cases of a contained process | filed | plan skill | `plan/backlog/` | the plan consistency check | 0000765 |
 | detective | none, because the P3 security review already found both gaps before any release | none | none | none | none | none |
