@@ -71,11 +71,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:17:58Z` |
-| End | `{{p2-end}}` |
-| Wall clock | `{{p2-wall}}` |
+| End | `2026-12-05T02:17:23Z` |
+| Wall clock | `59` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `{{p2-agents}}` |
+| Agents spawned | `7` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Three units in sequence. U1 and U2 share two files, and U3 describes their code. |
@@ -102,3 +102,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (docs, inline, none, 2026-12-05T01:41:46Z)
 - U3 markers: the docs unit has no executable check. GREEN follows the docs check, the prose check, and the pinned suites. (2026-12-05T01:41:46Z)
 - Postmortem: plan/postmortems/2026-12-05-watcher-serial-record-outlives-step.md REQ-001 (2026-12-05T01:42:39Z)
+- Baseline: ended, 588 feature suites and 19 regression suites passed, 0 failed. Recorded in `plan/current/baseline-failures.md`. (2026-12-05T02:17:23Z)
+- Tests run: affected suites: 77 passed and 1 failed. `test-0000031-req-001-rename.sh` read the baseline clone in the step scratch folder. It passed 13 of 13 after the clone was gone. (2026-12-05T02:17:23Z)
+- Full suite: left to CI under the chart row on long suite runs. The baseline alone took about one hour with four steps running. (2026-12-05T02:17:23Z)
+- Complete: P2 (2026-12-05T02:17:23Z)
