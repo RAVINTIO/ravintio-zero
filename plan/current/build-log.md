@@ -112,8 +112,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T02:17:42Z` |
-| End | `{{p3-end}}` |
-| Wall clock | `{{p3-wall}}` |
+| End | `2026-12-05T02:29:28Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `2` |
@@ -122,3 +122,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Security review and docs edit pass dispatched together |
 
 - Full suite: left to CI under the chart row on long suite runs (2026-12-05T02:17:42Z)
+- Hook block: gate-write rejected a P3 Write of `.t/replay.mjs`. The agent wrote the script by no other route and verified with a read-only live run. (2026-12-05T02:29:15Z)
+- Docs edit pass: five fixes in the ADR, the architecture overview, and the process doc, 2 of 3 cycles, prose-check exit 0 (2026-12-05T02:29:15Z)
+- Security review: overall low, no critical, high, or medium finding (2026-12-05T02:29:15Z)
+- Complete: P3 (2026-12-05T02:29:28Z)
