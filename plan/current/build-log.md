@@ -138,8 +138,8 @@ Complete: P2 (2026-12-05T09:35:53Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T09:36:01Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T10:23:34Z` |
+| Wall clock | `48` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -154,3 +154,9 @@ Suite reuse: run: a file outside plan/current/ differs from the tested commit. T
 - Verification: ran the real runner with two named suites, a 3-second limit, and an unknown name (2026-12-05T09:38:01Z)
 - Tests run: REQ-001: test-0000744-req-001-003-named-suites.sh, test-0000744-req-001-skill-text.sh, test-0000493-req-004-handoff-text.sh (2026-12-05T09:38:01Z)
 - Note: the agent stopped a P3 suite run at once, because a prose breach had refused the commit before it (2026-12-05T09:38:13Z)
+- P3 full suite: clean clone of `8736d9eb`. 600 feature suites and 19 regression suites passed, 0 failed. `baseline-failures.mjs check` exit 0 (2026-12-05T10:23:34Z)
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: 619 passed, 0 failed (2026-12-05T10:23:34Z)
+- Later commits change only files under `plan/`.
+
+Complete: P3 (2026-12-05T10:23:34Z)
