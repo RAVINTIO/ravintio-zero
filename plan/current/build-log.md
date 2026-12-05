@@ -180,6 +180,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Postmortem: plan/postmortems/2026-12-05-process-reference-over-word-limit.md (2026-12-05T05:16:47Z)
 - Queue: no item names step 6.
 - Complete: P4 (2026-12-05T05:17:05Z)
+- CI duration: 484s (run 47483079783, 2026-12-05T05:26:26Z)
 
 ---
 
