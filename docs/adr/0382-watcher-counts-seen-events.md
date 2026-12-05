@@ -1,7 +1,7 @@
 ---
 title: "ADR 0382: The watcher counts seen event lines"
 summary: "The initiative watcher tracks new events by a count of each event text, not by a line position."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
