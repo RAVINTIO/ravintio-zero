@@ -20,17 +20,17 @@ summary: "The steps of a feature run and of an initiative."
 12. The implementer skill writes the minimum code that makes the failing test pass.
 13. The refactor skill produces cleaner code while the tests stay green.
 14. The implement skill writes the component docs and living docs that describe the code.
-15. The implement skill runs the full test suite and records the totals in the build log.
+15. The implement skill runs the full suite in a clean clone and logs totals.
 16. The skill that meets a hook block takes a sanctioned route or stops the run.
 17. The human accepts the implementation at the P2 gate of a gated run.
-18. The validation skill runs the checks in P3 and records each fix cycle in the build log.
-19. The validation skill runs the software and writes what it observes to a verification report.
+18. The validation skill runs the P3 checks, and may reuse the P2 suite run.
+19. The validation skill runs the software and writes a verification report.
 20. The validation skill reviews security and writes a report with a severity for each finding.
 21. The docs edit subagent fixes each edited user-facing doc until the prose check passes.
 22. The human accepts the P3 evidence in a gated run, or the validation skill records it.
 23. The ship skill writes the changelog in `plan/changelog/` in P4.
-24. The ship skill checks the build log and the docs, and stops on a failure.
-25. The ship skill moves `plan/current/` to `plan/_archive/` and marks the run's ADRs accepted.
+24. The ship skill indexes the run's ADRs, then checks the build log and docs.
+25. The ship skill moves `plan/current/` to `plan/_archive/` and updates the links.
 26. The ship skill writes a build report and a retrospective for the run.
 27. The ship skill writes the version to the version files and clears the run markers.
 28. The ship skill raises the pull request, unless the human of a gated run takes its description.
