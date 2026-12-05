@@ -81,7 +81,7 @@ None
 | Requirement | Best-fit Skill | Rationale |
 |-------------|----------------|-----------|
 | REQ-001 - base-counter | ravintio-implement | Script change with a failing test first |
-| REQ-002 - unreadable-origin | ravintio-implement | Script change with a failing test first |
+| REQ-002 - adr-and-other-repos | ravintio-implement | Script change with a failing test first |
 
 ## Repo Instructions
 
