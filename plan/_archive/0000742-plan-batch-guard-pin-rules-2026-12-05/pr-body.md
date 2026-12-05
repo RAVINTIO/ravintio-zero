@@ -50,3 +50,16 @@
 
 - The three rules are plan text. No script enforces them.
 - The step did not add the warning that entry 0000681 names as optional.
+
+## Workflow governance
+
+| Metric | Value | Threshold | Result |
+|--------|-------|-----------|--------|
+| Rework loops per requirement (highest) | 1 (REQ-002) | 2 | ok |
+| `Blocked:` stops | 0 | 1 | ok |
+| Mid-pipeline design changes | 0 | 1 | ok |
+| Human corrections at gates | 0 | 2 | ok |
+| Longest CI run (seconds) | 423 (run 47488607501) | 420 | breach |
+
+Breaches: 1. The gate reports and does not block. Counts come from marker lines only.
+
