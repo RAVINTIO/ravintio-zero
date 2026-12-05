@@ -175,3 +175,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | P4 | 0 | 0 | 1 | 0 |
 - CI duration: 380s (run 47468856984, 2026-12-05T02:46:38Z)
 - Hook block at ship: block-forced-add rejected a git add that held shell variables. Nothing ran. Read hook-enforcement.md, wrote the files with the Write tool, and staged literal paths, as the standard and ship Step 4 require (2026-12-05T02:48:03Z)
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Rework: merge: step 2 merged first and took ADR 0382 and three backlog ids. Merged the initiative branch, joined the lists in docs/how-zero-works.md, and renumbered with renumberCollisions: ADR 0382 to 0383, backlog 0000754 to 0000756 to 0000760 to 0000762 (2026-12-05T02:59:06Z)
+- Postmortem: plan/postmortems/2026-12-05-sibling-step-took-the-same-ids.md (2026-12-05T02:59:06Z)
+- build-log-check on the restored log: 2 Early Complete findings (P2, P4), both against sibling commit 590f7142 that the merge brought in. The log passed before the first archive. No time changed. Filed as backlog 0000764 (2026-12-05T02:59:32Z)
