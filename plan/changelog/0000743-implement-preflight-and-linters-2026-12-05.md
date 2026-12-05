@@ -27,11 +27,15 @@ A new test helper failed a CI shard in initiative 0000613. In another repo, lint
 
 ## Deviations
 
-None.
+- The flow doc item needed two fixes. The docs edit pass split it into two sentences, and a base merge pushed the doc past its word limit.
+- A parallel step took backlog id 0000775, so the entry of this step is now 0000781.
+- `id-collisions.mjs` has no command, so the step called its exported function.
 
 ## Validation results
 
-P3 records the results.
+- A clean-clone run passed 595 feature suites and 19 regression suites.
+- The security review found one medium and one low finding. The risk register accepts both.
+- The step filed backlog entries 0000781 and 0000785.
 
 ## Skipped phases
 
