@@ -158,6 +158,7 @@ Complete: P3 (2026-12-05T06:20:48Z)
 Postmortem: plan/postmortems/2026-12-05-living-doc-edit-broke-its-shape-suite.md REQ-002 (2026-12-05T06:21:42Z)
 
 - Queue: no item names step 9 before the PR.
+- Hook block: `gate-write` blocked a Write of the PR body to the step scratch folder, which the design does not list. The agent read `hook-enforcement.md` and wrote the body to `plan/current/pr-body.md`. The design lists `plan/`, and the standard names it as permitted. (2026-12-05T06:22:32Z)
 
 Complete: P4 (2026-12-05T06:21:42Z)
 

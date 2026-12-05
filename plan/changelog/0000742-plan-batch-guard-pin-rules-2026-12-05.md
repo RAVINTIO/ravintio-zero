@@ -2,7 +2,7 @@
 
 **Feature:** Plan rules for batches, guard bypasses, and pins
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 317
 
 ## What changed
 
