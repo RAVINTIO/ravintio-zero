@@ -26,6 +26,7 @@ The step shipped named suite runs and a time limit for each suite, with no rewor
 - P0 logged the run mode but wrote neither run file (build-log `Correction` line).
 - A prose breach refused a commit, and a suite run had started on the old commit (build-log P3 `Note:` line).
 - `gate-write` blocked a scratch write inside the worktree before the design existed (build-log `Hook block` line).
+- Step 13 merged during the closing CI wait, and the PR conflicted after the archive (postmortem `plan/postmortems/2026-12-05-forced-doc-edit-conflicts-after-archive.md`).
 
 ## Keep
 
@@ -42,3 +43,4 @@ The step shipped named suite runs and a time limit for each suite, with no rewor
 |--------|-------|----------|-------------|----------|
 | Stop the ack prompt from blocking suite reuse | pack maintainer | `ravintio-zero/scripts/clean-clone-test.mjs` | a suite reuse case | `plan/backlog/0000789-strict-ack-prompt-blocks-suite-reuse/entry.md` |
 | Check the run files at P0 | pack maintainer | `ravintio-zero/scripts/build-log-check.mjs` | a build log check case | `plan/backlog/0000790-p0-run-files-check/entry.md` |
+| Count forced doc edits when Chart sets lanes | pack maintainer | `ravintio-zero/standards/roadmap-standards.md` | a standard text suite | `plan/backlog/0000792-chart-lanes-count-forced-docs/entry.md` |

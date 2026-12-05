@@ -25,7 +25,9 @@ A step ran affected suites in a hand-written loop. One suite then failed 3 asser
 
 ## Deviations
 
-None.
+- Step 13 merged during the closing CI wait. The step restored its run and merged the base.
+- The merge renumbered the ADR of this step to 0388 and one backlog entry to 0000791.
+- On the restored log, `build-log-check.mjs` reports two `Early Complete` findings. Backlog entry 0000764 records that fault.
 
 ## Validation results
 

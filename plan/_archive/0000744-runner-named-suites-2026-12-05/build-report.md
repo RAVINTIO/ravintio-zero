@@ -35,7 +35,7 @@ No check needed a self-correction cycle.
 
 ## Postmortems
 
-Postmortems: none
+- `plan/postmortems/2026-12-05-forced-doc-edit-conflicts-after-archive.md`
 
 ## Inherited failures
 
