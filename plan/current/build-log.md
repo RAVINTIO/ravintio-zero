@@ -89,6 +89,11 @@ Complete: P1 (2026-12-05T08:33:51Z)
 - Departure: the three test writers run in one parallel batch, then one implementer builds the three requirements, because they share one script (2026-12-05T08:34:22Z)
 - RED: U-all (2026-12-05T08:36:00Z)
 - Lint: U-all: prose-check.mjs check on the test files: clean (2026-12-05T08:36:00Z)
+- GREEN: U-all (2026-12-05T08:40:15Z)
+- Tests run: REQ-001: test-0000746-req-001-check-13-range.sh and the Test impact suites, 29 passed, 0 failed (2026-12-05T08:40:21Z)
+- Tests run: REQ-002: test-0000746-req-002-unit-check.sh and the Test impact suites, 29 passed, 0 failed (2026-12-05T08:40:21Z)
+- Tests run: REQ-003: test-0000746-req-003-commit-time.sh and the Test impact suites, 29 passed, 0 failed (2026-12-05T08:40:21Z)
+- Lint: U-all: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:40:21Z)
 
 ---
 

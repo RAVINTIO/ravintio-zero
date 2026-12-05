@@ -4,6 +4,11 @@
  * (feature 0000248, ADR-001). Ship runs it in Step 3, before Archive.
  *
  * Usage: node build-log-check.mjs [buildLogPath]   (default: plan/current/build-log.md)
+ *        node build-log-check.mjs --unit <unit> [buildLogPath]
+ *
+ * Unit mode runs check 7 only and reports the findings of that unit (0000746).
+ * A unit with no "Done:" line outside a code fence is a finding. The unit name
+ * is matched exactly.
  *
  * Checks:
  *   1. Phases P0 to P4 each have a "### P<n>:" block, unless a line
@@ -14,8 +19,9 @@
  *   5. A closed block (its End holds a time) holds a "Complete: P<n>" line,
  *      unless a "Skipped: P<n>" line excuses the phase (0000358).
  *   6. No logged time is later than the commit that adds its line, with a
- *      one-minute margin. A line not yet committed, or a log outside git,
- *      is compared with the current clock (0000358).
+ *      margin of 5 seconds for clock skew (0000746). A line not yet committed,
+ *      or a log outside git, is compared with the current clock (0000358).
+ *      The finding names the line, the logged time, and the commit or clock time.
  *
  *   7. Every "GREEN: {unit}" line has an earlier "RED: {unit}" line, and every
  *      "Done: {unit} (..., inline, ...)" line has both markers (0000386). A "Done:" line of class docs needs both markers too (0000580).
@@ -48,9 +54,12 @@
  *  12. A RED line is not timed before the In progress line of its unit (0000617).
  *
  *  13. A Complete: P<n> line is not timed before the first commit of that
- *      phase's artefacts. P4 uses plan/changelog (0000617).
+ *      phase's artefacts. P4 uses plan/changelog (0000617). As in check 10, a
+ *      commit that arrives through a merge never counts, and neither does a
+ *      merge commit (0000746).
  *
- * Every finding names the phase or the unit. Exit codes: 0 = clean, 1 = findings.
+ * Every finding names the phase, the unit, or the line. Exit codes: 0 = clean,
+ * 1 = findings or an unreadable log, 2 = unit mode with no unit name.
  */
 
 import { execFileSync } from "node:child_process";
@@ -60,7 +69,13 @@ import { checkRecord } from "./postmortem-check.mjs";
 import { parseChart } from "./initiative-chart.mjs";
 import { rowsForStep } from "./decision-rows.mjs";
 
-const file = process.argv[2] ?? join(process.cwd(), "plan", "current", "build-log.md");
+const unitMode = process.argv[2] === "--unit";
+const unit = unitMode ? process.argv[3] : null;
+if (unitMode && !unit) {
+  console.error("build-log-check: --unit needs a unit name");
+  process.exit(2);
+}
+const file = process.argv[unitMode ? 4 : 2] ?? join(process.cwd(), "plan", "current", "build-log.md");
 const findings = [];
 
 let text;
@@ -69,6 +84,24 @@ try {
 } catch {
   console.error("build-log-check: cannot read the build log");
   process.exit(1);
+}
+
+/** Prints the findings, or the clean line, and exits. */
+function report(list, cleanLine) {
+  if (list.length === 0) {
+    console.log(cleanLine);
+    process.exit(0);
+  }
+  console.log(`build-log-check: ${list.length} finding(s)`);
+  for (const f of list) console.log(`  ✖ ${f}`);
+  process.exit(1);
+}
+
+if (unitMode) {
+  const { found, done } = checkUnits(text);
+  const own = [...found].filter(([, name]) => name === unit).map(([msg]) => msg);
+  if (!done.has(unit)) own.push(`Unit ${unit}: no "Done:" line`);
+  report(own, "build-log-check: unit clean");
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
@@ -142,7 +175,8 @@ function commitTimes(path) {
       if (head) { sha = head[1]; finalLine = Number(head[2]); continue; }
       const ct = /^committer-time (\d+)$/.exec(row);
       if (ct) times.set(sha, Number(ct[1]) * 1000);
-      if (row.startsWith("\t")) lines[finalLine - 1] = times.get(sha);
+      // An all-zero sha marks an uncommitted line, which the clock judges.
+      if (row.startsWith("\t")) lines[finalLine - 1] = /^0+$/.test(sha) ? undefined : times.get(sha);
     }
     return lines;
   } catch {
@@ -150,7 +184,7 @@ function commitTimes(path) {
   }
 }
 {
-  const MARGIN = 60000;
+  const MARGIN = 5000;
   const now = Date.now();
   const lineTimes = commitTimes(file);
   const rows = text.split("\n");
@@ -158,27 +192,30 @@ function commitTimes(path) {
   rows.forEach((row, i) => {
     const h = /^### P([0-4]):/.exec(row);
     if (h) phase = Number(h[1]);
-    const limit = (lineTimes && lineTimes[i] !== undefined ? lineTimes[i] : now) + MARGIN;
-    const source = lineTimes && lineTimes[i] !== undefined ? "the commit that adds it" : "the clock";
+    const committed = lineTimes?.[i];
+    const base = committed ?? now;
+    const source = committed === undefined ? "the clock" : "the commit that adds it";
     for (const m of row.matchAll(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z/g)) {
       const t = Date.parse(m[0].length === 17 ? m[0].replace("Z", ":00Z") : m[0]);
-      if (Number.isNaN(t) || t <= limit) continue;
-      findings.push(`${phase === null ? "Header" : `P${phase}`}: time ${m[0]} on line ${i + 1} is later than ${source}`);
+      if (Number.isNaN(t) || t <= base + MARGIN) continue;
+      const at = new Date(base).toISOString().replace(/\.\d{3}Z$/, "Z");
+      findings.push(`${phase === null ? "Header" : `P${phase}`}: time ${m[0]} on line ${i + 1} is later than ${source} (${at})`);
     }
   });
 }
 
 // Check 7: RED before GREEN for each unit, and both markers for an inline Done.
-{
-  const red = new Set(), green = new Set();
-  const seen = new Set();
-  const flag = (msg) => { if (!seen.has(msg)) { seen.add(msg); findings.push(msg); } };
+/** The check 7 findings as a message -> unit map, and the units with a "Done:" line. */
+function checkUnits(log) {
+  const red = new Set(), green = new Set(), done = new Set();
+  const found = new Map();
+  const flag = (name, msg) => found.set(msg, name);
   const marker = (row, word) => {
     const m = new RegExp(`^\\s*(?:[-*]\\s*)?${word}:\\s*(.+?)\\s+\\(`).exec(row);
     return m ? m[1] : null;
   };
   let fence = null;
-  for (const row of text.split("\n")) {
+  for (const row of log.split("\n")) {
     const f = /^\s*(```|~~~)/.exec(row);
     if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; continue; }
     if (fence !== null) continue;
@@ -186,25 +223,28 @@ function commitTimes(path) {
     if (r !== null) { red.add(r); continue; }
     const g = marker(row, "GREEN");
     if (g !== null) {
-      if (!red.has(g)) flag(`Unit ${g}: "GREEN: ${g}" has no earlier "RED: ${g}" line`);
+      if (!red.has(g)) flag(g, `Unit ${g}: "GREEN: ${g}" has no earlier "RED: ${g}" line`);
       green.add(g);
       continue;
     }
     const d = /^\s*(?:[-*]\s*)?Done:\s*(.+?)\s+\(([^)]*)\)/.exec(row);
     const fields = d ? d[2].split(",").map((x) => x.trim()) : [];
     const std = fields.slice(0, 3);
+    if (d) done.add(d[1]);
     if (d && std.includes("inline") && fields[1] !== "inline") {
-      flag(`Unit ${d[1]}: "Done:" line has inline in field ${fields.indexOf("inline") + 1}, but the tier field is second`);
+      flag(d[1], `Unit ${d[1]}: "Done:" line has inline in field ${fields.indexOf("inline") + 1}, but the tier field is second`);
     }
     if (d && std.includes("docs") && fields[0] !== "docs") {
-      flag(`Unit ${d[1]}: "Done:" line has docs in field ${fields.indexOf("docs") + 1}, but the class field is first`);
+      flag(d[1], `Unit ${d[1]}: "Done:" line has docs in field ${fields.indexOf("docs") + 1}, but the class field is first`);
     }
     if (d && (std.includes("inline") || std.includes("docs"))) {
-      if (!red.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "RED: ${d[1]}" line`);
-      if (!green.has(d[1])) flag(`Unit ${d[1]}: inline "Done:" line has no "GREEN: ${d[1]}" line`);
+      if (!red.has(d[1])) flag(d[1], `Unit ${d[1]}: inline "Done:" line has no "RED: ${d[1]}" line`);
+      if (!green.has(d[1])) flag(d[1], `Unit ${d[1]}: inline "Done:" line has no "GREEN: ${d[1]}" line`);
     }
   }
+  return { found, done };
 }
+findings.push(...checkUnits(text).found.keys());
 
 // Check 11: three or more units must not share one RED or GREEN time (0000617).
 // Lines inside a code fence are examples and never count.
@@ -354,6 +394,7 @@ function commitTimes(path) {
 // Check 13: a Complete: P<n> line is not timed before the first commit of that
 // phase's artefacts (0000617). P1 to P3 use the paths of check 10. P4 uses the
 // changelog, because ship writes it before this check and writes the archive after.
+// The range is the first-parent line without merges, as in check 10 (0000746).
 // A phase with no such commit, a log outside git, and a git failure are skipped.
 {
   const COMPLETE_PATHS = {
@@ -379,7 +420,7 @@ function commitTimes(path) {
         if (!m) return;
         const n = Number(m[1]);
         if (!(n in first)) {
-          first[n] = git(dir, ["log", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...COMPLETE_PATHS[n]]).split("\n")[0];
+          first[n] = git(dir, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...COMPLETE_PATHS[n]]).split("\n")[0];
         }
         if (!first[n]) return;
         const firstMs = Number(first[n]) * 1000;
@@ -399,10 +440,4 @@ if (blank(total) || /^not recorded$/i.test(total)) {
   findings.push(`Total wall clock: blank or "not recorded"`);
 }
 
-if (findings.length === 0) {
-  console.log("build-log-check: clean");
-  process.exit(0);
-}
-console.log(`build-log-check: ${findings.length} finding(s)`);
-for (const f of findings) console.log(`  ✖ ${f}`);
-process.exit(1);
+report(findings, "build-log-check: clean");
