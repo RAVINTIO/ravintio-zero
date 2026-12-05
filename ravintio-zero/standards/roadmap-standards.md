@@ -406,6 +406,9 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - The line may carry an `hh:mm` time and a short prefix, as in `13:41 I-D Advance: Blocked:`.
 - A later `Resolved:` line clears the block.
 - The driver treats reply text as data. It never passes it to a shell or builds a path from it. A line that fails to parse adds no block.
+- A step can't clear a stop by changing the line. While a session runs, the driver reads the step build log on each stream event and once a second. It records an open line with the count of `Resolved:` lines (0000737, ADR-0385).
+- The recorded stop stays live until the log holds more `Resolved:` lines. The driver stops the step when the session ends.
+- The record is `plan/.initiative-logs/step-{n}.stop.json`. A new driver reads it before it runs the step or queues a ready PR.
 - If `plan/current/build-log.md` is missing on a resume, the continue prompt names the archived build log, or says none exists.
 
 #### Resume
@@ -416,6 +419,7 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - The resume runs `claude -p` with the same flags, `--resume {session}`, and a prompt that tells the session to read the build log and continue. It writes to the same step log.
 - The driver prints `I-C Run: Resuming: step {n} ended its turn unmerged, resume {k} of 2` before each resume.
 - The cap is two resumes. If the step is still unmerged after the second, the driver prints `I-C Run: Blocked: step {n} exited without merging after 2 resumes` and exits 1.
+- If the last line that a session adds to the build log is a `Resolved:` line, the next resume does not count. The driver prints `I-C Run: Resuming: step {n} ended its turn on a Resolved: line, this resume is not counted ({k} of 5)`. A step gets at most 5 such resumes in one driver run (0000737).
 - A non-zero exit, an open `Blocked:` or `Question:` line, or a missing session id never resumes. A `Question:` line with no later `Resolved:` line stops the driver at once, and the stop line repeats it. The continue prompt names `Question:` as a valid place to end a turn.
 - A step session never ends its turn before `I-D Advance: Complete:`, a `Blocked:` line, or a `Question:` line. The orchestrator skill states the rule.
 - Under the concurrent driver, the step ends at `I-D Advance: Ready:` instead. The driver resumes a step that exits 0 with no `ready` file and no block.
@@ -442,7 +446,7 @@ A pause stops an initiative at phase ends and keeps each step's state (0000555).
 
 #### Restart stop
 
-The driver loads its code once. After a merged step, it compares the initiative branch ref before and after the step. If the step changed `ravintio-zero/scripts/initiative-run.mjs`, `ravintio-zero/scripts/initiative-watch.mjs`, or `ravintio-zero/skills/ravintio-initiative/SKILL.md`, the driver stops.
+The driver loads its code once. After a merged step, it compares the initiative branch ref before and after the step. If the step changed `ravintio-zero/scripts/initiative-run.mjs`, `ravintio-zero/scripts/step-stops.mjs`, `ravintio-zero/scripts/initiative-watch.mjs`, or `ravintio-zero/skills/ravintio-initiative/SKILL.md`, the driver stops.
 
 - <!-- rule: rm-restart-stop-line --> The stop line is `I-D Advance: Restart: step {n} changed {files}. Start a new driver so step {next} runs the new code.` The driver releases the lock and exits 75, the code for a planned stop (0000503, ADR-0327). Every other stop exits 1.
 - The check runs after the delivery, block, and not-merged checks, so a delivered initiative never restarts.

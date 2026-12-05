@@ -110,3 +110,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - RED: req-002 (2026-12-05T05:05:46Z)
 - GREEN: req-002 (2026-12-05T05:07:32Z)
 - Tests run: REQ-002: test-0000737-req-002-uncounted-resume.sh and 63 driver and resume suites, all passed (2026-12-05T05:13:28Z)
+- RED: living-docs (docs, 2026-12-05T05:13:42Z)
