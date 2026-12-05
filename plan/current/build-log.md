@@ -174,3 +174,8 @@ Complete: P4 (2026-12-05T03:29:36Z)
 - The step added no ADR and no backlog id. Both scripts ran clean.
 - Tests run: full suite not run locally. The impact suites and the process reference suite passed after the merge (2026-12-05T03:32:37Z)
 CI duration: 409s (run 47473895471, 2026-12-05T03:40:46Z)
+- Rework: REQ-001: PR 314 conflicted on two shared files after the local archive, because step 0000736 merged (2026-12-05T03:43:54Z)
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Id check after the merge: `renumberCollisions` returned an empty list, and the backlog index is current.
+- Postmortem: plan/postmortems/2026-12-05-archived-step-pr-conflicts-on-shared-files.md REQ-001 (2026-12-05T03:43:54Z)
+- Tests run: REQ-001: the impact suites, the process reference suite, and the hook block suite after the merge (2026-12-05T03:43:54Z)
