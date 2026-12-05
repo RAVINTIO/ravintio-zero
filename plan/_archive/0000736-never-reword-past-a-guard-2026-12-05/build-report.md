@@ -66,3 +66,5 @@ Breaches: 1. The gate reports and does not block. Counts come from marker lines 
 |-------|------|-------|--------|
 | content | inline | 1 | 0 |
 | unclassified | unclassified | 0 | 2 |
+
+Retrospective: `plan/retrospectives/0000736-never-reword-past-a-guard-2026-12-05.md`
