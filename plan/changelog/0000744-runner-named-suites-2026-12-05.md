@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** The runner runs named suites
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 321
 
 ## What changed
 
