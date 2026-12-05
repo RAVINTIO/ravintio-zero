@@ -77,6 +77,17 @@ function baseState(root, chartText) {
   return { branch, counter, names: [...new Set(found.flatMap((f) => f.names))].sort() };
 }
 
+const idOf = (name) => ENTRY_ID.exec(name)?.[1];
+
+// The clash of one folder with the base state as { id, branch, counter, others }, or null.
+// The folder names stay raw.
+function clashOf(name, base) {
+  const id = idOf(name);
+  if (!base || !id || Number(id) > Number(base.counter)) return null;
+  const others = base.names.filter((other) => other !== name && idOf(other) === id);
+  return { id, branch: base.branch, counter: base.counter, others };
+}
+
 // Each uncommitted entry under the root, as { name, clash }. The clash is null, or it holds
 // { id, branch, counter, others }. Names are safe to print. A root with no .git entry gives
 // an empty list. The result is null if git can't list the files.
@@ -91,9 +102,7 @@ export function uncommittedEntries(root, chartText) {
   if (names.length === 0) return [];
   const base = baseState(root, chartText);
   return names.map((name) => {
-    const id = ENTRY_ID.exec(name)?.[1];
-    if (!base || !id || Number(id) > Number(base.counter)) return { name: printable(name), clash: null };
-    const others = base.names.filter((other) => other !== name && ENTRY_ID.exec(other)?.[1] === id);
-    return { name: printable(name), clash: { id, branch: base.branch, counter: base.counter, others: others.map(printable) } };
+    const clash = clashOf(name, base);
+    return { name: printable(name), clash: clash && { ...clash, others: clash.others.map(printable) } };
   });
 }
