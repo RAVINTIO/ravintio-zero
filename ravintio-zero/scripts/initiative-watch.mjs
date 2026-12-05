@@ -159,7 +159,7 @@ function parseArgs(argv) {
     else if (a === '--since-bytes' && /^[0-9]{1,12}$/.test(argv[i + 1] || '')) opts.sinceBytes = Number(argv[++i]);
     else if (a === '--passes' && /^[1-9][0-9]{0,2}$/.test(argv[i + 1] || '')) opts.passes = Number(argv[++i]);
     else if (a === '--poll-ms' && /^[1-9][0-9]{0,5}$/.test(argv[i + 1] || '')) opts.pollMs = Number(argv[++i]);
-    else if (a === '--now' && argv[i + 1]&& !Number.isNaN(Date.parse(argv[i + 1]))) opts.now = Date.parse(argv[++i]);
+    else if (a === '--now' && argv[i + 1] && !Number.isNaN(Date.parse(argv[i + 1]))) opts.now = Date.parse(argv[++i]);
     else throw new Stop(`I-C Run: Blocked: unknown argument "${a.slice(0, 40)}"`);
   }
   opts.root = resolve(opts.root);
