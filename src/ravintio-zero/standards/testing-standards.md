@@ -113,13 +113,13 @@ To anchor a rule, put `<!-- rule: <id> -->` at the start of its line or item. Us
 
 A repo names its baseline and full-suite command in the optional `baselineCommand` key of `product.yml`. `scripts/baseline-command.mjs` prints it, or prints the pack suite command when the key is absent. P0, P2, and P3 run that command.
 
-A TDD cycle runs the new test and the tests that cover the files the unit changed. The agent starts one full suite run in the background after the last requirement turns green, and fixes any failure before P2 completes. Each cycle appends a `Tests run:` line to the build log.
+A TDD cycle runs the new test and the tests that cover the files the unit changed. The agent starts one full suite run in a clean clone after the last requirement turns green. The run stays in the background. The agent fixes any failure before P2 completes. Each cycle appends a `Tests run:` line to the build log.
 
 At P0, the run records the suites that fail on the base commit in `plan/current/baseline-failures.md`, with `scripts/baseline-failures.mjs record`. At P3, `scripts/baseline-failures.mjs check` prints each failed suite as `inherited:` or `new:` and exits 1 on a new one. P3 stops only on a new suite and lists the inherited ones in the build report.
 
 <!-- rule: shp-ci-duration-target --> The CI duration target is 420 seconds per run. Ship records each run as a `CI duration:` marker, and the governance report shows the longest one. A run above the target is a breach in the report. It never fails the gate.
 
-P3 runs the suite in a clean clone of `HEAD` with `scripts/clean-clone-test.mjs`. Untracked files, ignored caches, and local state then cannot change the result. The script prints an `OS gap:` line when the local OS is not among the `runs-on` values of the CI workflow. After a fix, P3 reruns the failed suites first and then runs the full suite once before acceptance.
+P3 runs the suite in a clean clone of `HEAD` with `scripts/clean-clone-test.mjs`. Untracked files, ignored caches, and local state then cannot change the result. The script prints an `OS gap:` line when the local OS is not among the `runs-on` values of the CI workflow. After a fix, P3 reruns the failed suites first and then runs the full suite once before acceptance. If `scripts/suite-reuse.mjs check` accepts the P2 output, P3 reuses that run as its full run.
 
 ## 10. Scratch files
 

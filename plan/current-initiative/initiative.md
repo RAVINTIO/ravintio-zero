@@ -145,7 +145,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 11 | 0000744-runner-named-suites | The runner runs named suites | 0000726 | minor | | pending | runner | |
 | 12 | 0000745-late-reply-test-marker | The late-reply test waits on a marker | 0000718 | minor | | pending | flaky | |
 | 13 | 0000746-build-log-check-fixes | Build log check fixes | 0000680, 0000711, 0000731 | minor | | pending | build-log | 10 |
-| 14 | 0000747-ship-order-and-suite-reuse | Ship order and one full suite run | 0000723, 0000729, 0000730 | minor | | pending | ship | |
+| 14 | 0000747-ship-order-and-suite-reuse | Ship order and one full suite run | 0000723, 0000729, 0000730 | minor | 0.196.0 | merged | ship | |
 | 15 | 0000748-advance-waits-for-pipeline | I-D Advance waits for the pipeline and fixes ids | 0000670, 0000690, 0000693, 0000715 | minor | | pending | ship | |
 | 16 | 0000749-hook-rejects-ready-without-file | A hook rejects a Ready reply with no ready file | 0000691 | minor | | pending | hooks | |
 | 17 | 0000750-ship-fails-weakened-manifest | Ship fails a weakened doc manifest | 0000725 | minor | | pending | docs | |
@@ -165,3 +165,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 1 | #313 | tag v0.193.0 | 0.193.0 | 2026-12-05T03:42:10Z |
 | 8 | #314 | tag v0.194.0 | 0.194.0 | 2026-12-05T04:13:04Z |
 | 6 | #315 | tag v0.195.0 | 0.195.0 | 2026-12-05T05:36:01Z |
+| 14 | #316 | tag v0.196.0 | 0.196.0 | 2026-12-05T06:30:43Z |
