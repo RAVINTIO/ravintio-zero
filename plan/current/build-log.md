@@ -88,3 +88,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-001: cycle 1: no change worth making (2026-12-05T01:28:51Z)
 - Rework: REQ-001: the review found that one serial seen record drops a line that a later step repeats (2026-12-05T01:28:51Z)
 - Departure: the agent fixes the REQ-001 review defect inline, because the change is a few lines in the unit it reviewed (2026-12-05T01:28:51Z)
+- Tests run: REQ-001: test-0000735-req-001-watcher-events.sh and the eight watcher suites (2026-12-05T01:30:33Z)
+- Done: U1 (code, primary, high, 2026-12-05T01:30:34Z)
+- In progress: U2 (2026-12-05T01:30:34Z)

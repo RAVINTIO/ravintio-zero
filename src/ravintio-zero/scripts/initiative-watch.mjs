@@ -36,9 +36,10 @@
 //   New events (0000735): the event text is a build log line without its bullet or heading marks.
 //   The watcher counts how often it has seen each event text. Each pass prints each copy above
 //   that count, so a new line prints wherever the step writes it. A count never falls. A missing,
-//   shorter, or restored log therefore repeats nothing. The serial path keeps one record, also
-//   when the watched file changes. Each concurrent step keeps its own record. Lines present on
-//   the first sight of the serial log, or of a concurrent step, count as seen.
+//   shorter, or restored log therefore repeats nothing. The serial path keeps one record for each
+//   build log heading, so a log that moves to its archive keeps its record. Each concurrent step
+//   keeps its own record. Lines present on the first sight of the first serial log, or of a
+//   concurrent step, count as seen.
 //
 //   Activity: the driver starts each step with --output-format stream-json, so the step log
 //   (plan/.initiative-logs/step-{position}.log) holds one JSON event per line. The watcher
@@ -354,7 +355,7 @@ function ago(ms) {
 
 const stepStates = new Map();
 const newLogState = () => ({ logPath: null, logOffset: 0, logRest: '' });
-const state = { readySeen: null, lockPrev: null, seen: null, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
+const state = { readySeen: null, lockPrev: null, serial: null, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
 
 // Collapses control characters and whitespace runs to one space.
 const oneLine = (text) => String(text).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -479,8 +480,11 @@ function pass(opts) {
 
   // Build log events.
   if (rel) {
-    state.seen ??= seenRecord(opts, lines);
-    for (const e of newEvents(state.seen, lines)) out(`I-C Run: event: ${e}`);
+    // The log heading names its feature, so each step's serial log has its own record.
+    const title = lines.find((l) => l.startsWith('# ')) ?? '';
+    if (state.serial === null) state.serial = new Map([[title, seenRecord(opts, lines)]]);
+    else if (!state.serial.has(title)) state.serial.set(title, new Map());
+    for (const e of newEvents(state.serial.get(title), lines)) out(`I-C Run: event: ${e}`);
   }
 
   // Concurrent steps: events and activity per step, each tagged with the step number.

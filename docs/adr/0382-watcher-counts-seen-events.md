@@ -17,7 +17,7 @@ The watcher remembered how many build log lines it had read and printed only the
 
 ## Decision
 
-The watcher keeps, for each running step, a count of each event text it has seen. The event text is the line without its bullet or heading marks. On each pass it prints each copy above that count. The count never falls. The serial path keeps one such record. The state stays in memory.
+The watcher keeps, for each running step, a count of each event text it has seen. The event text is the line without its bullet or heading marks. On each pass it prints each copy above that count. The count never falls. The serial path keeps one such record for each build log heading, which names the feature. The state stays in memory.
 
 ## Alternatives Considered
 
