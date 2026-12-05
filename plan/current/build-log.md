@@ -98,6 +98,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001 (2026-12-05T04:27:31Z)
 - Done: REQ-001 test-writer (test, primary, high, 2026-12-05T04:27:31Z)
 - In progress: REQ-001 implementer (2026-12-05T04:27:31Z)
+- GREEN: REQ-001 (2026-12-05T04:30:20Z)
+- Done: REQ-001 implementer (code, primary, high, 2026-12-05T04:30:21Z)
+- Tests run: REQ-001: test-0000739-req-001-002-uncommitted-entries.sh, test-0000450-req-001, test-0000450-req-004, test-0000581-req-001-004, test-0000625-req-003, test-0000641-req-001-002, test-0000641-req-003-006, test-0000164-req-008, test-0000042-req-010 (2026-12-05T04:30:23Z)
+- Hook block in the REQ-001 implementer: block-forced-add refused a git add that held a shell variable. Nothing ran. The block message and hook-enforcement.md name literal paths as the route, so the agent staged literal paths (2026-12-05T04:30:23Z)
+- Decision applied (initiative chart): A hook blocks a command
+- In progress: REQ-001 refactor (2026-12-05T04:30:23Z)
 
 ---
 
