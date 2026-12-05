@@ -124,3 +124,7 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Notes | one docs edit subagent, sonnet |
 - Docs edit pass: one cycle. A fresh subagent split sentences in the changelog and item 14 of docs/how-zero-works.md. prose-check exit 0 (2026-12-05T05:54:19Z)
 - Skipped: typecheck and build have no command for pack text (2026-12-05T05:54:19Z)
+- OS gap: local macos, CI ubuntu, windows
+- Cycle 1 (test): test-0000646-req-001-how-zero-works.sh failed, 593 feature suites passed and 1 failed. The docs edit pass split item 14 into two sentences, and each item takes one. Joined them, and the suite passes.
+- Rework: REQ-002: the flow doc item takes one sentence after the docs edit pass (2026-12-05T06:31:48Z)
+- Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T06:31:48Z)
