@@ -114,8 +114,8 @@ Complete: P2 (2026-12-05T02:54:42Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T03:24:22Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-05T03:29:17Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -125,3 +125,10 @@ Complete: P2 (2026-12-05T02:54:42Z)
 
 - Baseline: 588 feature suites and 19 regression suites passed, with 0 failures.
 - OS gap: local macos, CI ubuntu, windows
+- Tests run: the new suite and 24 impact suites in a clean clone: 0 failed (2026-12-05T03:26:00Z)
+- The full suite did not run locally, as the chart row on the tool time limit allows. CI runs it.
+- Docs edit pass: one cycle, one subagent (`sonnet`). It split two lists of three in the overview and changelog, listed the checks of the new suite, and shortened the Why section. `prose-check.mjs` exit 0.
+- Hook block: `block-forced-add` blocked a `git add` that held a loop variable. The agent read `hook-enforcement.md` and ran `git add` with literal paths, as that standard names. No forced add ran.
+- Self-correction cycles: 0.
+
+Complete: P3 (2026-12-05T03:29:17Z)
