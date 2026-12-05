@@ -96,3 +96,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Parallel task batches | `0` |
 | Notes | both requirements edit one driver file, so the batches run in sequence |
 - In progress: req-001 (2026-12-05T04:24:59Z)
+- RED: req-001 (2026-12-05T04:27:55Z)
