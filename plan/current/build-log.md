@@ -152,3 +152,7 @@ Complete: P3 (2026-12-05T06:20:48Z)
 | Parallel task batches | 0 |
 | Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
 
+
+- Base merge before the PR: step 0000739 had merged. The one conflict was in `plan/backlog/index.md`, and `backlog-index.mjs` rebuilt it. (2026-12-05T06:21:07Z)
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- The step added no ADR. Both scripts ran clean.
