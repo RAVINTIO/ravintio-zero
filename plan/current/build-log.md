@@ -167,8 +167,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:16:47Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T05:17:05Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship, ravintio-postmortem |
 | Agents spawned | `0` |
@@ -179,6 +179,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Postmortem: plan/postmortems/2026-12-05-blocked-line-printed-absolute-paths.md REQ-002 (2026-12-05T05:16:47Z)
 - Postmortem: plan/postmortems/2026-12-05-process-reference-over-word-limit.md (2026-12-05T05:16:47Z)
 - Queue: no item names step 6.
+- Complete: P4 (2026-12-05T05:17:05Z)
 
 ---
 
@@ -186,12 +187,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `55` |
+| Total agents spawned | `10` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `10` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
+
+| Phase | Agents | Parallel batches | Wall clock | Self-corrections |
+|-------|--------|------------------|------------|------------------|
+| P0 | 0 | 0 | 1 | 0 |
+| P1 | 0 | 0 | 1 | 0 |
+| P2 | 8 | 0 | 37 | 2 |
+| P3 | 2 | 1 | 14 | 0 |
+| P4 | 0 | 0 | 0 | 0 |
