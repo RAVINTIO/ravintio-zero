@@ -81,3 +81,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Three units in sequence. U1 and U2 share two files, and U3 describes their code. |
 
 - In progress: U1 (2026-12-05T01:17:58Z)
+- RED: U1 (2026-12-05T01:22:17Z)
