@@ -133,7 +133,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Wall clock | `276` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
@@ -157,3 +157,37 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Tests run: the 4 failed suites passed on a rerun in a clean clone, with no change. Backlog entry 0000792 records the fault. (2026-12-05T09:22:52Z)
 - Tests run: full suite, second run in a clean clone: 595 feature suites and 19 regression suites passed (2026-12-05T10:10:41Z)
 - Complete: P3 (2026-12-05T10:10:41Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T10:10:41Z` |
+| End | `2026-12-05T10:11:19Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | the merge queue sets the version |
+
+- Postmortem: plan/postmortems/2026-12-05-resume-rule-design-rework.md (2026-12-05T10:11:19Z)
+- Postmortem: plan/postmortems/2026-12-05-stop-record-reworks.md (2026-12-05T10:11:19Z)
+- Complete: P4 (2026-12-05T10:11:19Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `351` |
+| Total agents spawned | `9` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `not recorded` |
+| Cheaper tier agent calls | `not recorded` |
+| Self-corrections | `4` |
+| Phases skipped | `none` |
