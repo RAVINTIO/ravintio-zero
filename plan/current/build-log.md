@@ -160,3 +160,39 @@ Suite reuse: run: a file outside plan/current/ differs from the tested commit. T
 - Later commits change only files under `plan/`.
 
 Complete: P3 (2026-12-05T10:23:34Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T10:23:57Z` |
+| End | `2026-12-05T10:23:57Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
+
+- Queue: no item names step 11 (2026-12-05T10:23:57Z)
+
+Complete: P4 (2026-12-05T10:23:57Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `114` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |

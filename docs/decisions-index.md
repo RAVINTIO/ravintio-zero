@@ -400,3 +400,4 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0383](adr/0383-reserve-ids-above-the-base-counter.md) | Reserve ids above the base counter | accepted |
 | [ADR-0385](adr/0385-status-view-reads-git-for-uncommitted-entries.md) | The status view reads git for uncommitted entries | accepted |
 | [ADR-0386](adr/0386-reuse-a-suite-run-for-an-unmoved-tree.md) | Reuse a suite run for an unmoved tree | accepted |
+| [ADR-0387](adr/0387-suite-time-limit-in-the-runner.md) | The runner limits each suite with an inline Perl program | accepted |

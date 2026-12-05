@@ -29,7 +29,10 @@ None.
 
 ## Validation results
 
-Pending P3.
+- A clean-clone run passed 600 feature suites and 19 regression suites.
+- The baseline run failed 4 PowerShell suites with `Stack overflow`. Both later runs passed them.
+- The security review found two low findings. The step accepts both.
+- The step filed backlog entries 0000788 and 0000789.
 
 ## Skipped phases
 
