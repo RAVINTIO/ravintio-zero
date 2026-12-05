@@ -91,4 +91,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | Two units with a dependency run inline, so no unit can run in parallel |
-
+- RED: U1 (2026-12-05T01:18:25Z)
+- GREEN: U1 (2026-12-05T01:19:17Z)
+- Done: U1 (content, inline, none, 2026-12-05T01:19:47Z)
+- Tests run: REQ-001: test-0000738-req-001-002-reserve-above-base.sh, test-0000199-req-001-003, test-0000247-req-002, test-0000352-req-001, test-0000399-req-002 (2026-12-05T01:19:47Z)
+- Tests run: REQ-002: test-0000738-req-001-002-reserve-above-base.sh, test-0000493-req-004, test-0000164-req-008 (2026-12-05T01:19:47Z)
