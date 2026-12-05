@@ -92,8 +92,8 @@ Complete: P1 (2026-12-05T08:34:09Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T08:34:25Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T09:35:53Z` |
+| Wall clock | `61` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -121,3 +121,12 @@ Complete: P1 (2026-12-05T08:34:09Z)
 - Note: U3 has no executable check, so its RED and GREEN lines record no test run (2026-12-05T08:45:22Z)
 - Lint: U3: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:45:22Z)
 - Done: U3 (docs, inline, none, 2026-12-05T08:45:22Z)
+- Resumed after interruption: no unit rerun, no stash. The strict-mode hook asked for the session id in `plan/.orchestrator-ack` (2026-12-05T08:56:10Z)
+- Correction (2026-12-05T08:56:10Z): P0 logged the run mode and run speed but wrote neither `plan/.run-mode` nor `plan/.run-speed`. Resume detection found it, and the agent wrote both files.
+
+Suite output: `/private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-11/2750aba7-33a0-491b-beaf-2efde9dca182/tasks/bo6ihm2lk.output`
+
+- Tests run: full suite: 619 passed, 0 failed (2026-12-05T09:35:53Z)
+- Note: the P0 baseline recorded 4 PowerShell suites that failed with `Stack overflow` on the base commit. All 4 passed in the P2 run (2026-12-05T09:35:53Z)
+
+Complete: P2 (2026-12-05T09:35:53Z)
