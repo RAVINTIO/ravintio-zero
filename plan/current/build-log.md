@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:36:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T05:38:39Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -52,3 +52,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue: no item names step 9.
 - Version: last known 0.194.0, minor bump to 0.195.0. The merge queue sets the released version.
 - Run mode: autonomous (2026-12-05T05:36:34Z)
+- Backlog pickup: entries 0000681, 0000701, and 0000721 come from the step 9 row. The step pulls them in.
+- Backlog review: the script listed stale entries. The step keeps them, because its row names its own entries.
+- Track: light, which the initiative chart accepts.
+- Design confirmed: draft-accepted (initiative). Version 0.195.0 planned.
+
+Complete: P0 (2026-12-05T05:38:39Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T05:38:39Z` |
+| End | `2026-12-05T05:39:06Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Three requirements and no ADR, because each rule is text in one component. No subagents, because the artifacts are short and depend on one another. |
+
+Complete: P1 (2026-12-05T05:39:06Z)
