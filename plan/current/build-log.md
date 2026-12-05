@@ -126,3 +126,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Rework: REQ-001: the sanctioned route now excludes edits to a design, a hook, or a setting (2026-12-05T02:25:09Z)
 - Docs edit pass: one cycle. A fresh subagent rewrote the changelog bullets and made no edit to docs/how-zero-works.md. prose-check exit 0 (2026-12-05T02:26:06Z)
 - Skipped: lint and typecheck have no command for pack text. The prose check and the pack suites cover it.
+- Postmortem: plan/postmortems/2026-12-05-hook-block-rule-rework.md REQ-001 (2026-12-05T02:26:57Z)
