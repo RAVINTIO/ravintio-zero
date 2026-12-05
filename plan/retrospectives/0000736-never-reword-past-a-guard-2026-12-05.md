@@ -23,7 +23,7 @@ The step added the hook block rule to two skills and one standard. The text work
 - Full suite runs dominated the clock. P2 took 66 minutes and P3 took 40 (`build-log.md`, phase blocks).
 - Step 2 merged first, so the PR conflicted and three backlog ids collided (`build-log.md`, `Base merge` line).
 - The impact scan and the permission text each caused a rework (`plan/postmortems/2026-12-05-hook-block-rule-rework.md`).
-- Two writes landed in the main working tree. No check stopped them, and no commit records them. Backlog entry 0000761 describes both.
+- Two writes landed in the main working tree. No check stopped them, and no commit records them. Backlog entry 0000769 describes both.
 
 ## Keep
 
@@ -31,12 +31,12 @@ The step added the hook block rule to two skills and one standard. The text work
 
 ## Change
 
-- Block a step write that lands in the main root outside its worktree (backlog entry 0000761).
+- Block a step write that lands in the main root outside its worktree (backlog entry 0000769).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Block step writes into the main root | backlog | `ravintio-zero/hooks/enforcement/gate-write.mjs` | a hook suite | 0000761 |
-| Scan for suites that read a section | backlog | the plan skill | review at pickup | 0000760 |
-| Check a permission against the text it points to | backlog | the plan skill | review at pickup | 0000757 |
+| Block step writes into the main root | backlog | `ravintio-zero/hooks/enforcement/gate-write.mjs` | a hook suite | 0000769 |
+| Scan for suites that read a section | backlog | the plan skill | review at pickup | 0000768 |
+| Check a permission against the text it points to | backlog | the plan skill | review at pickup | 0000765 |

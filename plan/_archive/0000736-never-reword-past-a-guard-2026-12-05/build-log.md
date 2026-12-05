@@ -53,7 +53,7 @@ Decision applied (initiative chart): A hook blocks a command
 Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
 ```
 
-- Backlog pickup: pulled in entry 0000719 from the step 3 row, and filed entry 0000758 (2026-12-05T01:16:26Z)
+- Backlog pickup: pulled in entry 0000719 from the step 3 row, and filed entry 0000766 (2026-12-05T01:16:26Z)
 - Version: 0.190.0 planned, minor over 0.189.0
 - Scope Lock (happy path): a blocked step uses the Write tool for file content and carries on. [source: draft-accepted (initiative)]
 - Scope Lock (first-run path): a new step finds the rule in the skill text and the block message. [source: draft-accepted (initiative)]

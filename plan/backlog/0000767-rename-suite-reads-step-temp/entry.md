@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000759 - The rename suite reads the step temp folder"
+title: "Backlog Entry: 0000767 - The rename suite reads the step temp folder"
 summary: "test-0000031-req-001-rename.sh counts old names under .t in a step worktree."
 status: "open"
 priority: "medium"
 theme: "tests"
 ---
-# Backlog Entry: 0000759 - The rename suite reads the step temp folder
+# Backlog Entry: 0000767 - The rename suite reads the step temp folder
 
 **Source feature:** 0000736-never-reword-past-a-guard
 

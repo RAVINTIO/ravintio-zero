@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000757 - Check a new permission against hook block messages"
+title: "Backlog Entry: 0000765 - Check a new permission against hook block messages"
 summary: "A rule that permits a route should list what each hook message suggests, before P2 writes the rule."
 status: "open"
 priority: "medium"
 theme: "plan"
 ---
-# Backlog Entry: 0000757 - Check a new permission against hook block messages
+# Backlog Entry: 0000765 - Check a new permission against hook block messages
 
 **Source feature:** 0000736-never-reword-past-a-guard
 

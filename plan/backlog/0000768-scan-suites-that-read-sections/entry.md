@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000760 - The impact scan misses suites that read a section"
+title: "Backlog Entry: 0000768 - The impact scan misses suites that read a section"
 summary: "A suite that reads a skill section by its heading names no file, so a grep for the file name misses it."
 status: "open"
 priority: "medium"
 theme: "plan"
 ---
-# Backlog Entry: 0000760 - The impact scan misses suites that read a section
+# Backlog Entry: 0000768 - The impact scan misses suites that read a section
 
 **Source feature:** 0000736-never-reword-past-a-guard
 

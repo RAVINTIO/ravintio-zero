@@ -40,5 +40,5 @@ For the second rework, the rule permitted any route that a block message names. 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Update both row pins, and exclude design, hook, and setting edits from a route | done | step 3 | `src/ravintio-zero/` | the two pinned suites and `test-0000736-req-001-hook-block-rule.sh` | feat/0000736-never-reword-past-a-guard |
-| preventive | Check a new permission against the text it points to | filed | backlog | `plan/backlog/` | review at pickup | 0000757 |
-| detective | Add a scan cause for suites that read or count a section | filed | backlog | `plan/backlog/` | review at pickup | 0000760 |
+| preventive | Check a new permission against the text it points to | filed | backlog | `plan/backlog/` | review at pickup | 0000765 |
+| detective | Add a scan cause for suites that read or count a section | filed | backlog | `plan/backlog/` | review at pickup | 0000768 |

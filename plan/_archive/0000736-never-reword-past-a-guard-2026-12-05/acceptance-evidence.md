@@ -18,7 +18,7 @@ version: "0.1.0"
 | Lint and typecheck | no command for pack text |
 | Self-corrections | one in P2, one in P3 |
 
-The P2 full run on the branch failed three suites. Two counted exception stop rows, and the step updated their pins. The third, `test-0000031-req-001-rename.sh`, passed alone and in the clean clone. Backlog entry 0000759 records it.
+The P2 full run on the branch failed three suites. Two counted exception stop rows, and the step updated their pins. The third, `test-0000031-req-001-rename.sh`, passed alone and in the clean clone. Backlog entry 0000767 records it.
 
 ## Security
 
@@ -27,7 +27,7 @@ No critical or high finding.
 | ID | Severity | State |
 |----|----------|-------|
 | S-001 | medium | mitigated: a route never edits a design, a hook, or a setting |
-| S-002 | low | open: backlog entry 0000758 |
+| S-002 | low | open: backlog entry 0000766 |
 | S-003 | low | accepted: the rule is an instruction only |
 
 ## Execution evidence

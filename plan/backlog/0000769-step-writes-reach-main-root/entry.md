@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000761 - A step session can write into the main working tree"
+title: "Backlog Entry: 0000769 - A step session can write into the main working tree"
 summary: "gate-write passes a target outside the step worktree, so a mistyped path lands in the main root."
 status: "open"
 priority: "medium"
 theme: "guards"
 ---
-# Backlog Entry: 0000761 - A step session can write into the main working tree
+# Backlog Entry: 0000769 - A step session can write into the main working tree
 
 **Source feature:** 0000736-never-reword-past-a-guard
 

@@ -35,7 +35,7 @@ Step 27 of initiative 0000613 split a word to get past a `merge-guard` block. On
 
 ### Deferred
 
-- The `rm-shell-guards` advice in `roadmap-standards.md`, filed as backlog entry 0000758. It blocks nothing.
+- The `rm-shell-guards` advice in `roadmap-standards.md`, filed as backlog entry 0000766. It blocks nothing.
 
 ## Acceptance Criteria
 
