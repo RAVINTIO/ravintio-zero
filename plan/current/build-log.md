@@ -102,7 +102,7 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Done: living-docs (docs, inline, none, 2026-12-05T04:26:56Z)
 - Note: living-docs has no executable check, so its RED and GREEN lines state no failing test run
 - Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T04:26:56Z)
-- Backlog: filed entry 0000775 for the deferred plan skill change
+- Backlog: filed entry 0000781 for the deferred plan skill change
 - Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh, 13 passed (2026-12-05T04:26:56Z)
 - Baseline recorded: 593 feature suites and 19 regression suites passed, 0 failed (2026-12-05T05:13:13Z)
 - Full suite started: 2026-12-05T05:13:13Z
@@ -128,3 +128,8 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Cycle 1 (test): test-0000646-req-001-how-zero-works.sh failed, 593 feature suites passed and 1 failed. The docs edit pass split item 14 into two sentences, and each item takes one. Joined them, and the suite passes.
 - Rework: REQ-002: the flow doc item takes one sentence after the docs edit pass (2026-12-05T06:31:48Z)
 - Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T06:31:48Z)
+- Base merge: merged the initiative branch at 34ce4878 after step 6 merged. The counter took the higher value, and the backlog index was rebuilt (2026-12-05T06:32:13Z)
+- Rework: REQ-002: the merged flow doc passed its 800 word limit, so item 14 is shorter (2026-12-05T06:32:13Z)
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Renumbered: backlog 0000775 to 0000781. The id-collisions script has no command, so the agent called its exported function.
+- Lint: base-merge: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T06:33:11Z)
