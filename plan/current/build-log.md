@@ -98,3 +98,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, high, 2026-12-05T01:39:58Z)
 - In progress: U3 (2026-12-05T01:39:58Z)
 - RED: U3 (docs, 2026-12-05T01:39:58Z)
+- GREEN: U3 (docs, 2026-12-05T01:41:45Z)
+- Done: U3 (docs, inline, none, 2026-12-05T01:41:46Z)
+- U3 markers: the docs unit has no executable check. GREEN follows the docs check, the prose check, and the pinned suites. (2026-12-05T01:41:46Z)
