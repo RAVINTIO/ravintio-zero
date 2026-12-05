@@ -169,3 +169,7 @@ Complete: P4 (2026-12-05T03:29:36Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+- Base merge before the archive, with no requirement rework. PR 314 read CONFLICTING, because steps 0000735 and 0000738 had merged. The agent merged the initiative branch. The one conflict was in `plan/backlog/index.md`. The agent rebuilt that file with `backlog-index.mjs`. (2026-12-05T03:32:37Z)
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- The step added no ADR and no backlog id. Both scripts ran clean.
+- Tests run: full suite not run locally. The impact suites and the process reference suite passed after the merge (2026-12-05T03:32:37Z)
