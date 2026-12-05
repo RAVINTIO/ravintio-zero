@@ -106,3 +106,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: affected suites: 77 passed and 1 failed. `test-0000031-req-001-rename.sh` read the baseline clone in the step scratch folder. It passed 13 of 13 after the clone was gone. (2026-12-05T02:17:23Z)
 - Full suite: left to CI under the chart row on long suite runs. The baseline alone took about one hour with four steps running. (2026-12-05T02:17:23Z)
 - Complete: P2 (2026-12-05T02:17:23Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T02:17:42Z` |
+| End | `{{p3-end}}` |
+| Wall clock | `{{p3-wall}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `2` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | Security review and docs edit pass dispatched together |
+
+- Full suite: left to CI under the chart row on long suite runs (2026-12-05T02:17:42Z)
