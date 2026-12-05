@@ -60,15 +60,17 @@ Complete: P0 (2026-12-05T08:31:50Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T08:32:47Z` |
-| End | `{{pending}}` |
-| Wall clock | `{{pending}}` |
+| End | `2026-12-05T08:33:51Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Consistency check: clean (2026-12-05T08:33:51Z)
 
+Complete: P1 (2026-12-05T08:33:51Z)
 
 ---
 
