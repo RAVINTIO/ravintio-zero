@@ -23,11 +23,13 @@ Three runs lost time in CI or P2. The scan missed the suites that their changes 
 
 ## Deviations
 
-None.
+- The ship docs check asked for an update to `docs/how-zero-works.md`, which the plan did not list. Step 6 of that doc now says that the execution plan lists the tests that the run can break.
 
 ## Validation results
 
-- The new suite and 24 impact suites pass.
+- The baseline run of the base commit passed 588 feature suites and 19 regression suites.
+- The new suite and 24 impact suites pass in a clean clone.
+- The step left the full run on `HEAD` to CI.
 
 ## Skipped phases
 

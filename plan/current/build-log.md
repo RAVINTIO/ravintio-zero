@@ -120,7 +120,7 @@ Complete: P2 (2026-12-05T02:54:42Z)
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
 | MCP calls | 0 |
-| Parallel task batches | 1 |
+| Parallel task batches | 0 |
 | Notes | Impacted suites run in a clean clone. One subagent runs the docs edit pass. |
 
 - Baseline: 588 feature suites and 19 regression suites passed, with 0 failures.
@@ -132,3 +132,40 @@ Complete: P2 (2026-12-05T02:54:42Z)
 - Self-correction cycles: 0.
 
 Complete: P3 (2026-12-05T03:29:17Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T03:29:17Z` |
+| End | `2026-12-05T03:29:36Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
+
+- Queue: no item names step 8 before the PR.
+- Deviation: `docs-check.mjs ship` listed `docs/how-zero-works.md` as not updated. The agent added one sentence to step 6 of that doc.
+
+Complete: P4 (2026-12-05T03:29:36Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `41` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
