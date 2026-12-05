@@ -1,0 +1,36 @@
+---
+title: "Acceptance Evidence - 0000742-plan-batch-guard-pin-rules"
+summary: "Evidence for the human review of step 9."
+---
+# Acceptance Evidence - 0000742-plan-batch-guard-pin-rules
+
+## Checks
+
+- The baseline of the base commit passed 593 feature suites and 19 regression suites.
+- 58 suites that name a touched file passed in a clean clone, with 0 failures. The new suite and nine pack-wide suites also passed.
+- The tree sync, self-description, consistency, prose, and docs checks passed.
+- The agent did not run the full suite on `HEAD`. A chart row leaves that run to CI.
+- P3 self-correction cycles: 0.
+
+## Security
+
+- One low finding: a bypass list can miss a form (`ravintio-zero/skills/ravintio-plan/references/plan-rules.md:14`).
+
+## Execution evidence
+
+- Three units at one `RED:` time fail `build-log-check.mjs`, and one merged unit does not.
+- A requirement with four criteria fails `consistency-check.mjs`, so the split rule applies.
+- Setup installs the new reference and its Pack Index row.
+- A `Pin:` line for `@langfuse/client` 6.2.0 raises no build log finding.
+- Unverified (docs only): the comparison with an installed server, and the reason for a lower pin.
+- No report names a missing program.
+
+## Docs edit pass
+
+- Changed docs: `docs/architecture-overview.md`, `docs/how-zero-works.md`, and the changelog.
+- One cycle, and a final `prose-check.mjs` exit code of 0.
+
+## Review points
+
+- The three rules are plan text. No script enforces them.
+- The step did not add the `consistency-check.mjs` warning that entry 0000681 names as optional. The concurrency table does not record which units run inline.
