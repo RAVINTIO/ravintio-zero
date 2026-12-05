@@ -118,10 +118,10 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Wall clock | `40` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | one unit of shared text, so the step runs inline |
+| Notes | one docs edit subagent, sonnet |
 - Cycle 1 (security review): a block message could name a design edit as a route. Fixed in hook-enforcement.md, and the suite passes.
 - Rework: REQ-001: the sanctioned route now excludes edits to a design, a hook, or a setting (2026-12-05T02:25:09Z)
 - Docs edit pass: one cycle. A fresh subagent rewrote the changelog bullets and made no edit to docs/how-zero-works.md. prose-check exit 0 (2026-12-05T02:26:06Z)
@@ -136,11 +136,28 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T03:03:58Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T03:04:16Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | one unit of shared text, so the step runs inline |
+- Complete: P4 (2026-12-05T03:04:16Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `110` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |

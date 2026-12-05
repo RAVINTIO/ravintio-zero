@@ -26,11 +26,14 @@ A step in initiative 0000613 split a word to get past a `merge-guard` block. Onl
 
 ## Deviations
 
-None.
+- The plan missed two suites that count exception stop rows. The step updated both pins.
+- The security review added one sentence: a route never edits a design, a hook, or a setting.
 
 ## Validation results
 
-The P3 reports of the run hold the results.
+- A clean-clone run passed 589 feature suites and 19 regression suites.
+- The security review found one medium and two low findings. The step fixed the medium one.
+- The step filed backlog entries 0000754 to 0000757.
 
 ## Skipped phases
 
