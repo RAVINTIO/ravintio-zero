@@ -1,6 +1,6 @@
 ---
 title: "ADR 0387: Build log check unit mode and time skew"
-summary: "build-log-check.mjs gains a unit mode for check 7, allows 5 seconds of clock skew in check 6, and skips merged commits in check 13."
+summary: "build-log-check.mjs gains a unit mode for check 7. Check 6 allows 5 seconds of clock skew, and check 13 skips merged commits."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
@@ -16,7 +16,7 @@ feature: "0000746-build-log-check-fixes"
 
 ## Context
 
-Check 7 finds a unit with no `RED:` line, but the full check runs only at ship. It also fails any log whose later phases do not exist yet. Check 6 allows 60 seconds, so a step logged a time 26 seconds ahead of its commit and passed. Check 13 counts commits that a base merge brings.
+Check 7 finds a unit with no `RED:` line, but the full check runs only at ship. The full check also fails any log whose later phases do not exist yet. Check 6 allows 60 seconds. As a result, a step passed with a logged time 26 seconds ahead of its commit. Check 13 counts commits that a base merge brings.
 
 ## Decision
 
@@ -49,7 +49,7 @@ Check 7 finds a unit with no `RED:` line, but the full check runs only at ship. 
 - Check 13 skips a phase whose artefacts all arrive through a merge.
 
 **Risks:**
-- A typed time a few seconds ahead now fails ship.
+- A typed time more than 5 seconds ahead of its commit now fails ship.
 
 ## Related ADRs
 
