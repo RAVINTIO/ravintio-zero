@@ -23,7 +23,7 @@ Three runs lost time in CI or P2. The scan missed the suites that their changes 
 
 ## Deviations
 
-- The ship docs check asked for an update to `docs/how-zero-works.md`, which the plan did not list. Step 6 of that doc now says that the execution plan lists the tests that the run can break.
+- The ship docs check asked for an update to `docs/how-zero-works.md`, which the plan did not list. Step 6 of that doc says that the execution plan holds the tests at risk.
 
 ## Validation results
 
