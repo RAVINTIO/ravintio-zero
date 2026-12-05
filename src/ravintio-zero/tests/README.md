@@ -101,11 +101,23 @@ To run some suites, name them as arguments:
 RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh test-commit-msg-hook.sh regression/test-0000036-req-001-003-runner.sh
 ```
 
-An argument is a file name, `regression/{name}`, or a path to a suite in either folder. A plain name selects the suite in `tests/` first. A named run gives each suite the same environment as a full run (0000744). It keeps the pre-flight, the tree check, and the totals lines. The runner runs the regression suites after the others. If an argument names no suite, the runner runs nothing and exits 2. It also exits 2 if you set `RAVINTIO_SHARD` with a name.
+An argument takes one of these forms:
+
+- a file name
+- `regression/{name}`
+- a path to a suite in `tests/` or `tests/regression/`
+
+If both folders hold a file name, the runner picks the suite in `tests/`. A named run gives each suite the same environment as a full run (0000744). It also keeps these parts of a full run:
+
+- the pre-flight
+- the tree check
+- the totals lines
+
+The runner runs named regression suites after the other named suites. If an argument names no suite, the runner runs nothing and exits 2. If you name a suite and also set `RAVINTIO_SHARD`, the runner exits 2.
 
 ### Time limit
 
-Each suite may run for 1800 seconds. `RAVINTIO_SUITE_TIMEOUT` sets another limit in whole seconds. At the limit, the runner stops the suite and its child processes. It prints `Suite passed its time limit of {n} s: {name}` and lists the name under `Timed out suites:`. The suite counts as failed. The limit needs `perl` and `ps`. Without `perl`, the runner prints one warning and sets no limit. `run-tests.ps1` takes no suite names and sets no limit.
+By default, each suite can run for 1800 seconds. `RAVINTIO_SUITE_TIMEOUT` sets another limit in whole seconds. At the limit, the runner stops the suite and its child processes. It prints `Suite passed its time limit of {n} s: {name}` and lists the name under `Timed out suites:`. The runner counts that suite as failed. The limit needs `perl` and `ps`. Without `perl`, the runner prints one warning and sets no limit. `run-tests.ps1` takes no suite names and sets no limit.
 
 You can also run a single suite directly, without the runner's environment:
 

@@ -130,3 +130,27 @@ Suite output: `/private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--
 - Note: the P0 baseline recorded 4 PowerShell suites that failed with `Stack overflow` on the base commit. All 4 passed in the P2 run (2026-12-05T09:35:53Z)
 
 Complete: P2 (2026-12-05T09:35:53Z)
+
+---
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T09:36:01Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+Suite reuse: run: a file outside plan/current/ differs from the tested commit. The strict-mode hook changed `plan/.orchestrator-ack` during the P2 run, and the run files were new. P3 runs the suite again after the docs edit pass.
+
+- Docs edit pass: one cycle, one subagent (`sonnet`). It split the README text into lists and numbered the steps of the ADR 0387 decision. It also added the `perl` condition to two docs. `prose-check.mjs` exit 0 (2026-12-05T09:38:01Z)
+- Security review: inline. No critical, high, or medium finding, two low, and two informational (2026-12-05T09:38:01Z)
+- Verification: ran the real runner with two named suites, a 3-second limit, and an unknown name (2026-12-05T09:38:01Z)
+- Tests run: REQ-001: test-0000744-req-001-003-named-suites.sh, test-0000744-req-001-skill-text.sh, test-0000493-req-004-handoff-text.sh (2026-12-05T09:38:01Z)
+- Note: the agent stopped a P3 suite run at once, because a prose breach had refused the commit before it (2026-12-05T09:38:13Z)
