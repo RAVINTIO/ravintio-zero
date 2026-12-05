@@ -42,4 +42,4 @@ The step added three causes to the Test impact scan, and CI passed on its pull r
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| List triggered docs in the living docs unit | a later step | `ravintio-zero/skills/ravintio-plan/SKILL.md` | a suite that pins the rule | `plan/backlog/0000770-plan-lists-docs-that-triggers-require/entry.md`, from this retrospective |
+| List triggered docs in the living docs unit | a later step | `ravintio-zero/skills/ravintio-plan/SKILL.md` | a suite that pins the rule | `plan/backlog/0000774-plan-lists-docs-that-triggers-require/entry.md`, from this retrospective |

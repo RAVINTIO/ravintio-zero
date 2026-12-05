@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000770 - Plan lists the docs that a doc manifest requires"
+title: "Backlog Entry: 0000774 - Plan lists the docs that a doc manifest requires"
 summary: "The plan misses a living doc that an update_when glob triggers, so the ship docs check finds it after validation."
 status: "open"
 priority: "medium"
 theme: "pipeline"
 ---
-# Backlog Entry: 0000770 - Plan lists the docs that a doc manifest requires
+# Backlog Entry: 0000774 - Plan lists the docs that a doc manifest requires
 
 **Source feature:** 0000741-new-plan-scan-causes
 
