@@ -1,0 +1,74 @@
+---
+title: "Build Log - 0000734-eval-scores-own-run"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000734-eval-scores-own-run
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000734-eval-scores-own-run` |
+| Pipeline start | `2026-12-05T01:14:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:14:00Z` |
+| End | `{unset}` |
+| Wall clock | `{unset}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step 1. Light track. |
+
+
+- Run mode: autonomous (2026-12-05T01:16:18Z)
+- Adoption mode: standard-iterative (signal: `plan/_archive/` holds prior runs)
+- Version: 0.189.0 to 0.190.0 (minor, the queue sets it at merge)
+- Baseline run started: 2026-12-05T01:14:37Z, output `/tmp/ravintio-0000734-NasPhX/baseline.out`
+- Agent: web-fetch (cheaper, claude-haiku-5-5) read the Claude Code sandbox and permission docs
+
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+- Decision applied (initiative chart): How a brief run gets the permissions it needs (0000722)
+- Decision applied (initiative chart): A live paid eval run
+- Decision applied (initiative chart): The source repo holds `plan/current/` or an active initiative
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `{unset}` |
+| Total wall clock | `{unset}` |
+| Total agents spawned | `{unset}` |
+| Total MCP calls | `{unset}` |
+| Phases using parallelism | `{unset}` |
+| Primary tier agent calls | `{unset}` |
+| Cheaper tier agent calls | `{unset}` |
+| Self-corrections | `{unset}` |
+| Phases skipped | `{unset}` |
