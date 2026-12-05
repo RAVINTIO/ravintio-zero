@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:14:31Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T01:16:01Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -55,5 +55,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run mode: autonomous (2026-12-05T01:15:03Z)
 - Run speed: standard (2026-12-05T01:15:03Z)
 - Queue: no item names step 5.
+- Backlog pull-in: 0000677, 0000697, and 0000710 folded into `feature-brief.md`.
+- Light track: the chart accepts it, and the backlog entries answer the three light questions.
+- Design confirmation: draft-accepted (initiative) (2026-12-05T01:16:01Z)
+- Complete: P0 (2026-12-05T01:16:01Z)
 
 ---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:16:01Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The artifacts share one small script change, so the agent writes them inline |
+
