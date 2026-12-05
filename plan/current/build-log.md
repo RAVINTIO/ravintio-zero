@@ -168,3 +168,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Self-corrections | `0` |
 | Phases skipped | `none` |
 - Base merge: merged the initiative branch after step 13 merged. The backlog index conflicted, and the agent rebuilt it (2026-12-05T10:47:39Z)
+- CI duration: 353s (run 47511202218, 2026-12-05T10:54:06Z)
