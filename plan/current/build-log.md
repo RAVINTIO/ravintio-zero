@@ -118,7 +118,9 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Wall clock | `` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | one docs edit subagent, sonnet |
+- Docs edit pass: one cycle. A fresh subagent split sentences in the changelog and item 14 of docs/how-zero-works.md. prose-check exit 0 (2026-12-05T05:54:19Z)
+- Skipped: typecheck and build have no command for pack text (2026-12-05T05:54:19Z)

@@ -1,6 +1,6 @@
 ---
 title: "Changelog: 0000743-implement-preflight-and-linters"
-summary: "P2 runs the test pre-flight after a new test file and lints before each unit commit."
+summary: "P2 runs the test pre-flight after a new test file. It also lints before each unit commit."
 status: "active"
 version: "0.1.0"
 ---
@@ -12,9 +12,10 @@ version: "0.1.0"
 
 ## What changed
 
-- After P2 adds a file under a `tests/` folder, it runs the pre-flight check of the test runner.
-- Before each unit commit, P2 runs the lint and format commands of the stack declaration.
-- P2 fixes each finding, then writes a `Lint:` line in the build log.
+- After P2 adds a file under a `tests/` folder, it runs any pre-flight check of the test runner.
+- Before each unit commit, P2 runs the lint and format commands that the stack declaration names.
+- P2 fixes each finding.
+- Before each unit commit, P2 also adds a `Lint:` line to the build log.
 - If the declaration names no command, the `Lint:` line says `none declared`.
 - The design template asks for the commands under the Engineering Layer.
 - `docs/how-zero-works.md` names the lint run.
