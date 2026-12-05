@@ -155,3 +155,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 428s (run 47471320175, 2026-12-05T03:13:31Z)
