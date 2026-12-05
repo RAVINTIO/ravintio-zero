@@ -22,7 +22,7 @@ Run speed: standard.
 
 ## Improvement suggestions
 
-- P1: list the suites that check each living doc a unit edits. Backlog entry 0000781 files it.
+- P1: list the suites that check each living doc a unit edits. Backlog entry 0000784 files it.
 - P3: the baseline run held P3 for about 30 minutes. Backlog entry 0000668 covers it.
 - P4: `gate-write` blocked a Write to the step scratch folder. Backlog entry 0000669 covers the cause.
 

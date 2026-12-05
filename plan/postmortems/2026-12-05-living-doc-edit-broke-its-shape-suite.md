@@ -39,5 +39,5 @@ First missed chance to catch it: the Test impact scan in P1 could have listed th
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Join the two sentences of step 6 into one | done | pack maintainer | `docs/how-zero-works.md` | `test-0000646-req-001-how-zero-works.sh` | 89140c4d |
-| preventive | Add a `Living doc edit` cause to the Test impact scan | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a suite that pins the cause | 0000781 |
+| preventive | Add a `Living doc edit` cause to the Test impact scan | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a suite that pins the cause | 0000784 |
 | detective | none, because the run of the suites that name each touched file already found the failure in P2 | none | pack maintainer | `plan/current/build-log.md` | review | none |

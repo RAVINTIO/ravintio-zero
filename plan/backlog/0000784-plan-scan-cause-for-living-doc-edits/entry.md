@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000781 - A plan scan cause for living doc edits"
+title: "Backlog Entry: 0000784 - A plan scan cause for living doc edits"
 summary: "The Test impact scan has no cause for a living doc edit, so a plan misses the suites that check the shape of that doc."
 status: "open"
 priority: "medium"
 theme: "plan"
 ---
-# Backlog Entry: 0000781 - A plan scan cause for living doc edits
+# Backlog Entry: 0000784 - A plan scan cause for living doc edits
 
 **Source feature:** 0000742-plan-batch-guard-pin-rules
 

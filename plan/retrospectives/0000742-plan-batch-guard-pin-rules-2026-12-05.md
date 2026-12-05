@@ -42,4 +42,4 @@ The step added three plan rules, and every check passed on pull request 317. The
 |--------|-------|----------|-------------|----------|
 | Stop the baseline run from holding P3 | a later step | `ravintio-zero/skills/ravintio-orchestrator/references/orchestrator-p0-start-actions.md` | P3 starts soon after P2 in a build log | `plan/backlog/0000668-baseline-suite-in-step-sessions/entry.md`, filed before this retrospective |
 | Accept the step scratch path in `gate-write`, or name another route | a later step | `ravintio-zero/hooks/enforcement/gate-write.mjs` | a hook suite for a scratch write | `plan/backlog/0000669-gate-write-blocks-scratch-path-in-command/entry.md`, filed before this retrospective |
-| Add a `Living doc edit` scan cause | a later step | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a suite that pins the cause | `plan/backlog/0000781-plan-scan-cause-for-living-doc-edits/entry.md` |
+| Add a `Living doc edit` scan cause | a later step | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a suite that pins the cause | `plan/backlog/0000784-plan-scan-cause-for-living-doc-edits/entry.md` |

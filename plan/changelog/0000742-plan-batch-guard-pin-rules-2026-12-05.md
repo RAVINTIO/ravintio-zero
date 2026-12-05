@@ -29,7 +29,7 @@ Earlier runs needed rework that a plan rule can prevent:
 
 ## Deviations
 
-- The first edit of `docs/how-zero-works.md` failed its shape suite in P2. The step joined two sentences, and filed backlog entry 0000781.
+- The first edit of `docs/how-zero-works.md` failed its shape suite in P2. The step joined two sentences, and filed backlog entry 0000784.
 
 ## Validation results
 

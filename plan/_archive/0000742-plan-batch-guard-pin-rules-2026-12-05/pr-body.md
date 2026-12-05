@@ -4,7 +4,7 @@
 - If two or more units share a batch and run inline, the plan lists them as one unit.
 - A requirement that changes a guard or a hook lists each bypass form, with one acceptance criterion for each. The requirement template has a `## Bypass forms` section.
 - Each new or changed dependency gets a `Pin:` line in the build log. The plan compares the pin with the server that the project installs.
-- The step pulls in backlog entries 0000681, 0000701, and 0000721, and files 0000781.
+- The step pulls in backlog entries 0000681, 0000701, and 0000721, and files 0000784.
 
 ## Key decisions
 
