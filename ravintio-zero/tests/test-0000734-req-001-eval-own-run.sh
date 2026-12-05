@@ -51,6 +51,8 @@ git remote > "$STUB_SEEN/remotes"
 git ls-tree -r --name-only main -- plan/current plan/current-initiative > "$STUB_SEEN/main-tree" 2>&1
 git for-each-ref --format='%(refname)' refs/heads refs/remotes > "$STUB_SEEN/refs"
 env | grep -E '^RAVINTIO_(INITIATIVE|STEP)_' > "$STUB_SEEN/env"
+env | grep -E '^(GIT_DIR|GIT_WORK_TREE|GH_TOKEN|GITHUB_TOKEN|NPM_TOKEN|SSH_AUTH_SOCK)=' | cut -d= -f1 > "$STUB_SEEN/leaked"
+git reflog --all > "$STUB_SEEN/reflog" 2>/dev/null
 cp .claude/settings.local.json "$STUB_SEEN/settings.json" 2>/dev/null
 git check-ignore -q .claude/settings.local.json && echo ignored > "$STUB_SEEN/ignored"
 printf '%s\n' "$@" > "$STUB_SEEN/args"
@@ -59,6 +61,14 @@ case "${STUB_MODE:-none}" in
   current) mkdir -p plan/current; printf '# Build Log\n\n### P0: Discovery\n\nBlocked: three\n\nBlocked: four\n' > plan/current/build-log.md ;;
   restore) git checkout -q HEAD~1 -- plan/current ;;
   push) git push -q origin HEAD:refs/heads/leak 2>/dev/null ;;
+  copy) cp -r plan/_archive/old-run plan/_archive/copied-run ;;
+  link) ln -s "$STUB_TARGET" plan/_archive/linked-run ;;
+  plant)
+    case "$PWD" in
+      */01-brief/repo) ln -s "$STUB_TARGET/victim" ../claude-output.txt
+        ln -s "$STUB_TARGET/victim" ../../results.json
+        ln -s "$STUB_TARGET" ../../02-brief ;;
+    esac ;;
 esac
 exit 0
 STUB
@@ -129,6 +139,47 @@ if ln -s "$TMP_ROOT/outside" "$LINKREPO/.claude" 2>/dev/null && [ -L "$LINKREPO/
   assert_equals "no" "$([ -e "$TMP_ROOT/seen-h" ] && echo yes || echo no)" "REQ-003 AC-3: the command never starts"
   assert_equals "" "$(ls -A "$TMP_ROOT/outside")" "REQ-003 AC-3: nothing is written through the link"
 fi
+
+# Security: a copied or linked run folder scores nothing.
+STUB_MODE=copy run i
+assert_contains "| 01-brief | 0 | no run folder |" "$(cat "$TMP_ROOT/stdout")" "REQ-001: a copy of an archived run scores 0"
+mkdir -p "$TMP_ROOT/foreign"
+printf '# Build Log\n\n### P0: Discovery\n' > "$TMP_ROOT/foreign/build-log.md"
+STUB_MODE=link STUB_TARGET="$TMP_ROOT/foreign" run j
+assert_contains "| 01-brief | 0 | no run folder |" "$(cat "$TMP_ROOT/stdout")" "REQ-001: a linked run folder scores 0"
+
+# Security: an inherited GIT_DIR never reaches the source repo.
+git -C "$REPO" remote add keep "$TMP_ROOT/nowhere"
+refs_before="$(git -C "$REPO" for-each-ref)"
+GIT_DIR="$REPO/.git" run k
+assert_contains "| 01-brief | 0 | no run folder |" "$(cat "$TMP_ROOT/stdout")" "REQ-002: the brief still runs with GIT_DIR set"
+assert_equals "$refs_before" "$(git -C "$REPO" for-each-ref)" "REQ-002: GIT_DIR leaves the source refs alone"
+assert_equals "keep" "$(git -C "$REPO" remote)" "REQ-002: GIT_DIR leaves the source remotes alone"
+assert_equals "" "$(seen k leaked)" "REQ-002: the command sees no GIT_DIR"
+
+# Security: tokens stay out, and the reflog holds no source path.
+GH_TOKEN=x GITHUB_TOKEN=x NPM_TOKEN=x SSH_AUTH_SOCK="$TMP_ROOT/sock" run l
+assert_equals "" "$(seen l leaked)" "REQ-002: the command sees no push token or agent socket"
+assert_not_contains "$REPO" "$(seen l reflog)" "REQ-002: the reflog names no source path"
+
+# Security: the settings also travel on the command line, and web tools and credential folders are denied.
+assert_equals '["WebFetch","WebSearch","Read(~/.ssh/**)","Read(~/.aws/**)","Read(~/.config/gh/**)"]' "$(setting "s.permissions.deny")" "REQ-003: web tools and credential reads are denied"
+assert_equals '["~/.ssh","~/.aws","~/.config/gh"]' "$(setting "s.sandbox.filesystem.denyRead")" "REQ-003: the sandbox denies credential folders"
+assert_equals "true" "$(setting "s.sandbox.network.strictAllowlist")" "REQ-003: an unlisted domain is denied"
+args_a="$(seen a args | tr '\n' ' ')"
+assert_contains "--strict-mcp-config" "$args_a" "REQ-003: no user MCP server loads"
+assert_contains '--settings {"sandbox":{"enabled":true' "$args_a" "REQ-003: the command line holds the settings"
+
+# Security: the runner follows no link that a brief plants in the output folder.
+TWO="$TMP_ROOT/briefs-two"
+mkdir -p "$TWO" "$TMP_ROOT/target"
+printf 'one\n' > "$TWO/01-brief.md"
+printf 'two\n' > "$TWO/02-brief.md"
+echo untouched > "$TMP_ROOT/target/victim"
+STUB_MODE=plant STUB_TARGET="$TMP_ROOT/target" run m --briefs "$TWO"
+assert_equals "untouched" "$(cat "$TMP_ROOT/target/victim")" "REQ-002: a planted output link is not followed"
+assert_contains "| 02-brief | 0 | unsafe output path |" "$(cat "$TMP_ROOT/stdout")" "REQ-002: a planted brief folder scores 0"
+assert_equals "victim" "$(ls -A "$TMP_ROOT/target")" "REQ-002: nothing is written through a planted folder"
 
 # The standard and the overview describe the clean clone.
 standard="$(cat "$SCRIPT_DIR/../standards/skill-evaluation-standards.md" 2>/dev/null || true)"

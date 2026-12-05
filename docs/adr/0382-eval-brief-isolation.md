@@ -33,18 +33,21 @@ Before a brief starts, the runner removes `origin` and the inherited run state f
 | `sandbox.autoAllowBashIfSandboxed` | `true` |
 | `sandbox.allowUnsandboxedCommands` | `false` |
 | `sandbox.network.allowedDomains` | empty |
+| `sandbox.network.strictAllowlist` | `true` |
+| `sandbox.filesystem.denyRead` | `~/.ssh`, `~/.aws`, `~/.config/gh` |
 | `permissions.defaultMode` | `acceptEdits` |
 | `permissions.blockWritesOutsideWorkingDirectories` | `true` |
 | `permissions.allow` | `Skill`, `Agent` |
+| `permissions.deny` | `WebFetch`, `WebSearch`, and `Read` of the credential folders |
 
-The runner passes `--setting-sources project,local`, so no user setting widens a brief.
+The runner passes the same settings through `--settings`. It also passes `--strict-mcp-config` and `--setting-sources project,local`. The child environment holds no push token, no SSH agent socket, and no git location variable.
 
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
 | `--dangerously-skip-permissions` | No brief stops on a prompt | File edits could reach any path | Writes must stay inside the clone |
-| `--settings` on the command line | Beats project settings | Leaves no record in the clone | The chart asks for the clone's local settings |
+| `--settings` alone, with no file in the clone | Beats project settings | Leaves no record in the clone | The chart asks for the clone's local settings, so the runner uses both |
 | Keep user settings | A user login helper keeps working | A user rule could allow a write outside the clone | Isolation comes first |
 
 ## Affected Components
@@ -63,6 +66,7 @@ The runner passes `--setting-sources project,local`, so no user setting widens a
 
 **Risks:**
 - A later Claude Code release may rename a setting. Only a live run shows it.
+- A brief keeps the model login variables, such as `ANTHROPIC_API_KEY`, because `claude` needs them.
 
 ## Related ADRs
 

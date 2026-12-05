@@ -19,6 +19,9 @@ As a maintainer, I start each brief in a clean clone, so that the brief cannot r
 - Before the brief starts, the runner removes the run state paths that `design.md` lists.
 - It removes the `origin` remote and clones with no hard links.
 - The child environment holds no `RAVINTIO_INITIATIVE_` or `RAVINTIO_STEP_` variable.
+- It holds no push token, no SSH agent socket, and no git location variable.
+- The runner clears the reflog of the clone.
+- It follows no link that a brief plants in the output folder.
 
 ## Acceptance Criteria
 

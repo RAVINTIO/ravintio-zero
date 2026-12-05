@@ -18,6 +18,7 @@ As a maintainer, I get a score only from the run folder that the brief created, 
 
 - The runner scores a new `plan/_archive/` folder that holds a `build-log.md`.
 - With no such folder, it scores `plan/current/` only if the brief created or changed its `build-log.md`.
+- A run folder counts only if it is a plain folder in the clone, with a build log that the clone did not already hold.
 - In every other case, the brief scores 0 with the note `no run folder`.
 
 ## Acceptance Criteria

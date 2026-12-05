@@ -35,7 +35,7 @@ Before a brief starts, the runner prepares its clone (ADR-0382):
    - `plan/current-initiative/`
    - the sentinels `.orchestrator-active`, `.orchestrator-ack`, `.run-mode`, `.run-speed`, and `.feature-id` in `plan/`
 2. After a removal, `main` is the only local branch and points at that commit.
-3. It removes the `origin` remote, so a brief has no route back to your repo.
+3. It removes the `origin` remote, so a brief has no remote to push to. It also clears the reflog, which names your repo path.
 4. It writes `.claude/settings.local.json` and tells git to ignore it.
 
 | Setting in the clone | Effect |
@@ -43,12 +43,22 @@ Before a brief starts, the runner prepares its clone (ADR-0382):
 | `sandbox.enabled` and `sandbox.autoAllowBashIfSandboxed` | Shell commands run in the sandbox with no prompt. |
 | `sandbox.failIfUnavailable` | `claude` does not start on a machine with no sandbox, and the brief scores 0. |
 | `sandbox.allowUnsandboxedCommands: false` | No command leaves the sandbox. |
-| `sandbox.network.allowedDomains: []` | The settings allow no network domain. |
+| `sandbox.network.allowedDomains: []` and `strictAllowlist` | The settings list no network domain and ask for a refusal of every other one. |
+| `sandbox.filesystem.denyRead` | Shell commands cannot read `~/.ssh`, `~/.aws`, or `~/.config/gh`. |
 | `permissions.defaultMode: acceptEdits` | File edits need no prompt. |
 | `permissions.blockWritesOutsideWorkingDirectories` | File edits stay inside the clone. |
 | `permissions.allow` | The brief may use `Skill` and `Agent`. |
+| `permissions.deny` | The brief cannot use `WebFetch` or `WebSearch`, or read those credential folders. |
 
-The runner also passes `--setting-sources project,local`, so your user settings do not apply to a brief. Managed settings on the machine still apply. The sandbox limits writes, and a brief can still read files outside its clone.
+The runner also passes these flags:
+
+- `--settings`, with the same settings as the file
+- `--strict-mcp-config`, so no MCP server of yours loads
+- `--setting-sources project,local`, so the runner does not load your user settings
+
+Managed settings on the machine still apply. A brief can still read other files outside its clone. Stub commands test these settings, and no test proves how a real `claude` applies them.
+
+The runner removes any link that a brief plants at a result file. It fails a brief whose output folder is a link. It counts a run folder only if it is a plain folder in the clone with a new build log.
 
 The clone holds only the files that git tracks. If git ignores your installed skills and hooks, a brief runs without them.
 
@@ -139,6 +149,8 @@ If Langfuse rejects any event or an upload fails, the runner prints one line wit
 The runner gives the `claude` command a copy of the environment. The copy leaves out these variables:
 
 - each `LANGFUSE_`, `RAVINTIO_INITIATIVE_`, or `RAVINTIO_STEP_` variable
+- `GH_TOKEN`, `GITHUB_TOKEN`, `NPM_TOKEN`, and `SSH_AUTH_SOCK`
+- git location variables, such as `GIT_DIR`
 - an `OTEL_` variable that holds a key
 
 The command runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.

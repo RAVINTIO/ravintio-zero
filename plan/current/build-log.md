@@ -120,6 +120,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 1 cycle, final `prose-check.mjs` exit 0. Changes: the ADR-0382 summary and context, one sentence in the architecture overview, and the environment sentences in the evaluation standard.
 - Agent: docs edit pass (primary, claude-sonnet-5-5)
 - Agent: security review (primary, claude-opus-5-5)
+
+- Self-correct cycle 1: check security review. Error: 2 High findings, an inherited `GIT_DIR` reaching the source repo and a brief planting links in the output folder. Fix: 16 new assertions, then the runner change. Result: 43 passed, 0 failed.
+
+Rework: REQ-002: security review found that an inherited GIT_DIR reaches the source repo and planted output links stay open (2026-12-05T02:33:51Z)
+
+Rework: REQ-001: security review found that a copied or linked run folder scores (2026-12-05T02:33:51Z)
+
+Rework: REQ-003: security review found settings that could fail open and open web tools (2026-12-05T02:33:51Z)
+
+- Tests run: REQ-002: test-0000734-req-001-eval-own-run.sh, test-0000642-req-001-002-runner.sh, test-0000643-req-002-runner-options.sh, test-0000643-req-004-no-key.sh, test-0000643-req-007-rejected-upload.sh (2026-12-05T02:33:51Z)
 ---
 
 ## Summary (filled at ship, P4)

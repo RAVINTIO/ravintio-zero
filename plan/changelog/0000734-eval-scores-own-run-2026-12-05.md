@@ -27,6 +27,8 @@ version: "0.1.0"
 
 `gate-write` blocked a command that wrote a scratch script to `.t/`. Nothing in the command ran. The agent then made the same edits with the edit tools.
 
+The P3 security review found 2 High and 3 Medium findings in the runner. The agent added failing tests and fixed them. One cycle passed.
+
 ## Quirks
 
 A brief clone holds only tracked files, so it holds no installed skill in this repo. Backlog entry 0000754 records it.
