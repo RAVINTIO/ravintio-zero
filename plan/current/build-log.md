@@ -111,6 +111,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-002 (2026-12-05T04:36:22Z)
 - Done: REQ-002 test-writer (test, primary, high, 2026-12-05T04:36:22Z)
 - In progress: REQ-002 implementer (2026-12-05T04:36:25Z)
+- GREEN: REQ-002 (2026-12-05T04:42:36Z)
+- Done: REQ-002 implementer (code, primary, high, 2026-12-05T04:42:36Z)
+- One unit ran the green and refactor phases of REQ-002 together (2026-12-05T04:42:36Z)
+- Tests run: REQ-002: test-0000739-req-001-002-uncommitted-entries.sh, test-0000450-req-001, test-0000738-req-001-002, test-0000164-req-008, test-0000042-req-010 (2026-12-05T04:42:36Z)
+- Hook block in the REQ-002 implementer: block-forced-add refused a command that held a scratch probe with a variable in a git add. Nothing ran. The unit dropped the probe and ran the refactor edit alone (2026-12-05T04:42:36Z)
+- In progress: REQ-002 reviewer (2026-12-05T04:42:36Z)
 
 ---
 
