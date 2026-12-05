@@ -139,7 +139,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 5 | 0000738-reserve-ids-against-base | Steps reserve ids against the base counter | 0000677, 0000697, 0000710 | minor | 0.191.0 | merged | ids | |
 | 6 | 0000739-status-warns-uncommitted-entries | The status script warns about uncommitted entries | 0000732 | minor | | pending | ids | |
 | 7 | 0000740-restart-merges-initiative-tip | A restart merges the initiative tip | 0000688 | minor | | pending | driver | |
-| 8 | 0000741-new-plan-scan-causes | New plan scan causes | 0000665, 0000684, 0000698 | minor | | pending | plan | |
+| 8 | 0000741-new-plan-scan-causes | New plan scan causes | 0000665, 0000684, 0000698 | minor | 0.194.0 | merged | plan | |
 | 9 | 0000742-plan-batch-guard-pin-rules | Plan rules for batches, guard bypasses, and pins | 0000681, 0000701, 0000721 | minor | | pending | plan | |
 | 10 | 0000743-implement-preflight-and-linters | Implement runs the pre-flight and linters | 0000667, 0000702 | minor | | pending | implement | |
 | 11 | 0000744-runner-named-suites | The runner runs named suites | 0000726 | minor | | pending | runner | |
@@ -163,3 +163,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 5 | #311 | tag v0.191.0 | 0.191.0 | 2026-12-05T03:08:40Z |
 | 3 | #312 | tag v0.192.0 | 0.192.0 | 2026-12-05T03:28:31Z |
 | 1 | #313 | tag v0.193.0 | 0.193.0 | 2026-12-05T03:42:10Z |
+| 8 | #314 | tag v0.194.0 | 0.194.0 | 2026-12-05T04:13:04Z |
