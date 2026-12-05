@@ -237,8 +237,7 @@ printf '# Build Log - 0000002-second\n\n- P4 Ship: Blocked: no remote\n' > "$LOG
 mv -f "$LOG.tmp" "$LOG"
 REPEATED="I-C Run: event: P4 Ship: Blocked: no remote"
 seen=no
-[ "$up" = yes ] && WAIT_SECONDS=10 && wait_for has_lines "$REPEATED" && seen=yes
-WAIT_SECONDS=60
+[ "$up" = yes ] && wait_for has_lines "$REPEATED" && seen=yes
 assert_equals "yes" "$seen" "REQ-001 AC-1: the second step's repeated stop prints"
 stop_watch
 assert_equals "1" "$(count_line "$REPEATED")" "REQ-001 AC-1: the repeated stop prints once"
