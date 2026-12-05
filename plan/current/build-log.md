@@ -96,3 +96,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (content, inline, none, 2026-12-05T01:19:47Z)
 - Tests run: REQ-001: test-0000738-req-001-002-reserve-above-base.sh, test-0000199-req-001-003, test-0000247-req-002, test-0000352-req-001, test-0000399-req-002 (2026-12-05T01:19:47Z)
 - Tests run: REQ-002: test-0000738-req-001-002-reserve-above-base.sh, test-0000493-req-004, test-0000164-req-008 (2026-12-05T01:19:47Z)
+- RED: U2 (2026-12-05T01:20:38Z)
+- GREEN: U2 (2026-12-05T01:23:02Z)
+- Done: U2 (content, inline, none, 2026-12-05T01:23:02Z)
+- Tests run: REQ-001: test-0000738-req-001-002, test-0000043-req-001, test-0000646-req-001, test-0000382-req-006, test-0000151-req-011 (2026-12-05T01:23:02Z)
+- Rework: U2: the new rule bullet split the rm-filing-draft rule text, so it moved to the end of the section (2026-12-05T01:23:02Z)

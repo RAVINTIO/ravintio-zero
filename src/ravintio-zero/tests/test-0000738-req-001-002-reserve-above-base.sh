@@ -144,4 +144,7 @@ assert_equals "$refs_before" "$(git -C "$N" for-each-ref; git -C "$N" rev-parse 
 assert_equals "$fetch_before" "$(cat "$N/.git/FETCH_HEAD" 2>/dev/null || echo absent)" "req-002 AC-3: FETCH_HEAD stays"
 assert_equals " M plan/backlog/.next-id" "$(git -C "$N" status --porcelain)" "req-002 AC-3: only the counter changes"
 
+echo "=== req-001: the standard states the rule ==="
+assert_rule rm-reserve-base "reserve-id.mjs" "initiative branch" "docs/adr/.next-id" "warns"
+
 print_summary
