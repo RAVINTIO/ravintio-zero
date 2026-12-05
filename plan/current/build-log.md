@@ -99,3 +99,9 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Done: late-reply-case (test, inline, none, 2026-12-05T08:33:45Z)
 - Tests run: REQ-001: test-0000320-req-004-final-reply-prefix.sh, 41 passed (2026-12-05T08:33:45Z)
 - Lint: late-reply-case: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:33:52Z)
+- In progress: living-docs (2026-12-05T08:34:06Z)
+- RED: living-docs (docs, 2026-12-05T08:34:06Z)
+- GREEN: living-docs (docs, 2026-12-05T08:34:15Z)
+- Done: living-docs (docs, inline, none, 2026-12-05T08:34:15Z)
+- Note: living-docs has no executable check, so its RED and GREEN lines state no failing test run
+- Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:34:22Z)
