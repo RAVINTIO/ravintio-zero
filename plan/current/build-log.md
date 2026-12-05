@@ -1,0 +1,78 @@
+---
+title: "Build Log - 0000747-ship-order-and-suite-reuse"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000747-ship-order-and-suite-reuse
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000747-ship-order-and-suite-reuse` |
+| Pipeline start | `2026-12-05T04:20:39Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:20:39Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative 0000733 step 14 |
+
+Run mode: autonomous (2026-12-05T04:22:30Z)
+
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+
+Hook block (between 2026-12-05T04:20:54Z and 2026-12-05T04:21:30Z): `gate-write` blocked the first baseline call. The call redirected the suite output to a folder inside the worktree, and no design existed. Start action 4 requires the output outside the repo. The second call has no redirect, writes nothing in the repo, and leaves the output in the harness task file. `hook-enforcement.md` states that targets outside the project pass.
+
+Baseline: started on base commit `09b69a00` between 2026-12-05T04:20:54Z and 2026-12-05T04:21:30Z. Output: `/private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-14/413761a9-e93e-4d1e-93f4-0b6f9949654a/tasks/b7s42v1g5.output`
+
+Queue item changelog-path-shared-by-implement-and-ship: filed as backlog entry 0000775.
+
+Adoption mode: standard-iterative (signal: `plan/_archive/` and `docs/about.md` exist)
+
+Version: 0.195.0 planned (minor from 0.194.0). The merge queue sets the released version.
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `{{count}}` |
+| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
+| Total agents spawned | `{{count}}` |
+| Total MCP calls | `{{count}}` |
+| Phases using parallelism | `{{count}}` |
+| Primary tier agent calls | `{{count}}` |
+| Cheaper tier agent calls | `{{count}}` |
+| Self-corrections | `{{count}}` |
+| Phases skipped | `{{list or "none"}}` |
