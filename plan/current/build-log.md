@@ -99,3 +99,7 @@ Complete: P1 (2026-12-05T05:39:06Z)
 - Tests run: REQ-001: test-0000742-req-001-003-plan-rules.sh and 26 impact suites (2026-12-05T05:40:13Z)
 - Tests run: REQ-002: test-0000742-req-001-003-plan-rules.sh (2026-12-05T05:40:13Z)
 - Tests run: REQ-003: test-0000742-req-001-003-plan-rules.sh (2026-12-05T05:40:13Z)
+- RED: U-2 (docs, 2026-12-05T05:40:40Z)
+- GREEN: U-2 (docs, 2026-12-05T05:40:48Z)
+- Done: U-2 (docs, inline, none, 2026-12-05T05:40:48Z)
+- U-2 has no executable check, so its RED and GREEN lines record no test run.
