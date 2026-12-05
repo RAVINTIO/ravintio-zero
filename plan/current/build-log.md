@@ -139,11 +139,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:01:43Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T05:15:53Z` |
+| Wall clock | `14` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
 | Parallel task batches | `1` |
 | Notes | The docs edit pass and the security review run in one batch |
@@ -158,6 +158,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Verification: 6 of 6 acceptance criteria verified by running both scripts on a fixture repo (2026-12-05T05:13:31Z)
 - Baseline recorded: no inherited failure. The base run passed 593 feature suites and 19 regression suites (2026-12-05T05:13:31Z)
 - OS gap: local macos, CI ubuntu, windows
+- Tests run: REQ-002: 131 suites that read a touched file, on the final code, in a clean clone: 131 passed, 0 failed (2026-12-05T05:15:53Z)
+- Gate: autonomous, evidence in plan/current/acceptance-evidence.md (2026-12-05T05:15:53Z)
+- Complete: P3 (2026-12-05T05:15:53Z)
 
 ---
 
