@@ -129,8 +129,8 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:34:46Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T10:10:41Z` |
+| Wall clock | `276` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -155,3 +155,5 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: full suite: 591 feature suites passed and 4 failed with a PowerShell stack overflow, and 19 regression suites passed (2026-12-05T09:22:52Z)
 - Tests run: the 4 failed suites passed on a rerun in a clean clone, with no change. Backlog entry 0000792 records the fault. (2026-12-05T09:22:52Z)
+- Tests run: full suite, second run in a clean clone: 595 feature suites and 19 regression suites passed (2026-12-05T10:10:41Z)
+- Complete: P3 (2026-12-05T10:10:41Z)
