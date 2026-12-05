@@ -27,6 +27,7 @@ responsibilities:
   - "Give each step session a private temp folder at {worktree}/.t in the Claude Code sandbox, remove the merged step worktree, and make five suites and the git-isolation helper remove their temp folders on a stop signal"
   - "Append each RED, GREEN, and Done marker line to the build log with a clock-read time, through build-log-mark.mjs"
   - "Fail a phase block whose Start is later than the first commit of that phase's artifacts, through build-log-check.mjs"
+  - "Check the markers of one unit at its Done line, through build-log-check.mjs --unit"
   - "Track installed skill directories via .ravintio-manifest for safe re-runs"
   - "Copy skill and hook files in setup.ps1 with System.IO calls, and check each installed skill against its source folder"
   - "Record the active setup flags in plan/state/{tool}.md, tracked, and retract any legacy setup-config record on the next run"

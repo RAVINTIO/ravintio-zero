@@ -103,6 +103,11 @@ Complete: P1 (2026-12-05T08:33:51Z)
 - Improve: REQ-003: cycle 2: both checks derive the range start: one lookup helper: suite pass (2026-12-05T08:45:10Z)
 - Lint: U-all: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:45:10Z)
 - Done: U-all (code, primary, high, 2026-12-05T08:45:10Z)
+- RED: living-docs (docs, 2026-12-05T08:45:33Z)
+- GREEN: living-docs (docs, 2026-12-05T08:45:52Z)
+- Done: living-docs (docs, inline, none, 2026-12-05T08:45:52Z)
+- Note: living-docs has no executable check, so its RED and GREEN lines state no failing test run
+- Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:45:53Z)
 
 ---
 
