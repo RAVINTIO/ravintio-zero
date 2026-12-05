@@ -21,6 +21,7 @@ As the human on the loop, I keep a stop live until a step resolves it.
 - The driver records an open `Blocked:` or `Question:` line with the count of `Resolved:` lines.
 - The record stays live until the log holds more `Resolved:` lines than the record.
 - The record is a file in the log folder. It names the feature id.
+- A new driver reads the record before it queues a ready step. A live record holds the step back.
 - The serial path and the concurrent path follow the same rules.
 
 ## Acceptance Criteria

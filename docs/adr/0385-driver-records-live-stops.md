@@ -19,7 +19,7 @@ The driver read a step build log only after the session ended. On 2026-11-29 a s
 
 ## Decision
 
-The driver reads the step build log on each stream event and once a second. It records an open stop line with the count of `Resolved:` lines. The stop stays live until the log holds more `Resolved:` lines. The record is `plan/.initiative-logs/step-{n}.stop.json`, owned by the driver, and it names the feature id. The driver stops the step when the session ends, not before.
+The driver reads the step build log on each stream event and once a second. It records an open stop line with the count of `Resolved:` lines. The stop stays live until the log holds more `Resolved:` lines. The record is `plan/.initiative-logs/step-{n}.stop.json`, owned by the driver, and it names the feature id. The driver stops the step when the session ends, not before. It also reads the record before it queues a ready step, so a restart or a handoff never merges a stopped step.
 
 If the last line that a session adds to the build log is a `Resolved:` line, the next resume does not count. A step gets at most 5 uncounted resumes in one driver run.
 

@@ -103,3 +103,6 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Deviation: step-stops.mjs joins the restart watch list, because blockIn moved out of a watched file (2026-12-05T04:54:29Z)
 - Dispatch note: the green subagent started the full suite by mistake and stopped its own task (2026-12-05T04:54:29Z)
 - Rework: REQ-001: review found that a restart queues a ready step with a live record, and an old archive folder never clears one (2026-12-05T04:56:45Z)
+- Tests run: REQ-001: test-0000737-req-001-live-stop.sh and the 0000250, 0000354, 0000379, 0000493, and 0000511 driver suites, 62 passed in the new suite (2026-12-05T05:03:25Z)
+- Improve: REQ-001: cycle 1 found two bugs, and both have a fix and a case (2026-12-05T05:03:25Z)
+- Done: req-001 (code, primary, high, 2026-12-05T05:03:26Z)

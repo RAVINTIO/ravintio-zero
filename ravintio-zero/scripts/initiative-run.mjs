@@ -235,6 +235,11 @@
 // "Resolved:" lines, also under a new driver. The driver stops the step when the session ends and
 // not before. It removes the record when the stop clears and when the step merges. It ignores a
 // record for another feature. It refuses a symlinked record path.
+// A live record also holds back a step that wrote ready. Before a new driver queues that step, it
+// reads the log in the step worktree. While the stop stays live, it runs a session in the worktree
+// and queues nothing unless a "Resolved:" line follows. A handoff driver does not queue an adopted
+// step with a live record. It stops new starts. While the old driver still runs that session, the
+// handoff driver adopts the step and starts no second session.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, chmodSync, closeSync, constants as fsConstants, cpSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
@@ -568,6 +573,15 @@ function stopRecord(root, position, featureId) {
   const stops = openStopRecord(root, position, featureId);
   if (!stops) throw new Stop('I-C Run: Blocked: refused a symlinked step stop record path');
   return stops;
+}
+
+// Returns the live stop line of a concurrent step that wrote ready, or '' (0000737, ADR 0385). It
+// reads the log in the step worktree first, so a Resolved: line there clears the record. A missing
+// worktree keeps the record.
+function readyStop(root, n, featureId) {
+  const stops = stopRecord(root, n, featureId);
+  stops.observe(areaPath(root, WORKTREES, `step-${n}`, worktreeRefusal), 0);
+  return stops.line() ?? '';
 }
 
 // Returns the commit that the branch ref points to, or '' if git or the ref is unreadable.
@@ -1665,7 +1679,8 @@ async function schedule(root, cfg, rm, handoff = 0) {
   if (!handoff) resumeFromPause(root);
 
   // One record per chart step. Driver restart: a ready file queues the step, and a running file
-  // without ready restarts its session in the existing worktree.
+  // without ready restarts its session in the existing worktree. A ready step with a live stop
+  // record restarts its session too (0000737).
   const recs = new Map();
   const recFor = (s) => {
     if (!POSITION.test(String(s.step))) throw new Stop(`I-C Run: Blocked: step ${String(s.step).slice(0, 40)} is not a valid step number`);
@@ -1680,20 +1695,19 @@ async function schedule(root, cfg, rm, handoff = 0) {
       continue;
     }
     const c = readControl(root, s.step, s.featureId);
-    if (c.ready) {
+    const held = c.ready ? readyStop(root, s.step, s.featureId) : '';
+    if (c.ready && !held) {
       rec.state = 'ready';
       rec.pr = c.ready;
       readyOrder.push(s.step);
       out(`I-D Advance: Ready: step ${s.step} has PR #${c.ready} waiting for the queue`);
-    } else if (c.running) {
-      if (handoff && runningPid(root, s.step) === handoff && alive(handoff)) {
-        // The old driver still supervises this session. Track it and start no second one.
-        rec.state = 'running';
-        rec.adopted = true;
-        out(`I-C Run: Adopted: step ${s.step} runs under the old driver`);
-      } else {
-        rec.resume = true;
-      }
+    } else if (c.running && handoff && runningPid(root, s.step) === handoff && alive(handoff)) {
+      // The old driver still supervises this session. Track it and start no second one.
+      rec.state = 'running';
+      rec.adopted = true;
+      out(`I-C Run: Adopted: step ${s.step} runs under the old driver`);
+    } else if (c.running || held) {
+      rec.resume = true;
     }
     if (!handoff) clearStopped(root, s.step);
   }
@@ -1746,14 +1760,20 @@ async function schedule(root, cfg, rm, handoff = 0) {
     woken = false;
   };
 
-  // Tracks the steps that the old driver still runs. A ready file queues the step. A stopped file
-  // stops new starts. A dead supervisor turns the step into a session restart.
+  // Tracks the steps that the old driver still runs. A ready file queues the step, unless a stop
+  // record is live, which stops new starts. A stopped file stops new starts. A dead supervisor turns
+  // the step into a session restart.
   const pollAdopted = () => {
     for (const rec of recs.values()) {
       if (!rec.adopted || rec.state !== 'running') continue;
       const c = readControl(root, rec.n, rec.featureId);
       const stopped = readStopped(root, rec.n);
-      if (c.ready) {
+      const held = c.ready ? readyStop(root, rec.n, rec.featureId) : '';
+      if (held) {
+        rec.adopted = false;
+        rec.state = 'stopped';
+        setStop(`I-C Run: Blocked: step ${rec.n} stopped. ${held}`, rec);
+      } else if (c.ready) {
         rec.adopted = false;
         rec.state = 'ready';
         rec.pr = c.ready;

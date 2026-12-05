@@ -146,7 +146,9 @@ export function openStopRecord(root, position, featureId) {
   let record = loadRecord(file, featureId);
   return {
     observe(cwd, since) {
-      const text = stepLog(cwd, featureId, since);
+      // A held record reads an archived log of any age. An appended line leaves the folder time as
+      // it was, and a Resolved: line there must still clear the record.
+      const text = stepLog(cwd, featureId, record ? 0 : since);
       if (text !== null) {
         const resolved = resolvedCount(text);
         if (record && resolved > record.resolved) {
