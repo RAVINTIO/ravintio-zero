@@ -19,6 +19,7 @@ As the human on the loop, I keep both resumes after a resolved block.
 
 - The driver compares the build log at the start and at the end of each session.
 - If the last added line is a `Resolved:` line, the driver does not count the next resume.
+- The comparison skips the summary table, template comments, and divider lines.
 - A step gets at most 5 uncounted resumes in one driver run.
 - The serial path and the concurrent path follow the same rules.
 

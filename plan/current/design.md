@@ -48,6 +48,7 @@ Behaviour:
 - The record lives in the log folder, so a new driver reads it. It names the feature id, and the driver ignores a record for another feature.
 - The driver does not count a resume if the last line that the session added to the build log is a `Resolved:` line. It skips the count for at most 5 resumes of a step.
 - A real build log ends with the summary table, so the rule reads added lines and not the end of the file.
+- The comparison skips the summary table, template comments, and divider lines.
 - Both the serial path and the concurrent path use the same rules.
 
 ## Component Paths

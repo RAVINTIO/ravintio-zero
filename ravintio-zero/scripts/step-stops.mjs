@@ -8,9 +8,11 @@
 // The record is plan/.initiative-logs/step-{position}.stop.json under the main root, with mode 600.
 // It holds featureId, line, and resolved. The line is data only. It never reaches a shell or a path.
 //
-// The driver reads the log at both ends of a session. The added lines are the non-blank lines of the
-// end text that the start text does not account for. A real log ends with a summary table, so the
-// last added line counts and the end of the file does not.
+// The driver reads the log at both ends of a session. A real log ends with template text, so the
+// last added line counts and the end of the file does not. The driver first drops the template
+// comments and the Summary section from both texts. Lines appended after the Summary table stay.
+// The added lines are the lines of the end text that the start text does not account for. A blank
+// line and a bare "---" divider never count as added.
 //
 // Exports:
 //   MAX_LINE                              the longest line the driver prints or records
@@ -36,6 +38,11 @@ const ARCHIVE = 'plan/_archive';
 // such as "13:41 I-D Advance: " (0000440).
 const BLOCK_LINE = /^\s*(?:[-*+]\s+)?(?:\d{1,2}:\d{2}\s+)?(?:[^:\n]{1,30}:\s+)?(?:Blocked:|Question:)/;
 const RESOLVED_LINE = /^\s*(?:[-*+]\s+)?Resolved:/;
+
+// Template text in a build log. A comment opens at the start of a line, and its first "-->" ends a
+// line. The Summary section is its heading, then the blank lines and table rows below it.
+const COMMENT = /^<!--(?:(?!-->)[\s\S])*-->[ \t]*\r?$/gm;
+const SUMMARY = /^## Summary[^\n]*(?:\n|$)(?:[ \t]*\r?\n|\|[^\n]*(?:\n|$))*/m;
 
 // Returns the last Blocked: or Question: line when no Resolved: line follows it, else null.
 export function blockIn(text) {
@@ -126,15 +133,17 @@ export function sessionLog(cwd, featureId) {
   return stepLog(cwd, featureId, 0) ?? (noLog(cwd, featureId) ? '' : null);
 }
 
-// Returns the non-blank lines of the end text that the start text does not account for, in file
-// order. Each start line accounts for one equal end line.
+const logLines = (text) => text.replace(COMMENT, '').replace(SUMMARY, '').split(/\r?\n/);
+
+// Returns the lines of the end text that the start text does not account for, in file order. Each
+// start line accounts for one equal end line. Template text, blank lines, and dividers drop out.
 function addedLines(start, end) {
   const left = new Map();
-  for (const line of start.split(/\r?\n/)) left.set(line, (left.get(line) ?? 0) + 1);
-  return end.split(/\r?\n/).filter((line) => {
+  for (const line of logLines(start)) left.set(line, (left.get(line) ?? 0) + 1);
+  return logLines(end).filter((line) => {
     const known = left.get(line) ?? 0;
     if (known > 0) left.set(line, known - 1);
-    return known === 0 && line.trim() !== '';
+    return known === 0 && !['', '---'].includes(line.trim());
   });
 }
 

@@ -270,6 +270,59 @@ run_serial "$R" unlink
 check "symlink at start" "$R" 3 0 2
 
 echo ""
+echo "=== req-002: a log made from the real template keeps the last added line ==="
+TEMPLATE="$SCRIPT_DIR/../templates/build-log.template.md"
+
+# insert <from> <to> <p0|summary> <text>. Copies a build log and inserts lines above a divider: the
+# first one under the P0 heading, or the last one, which precedes the Summary heading.
+insert() {
+  node -e '
+    const fs = require("fs");
+    const [from, to, where, text] = process.argv.slice(1);
+    const lines = fs.readFileSync(from, "utf8").split("\n");
+    const p0 = lines.indexOf("### P0: Discovery");
+    const at = where === "p0" ? lines.indexOf("---", p0) : lines.lastIndexOf("---");
+    if (p0 < 0 || at < 0) process.exit(1);
+    lines.splice(at, 0, ...text.split("\n"), "");
+    fs.writeFileSync(to, lines.join("\n"));
+  ' "$@"
+}
+
+# resolves <start file or ''> <end file>. Prints the result of endsOnResolve.
+resolves() {
+  node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    import { pathToFileURL } from "node:url";
+    const [module, start, end] = process.argv.slice(1);
+    const { endsOnResolve } = await import(pathToFileURL(module).href);
+    const read = (file) => (file ? readFileSync(file, "utf8") : "");
+    console.log(endsOnResolve(read(start), read(end)));
+  ' "$SCRIPT_DIR/../scripts/step-stops.mjs" "$@"
+}
+
+FIRST="$WORK/flow-a.md"
+insert "$TEMPLATE" "$FIRST" p0 '- Blocked: which store
+- Resolved: the human answered'
+assert_equals "true" "$(resolves '' "$FIRST")" "template: a new log with a Resolved: line in P0 ends on it"
+
+insert "$FIRST" "$WORK/flow-b.md" summary '---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Model tier | primary |
+
+- Blocked: which table
+- Resolved: the human answered'
+assert_equals "true" "$(resolves "$FIRST" "$WORK/flow-b.md")" "template: a new phase block with its own divider ends on its Resolved: line"
+
+{ cat "$FIRST"; printf -- '- Resolved: a later answer\n'; } > "$WORK/after-resolve.md"
+assert_equals "true" "$(resolves "$FIRST" "$WORK/after-resolve.md")" "template: a Resolved: line after the Summary table counts"
+{ cat "$WORK/flow-b.md"; printf -- '- Finding: more work followed\n'; } > "$WORK/after-work.md"
+assert_equals "false" "$(resolves "$FIRST" "$WORK/after-work.md")" "template: a work line after the Summary table counts"
+
+echo ""
 echo "=== req-002: the driver header states the rule ==="
 assert_contains "this resume is not counted" "$(grep '^//' "$DRIVER")" "the header names the uncounted resume line"
 
