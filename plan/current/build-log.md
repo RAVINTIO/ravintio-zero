@@ -153,3 +153,5 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Not run locally: actionlint and zizmor, which command -v and the common install folders do not hold. No workflow file changed.
 - Security findings: S-001 to S-006 stay open, and backlog entry 0000791 holds them
 - OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: 591 feature suites passed and 4 failed with a PowerShell stack overflow, and 19 regression suites passed (2026-12-05T09:22:52Z)
+- Tests run: the 4 failed suites passed on a rerun in a clean clone, with no change. Backlog entry 0000792 records the fault. (2026-12-05T09:22:52Z)
