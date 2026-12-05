@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000788 - Four PowerShell suites overflowed the stack in a baseline run"
+title: "Backlog Entry: 0000791 - Four PowerShell suites overflowed the stack in a baseline run"
 summary: "Four .ps1 suites printed Stack overflow in one local baseline run and passed in the next run."
 status: "open"
 priority: "low"
 theme: "testing"
 ---
-# Backlog Entry: 0000788 - Four PowerShell suites overflowed the stack in a baseline run
+# Backlog Entry: 0000791 - Four PowerShell suites overflowed the stack in a baseline run
 
 **Source feature:** 0000744-runner-named-suites
 

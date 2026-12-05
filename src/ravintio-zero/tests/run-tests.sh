@@ -3,7 +3,7 @@
 # Usage: bash ravintio-zero/tests/run-tests.sh [suite ...]
 #   With no suite, every suite runs. A suite is a file name, regression/{name}, or a path (0000744).
 # Environment:
-#   RAVINTIO_SUITE_TIMEOUT=<s>  seconds each suite may run, default 1800 (0000744 ADR-0387)
+#   RAVINTIO_SUITE_TIMEOUT=<s>  seconds each suite may run, default 1800 (0000744 ADR-0388)
 #   RAVINTIO_TIMEOUT_NO_PERL=1  run with no time limit, as on a machine with no perl
 #   RAVINTIO_PWSH=<path>        PowerShell 7 program to run .ps1 suites (default: pwsh)
 #   RAVINTIO_REQUIRE_PWSH=1     fail the run when pwsh is missing (0000036 ADR-002)
@@ -68,7 +68,7 @@ for arg in "$@"; do
   fi
 done
 
-# Runs its arguments for at most $1 seconds (0000744 ADR-0387). At the limit it ends the command
+# Runs its arguments for at most $1 seconds (0000744 ADR-0388). At the limit it ends the command
 # and its child processes and exits 124. A command that exits 124 by itself exits 1 instead.
 LIMIT_PL='
 use strict; use warnings;

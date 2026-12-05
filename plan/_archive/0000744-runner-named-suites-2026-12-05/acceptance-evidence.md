@@ -16,7 +16,7 @@ version: "0.1.0"
 | Pack mirror, prose, docs, and archetype checks | passed |
 | Self-correction cycles in P3 | 0 |
 
-Later commits change only files under `plan/`. The local run was on macOS. CI runs Ubuntu and Windows. The 4 baseline failures printed `Stack overflow` and passed in both later runs. Backlog entry 0000788 records them.
+Later commits change only files under `plan/`. The local run was on macOS. CI runs Ubuntu and Windows. The 4 baseline failures printed `Stack overflow` and passed in both later runs. Backlog entry 0000791 records them.
 
 ## Security
 
@@ -40,4 +40,4 @@ Only exit 0 passes a suite. Before this change, the runner counted a suite that 
 
 ## Docs edit pass
 
-One cycle on ADR 0387, the architecture overview, both `tests/README.md` copies, and the changelog. `prose-check.mjs` exit 0.
+One cycle on ADR 0388, the architecture overview, both `tests/README.md` copies, and the changelog. `prose-check.mjs` exit 0.

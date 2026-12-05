@@ -1,16 +1,16 @@
 ---
-title: "ADR 0387: The runner limits each suite with an inline Perl program"
+title: "ADR 0388: The runner limits each suite with an inline Perl program"
 summary: "run-tests.sh stops a suite and its process tree at a time limit, with no new helper file."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0387 - The runner limits each suite with an inline Perl program
+# ADR-0388 - The runner limits each suite with an inline Perl program
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000744-runner-named-suites
 **Component:** ravintio-zero
-**File:** `docs/adr/0387-suite-time-limit-in-the-runner.md`
+**File:** `docs/adr/0388-suite-time-limit-in-the-runner.md`
 **Date:** 2026-12-05T08:33:57Z
 
 ## Context

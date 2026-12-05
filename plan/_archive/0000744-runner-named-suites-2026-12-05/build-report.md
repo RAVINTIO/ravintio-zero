@@ -39,7 +39,7 @@ Postmortems: none
 
 ## Inherited failures
 
-All 4 passed in the P2 and P3 runs. Backlog entry 0000788 records them.
+All 4 passed in the P2 and P3 runs. Backlog entry 0000791 records them.
 
 - `test-0000040-req-002-003-ps1-shape-check.ps1`
 - `test-0000151-req-004-prune-retired-hooks.ps1`

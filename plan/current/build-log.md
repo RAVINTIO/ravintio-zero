@@ -201,3 +201,9 @@ Complete: P4 (2026-12-05T10:23:57Z)
 - PR 321: every check passed on the head before the archive (2026-12-05T10:32:20Z)
 CI duration: 404s (run 47509261175, 2026-12-05T10:32:20Z)
 - Note: the archive commit `0847fc3c` removed `plan/current/` but held no archive file, because a failed stage command came before it. A later commit added all the files (2026-12-05T10:33:14Z)
+
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Rework: base merge of step 13, with conflicts in `docs/how-zero-works.md` and three shared files (2026-12-05T10:40:34Z)
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Id collisions: ADR 0387 became 0388, and backlog 0000788 became 0000791 (2026-12-05T10:40:34Z)
+- Hook block (2026-12-05T10:40:34Z): `commit-msg` refused the default merge subject as too long. The agent gave a subject that meets the standard, as the message directs.
