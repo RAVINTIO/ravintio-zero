@@ -66,10 +66,27 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:22:12Z` |
+| End | `2026-12-05T04:23:36Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Inline: the two requirements share one skill file and one suite, so no subagent ran
+- Complete: P1 (2026-12-05T04:23:36Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:23:36Z` |
 | End | `` |
 | Wall clock | `` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
