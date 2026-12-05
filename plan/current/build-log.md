@@ -139,13 +139,13 @@ Complete: P2 (2026-12-05T05:27:47Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:27:58Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-05T06:12:39Z` |
+| Wall clock | `44` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | The step uses the new live-run and reuse rules from this run on. |
 
 - Cycle 1: check `execution verification`. Error: `suite-reuse.mjs` refused the real P2 output with `run: the output does not end with the exit line`. Root cause: the harness task file adds a blank line and `[exited with code N]` after the clone exit line. The new suite held no output of that shape.
@@ -160,6 +160,12 @@ Complete: P2 (2026-12-05T05:27:47Z)
 - Rework: REQ-003: the security review found three runs that the reuse check wrongly accepted (2026-12-05T05:33:15Z)
 - Tests run: REQ-003: test-0000747-req-003-suite-reuse.sh and five impact suites (2026-12-05T05:33:15Z)
 - Postmortem: plan/postmortems/2026-12-05-reuse-check-passed-tests-and-missed-real-output.md REQ-003 (2026-12-05T05:34:22Z)
+- P3 full suite: clean clone of `b624fdda`. 595 feature suites and 19 regression suites passed, 0 failed. `baseline-failures.mjs check` exit 0.
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: 614 passed, 0 failed (2026-12-05T06:12:39Z)
+- Later commits change only files under `plan/`.
+
+Complete: P3 (2026-12-05T06:12:39Z)
 
 ---
 
