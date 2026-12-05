@@ -2,7 +2,7 @@
 
 **Feature:** New plan scan causes
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 314
 
 ## What changed
 
