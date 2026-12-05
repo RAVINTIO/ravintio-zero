@@ -62,7 +62,7 @@ Node scripts and Bash test suites. Build target: local. CI: GitHub Actions.
 - [ ] AC-1: if a step removes or rewrites an open `Blocked:` line while its session runs, the driver still stops the step with that line.
 - [ ] AC-2: a later `Resolved:` line clears the recorded stop.
 - [ ] AC-3: a new driver run keeps a recorded stop live until a `Resolved:` line follows.
-- [ ] AC-4: a session adds a `Resolved:` line and its build log ends on one. The next resume does not count against the cap of 2.
+- [ ] AC-4: the last build log line that a session adds is a `Resolved:` line. The next resume does not count against the cap of 2.
 - [ ] AC-5: a fixture step with two resolved blocks still gets two counted resumes for a later miss.
 - [ ] AC-6: a step gets at most 5 uncounted resumes in one driver run.
 - [ ] AC-7: the serial path and the concurrent path follow the same rules, and the roadmap standards state them.

@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:20:35Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T04:23:45Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -55,3 +55,27 @@ Decision applied (initiative chart): A hook blocks a command
 Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
 Decision applied (initiative chart): A step rewrites or removes its own `Blocked:` line
 ```
+
+- Backlog pickup: pulled in entries 0000692 and 0000706 from the step 4 row (2026-12-05T04:23:45Z)
+- Version: 0.195.0 planned, minor over 0.194.0
+- Scope Lock (happy path): a step with no stop runs and resumes as before. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): no stop record exists, so the driver starts with none. [source: draft-accepted (initiative)]
+- Scope Lock (error path): an unreadable or symlinked record or log adds no stop and removes none held in memory. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the record stays on disk, so a new driver keeps the stop live. [source: draft-accepted (initiative)]
+- Design confirmation: draft-accepted (initiative) (2026-12-05T04:23:45Z)
+- Rework: design: the uncounted resume rule reads the lines a session added, because a real build log ends with the summary table (2026-12-05T04:23:45Z)
+- Complete: P0 (2026-12-05T04:23:45Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:23:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | both requirements edit one driver file, so the step runs inline |

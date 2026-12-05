@@ -46,7 +46,8 @@ Behaviour:
 - When the driver reads an open `Blocked:` or `Question:` line, it records the line and the count of `Resolved:` lines.
 - The stop stays live until the log holds more `Resolved:` lines than the record.
 - The record lives in the log folder, so a new driver reads it. It names the feature id, and the driver ignores a record for another feature.
-- The driver does not count a resume if the session added a `Resolved:` line and the build log ends on one. It skips the count for at most 5 resumes of a step.
+- The driver does not count a resume if the last line that the session added to the build log is a `Resolved:` line. It skips the count for at most 5 resumes of a step.
+- A real build log ends with the summary table, so the rule reads added lines and not the end of the file.
 - Both the serial path and the concurrent path use the same rules.
 
 ## Component Paths
