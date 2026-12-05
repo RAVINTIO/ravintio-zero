@@ -10,7 +10,7 @@ version: "0.1.0"
 
 - Baseline on the base commit: 598 feature suites and 19 regression suites passed, 0 failed.
 - Full suite after P2: 598 feature suites and 19 regression suites passed, 0 failed.
-- The docs edit pass changed two docs, so P3 runs the full suite again on the final tree. The build log holds that result.
+- Full suite on the final tree, after the docs edit pass: 598 feature suites and 19 regression suites passed, 0 failed.
 - `prose-check.mjs check`, `pack-facts.mjs --check`, `sync-installed.mjs --check`, and `archetype-gates.mjs` passed.
 - Typecheck and build: no command for pack text.
 - Library audit: the change adds no library.

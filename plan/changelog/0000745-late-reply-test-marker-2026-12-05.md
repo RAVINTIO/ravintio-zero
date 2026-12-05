@@ -27,6 +27,13 @@ The case slept 0.12 seconds and then wrote the reply. Under CI load, the hook st
 
 None.
 
+## Validation results
+
+- A clean-clone run of the final tree passed 598 feature suites and 19 regression suites.
+- The suite passed 20 runs in a row under a parallel load.
+- With the late reply removed, the suite failed 3 assertions in 7 seconds.
+- The security review found one informational item and nothing higher.
+
 ## Skipped phases
 
 None.

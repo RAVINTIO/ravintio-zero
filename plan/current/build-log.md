@@ -119,8 +119,8 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T10:09:09Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T10:46:55Z` |
+| Wall clock | `37` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -132,3 +132,38 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - OS gap: local macos, CI ubuntu, windows
 - Docs edit pass: one cycle. A fresh subagent split sentences in docs/architecture-overview.md and the changelog. prose-check exit 0 (2026-12-05T10:10:17Z)
 - Lint: docs-edit: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T10:10:17Z)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-12/11ca3a45-ce2d-40f9-b50f-7137c6715eac/tasks/bss68hl62.output
+- Tests run: full suite: 617 passed, 0 failed (2026-12-05T10:46:55Z)
+- Complete: P3 (2026-12-05T10:46:55Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T10:46:55Z` |
+| End | `2026-12-05T10:46:55Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Complete: P4 (2026-12-05T10:46:55Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `137` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
