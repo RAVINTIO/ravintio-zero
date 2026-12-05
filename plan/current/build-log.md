@@ -117,6 +117,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `1` |
 | Notes | Clean-clone suite in the background. Security review and docs edit pass run as subagents. |
 
+- Docs edit pass: 1 cycle, final `prose-check.mjs` exit 0. Changes: the ADR-0382 summary and context, one sentence in the architecture overview, and the environment sentences in the evaluation standard.
+- Agent: docs edit pass (primary, claude-sonnet-5-5)
+- Agent: security review (primary, claude-opus-5-5)
 ---
 
 ## Summary (filled at ship, P4)

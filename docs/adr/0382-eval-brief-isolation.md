@@ -1,6 +1,6 @@
 ---
 title: "ADR 0382: Eval brief isolation and permissions"
-summary: "Each brief runs in a clone with no origin and no inherited run state, under the Claude Code sandbox with edits kept inside the clone."
+summary: "Each brief runs in a clone with no origin and no inherited run state. It runs in the Claude Code sandbox, and its edits stay in the clone."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
@@ -16,7 +16,11 @@ feature: "0000734-eval-scores-own-run"
 
 ## Context
 
-A brief run stopped at P0, because the runner gave `claude` no permission. Each clone also kept `origin`, which points at the source repo. The chart of initiative 0000733 decided the isolation: a clone with no `origin`, the sandbox on, and permission settings in the clone.
+A brief run stopped at P0, because the runner gave `claude` no permission. Each clone also kept `origin`, which points at the source repo. The chart of initiative 0000733 decided how to isolate a brief:
+
+- a clone with no `origin`
+- the sandbox on
+- permission settings in the clone
 
 ## Decision
 
@@ -33,7 +37,7 @@ Before a brief starts, the runner removes `origin` and the inherited run state f
 | `permissions.blockWritesOutsideWorkingDirectories` | `true` |
 | `permissions.allow` | `Skill`, `Agent` |
 
-It passes `--setting-sources project,local`, so no user setting widens a brief.
+The runner passes `--setting-sources project,local`, so no user setting widens a brief.
 
 ## Alternatives Considered
 
