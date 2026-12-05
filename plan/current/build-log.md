@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:14:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T01:16:43Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -68,3 +68,18 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Scope Lock (error path): if no sanctioned route exists, the step logs `Blocked:` and stops. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the committed build log keeps the `Blocked:` line for a resumed step. [source: draft-accepted (initiative)]
 - Design confirmation: draft-accepted (initiative) (2026-12-05T01:16:26Z)
+- Complete: P0 (2026-12-05T01:16:43Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:16:43Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | one unit of shared text, so the step runs inline |
