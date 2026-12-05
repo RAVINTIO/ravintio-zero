@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** Build log check fixes
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 320
 
 ## What changed
 
