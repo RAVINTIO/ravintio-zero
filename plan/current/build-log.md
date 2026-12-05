@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:14:13Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-05T01:16:22Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -49,3 +49,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A hook blocks a command
 - Decision applied (initiative chart): A pinned dependency
 - Baseline: started 2026-12-05T01:14:13Z in a clean clone, output `$RAVINTIO_STEP_TMP/baseline.log`.
+- Complete: P0 (2026-12-05T01:16:22Z)
