@@ -36,7 +36,7 @@ A new test helper failed a CI shard in initiative 0000613. In another repo, lint
 
 - A clean-clone run passed 595 feature suites and 19 regression suites.
 - The security review found one medium and one low finding. The risk register accepts both.
-- The step filed backlog entries 0000786 and 0000785.
+- The step filed backlog entries 0000785, 0000786, and 0000787.
 
 ## Skipped phases
 
