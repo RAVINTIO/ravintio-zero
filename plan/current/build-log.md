@@ -104,6 +104,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Hook block in the REQ-001 implementer: block-forced-add refused a git add that held a shell variable. Nothing ran. The block message and hook-enforcement.md name literal paths as the route, so the agent staged literal paths (2026-12-05T04:30:23Z)
 - Decision applied (initiative chart): A hook blocks a command
 - In progress: REQ-001 refactor (2026-12-05T04:30:23Z)
+- Improve: REQ-001: cycle 1: share the base read with reserve-id.mjs: not applied, filed as backlog 0000775: suite not run (2026-12-05T04:32:47Z)
+- Departure: the improvement finding edits reserve-id.mjs, which the design does not list, so no refactor unit ran for it and no second cycle ran (2026-12-05T04:32:47Z)
+- In progress: REQ-002 test-writer (2026-12-05T04:32:47Z)
+- Done: REQ-001 refactor (code, primary, high, 2026-12-05T04:31:50Z)
 
 ---
 
