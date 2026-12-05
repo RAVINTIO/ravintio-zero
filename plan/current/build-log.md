@@ -98,6 +98,11 @@ Complete: P1 (2026-12-05T08:33:51Z)
 - Improve: REQ-002: cycle 1: checks 10 and 13 duplicate the git lookup: one shared helper and path table: suite pass (2026-12-05T08:43:17Z)
 - Improve: REQ-003: cycle 1: checks 10 and 13 duplicate the git lookup: one shared helper and path table: suite pass (2026-12-05T08:43:17Z)
 - Lint: U-all: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:43:17Z)
+- Improve: REQ-001: cycle 2: both checks derive the range start: one lookup helper: suite pass (2026-12-05T08:45:10Z)
+- Improve: REQ-002: cycle 2: both checks derive the range start: one lookup helper: suite pass (2026-12-05T08:45:10Z)
+- Improve: REQ-003: cycle 2: both checks derive the range start: one lookup helper: suite pass (2026-12-05T08:45:10Z)
+- Lint: U-all: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:45:10Z)
+- Done: U-all (code, primary, high, 2026-12-05T08:45:10Z)
 
 ---
 

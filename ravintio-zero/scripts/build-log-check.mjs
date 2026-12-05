@@ -368,12 +368,19 @@ const git = (cwd, args) =>
   execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 
 /**
- * Committer time in ms of the first commit after `added` that touches `paths`,
- * on the first-parent line without merges. Null when there is none.
+ * Null when no commit added the log at `path`. Otherwise a function of `paths`
+ * that gives the committer time in ms of the first commit after that one that
+ * touches them, on the first-parent line without merges, or null when there is
+ * none. Both the lookup and the function throw when git fails.
  */
-function firstOwnCommitMs(cwd, added, paths) {
-  const first = git(cwd, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...paths]).split("\n")[0];
-  return first ? Number(first) * 1000 : null;
+function ownCommitLookup(path) {
+  const dir = dirname(path);
+  const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(path)]);
+  if (!added) return null;
+  return (paths) => {
+    const first = git(dir, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...paths]).split("\n")[0];
+    return first ? Number(first) * 1000 : null;
+  };
 }
 
 // Check 10: a phase Start is not later than the first commit of its artifacts (0000576).
@@ -383,15 +390,14 @@ function firstOwnCommitMs(cwd, added, paths) {
 {
   const PHASE_PATHS = { ...ARTEFACT_PATHS, 4: [":(top)plan/current/build-report.md"] };
   try {
-    const dir = dirname(file);
-    const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
-    if (added) {
+    const firstOwnCommitMs = ownCommitLookup(file);
+    if (firstOwnCommitMs) {
       for (const [n, paths] of Object.entries(PHASE_PATHS)) {
         const body = blocks.get(Number(n));
         if (body === undefined || skipped.has(Number(n))) continue;
         const start = field(body, "Start");
         if (blank(start) || !ISO.test(start)) continue;
-        const firstMs = firstOwnCommitMs(dir, added, paths);
+        const firstMs = firstOwnCommitMs(paths);
         if (firstMs === null) continue;
         const startMs = Date.parse(start.length === 17 ? start.replace("Z", ":00Z") : start);
         if (startMs > firstMs + 60000) {
@@ -412,9 +418,8 @@ function firstOwnCommitMs(cwd, added, paths) {
 {
   const COMPLETE_PATHS = { ...ARTEFACT_PATHS, 4: [":(top)plan/changelog"] };
   try {
-    const dir = dirname(file);
-    const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
-    if (added) {
+    const firstOwnCommitMs = ownCommitLookup(file);
+    if (firstOwnCommitMs) {
       const first = {};
       let fence = null;
       text.split("\n").forEach((row, i) => {
@@ -425,7 +430,7 @@ function firstOwnCommitMs(cwd, added, paths) {
         if (!m) return;
         const n = Number(m[1]);
         if (!(n in first)) {
-          first[n] = firstOwnCommitMs(dir, added, COMPLETE_PATHS[n]);
+          first[n] = firstOwnCommitMs(COMPLETE_PATHS[n]);
         }
         const firstMs = first[n];
         if (firstMs === null) return;
