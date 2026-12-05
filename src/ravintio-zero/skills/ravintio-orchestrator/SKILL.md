@@ -101,7 +101,7 @@ Read these reference files before you act on their topic. Each holds rules moved
 | Starting a fresh P0, before anything else in it | `references/orchestrator-p0-start-actions.md` |
 | Presenting the design for confirmation | `references/orchestrator-p0-gate.md` |
 | Invoking P1, P2, P3, or P4, or stating context size at a gate | `references/orchestrator-phase-invocation.md` |
-| An exception stop, or writing a `Blocked:` line | `references/orchestrator-exception-stops.md` |
+| A hook block, an exception stop, or writing a `Blocked:` line | `references/orchestrator-exception-stops.md` |
 | Clearing context at discovery start or after ship | `references/orchestrator-context-hygiene.md` |
 
 ---
