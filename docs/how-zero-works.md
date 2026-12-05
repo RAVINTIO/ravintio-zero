@@ -19,7 +19,7 @@ summary: "The steps of a feature run and of an initiative."
 11. The test-writer skill writes one failing test for each requirement in P2.
 12. The implementer skill writes the minimum code that makes the failing test pass.
 13. The refactor skill produces cleaner code while the tests stay green.
-14. The implement skill writes the docs and runs linters before each commit.
+14. The implement skill checks each unit, and it writes docs and lints before each commit.
 15. The implement skill runs the full suite in a clean clone and logs the totals.
 16. The skill that meets a hook block takes a sanctioned route or stops the run.
 17. The human accepts the implementation at the P2 gate of a gated run.
