@@ -43,7 +43,7 @@ Both runners give each suite a temporary global git config that holds `user.useC
 
 A TDD cycle runs the new test and the tests that cover the changed files. P2 runs
 the full suite once, in a clean clone of `HEAD`, with `scripts/clean-clone-test.mjs`.
-P3 reuses that run if `scripts/suite-reuse.mjs check` exits 0. If not, P3 runs the
+If `scripts/suite-reuse.mjs check` exits 0, P3 reuses that run. If not, P3 runs the
 suite again in a clean clone.
 `scripts/baseline-failures.mjs` compares the failed suites with the ones P0
 recorded, so P3 stops only on a new failure. `record` refuses runner output with no

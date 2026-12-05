@@ -21,12 +21,12 @@ version: "0.1.0"
 
 | Change | Phase Active | Classification | Action Taken |
 |--------|-------------|----------------|-------------|
-| The reuse check also needs the exit line last, and an exit of 0 or a listed failed suite | 2 | additive | Built in the script and its test |
+| The reuse check also needs the exit line at the end, where one matching host trailer may follow it. It needs exit 0 or a listed failed suite. | 2 | additive | Built in the script and its test |
 
 ## Self-Correct Log
 
 - A prose check stopped two commits. The agent shortened the sentences.
-- `docs/how-zero-works.md` passed its word limit. The agent shortened four steps.
+- `docs/how-zero-works.md` went over its word limit. The agent shortened four steps.
 
 ## Quirks
 
