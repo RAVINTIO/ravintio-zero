@@ -33,7 +33,7 @@ A step in initiative 0000613 split a word to get past a `merge-guard` block. Onl
 
 - A clean-clone run passed 589 feature suites and 19 regression suites.
 - The security review found one medium and two low findings. The step fixed the medium one.
-- The step filed backlog entries 0000757, 0000758, 0000759, and 0000760.
+- The step filed backlog entries 0000757, 0000758, 0000759, 0000760, and 0000761.
 
 ## Skipped phases
 
