@@ -8,6 +8,7 @@ version: "0.1.0"
 
 **Feature:** The status script warns about uncommitted entries
 **Version:** set by the merge queue at merge
+**PR:** pending
 
 ## What changed
 
@@ -30,7 +31,10 @@ Sixteen backlog entries sat uncommitted during initiative 0000613, and each id c
 
 ## Validation results
 
-See the verification and security reports of this run.
+- The new suite covers both requirements.
+- 131 suites that read a touched file passed in a clean clone. CI runs the full suite.
+- The run verified all six acceptance criteria by running both scripts on a fixture repo.
+- The security review found no Critical or High fault. Backlog 0000777 holds the open findings.
 
 ## Skipped phases
 

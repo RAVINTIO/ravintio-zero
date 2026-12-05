@@ -162,6 +162,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Gate: autonomous, evidence in plan/current/acceptance-evidence.md (2026-12-05T05:15:53Z)
 - Complete: P3 (2026-12-05T05:15:53Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T05:16:47Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: ship ends at a ready PR |
+
+- Postmortem: plan/postmortems/2026-12-05-blocked-line-printed-absolute-paths.md REQ-002 (2026-12-05T05:16:47Z)
+- Postmortem: plan/postmortems/2026-12-05-process-reference-over-word-limit.md (2026-12-05T05:16:47Z)
+- Queue: no item names step 6.
+
 ---
 
 ## Summary (filled at ship, P4)
