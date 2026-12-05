@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** Ship order and one full suite run
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #316
 
 ## What changed
 
