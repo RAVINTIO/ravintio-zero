@@ -120,4 +120,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | One small change, so the agent reviews inline unless the skill requires an agent |
-
+- P3 self-correct cycle 1: security review. Error: a tracked folder posing as a bare repository ran a command during the base read (High). Root cause: git ran from a root that the folder chose. Fix: require a .git entry at the root, set safe.bareRepository=explicit and protocol.ext.allow=never, require a regular chart file, drop GIT_DIR, and ignore an oversized base. Result: suite 60 of 60.
+- Rework: REQ-001: security review findings on the base read (2026-12-05T02:33:03Z)
+- Tests run: REQ-001: test-0000738-req-001-002-reserve-above-base.sh (2026-12-05T02:33:03Z)

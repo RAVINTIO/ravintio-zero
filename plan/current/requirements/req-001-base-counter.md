@@ -19,6 +19,8 @@ As a step session, I reserve a backlog id above the base counter, so that it is 
 - In an active initiative, `reserve-id.mjs` reads the counter on the initiative branch on `origin`.
 - The block starts at the higher of the local value and the base value.
 - If the script can't read `origin`, it warns on stderr and uses the local value.
+- The script ignores a chart that isn't a regular file, and a base value too large for the local width.
+- No tracked content of a repo may supply git configuration to the read.
 
 ## Acceptance Criteria
 

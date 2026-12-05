@@ -29,6 +29,11 @@ const REMOTE_TIMEOUT_MS = 30000;
 const CHART = path.join('plan', 'current-initiative', 'initiative.md');
 const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
 const COUNTER_VALUE = /^\d{1,15}$/;
+const MAX_CHART_BYTES = 1024 * 1024;
+// A tracked folder can pose as a bare repository and bring its own git config.
+const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never'];
+// An inherited value would point git away from the repo of the counter file.
+const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
 
 function fail(message) {
   process.stderr.write(`reserve-id: ${message}\n`);
@@ -99,16 +104,23 @@ function warn(message) {
 }
 
 function git(dir, args) {
-  return execFileSync('git', args, {
-    cwd: dir, stdio: 'pipe', timeout: REMOTE_TIMEOUT_MS, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
-  }).toString();
+  const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+  for (const name of GIT_REPO_VARS) delete env[name];
+  return execFileSync('git', [...GIT_GUARDS, ...args], { cwd: dir, stdio: 'pipe', timeout: REMOTE_TIMEOUT_MS, env }).toString();
 }
 
 // The branch that the chart of an active initiative names. null means no active initiative.
 function initiativeBranch(root) {
+  const chart = path.join(root, CHART);
   let text;
   try {
-    text = fs.readFileSync(path.join(root, CHART), 'utf8');
+    // A link or a pipe could feed the read without end.
+    const stat = fs.lstatSync(chart);
+    if (!stat.isFile() || stat.size > MAX_CHART_BYTES) {
+      warn('the initiative chart is not a regular file of a normal size');
+      return null;
+    }
+    text = fs.readFileSync(chart, 'utf8');
   } catch {
     return null;
   }
@@ -130,6 +142,8 @@ function baseCounter(file) {
   } catch {
     return null;
   }
+  // Git runs from the root below, so the root must carry its own .git entry.
+  if (!fs.existsSync(path.join(root, '.git'))) return null;
   const branch = initiativeBranch(root);
   if (branch === null) return null;
   if (!INITIATIVE_BRANCH.test(branch)) {
@@ -196,13 +210,13 @@ function reserve(base) {
     next = Number(text);
   } else if (opts.init) {
     next = highestId(path.dirname(path.dirname(file))) + 1;
-    if (base !== null) width = base.length;
   } else {
     throw new Error(`${file} does not exist. Run with --init to create it`);
   }
   if (base !== null) {
-    next = Math.max(next, Number(base));
-    width = Math.max(width, base.length);
+    // A base value that can't fit the local width would block or widen the counter.
+    if (String(Number(base) + opts.qty).length > width) warn('the base counter is too large for the local counter');
+    else next = Math.max(next, Number(base));
   }
   const after = next + opts.qty;
   if (String(after).length > width) throw new Error(`reserving ${opts.qty} ids overflows ${width} digits`);

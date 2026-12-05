@@ -21,6 +21,8 @@ Each step worktree holds the counter value that its branch started with. Merged 
 
 If the repo of the counter file holds an active initiative, `reserve-id.mjs` reads the counter on that branch on `origin`. The block starts at the higher of the two values. The script reads the tip with `git ls-remote`. It downloads the objects without writing a ref or `FETCH_HEAD`. If it can't read `origin`, it warns and uses the local counter.
 
+The script runs git from the root of the repo, which must hold a `.git` entry. It sets `safe.bareRepository=explicit` and `protocol.ext.allow=never`. A tracked folder that poses as a bare repository then supplies no configuration.
+
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
@@ -45,6 +47,7 @@ If the repo of the counter file holds an active initiative, `reserve-id.mjs` rea
 
 **Risks:**
 - Two unmerged steps can still reserve one id.
+- The read honours the `.git/config` of the repo. A copied folder with a hostile config can run commands.
 
 ## Related ADRs
 

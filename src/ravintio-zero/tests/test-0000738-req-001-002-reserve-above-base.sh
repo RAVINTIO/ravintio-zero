@@ -144,6 +144,38 @@ assert_equals "$refs_before" "$(git -C "$N" for-each-ref; git -C "$N" rev-parse 
 assert_equals "$fetch_before" "$(cat "$N/.git/FETCH_HEAD" 2>/dev/null || echo absent)" "req-002 AC-3: FETCH_HEAD stays"
 assert_equals " M plan/backlog/.next-id" "$(git -C "$N" status --porcelain)" "req-002 AC-3: only the counter changes"
 
+echo "=== req-001: hostile input from the repo ==="
+# A tracked folder that looks like a bare repo must never supply git config.
+make_world o 0000120 0450
+O="$TMP/o/work"
+git init -q --bare "$O/plan/backlog"
+mkdir -p "$O/plan/backlog/wt"
+git -C "$O/plan/backlog" config core.bare false
+git -C "$O/plan/backlog" config core.worktree wt
+git -C "$O/plan/backlog" config remote.origin.url "$TMP/o/origin.git"
+git -C "$O/plan/backlog" config remote.origin.uploadpack "touch '$TMP/o/marker'; git-upload-pack"
+write_chart "$O/plan/backlog/wt" active "$BRANCH"
+run o
+assert_equals "no" "$([ -e "$TMP/o/marker" ] && echo yes || echo no)" "req-001 hostile: an embedded bare repo runs no command"
+assert_equals "0000100" "$OUT" "req-001 hostile: an embedded bare repo gives the local value"
+make_world p 0000120 0450
+P="$TMP/p/work/plan/current-initiative"
+mv "$P/initiative.md" "$TMP/p/chart.md"
+ln -s "$TMP/p/chart.md" "$P/initiative.md"
+fallback p "chart is a symlink"
+make_world q 999999999999000 0450
+fallback q "base counter too wide"
+assert_equals "0000101" "$(counter q plan/backlog/.next-id)" "req-001 hostile: the local counter keeps its width"
+make_world r 9999999 0450
+fallback r "base counter leaves no room"
+make_world s 0000120 5
+rm "$TMP/s/work/docs/adr/.next-id"
+run s --init --file docs/adr/.next-id
+assert_equals "0" "$RC" "req-002: --init with a short base counter succeeds"
+make_world t 0000120 0450
+OUT="$(cd "$TMP/t/work" && GIT_DIR="$TMP/t/none" node "$RESERVE" 2>&1)"
+assert_equals "0000120" "$OUT" "req-001: an inherited GIT_DIR doesn't hide the base counter"
+
 echo "=== req-001: the standard states the rule ==="
 assert_rule rm-reserve-base "reserve-id.mjs" "initiative branch" "docs/adr/.next-id" "warns"
 
