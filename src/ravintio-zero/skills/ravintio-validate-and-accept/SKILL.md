@@ -42,10 +42,11 @@ Run the stack's declared checks in this order:
 2. **Lint**
 3. **Typecheck**
 4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-zero/scripts/baseline-command.mjs` prints. For this pack it prints `RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh`, which shows only failures and the summary. If a suite fails, read the `Failed suites:` list under the totals for each file name.
-   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-zero/scripts/clean-clone-test.mjs -- {suite command}`. Start it as a background run with a `timeout` of 7200000. The suite needs about 25 minutes, and the host stops a background command at 10. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
+   - <!-- rule: p3-suite-reuse --> **Reuse.** Before a full run, run `node ravintio-zero/scripts/suite-reuse.mjs check {output}`. Take `{output}` from the `Suite output:` line of the build log. If the check exits 0, do not run the suite again. Use that file for the baseline check and log the verdict line. After any other exit, run the suite.
+   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "{suite command}"`. Start it as a background run with a `timeout` of 7200000. The suite needs about 25 minutes, and the host stops a background command at 10. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
    - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-zero/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
-   - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
+   - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance. A reused P2 run counts.
 5. **Build**
 6. <!-- rule: ob-validate-archetype-gates --> **Archetype gates**: run `node ravintio-zero/scripts/archetype-gates.mjs`. Exit 1 fails the check. Self-correct it like any other.
 

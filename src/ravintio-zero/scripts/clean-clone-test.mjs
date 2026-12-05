@@ -13,6 +13,10 @@
 // prints "OS gap: local {os}, CI {list}" first. Committed files only: untracked
 // and ignored files do not reach the clone. On a setup failure it prints one
 // line to stderr and exits 2.
+//
+// suite-reuse.mjs reads two more lines (0000747 REQ-003, ADR-0385). Before the
+// command, stdout gets "clean-clone-test: head {sha} command {JSON array}".
+// After the command ends, stderr gets "clean-clone-test: exit {code}".
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -86,12 +90,15 @@ function main() {
     const env = { ...process.env };
     let cmd = opts.command;
     if (!cmd.length) { cmd = ['bash', 'ravintio-zero/tests/run-tests.sh']; env.RAVINTIO_TEST_QUIET = '1'; }
+    process.stdout.write(`clean-clone-test: head ${sha} command ${JSON.stringify(cmd)}\n`);
     const res = spawnSync(cmd[0], cmd.slice(1), { cwd: clone, env, stdio: 'inherit' });
     code = res.status === null ? 1 : res.status;
+    process.stderr.write(`clean-clone-test: exit ${code}\n`);
   } finally {
     cleanup();
   }
   return code;
 }
 
-process.exit(main());
+// Set the code and let Node end, so a piped exit line is not cut off.
+process.exitCode = main();

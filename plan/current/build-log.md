@@ -111,6 +111,9 @@ Complete: P1 (2026-12-05T04:25:56Z)
 - Done: U-1 (content, inline, none, 2026-12-05T04:27:06Z)
 - Tests run: REQ-001: test-0000747-req-001-002-ship-and-live-run-text.sh and 20 impact suites (2026-12-05T04:27:06Z)
 - Tests run: REQ-002: test-0000747-req-001-002-ship-and-live-run-text.sh (2026-12-05T04:27:06Z)
+- In progress: U-2 (2026-12-05T04:27:34Z)
+- RED: U-2 (code, 2026-12-05T04:29:52Z)
+- GREEN: U-2 (code, 2026-12-05T04:33:10Z)
 
 ---
 
