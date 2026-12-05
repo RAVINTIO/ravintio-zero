@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:20:39Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-05T04:23:37Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -60,6 +60,18 @@ Queue item changelog-path-shared-by-implement-and-ship: filed as backlog entry 0
 Adoption mode: standard-iterative (signal: `plan/_archive/` and `docs/about.md` exist)
 
 Version: 0.195.0 planned (minor from 0.194.0). The merge queue sets the released version.
+
+Scope Lock (happy path): P2 runs the suite in a clean clone and P3 reuses it. Ship indexes ADRs before its docs check. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): with no saved suite output, the reuse check exits 1 and P3 runs the suite. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): if the tree moved, the run did not finish, or the output is unreadable, the check exits 1 with a reason. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): the build log names the suite output path, and a lost file costs one more suite run. [source: draft-accepted (initiative)]
+
+Design confirmation: draft-accepted (initiative) (2026-12-05T04:23:37Z)
+
+Complete: P0 (2026-12-05T04:23:37Z)
 
 ---
 
