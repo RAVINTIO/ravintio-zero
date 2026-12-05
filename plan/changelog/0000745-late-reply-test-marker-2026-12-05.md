@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** The late-reply test waits on a marker
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 322
 
 ## What changed
 
