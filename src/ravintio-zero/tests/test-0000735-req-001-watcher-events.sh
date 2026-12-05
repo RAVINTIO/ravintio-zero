@@ -4,6 +4,9 @@
 # A step inserts phase lines above the "## Summary" heading of its build log. The running
 # watcher prints each new event line once and prints no older event.
 #
+# REQ-002: follow the archived step log. Ship moves a concurrent step's build log to an archive
+# folder in its worktree. The watcher reads that log, and no archive of another feature.
+#
 # Each case runs the watcher in the background with the test aid --poll-ms. The suite waits on
 # watcher output, never on a fixed time. A wait ends early when the watcher process exits.
 
@@ -239,5 +242,185 @@ WAIT_SECONDS=60
 assert_equals "yes" "$seen" "REQ-001 AC-1: the second step's repeated stop prints"
 stop_watch
 assert_equals "1" "$(count_line "$REPEATED")" "REQ-001 AC-1: the repeated stop prints once"
+
+# --- REQ-002: follow the archived step log -------------------------------
+FEATURE="0000051-s1"
+
+# write_chart <root>: a chart that gives steps 1 and 2 their feature ids.
+write_chart() {
+  {
+    printf '# Initiative: demo\n\n**Status:** active\n**Position:** 1\n**Concurrency:** 2\n\n## Steps\n\n'
+    printf '| Step | Feature id | Title | Bump | Version | Status | Lane | After |\n'
+    printf '|------|------------|-------|------|---------|--------|------|-------|\n'
+    printf '| 1 | %s | Step 1 | minor | | running | a | |\n' "$FEATURE"
+    printf '| 2 | 0000052-s2 | Step 2 | minor | | running | b | |\n'
+  } > "$1/plan/current-initiative/initiative.md"
+}
+
+# archive_log <root> <n> <feature id>: the build log path in an archive folder of a step worktree.
+archive_log() { echo "$1/plan/.initiative-worktrees/step-$2/plan/_archive/$3-2026-12-05/build-log.md"; }
+
+# move_log <from> <to>: moves a build log, as ship does.
+move_log() {
+  mkdir -p "$(dirname "$2")"
+  mv -f "$1" "$2"
+}
+
+# --- REQ-002 AC-4: new events after the move -----------------------------
+echo ""
+echo "=== REQ-002 AC-4: new events print after the log moves to the archive ==="
+R="$(make_repo moved)"
+write_chart "$R"
+add_step "$R" 1
+LOG="$(step_log "$R" 1)"
+ARCHIVED="$(archive_log "$R" 1 "$FEATURE")"
+start_watch "$R" "$WORK/moved.out"
+
+up=no
+wait_for has_text "I-C Run: heartbeat: step 1, phase P0" && up=yes
+assert_equals "yes" "$up" "REQ-002 AC-4: the watcher prints a first heartbeat for the step"
+[ "$up" = yes ] || sed 's/^/        watcher: /' "$OUT_FILE"
+
+BEFORE="I-C Run: event: step 1: P3 Validate: Complete: before ship"
+BLOCKED="I-C Run: event: step 1: P4 Ship: Blocked: no remote"
+MARKER="I-C Run: event: step 1: P4 Ship: Complete: archive marker"
+
+read_first=no
+if [ "$up" = yes ]; then
+  insert_above_summary "$LOG" "- P3 Validate: Complete: before ship"
+  wait_for has_lines "$BEFORE" && read_first=yes
+fi
+assert_equals "yes" "$read_first" "REQ-002 AC-4: the watcher reads the current step log before the move"
+
+seen=no
+if [ "$read_first" = yes ]; then
+  move_log "$LOG" "$ARCHIVED"
+  append_line "$ARCHIVED" "- P4 Ship: Blocked: no remote"
+  wait_for has_lines "$BLOCKED" && seen=yes
+fi
+assert_equals "yes" "$seen" "REQ-002 AC-4: the stop added to the archived log prints"
+
+marked=no
+if [ "$seen" = yes ]; then
+  append_line "$ARCHIVED" "- P4 Ship: Complete: archive marker"
+  wait_for has_lines "$MARKER" && marked=yes
+fi
+assert_equals "yes" "$marked" "REQ-002 AC-4: a later pass prints the archive marker"
+stop_watch
+
+assert_equals "1" "$(count_line "$BLOCKED")" "REQ-002 AC-4: the stop prints once"
+assert_equals "1" "$(count_matching_events "Blocked: no remote")" "REQ-002 AC-4: the stop gets exactly one event line"
+assert_equals "1" "$(count_line "$BEFORE")" "REQ-002 AC-4: the event read before the move does not print again"
+assert_equals "0" "$(count_matching_events "old brief")" "REQ-002 AC-4: no older event prints"
+assert_equals "3" "$(count_events)" "REQ-002 AC-4: the earlier event, the stop, the marker, and no other event"
+assert_equals "0" "$(count_unclocked)" "REQ-002 AC-4: every printed line starts with hh:mm"
+
+# --- REQ-002 AC-5: another feature's archive -----------------------------
+echo ""
+echo "=== REQ-002 AC-5: an archive of another feature gives no build log ==="
+R="$(make_repo other)"
+write_chart "$R"
+add_step "$R" 1
+add_step "$R" 2
+rm -f "$(step_log "$R" 1)"
+OTHER="$(archive_log "$R" 1 "0000999-old")"
+mkdir -p "$(dirname "$OTHER")"
+write_log "$OTHER" "another feature"
+start_watch "$R" "$WORK/other.out"
+
+# Heartbeats print in step order, so the step 2 heartbeat follows the step 1 heartbeat.
+up=no
+wait_for has_text "I-C Run: heartbeat: step 2, phase P0" && up=yes
+assert_equals "yes" "$up" "REQ-002 AC-5: the watcher prints a first heartbeat for both steps"
+[ "$up" = yes ] || sed 's/^/        watcher: /' "$OUT_FILE"
+assert_equals "1" "$(count_line "I-C Run: heartbeat: step 1: no build log yet, lock held, merged 0 of 2")" \
+  "REQ-002 AC-5: the step 1 heartbeat reads no build log yet"
+
+# Two markers in turn. The pass that prints the second one started step 1 after the append.
+FIRST="I-C Run: event: step 2: P1 Plan: Complete: first other marker"
+SECOND="I-C Run: event: step 2: P2 Implement: Complete: second other marker"
+marked=no
+if [ "$up" = yes ]; then
+  append_line "$OTHER" "- P4 Ship: Blocked: stop of another feature"
+  insert_above_summary "$(step_log "$R" 2)" "- P1 Plan: Complete: first other marker"
+  if wait_for has_lines "$FIRST"; then
+    insert_above_summary "$(step_log "$R" 2)" "- P2 Implement: Complete: second other marker"
+    wait_for has_lines "$SECOND" && marked=yes
+  fi
+fi
+assert_equals "yes" "$marked" "REQ-002 AC-5: later passes print the step 2 markers"
+stop_watch
+
+assert_equals "0" "$(count_matching_events "step 1:")" "REQ-002 AC-5: step 1 prints no event from the other archive"
+assert_equals "0" "$(count_matching_events "another feature")" "REQ-002 AC-5: no line of the other feature prints"
+assert_equals "2" "$(count_events)" "REQ-002 AC-5: the two markers and no other event"
+assert_equals "0" "$(count_unclocked)" "REQ-002 AC-5: every printed line starts with hh:mm"
+
+# --- REQ-002 AC-6: a restored log ----------------------------------------
+echo ""
+echo "=== REQ-002 AC-6: a log restored from the archive repeats nothing ==="
+R="$(make_repo restored)"
+write_chart "$R"
+add_step "$R" 1
+LOG="$(step_log "$R" 1)"
+ARCHIVED="$(archive_log "$R" 1 "$FEATURE")"
+start_watch "$R" "$WORK/restored.out"
+
+up=no
+wait_for has_text "I-C Run: heartbeat: step 1, phase P0" && up=yes
+assert_equals "yes" "$up" "REQ-002 AC-6: the watcher prints a first heartbeat for the step"
+[ "$up" = yes ] || sed 's/^/        watcher: /' "$OUT_FILE"
+
+BEFORE="I-C Run: event: step 1: P3 Validate: Complete: restore before ship"
+BLOCKED="I-C Run: event: step 1: P4 Ship: Blocked: restore no remote"
+MARKER="I-C Run: event: step 1: P4 Ship: Complete: restore marker"
+
+read_first=no
+if [ "$up" = yes ]; then
+  insert_above_summary "$LOG" "- P3 Validate: Complete: restore before ship"
+  wait_for has_lines "$BEFORE" && read_first=yes
+fi
+assert_equals "yes" "$read_first" "REQ-002 AC-6: the watcher reads the current step log before the move"
+
+read_archive=no
+if [ "$read_first" = yes ]; then
+  move_log "$LOG" "$ARCHIVED"
+  append_line "$ARCHIVED" "- P4 Ship: Blocked: restore no remote"
+  wait_for has_lines "$BLOCKED" && read_archive=yes
+fi
+assert_equals "yes" "$read_archive" "REQ-002 AC-6: the watcher reads the archived log before the restore"
+
+marked=no
+if [ "$read_first" = yes ]; then
+  [ ! -f "$ARCHIVED" ] || move_log "$ARCHIVED" "$LOG"
+  append_line "$LOG" "- P4 Ship: Complete: restore marker"
+  wait_for has_lines "$MARKER" && marked=yes
+fi
+assert_equals "yes" "$marked" "REQ-002 AC-6: a later pass prints the restore marker"
+stop_watch
+
+assert_equals "1" "$(count_line "$BEFORE")" "REQ-002 AC-6: the event read before the move does not print again"
+assert_equals "1" "$(count_line "$BLOCKED")" "REQ-002 AC-6: the archived stop does not print again"
+assert_equals "0" "$(count_matching_events "old brief")" "REQ-002 AC-6: no older event prints"
+assert_equals "3" "$(count_events)" "REQ-002 AC-6: the earlier event, the stop, the marker, and no other event"
+assert_equals "0" "$(count_unclocked)" "REQ-002 AC-6: every printed line starts with hh:mm"
+
+# --- REQ-002 AC-4: a symlinked archive folder ----------------------------
+echo ""
+echo "=== REQ-002 AC-4: a symlinked archive folder in a step worktree ==="
+R="$(make_repo linked)"
+write_chart "$R"
+add_step "$R" 1
+rm -f "$(step_log "$R" 1)"
+mkdir -p "$WORK/outside" "$R/plan/.initiative-worktrees/step-1/plan/_archive"
+write_log "$WORK/outside/build-log.md" "outside"
+ln -s "$WORK/outside" "$(dirname "$(archive_log "$R" 1 "$FEATURE")")"
+LINK_OUT="$(node "$WATCH" --root "$R" --once 2>&1)"
+LINK_CODE=$?
+
+assert_equals "1" "$LINK_CODE" "REQ-002 AC-4: the watcher exits 1 on a symlinked archive folder"
+assert_contains "I-C Run: Blocked: refused a symlinked plan path" "$LINK_OUT" \
+  "REQ-002 AC-4: the watcher names the refused symlink"
+assert_not_contains "heartbeat: step 1, phase" "$LINK_OUT" "REQ-002 AC-4: the watcher reads nothing through the symlink"
 
 print_summary

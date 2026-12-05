@@ -91,3 +91,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: test-0000735-req-001-watcher-events.sh and the eight watcher suites (2026-12-05T01:30:33Z)
 - Done: U1 (code, primary, high, 2026-12-05T01:30:34Z)
 - In progress: U2 (2026-12-05T01:30:34Z)
+- RED: U2 (2026-12-05T01:34:40Z)
