@@ -61,6 +61,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:22:27Z` |
+| End | `2026-12-05T04:23:55Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The artifacts describe one new script, so the agent writes them inline |
+
+- Complete: P1 (2026-12-05T04:23:55Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
