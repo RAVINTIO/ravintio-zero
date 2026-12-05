@@ -1,7 +1,7 @@
 ---
 title: "ADR 0382: Reserve ids above the base counter"
 summary: "In an active initiative, reserve-id.mjs starts a block at the higher of the local counter and the counter on the initiative branch on origin."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
