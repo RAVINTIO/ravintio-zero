@@ -134,7 +134,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
 | 1 | 0000734-eval-scores-own-run | The eval runner scores only the brief's own run | 0000722, 0000724 | minor | | pending | eval | |
 | 2 | 0000735-watcher-relays-every-event | The watcher relays every phase event | 0000687 | minor | 0.190.0 | merged | driver | |
-| 3 | 0000736-never-reword-past-a-guard | A step never rewords a command past a guard | 0000719 | minor | | pending | implement | |
+| 3 | 0000736-never-reword-past-a-guard | A step never rewords a command past a guard | 0000719 | minor | 0.192.0 | merged | implement | |
 | 4 | 0000737-driver-live-stops-and-resumes | The driver keeps live stops and spares resumes | 0000692, 0000706 | minor | | pending | driver | |
 | 5 | 0000738-reserve-ids-against-base | Steps reserve ids against the base counter | 0000677, 0000697, 0000710 | minor | 0.191.0 | merged | ids | |
 | 6 | 0000739-status-warns-uncommitted-entries | The status script warns about uncommitted entries | 0000732 | minor | | pending | ids | |
@@ -161,3 +161,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 2 | #310 | tag v0.190.0 | 0.190.0 | 2026-12-05T02:48:06Z |
 | 5 | #311 | tag v0.191.0 | 0.191.0 | 2026-12-05T03:08:40Z |
+| 3 | #312 | tag v0.192.0 | 0.192.0 | 2026-12-05T03:28:31Z |
