@@ -117,6 +117,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: test-0000739-req-001-002-uncommitted-entries.sh, test-0000450-req-001, test-0000738-req-001-002, test-0000164-req-008, test-0000042-req-010 (2026-12-05T04:42:36Z)
 - Hook block in the REQ-002 implementer: block-forced-add refused a command that held a scratch probe with a variable in a git add. Nothing ran. The unit dropped the probe and ran the refactor edit alone (2026-12-05T04:42:36Z)
 - In progress: REQ-002 reviewer (2026-12-05T04:42:36Z)
+- Done: REQ-002 reviewer (code, primary, high, 2026-12-05T04:43:59Z)
+- Improve: REQ-002: cycle 1: no change worth making (2026-12-05T04:43:59Z)
+- Hook block in the REQ-002 reviewer: block-forced-add refused a scratch probe that ran git add with a variable path. Nothing ran, and no probe ran again (2026-12-05T04:43:59Z)
+- RED: U3 (2026-12-05T04:44:42Z)
+- GREEN: U3 (2026-12-05T04:48:30Z)
+- Done: U3 (content, inline, none, 2026-12-05T04:48:30Z)
+- Tests run: REQ-001: test-0000739-req-001-002, test-0000646-req-001, test-0000043-req-008, test-0000204-req-002, test-0000319-req-003, test-0000353-req-005-006, test-0000581-req-005, test-0000450-req-004, test-0000657-req-002, test-0000574-req-001, test-0000493-req-004, test-0000151-req-011, test-0000199-req-001-003, test-0000205-req-005, test-0000318-req-001-002, test-0000521-req-001-003, test-0000536-req-001-003, test-0000042-req-010, test-0000164-req-008 (2026-12-05T04:48:30Z)
+- Rework: U3: docs-check found how-zero-works.md over 800 words and one long sentence, so the agent trimmed both (2026-12-05T04:48:30Z)
 
 ---
 

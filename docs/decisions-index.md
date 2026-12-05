@@ -398,3 +398,4 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0384](adr/0384-eval-brief-isolation.md) | Eval brief isolation and permissions | accepted |
 | [ADR-0382](adr/0382-watcher-counts-seen-events.md) | The watcher counts seen event lines | accepted |
 | [ADR-0383](adr/0383-reserve-ids-above-the-base-counter.md) | Reserve ids above the base counter | accepted |
+| [ADR-0385](adr/0385-status-view-reads-git-for-uncommitted-entries.md) | The status view reads git for uncommitted entries | proposed |

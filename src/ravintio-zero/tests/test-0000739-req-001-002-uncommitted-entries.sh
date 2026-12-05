@@ -605,4 +605,8 @@ blocked "req-002 unknown option" "$R" --apply --bogus
 blocked "req-002 stray word" "$R" apply
 blocked "req-002 --root with no value" "$R" --apply --root
 
+echo "=== req-001 and req-002: the standard names the warning and the helper ==="
+assert_rule rm-status-view "initiative-status.mjs" "uncommitted"
+assert_rule rm-delivery-renumber "backlog-uncommitted.mjs" "--apply" "coordinator PR"
+
 print_summary
