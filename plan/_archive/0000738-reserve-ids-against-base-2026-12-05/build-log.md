@@ -174,3 +174,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | P3 | 2 | 1 | 12 | 1 |
 | P4 | 0 | 0 | 1 | 0 |
 - CI duration: 380s (run 47468856984, 2026-12-05T02:46:38Z)
+- Hook block at ship: block-forced-add rejected a git add that held shell variables. Nothing ran. Read hook-enforcement.md, wrote the files with the Write tool, and staged literal paths, as the standard and ship Step 4 require (2026-12-05T02:48:03Z)
