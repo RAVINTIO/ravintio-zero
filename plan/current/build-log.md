@@ -97,3 +97,8 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Notes | both requirements edit one driver file, so the batches run in sequence |
 - In progress: req-001 (2026-12-05T04:24:59Z)
 - RED: req-001 (2026-12-05T04:27:55Z)
+- GREEN: req-001 (2026-12-05T04:54:29Z)
+- Tests run: REQ-001: test-0000737-req-001-live-stop.sh and the driver, resume, scheduler, pause, watcher, and initiative suites (2026-12-05T04:54:29Z)
+- Deviation: the driver header holds the stop record text in its own section, because suite 0000511 limits the header (2026-12-05T04:54:29Z)
+- Deviation: step-stops.mjs joins the restart watch list, because blockIn moved out of a watched file (2026-12-05T04:54:29Z)
+- Dispatch note: the green subagent started the full suite by mistake and stopped its own task (2026-12-05T04:54:29Z)
