@@ -21,7 +21,7 @@ assert_contains "no sanctioned route" "$(grep -F '| A hook blocks' "$ZERO_DIR/sk
   "AC-1: the stop table holds a message for a hook block"
 
 echo "=== AC-2: the hook standard holds the rule and the route ==="
-assert_rule ob-hook-after-block "$VERBS" "sanctioned route" "Blocked:"
+assert_rule ob-hook-after-block "$VERBS" "sanctioned route" "Blocked:" "never lifts the block by editing a confirmed design, a hook, or a setting"
 assert_rule ob-hook-write-route "words inside file content" "Write tool" "never runs the blocked action"
 
 echo "=== AC-3: the orchestrator SKILL.md cap ==="

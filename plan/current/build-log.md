@@ -122,3 +122,5 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | one unit of shared text, so the step runs inline |
+- Cycle 1 (security review): a block message could name a design edit as a route. Fixed in hook-enforcement.md, and the suite passes.
+- Rework: REQ-001: the sanctioned route now excludes edits to a design, a hook, or a setting (2026-12-05T02:25:09Z)
