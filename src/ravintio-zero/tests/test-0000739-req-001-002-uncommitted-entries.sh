@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # 0000739 req-001: initiative-status.mjs warns about uncommitted backlog entries.
+# 0000739 req-002: backlog-uncommitted.mjs renumbers the entries that clash.
 #
 # Every fixture is a real git repo in a temporary folder. The work tree sits on feat/demo,
 # where .next-id is 0000060. The initiative branch holds .next-id 0000100 and the folder
 # 0000090-merged-entry. A script that reads the work tree for the counter fails here.
-# No fixture has a remote, so no case uses the network.
+# A fixture has no remote, or its origin is a path in the temporary folder. No case uses the network.
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ZERO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -275,5 +276,333 @@ gitc "$R" config core.fsmonitor "$WORK/fsmonitor.sh"
 OUT="$(GIT_DIR="$WORK/none" node "$STATUS" --root "$R" 2>&1)"
 assert_contains "$PLAIN/0000200-new-entry" "$OUT" "req-001: an inherited GIT_DIR hides no entry"
 assert_equals "no" "$([ -e "$WORK/fsmonitor-ran" ] && echo yes || echo no)" "req-001: core.fsmonitor runs no command"
+
+# --- req-002: the renumber helper ----------------------------------------------------------
+
+HELPER="$ZERO_DIR/scripts/backlog-uncommitted.mjs"
+SAYS="backlog-uncommitted:"
+NO_CLASH="$SAYS no uncommitted entry clashes"
+NO_FETCH="$SAYS warning: could not fetch $BRANCH. Using the local refs"
+STOP="I-E Delivery: Blocked:"
+
+# helper <root> [args...]: sets HOUT and HCODE.
+helper() {
+  local root="$1"; shift
+  HOUT="$(node "$HELPER" --root "$root" "$@" 2>&1)"
+  HCODE=$?
+}
+
+# said <prefix>: the output lines that start with the prefix, sorted.
+said() { printf '%s\n' "$HOUT" | LC_ALL=C grep "^$1" | LC_ALL=C sort; }
+
+# would <name> <id> <counter>: the preview line for one entry.
+would() { printf '%s would renumber plan/backlog/%s (id %s is at or below %s .next-id %s)' "$SAYS" "$1" "$2" "$BRANCH" "$3"; }
+
+# new_name <old folder name>: the folder name that the output gives for it, or nothing.
+new_name() { printf '%s\n' "$HOUT" | sed -n "s|^$SAYS renumbered plan/backlog/$1 to plan/backlog/||p"; }
+
+# above <id> <floor>: yes if the id has seven digits and is above the floor.
+above() {
+  if [[ "$1" =~ ^[0-9]{7}$ ]] && [ "$((10#$1))" -gt "$((10#$2))" ]; then echo yes; else echo no; fi
+}
+
+there() { if [ -e "$1" ] || [ -L "$1" ]; then echo yes; else echo no; fi; }
+
+# renumbered <label> <root> <old name> <base counter>: the folder moved to a fresh id.
+renumbered() {
+  local new id
+  new="$(new_name "$3")"
+  id="${new%%-*}"
+  assert_equals "yes" "$(above "$id" "$4")" "$1: $3 gets an id above $4"
+  assert_equals "$id-${3#*-}" "$new" "$1: $3 keeps its slug"
+  assert_equals "yes" "$([ -n "$new" ] && [ -d "$2/plan/backlog/$new" ] && echo yes || echo no)" "$1: the new folder of $3 exists"
+  assert_equals "no" "$(there "$2/plan/backlog/$3")" "$1: the old folder $3 is gone"
+}
+
+# put <root> <path> <printf format> [args...]: writes one file.
+put() {
+  local file="$1/$2"; shift 2
+  mkdir -p "$(dirname "$file")"
+  # shellcheck disable=SC2059
+  printf "$@" > "$file"
+}
+
+# same_bytes <label> <file> <printf format> [args...]: the file holds exactly these bytes.
+same_bytes() {
+  local label="$1" file="$2"; shift 2
+  # shellcheck disable=SC2059
+  printf "$@" > "$WORK/expected"
+  assert_equals "yes" "$(cmp -s "$WORK/expected" "$file" && echo yes || echo no)" "$label"
+}
+
+links() {
+  find . -type l -exec sh -c 'for l; do printf "link %s %s\n" "$l" "$(readlink "$l")"; done' _ {} +
+}
+# snapshot <dir>: every file and link, .git included.
+snapshot() { (cd "$1" && { find . -type f -exec cksum {} +; links; } | LC_ALL=C sort); }
+# worktree <dir>: every file and link outside .git.
+worktree() { snapshot "$1" | LC_ALL=C grep -v ' \./\.git/'; }
+
+# blocked <label> <root> [args...]: the run exits 1 with a Blocked line and changes no file.
+blocked() {
+  local label="$1" root="$2" before; shift 2
+  before="$(snapshot "$root")"
+  helper "$root" "$@"
+  assert_equals "1" "$HCODE" "$label: exits 1"
+  assert_contains "$STOP" "$(said "$STOP")" "$label: prints a Blocked line"
+  assert_equals "$before" "$(snapshot "$root")" "$label: changes no file"
+}
+
+# add_origin <repo> <name>: a local bare repo as origin that holds the initiative branch.
+add_origin() {
+  git init -q --bare "$WORK/$2.git"
+  gitc "$1" remote add origin "$WORK/$2.git"
+  gitc "$1" push -q origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
+}
+
+# advance_origin <repo> <counter>: origin moves ahead, and the local origin ref stays stale.
+advance_origin() {
+  gitc "$1" switch -q -c sibling "$BRANCH"
+  counter "$1" "$2"
+  commit_all "$1" "sibling"
+  gitc "$1" push -q origin "sibling:refs/heads/$BRANCH"
+  gitc "$1" update-ref "refs/remotes/origin/$BRANCH" "refs/heads/$BRANCH"
+  gitc "$1" switch -q feat/demo
+  gitc "$1" branch -q -D sibling
+}
+
+echo "=== req-002 AC-1: three clashing entries and cross-references ==="
+R="$(make_repo r2a)"
+put "$R" plan/backlog/0000050-tracked/ref.md 'See 0000090.\n'
+put "$R" plan/backlog/index.md '# Backlog\n\n0000090 merged entry\n'
+commit_all "$R" "tracked references"
+put "$R" plan/backlog/0000090-alpha/entry.md 'id: 0000090\n'
+put "$R" plan/backlog/0000095-beta/entry.md 'Needs 0000090 (plan/backlog/0000090-alpha), not 0000095.\r\nKeep 10000090, 00000901, 0000050.\nEnds 0000100'
+put "$R" plan/backlog/0000095-beta/docs/deep.md '0000090,0000090 caf\351 0000100\n'
+put "$R" plan/backlog/0000100-gamma/entry.md 'nothing to change\n'
+put "$R" plan/backlog/0000101-keep/entry.md 'See 0000095.\n'
+put "$R" plan/backlog/0000102-Upper/entry.md 'plain\n'
+put "$R" plan/backlog/0000103-keep/entry.md 'plain\n'
+put "$R" plan/backlog/0000050-tracked/draft.md '0000090\n'
+put "$R" plan/backlog/loose.md '0000090\n'
+put "$R" plan/notes.md '0000090\n'
+# Everything outside the untracked entry folders, without the counter.
+outside() {
+  worktree "$1" | LC_ALL=C grep -Ev ' \./plan/backlog/([0-9]{7}-(alpha|beta|gamma|keep|Upper)/|\.next-id$)'
+}
+OUTSIDE_BEFORE="$(outside "$R")"
+REFS_BEFORE="$(gitc "$R" for-each-ref; gitc "$R" rev-parse HEAD)"
+helper "$R" --apply
+assert_exit_zero "$HCODE" "req-002 AC-1: exits 0"
+renumbered "req-002 AC-1" "$R" 0000090-alpha 0000100
+renumbered "req-002 AC-1" "$R" 0000095-beta 0000100
+renumbered "req-002 AC-1" "$R" 0000100-gamma 0000100
+NA="$(new_name 0000090-alpha)"; A="${NA%%-*}"
+NB="$(new_name 0000095-beta)"; B="${NB%%-*}"
+NC="$(new_name 0000100-gamma)"; C="${NC%%-*}"
+assert_equals "3" "$(said "$SAYS renumbered " | grep -c .)" "req-002 AC-1: three renumber lines"
+assert_equals "6" "$(printf '%s\n' "$A" "$B" "$C" 0000101 0000102 0000103 | grep . | LC_ALL=C sort -u | grep -c .)" \
+  "req-002 AC-1: fresh ids differ from each other and from the ids that untracked folders keep"
+for K in 0000101-keep 0000102-Upper 0000103-keep; do
+  assert_equals "yes" "$(there "$R/plan/backlog/$K/entry.md")" "req-002 AC-1: $K stays in place"
+done
+same_bytes "req-002 AC-1: an entry's own id changes" "$R/plan/backlog/$NA/entry.md" 'id: %s\n' "$A"
+same_bytes "req-002 AC-1: the cross-reference names the new id, and longer digit runs stay" "$R/plan/backlog/$NB/entry.md" \
+  'Needs %s (plan/backlog/%s-alpha), not %s.\r\nKeep 10000090, 00000901, 0000050.\nEnds %s' "$A" "$A" "$B" "$C"
+same_bytes "req-002 AC-1: a nested file changes, and other bytes stay" "$R/plan/backlog/$NB/docs/deep.md" \
+  '%s,%s caf\351 %s\n' "$A" "$A" "$C"
+same_bytes "req-002 AC-1: an entry that keeps its id gets the new reference" "$R/plan/backlog/0000101-keep/entry.md" 'See %s.\n' "$B"
+assert_equals "$(printf '%s\n' "$SAYS rewrote plan/backlog/0000101-keep/entry.md" "$SAYS rewrote plan/backlog/$NA/entry.md" \
+  "$SAYS rewrote plan/backlog/$NB/docs/deep.md" "$SAYS rewrote plan/backlog/$NB/entry.md" | LC_ALL=C sort)" \
+  "$(said "$SAYS rewrote ")" "req-002 AC-1: one line names each rewritten file"
+same_bytes "req-002 AC-1: the tracked entry that names the old id stays byte for byte" "$R/plan/backlog/0000050-tracked/ref.md" 'See 0000090.\n'
+assert_equals "$OUTSIDE_BEFORE" "$(outside "$R")" "req-002 AC-1: no file outside the untracked entries changes, index.md included"
+NEXT="$(cat "$R/plan/backlog/.next-id")"
+for ID in "$A" "$B" "$C"; do
+  assert_equals "yes" "$(above "$NEXT" "${ID:-9999999}")" "req-002 AC-1: the counter is past the used id ${ID:-missing}"
+done
+assert_equals "$REFS_BEFORE" "$(gitc "$R" for-each-ref; gitc "$R" rev-parse HEAD)" "req-002 AC-1: no commit and no ref change"
+assert_equals "" "$(gitc "$R" diff --cached --name-only)" "req-002 AC-1: nothing is staged"
+assert_equals "plan/backlog/.next-id" "$(gitc "$R" diff --name-only)" "req-002 AC-1: the counter is the one tracked file that changes"
+
+echo "=== req-002: a second apply run ==="
+BEFORE="$(snapshot "$R")"
+helper "$R" --apply
+assert_exit_zero "$HCODE" "req-002 second run: exits 0"
+assert_equals "$NO_CLASH" "$(said "$SAYS" | grep -vF "$NO_FETCH")" "req-002 second run: reports no clash"
+assert_equals "$BEFORE" "$(snapshot "$R")" "req-002 second run: changes nothing"
+
+echo "=== req-002: the status view after the renumber ==="
+run "$R"
+assert_equals "$(printf '%s\n' "$PLAIN/$NA" "$PLAIN/$NB" "$PLAIN/$NC" "$PLAIN/0000101-keep" "$PLAIN/0000102-Upper" \
+  "$PLAIN/0000103-keep" | LC_ALL=C sort)" "$WARNINGS" "req-002 status: the renumbered entries carry no clash claim"
+
+echo "=== req-002 AC-2: the preview prints the plan ==="
+R="$(make_repo r2b)"
+entry "$R" 0000070-below
+entry "$R" 0000100-equal
+entry "$R" 0000101-above
+entry "$R" 0000080-Upper_Case
+entry "$R" notes-without-id
+put "$R" plan/backlog/0000101-above/ref.md '0000070\n'
+BEFORE="$(snapshot "$R")"
+helper "$R"
+assert_exit_zero "$HCODE" "req-002 AC-2 preview: exits 0"
+assert_equals "$(would 0000070-below 0000070 0000100)
+$(would 0000100-equal 0000100 0000100)" "$(printf '%s\n' "$HOUT" | LC_ALL=C sort)" \
+  "req-002 AC-2 preview: one line for each clashing entry with a valid slug, and no other line"
+assert_equals "$BEFORE" "$(snapshot "$R")" "req-002 AC-2 preview: writes nothing, .git included"
+HOUT="$(cd "$R" && node "$HELPER" 2>&1)"
+assert_contains "$(would 0000070-below 0000070 0000100)" "$HOUT" "req-002 AC-2 preview: the root defaults to the current folder"
+
+echo "=== req-002: importing the module runs nothing ==="
+HOUT="$(cd "$R" && HELPER_PATH="$HELPER" node --input-type=module -e 'const { pathToFileURL } = await import("node:url"); await import(pathToFileURL(process.env.HELPER_PATH).href);' 2>&1)"
+HCODE=$?
+assert_exit_zero "$HCODE" "req-002 import: exits 0"
+assert_equals "" "$HOUT" "req-002 import: prints nothing"
+assert_equals "$BEFORE" "$(snapshot "$R")" "req-002 import: changes nothing"
+
+echo "=== req-002 AC-2: no clash ==="
+R="$(make_repo r2c)"
+for CASE in "clean repo" "entry above the counter"; do
+  [ "$CASE" = "clean repo" ] || entry "$R" 0000200-new-entry
+  BEFORE="$(snapshot "$R")"
+  helper "$R"
+  assert_exit_zero "$HCODE" "req-002 AC-2 $CASE: preview exits 0"
+  assert_equals "$NO_CLASH" "$HOUT" "req-002 AC-2 $CASE: preview says that nothing clashes"
+  helper "$R" --apply
+  assert_exit_zero "$HCODE" "req-002 AC-2 $CASE: apply exits 0"
+  assert_contains "$NO_CLASH" "$HOUT" "req-002 AC-2 $CASE: apply says that nothing clashes"
+  assert_equals "$BEFORE" "$(snapshot "$R")" "req-002 AC-2 $CASE: changes nothing"
+done
+
+echo "=== req-002: the preview uses the local refs ==="
+R="$(make_repo r2d)"
+add_origin "$R" r2d
+advance_origin "$R" 0000300
+entry "$R" 0000090-local-entry
+entry "$R" 0000200-local
+BEFORE="$(snapshot "$R")"
+helper "$R"
+assert_equals "$(would 0000090-local-entry 0000090 0000100)" "$HOUT" "req-002 preview: a stale origin ref gives the counter"
+assert_equals "$BEFORE" "$(snapshot "$R")" "req-002 preview: runs no fetch and writes nothing"
+
+echo "=== req-002: apply fetches the initiative branch first ==="
+LOCAL_TIP="$(gitc "$R" rev-parse "refs/heads/$BRANCH")"
+helper "$R" --apply
+assert_exit_zero "$HCODE" "req-002 fetch: exits 0"
+assert_equals "$(git -C "$WORK/r2d.git" rev-parse "refs/heads/$BRANCH")" "$(gitc "$R" rev-parse "refs/remotes/origin/$BRANCH")" \
+  "req-002 fetch: the stale origin ref is updated"
+assert_equals "$LOCAL_TIP" "$(gitc "$R" rev-parse "refs/heads/$BRANCH")" "req-002 fetch: the local branch stays"
+renumbered "req-002 fetch" "$R" 0000090-local-entry 0000300
+renumbered "req-002 fetch" "$R" 0000200-local 0000300
+assert_equals "" "$(said "$NO_FETCH")" "req-002 fetch: no warning after a good fetch"
+assert_equals "" "$(gitc "$R" diff --cached --name-only)" "req-002 fetch: nothing is staged"
+
+echo "=== req-002: apply continues when the fetch fails ==="
+for CASE in "no origin" "unreachable origin"; do
+  R="$(make_repo "r2e-${CASE%% *}")"
+  [ "$CASE" = "no origin" ] || gitc "$R" remote add origin "$WORK/missing.git"
+  entry "$R" 0000090-local-entry
+  helper "$R" --apply
+  assert_exit_zero "$HCODE" "req-002 $CASE: exits 0"
+  assert_equals "$NO_FETCH" "$(said "$NO_FETCH")" "req-002 $CASE: warns once"
+  renumbered "req-002 $CASE" "$R" 0000090-local-entry 0000100
+done
+
+echo "=== req-002: a base counter far above the local counter ==="
+R="$(make_repo r2f)"
+gitc "$R" switch -q "$BRANCH"
+counter "$R" 0002500
+commit_all "$R" "far counter"
+gitc "$R" switch -q feat/demo
+entry "$R" 0000090-local-entry
+helper "$R" --apply
+assert_exit_zero "$HCODE" "req-002 far counter: exits 0"
+renumbered "req-002 far counter" "$R" 0000090-local-entry 0002500
+NEW="$(new_name 0000090-local-entry)"
+assert_equals "yes" "$(above "$(cat "$R/plan/backlog/.next-id")" "$(printf '%s' "${NEW:-9999999}" | cut -c1-7)")" \
+  "req-002 far counter: the counter is past the used id"
+
+echo "=== req-002: binary files and large files stay ==="
+R="$(make_repo r2g)"
+entry "$R" 0000090-local-entry
+put "$R" plan/backlog/0000090-local-entry/blob.bin '0000090\000%s\n' 0000090
+{ printf '0000090\n'; head -c 1100000 /dev/zero | tr '\0' x; } > "$R/plan/backlog/0000090-local-entry/large.txt"
+{ printf '0000090\n'; head -c 900000 /dev/zero | tr '\0' x; } > "$R/plan/backlog/0000090-local-entry/medium.txt"
+BIN="$(cksum < "$R/plan/backlog/0000090-local-entry/blob.bin")"
+LARGE="$(cksum < "$R/plan/backlog/0000090-local-entry/large.txt")"
+helper "$R" --apply
+assert_exit_zero "$HCODE" "req-002 file kinds: exits 0"
+renumbered "req-002 file kinds" "$R" 0000090-local-entry 0000100
+NEW="$(new_name 0000090-local-entry)"
+DIR="$R/plan/backlog/${NEW:-missing}"
+assert_equals "$BIN" "$(cksum 2>/dev/null < "$DIR/blob.bin")" "req-002 file kinds: a file with NUL stays"
+assert_equals "$LARGE" "$(cksum 2>/dev/null < "$DIR/large.txt")" "req-002 file kinds: a file over 1 MB stays"
+assert_equals "${NEW%%-*}" "$(head -n 1 "$DIR/medium.txt" 2>/dev/null)" "req-002 file kinds: a file under 1 MB changes"
+assert_not_contains "blob.bin" "$(said "$SAYS rewrote ")" "req-002 file kinds: no rewrite line for the binary file"
+assert_not_contains "large.txt" "$(said "$SAYS rewrote ")" "req-002 file kinds: no rewrite line for the large file"
+
+echo "=== req-002 AC-3: symlinks ==="
+mkdir -p "$WORK/target-dir"
+printf '0000090\n' > "$WORK/target-dir/file.md"
+TARGET_BEFORE="$(snapshot "$WORK/target-dir")"
+R="$(make_repo r2h)"
+entry "$R" 0000090-local-entry
+ln -s "$WORK/target-dir/file.md" "$R/plan/backlog/0000090-local-entry/link.md"
+blocked "req-002 AC-3 link in a clashing entry" "$R" --apply
+R="$(make_repo r2i)"
+entry "$R" 0000090-local-entry
+entry "$R" 0000200-above
+mkdir -p "$R/plan/backlog/0000200-above/docs"
+ln -s "$WORK/target-dir" "$R/plan/backlog/0000200-above/docs/linked"
+blocked "req-002 AC-3 nested folder link in another entry" "$R" --apply
+R="$(make_repo r2j)"
+entry "$R" 0000090-local-entry
+ln -s "$WORK/target-dir" "$R/plan/backlog/0000070-linked-entry"
+blocked "req-002 AC-3 the entry folder is a link" "$R" --apply
+R="$(make_repo r2k)"
+entry "$R" 0000090-local-entry
+mv "$R/plan/backlog" "$WORK/real-backlog"
+ln -s "$WORK/real-backlog" "$R/plan/backlog"
+REAL_BEFORE="$(snapshot "$WORK/real-backlog")"
+blocked "req-002 AC-3 plan/backlog is a link" "$R" --apply
+assert_equals "$REAL_BEFORE" "$(snapshot "$WORK/real-backlog")" "req-002 AC-3 plan/backlog is a link: the target stays"
+assert_equals "$TARGET_BEFORE" "$(snapshot "$WORK/target-dir")" "req-002 AC-3 links: the link targets stay"
+
+echo "=== req-002 AC-3: no readable counter on the initiative branch ==="
+R="$(make_repo r2l)"
+rm "$R/plan/current-initiative/initiative.md"
+entry "$R" 0000030-local
+blocked "req-002 AC-3 no chart" "$R" --apply
+chart "$R" feat/demo
+blocked "req-002 AC-3 bad branch name" "$R" --apply
+chart "$R" '--output=pwned'
+blocked "req-002 AC-3 option as branch name" "$R" --apply
+chart "$R" "$BRANCH"
+gitc "$R" branch -q -D "$BRANCH"
+blocked "req-002 AC-3 no ref" "$R" --apply
+R="$(make_repo r2m)"
+gitc "$R" switch -q "$BRANCH"
+counter "$R" 00x0100
+commit_all "$R" "bad counter"
+gitc "$R" switch -q feat/demo
+entry "$R" 0000030-local
+blocked "req-002 AC-3 bad counter" "$R" --apply
+
+echo "=== req-002 AC-3: git can't list the files ==="
+R="$(make_repo r2n)"
+entry "$R" 0000070-local
+rm -rf "$R/.git"
+printf 'this is not a gitfile\n' > "$R/.git"
+blocked "req-002 AC-3 broken repo" "$R" --apply
+assert_not_contains "fatal:" "$HOUT" "req-002 AC-3 broken repo: no raw git error"
+
+echo "=== req-002: a bad argument ==="
+R="$(make_repo r2o)"
+entry "$R" 0000090-local-entry
+blocked "req-002 unknown option" "$R" --apply --bogus
+blocked "req-002 stray word" "$R" apply
+blocked "req-002 --root with no value" "$R" --apply --root
 
 print_summary
