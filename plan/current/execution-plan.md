@@ -43,9 +43,8 @@ The runner judges a suite by its exit code. Exit 0 is the pass signal.
 | Suite exits 0 before the limit | pass | REQ-001 AC-1 |
 | Suite reaches the limit, then exits 0 on `TERM` | fail | REQ-003 AC-1 |
 | Suite reaches the limit and a signal ends it | fail | REQ-002 AC-1 |
-| Suite exits non-zero, including 124, or a signal ends it early | fail | REQ-003 AC-2 |
+| Suite exits non-zero, including 124 and 2, or a signal ends it early | fail | REQ-003 AC-2 |
 | No `perl`, so the suite runs with no limit | the suite's own code | REQ-003 AC-3 |
-| `perl` cannot start the suite | fail, exit 127 | REQ-003 AC-2 |
 
 ## Component Interactions
 

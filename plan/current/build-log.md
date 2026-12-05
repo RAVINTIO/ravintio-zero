@@ -84,3 +84,28 @@ Complete: P0 (2026-12-05T08:32:07Z)
 | Notes | No subagents, because the artifacts are short and depend on one another. The stack is unchanged, so no stack ADR. |
 
 Complete: P1 (2026-12-05T08:34:09Z)
+
+---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T08:34:25Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U1 and U2 run inline, one after the other. Each is a one-file change of class content, and a subagent costs more than the change. |
+- In progress: U1 (2026-12-05T08:35:31Z)
+- RED: U1 (code, 2026-12-05T08:40:13Z)
+- GREEN: U1 (code, 2026-12-05T08:41:17Z)
+- Hook block (2026-12-05T08:43:35Z): block-forced-add refused a stage command that named the log through a shell variable. The agent used literal paths, as the message directs.
+- Tests run: REQ-001: test-0000744-req-001-003-named-suites.sh and the 21 other suites of the U1 test impact rows (2026-12-05T08:43:35Z)
+- Tests run: REQ-002: test-0000744-req-001-003-named-suites.sh (2026-12-05T08:43:35Z)
+- Tests run: REQ-003: test-0000744-req-001-003-named-suites.sh (2026-12-05T08:43:35Z)
+- Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:43:35Z)
+- Done: U1 (code, inline, none, 2026-12-05T08:43:35Z)

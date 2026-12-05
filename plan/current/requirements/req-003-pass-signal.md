@@ -18,7 +18,7 @@ As a step agent, I see a pass only for a suite that passed, so that the limit hi
 
 - A suite passes only if it exits 0 before its limit.
 - A suite that reaches its limit fails, whatever it exits with afterwards.
-- A suite that exits non-zero before its limit fails, and the runner does not call it timed out.
+- A suite that exits non-zero before its limit fails, and the runner does not call it timed out. This includes exit 2, which the runner counted as a skip before.
 - If `perl` is missing, or `RAVINTIO_TIMEOUT_NO_PERL=1`, the runner prints one warning and runs each suite with no limit.
 
 ## Acceptance Criteria
@@ -28,9 +28,9 @@ As a step agent, I see a pass only for a suite that passed, so that the limit hi
   - When it passes its limit
   - Then the runner counts it as failed and timed out
 - [ ] AC-2: other failures are not timeouts
-  - Given one suite that exits 124 and one that a signal ends before the limit
+  - Given suites that exit 124 and 2, and one that a signal ends before the limit
   - When the runner runs them
-  - Then both fail, and no `Timed out suites:` list appears
+  - Then all three fail, and no `Timed out suites:` list appears
 - [ ] AC-3: the fallback keeps the exit code
   - Given `RAVINTIO_TIMEOUT_NO_PERL=1`, a passing suite, and a failing suite
   - When the runner runs them

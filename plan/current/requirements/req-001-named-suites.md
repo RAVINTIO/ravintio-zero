@@ -20,7 +20,7 @@ As a step agent, I name suites to `run-tests.sh`, so that they run as in a full 
 - A plain file name selects the suite in `tests/`. If `tests/` lacks it, the name selects the one in `regression/`.
 - The runner checks every argument before the first suite starts.
 - A named run keeps the pre-flight, the suite environment, the tree check, and the totals lines.
-- A named run runs the suites in argument order. A run with no argument runs every suite, as before.
+- A named run runs the suites in argument order, with the regression suites after the others. A run with no argument runs every suite, as before.
 - The implement skill tells a step to run affected suites as arguments of the runner.
 
 ## Acceptance Criteria
