@@ -15,7 +15,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 1
+**Position:** 4
 
 **Step CI fixes:** allowed
 
@@ -132,7 +132,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000734-eval-scores-own-run | The eval runner scores only the brief's own run | 0000722, 0000724 | minor | | pending | eval | |
+| 1 | 0000734-eval-scores-own-run | The eval runner scores only the brief's own run | 0000722, 0000724 | minor | 0.193.0 | merged | eval | |
 | 2 | 0000735-watcher-relays-every-event | The watcher relays every phase event | 0000687 | minor | 0.190.0 | merged | driver | |
 | 3 | 0000736-never-reword-past-a-guard | A step never rewords a command past a guard | 0000719 | minor | 0.192.0 | merged | implement | |
 | 4 | 0000737-driver-live-stops-and-resumes | The driver keeps live stops and spares resumes | 0000692, 0000706 | minor | | pending | driver | |
@@ -162,3 +162,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 2 | #310 | tag v0.190.0 | 0.190.0 | 2026-12-05T02:48:06Z |
 | 5 | #311 | tag v0.191.0 | 0.191.0 | 2026-12-05T03:08:40Z |
 | 3 | #312 | tag v0.192.0 | 0.192.0 | 2026-12-05T03:28:31Z |
+| 1 | #313 | tag v0.193.0 | 0.193.0 | 2026-12-05T03:42:10Z |
