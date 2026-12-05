@@ -29,7 +29,14 @@ Earlier runs needed rework that a plan rule can prevent:
 
 ## Deviations
 
-None.
+- The first edit of `docs/how-zero-works.md` failed its shape suite in P2. The step joined two sentences, and filed backlog entry 0000781.
+
+## Validation results
+
+- The baseline of the base commit passed 593 feature suites and 19 regression suites.
+- The new suite and the suites that name a touched file passed in a clean clone.
+- The step left the full run on `HEAD` to CI.
+- No run observed the comparison with an installed server or the reason for a lower pin. Both stay `unverified (docs only)`.
 
 ## Skipped phases
 

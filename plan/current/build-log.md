@@ -142,8 +142,8 @@ Complete: P3 (2026-12-05T06:20:48Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T06:20:48Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T06:21:42Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -155,3 +155,24 @@ Complete: P3 (2026-12-05T06:20:48Z)
 - Base merge before the PR: step 0000739 had merged. The one conflict was in `plan/backlog/index.md`, and `backlog-index.mjs` rebuilt it. (2026-12-05T06:21:07Z)
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
 - The step added no ADR. Both scripts ran clean.
+Postmortem: plan/postmortems/2026-12-05-living-doc-edit-broke-its-shape-suite.md REQ-002 (2026-12-05T06:21:42Z)
+
+- Queue: no item names step 9 before the PR.
+
+Complete: P4 (2026-12-05T06:21:42Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `46` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
