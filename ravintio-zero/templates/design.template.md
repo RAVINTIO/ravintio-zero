@@ -24,6 +24,7 @@
 
 ## Engineering Layer
 - Stack: {frontend / backend / database / ORM / IaC / cloud / compute / CI / Build target}
+- Lint and format: {the commands P2 runs before each unit commit, or "none"}
 - Components: {list with one-liner per component}
 - Data ownership: {component -> dataset mapping}
 - Deployment: {topology summary}

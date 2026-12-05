@@ -91,3 +91,9 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- RED: p2-checks (2026-12-05T04:23:56Z)
+- GREEN: p2-checks (2026-12-05T04:24:18Z)
+- Done: p2-checks (content, inline, none, 2026-12-05T04:26:19Z)
+- Tests run: REQ-001: test-0000743-req-001-002-p2-checks.sh and the 42 suites of the Test impact table, 0 failed (2026-12-05T04:26:19Z)
+- Tests run: REQ-002: test-0000743-req-001-002-p2-checks.sh and the 42 suites of the Test impact table, 0 failed (2026-12-05T04:26:19Z)
+- Lint: p2-checks: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T04:26:19Z)
