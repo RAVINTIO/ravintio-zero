@@ -65,3 +65,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | Inline: two requirements share one script and one suite |
 - Complete: P1 (2026-12-05T01:17:39Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:17:58Z` |
+| End | `{{p2-end}}` |
+| Wall clock | `{{p2-wall}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `{{p2-agents}}` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Three units in sequence. U1 and U2 share two files, and U3 describes their code. |
+
+- In progress: U1 (2026-12-05T01:17:58Z)
