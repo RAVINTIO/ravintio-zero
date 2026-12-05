@@ -72,7 +72,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 |-------|-------|
 | Start | `2026-12-05T04:23:45Z` |
 | End | `2026-12-05T04:24:39Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -145,3 +145,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Deviation: the security subagent wrote a probe script by Bash heredoc into a new folder under /tmp, ran it, and removed the folder. It had not seen the open stop. The probe is not approval for the hand run, and its results are not P3 execution evidence. (2026-12-05T05:37:28Z)
 - Resolved: the human accepts the committed suites, which is option 2 of the stop. Mark the hand run of the driver not-verifiable. The driver suites and CI cover the change. (2026-12-05T08:29:12Z)
 - Queue: item activation-archives-old-step-logs filed as backlog entry 0000788 (2026-12-05T08:30:04Z)
+- Hook block: gate-write refused a Bash heredoc that wrote a helper script in the step temp folder, so no part of that command ran. The agent wrote each plan record with the Write tool and no script. (2026-12-05T08:31:25Z)
+- Decision applied (initiative chart): A hook blocks a command
+- Postmortem: plan/postmortems/2026-12-05-p3-hand-run-script-refused.md (2026-12-05T08:31:25Z)
+- Postmortem: plan/postmortems/2026-12-05-stop-record-reworks.md REQ-001, REQ-002 (2026-12-05T08:31:25Z)
