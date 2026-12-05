@@ -8,7 +8,8 @@
 //   - The head line is line 1, or line 2 after an "OS gap:" line.
 //   - Its command is: sh -c {what baseline-command.mjs prints at the repo top}.
 //   - The output has a "Feature suites:" totals line.
-//   - The last line is the exit line.
+//   - The last line is the exit line. A host task file may add one trailer,
+//     "[exited with code N]", where N equals the code of the exit line.
 //   - The exit code is 0, or the output lists at least one failed suite.
 //   - No tracked or untracked file outside plan/current/ differs from {sha}.
 // In every other case it prints "run: {reason}" and exits 1. Bad usage exits 2.
@@ -60,6 +61,20 @@ function treeMoved(sha, top) {
   return changed.some((name) => !name.startsWith(SKIPPED));
 }
 
+// The code of the exit line, or null. Only the host trailer with the same code
+// and blank lines may follow that line.
+function exitCode(lines) {
+  const tail = [...lines];
+  const trailer = /^\[exited with code (\d+)\]$/.exec(tail[tail.length - 1] ?? '');
+  if (trailer) {
+    tail.pop();
+    while (tail.length && tail[tail.length - 1] === '') tail.pop();
+  }
+  const exit = /^clean-clone-test: exit (\d+)$/.exec(tail[tail.length - 1] ?? '');
+  if (!exit || (trailer && trailer[1] !== exit[1])) return null;
+  return exit[1];
+}
+
 function check(file) {
   const lines = readOutput(file).split(/\r?\n/);
   while (lines.length && lines[lines.length - 1] === '') lines.pop();
@@ -71,9 +86,9 @@ function check(file) {
 
   const text = lines.join('\n');
   need(hasTotalsLine(text), 'the output has no totals line, so the run did not finish');
-  const exit = /^clean-clone-test: exit (\d+)$/.exec(lines[lines.length - 1]);
-  need(exit, 'the output does not end with the exit line');
-  need(exit[1] === '0' || parseFailedSuites(text).length > 0, 'the run failed and lists no failed suite');
+  const exit = exitCode(lines);
+  need(exit !== null, 'the output does not end with the exit line');
+  need(exit === '0' || parseFailedSuites(text).length > 0, 'the run failed and lists no failed suite');
 
   try { run('git', ['cat-file', '-e', `${sha}^{commit}`], top); } catch { throw new Doubt('the tested commit is unknown here'); }
   need(!treeMoved(sha, top), 'a file outside plan/current/ differs from the tested commit');

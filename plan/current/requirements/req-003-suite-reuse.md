@@ -34,6 +34,7 @@ As a step agent, I reuse the P2 suite run in P3, so that the step saves a run.
 - [ ] AC-2: P3 reuses only a matching, finished run
   - Given a saved output with a head line, the command `sh -c {baseline command}`, a `Feature suites:` line, and an exit line
   - And the exit code is 0, or the output lists at least one failed suite
+  - And the exit line is last, or only a host trailer with the same code follows it
   - When no tracked or untracked file outside `plan/current/` differs from the head commit
   - Then the script exits 0
   - But a missing or false condition, or an added, renamed, or deleted file, makes it exit 1

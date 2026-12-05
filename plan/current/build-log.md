@@ -134,6 +134,27 @@ Complete: P2 (2026-12-05T05:27:47Z)
 
 ---
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T05:27:58Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The step uses the new live-run and reuse rules from this run on. |
+
+- Cycle 1: check `execution verification`. Error: `suite-reuse.mjs` refused the real P2 output with `run: the output does not end with the exit line`. Root cause: the harness task file adds a blank line and `[exited with code N]` after the clone exit line. The new suite held no output of that shape.
+- Cycle 1 fix: the script now accepts one host trailer with the same exit code after the exit line. Result: the new suite passes with 63 cases. The real P2 output gives `reuse:` in a clone of its tested commit, and `run:` on the moved tree.
+- Rework: REQ-003: the reuse check refused every output that the harness task file saved (2026-12-05T05:29:23Z)
+- Tests run: REQ-003: test-0000747-req-003-suite-reuse.sh (2026-12-05T05:29:23Z)
+
+---
+
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
