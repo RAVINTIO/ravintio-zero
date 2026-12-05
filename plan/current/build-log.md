@@ -108,8 +108,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T02:26:10Z` |
-| End | `{unset}` |
-| Wall clock | `{unset}` |
+| End | `2026-12-05T03:05:46Z` |
+| Wall clock | `39` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `2` |
@@ -130,6 +130,12 @@ Rework: REQ-001: security review found that a copied or linked run folder scores
 Rework: REQ-003: security review found settings that could fail open and open web tools (2026-12-05T02:33:51Z)
 
 - Tests run: REQ-002: test-0000734-req-001-eval-own-run.sh, test-0000642-req-001-002-runner.sh, test-0000643-req-002-runner-options.sh, test-0000643-req-004-no-key.sh, test-0000643-req-007-rejected-upload.sh (2026-12-05T02:33:51Z)
+
+- Tests run: full suite: 608 passed, 0 failed (2026-12-05T03:05:46Z)
+- OS gap: local macos, CI ubuntu, windows
+- The full suite ran in a clean clone before the security fixes. Eleven targeted suites passed on the final commit. CI runs the full suite on the PR.
+- Complete: P3 (2026-12-05T03:05:46Z)
+
 ---
 
 ## Summary (filled at ship, P4)
