@@ -108,3 +108,5 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Hook block: gate-write rejected a scratch verification script under .t. The agent wrote no script. The load check ran as an inline loop with no file write (2026-12-05T08:38:50Z)
 - Verify: 20 runs of the suite passed in a row with 10 busy processes beside the baseline run, 196 seconds (2026-12-05T08:38:33Z)
 - Verify: with the late reply removed by a temporary edit, the suite failed 3 assertions in 7 seconds. The agent reverted the edit (2026-12-05T08:38:50Z)
+- Baseline recorded: 598 feature suites and 19 regression suites passed, 0 failed (2026-12-05T09:20:59Z)
+- Full suite started: 2026-12-05T09:21:01Z
