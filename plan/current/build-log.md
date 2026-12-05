@@ -52,3 +52,19 @@ Decision applied (initiative chart): `mktemp` fails or a suite workspace path is
 Decision applied (initiative chart): A hook blocks a command
 Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
 ```
+
+- Backlog pickup: pulled in entry 0000719 from the step 3 row, and filed entry 0000754 (2026-12-05T01:16:17Z)
+- Version: 0.190.0 planned, minor over 0.189.0
+- Scope Lock (happy path): a blocked step reads hook-enforcement.md, writes file content with the Write tool, and carries on. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): a step that never saw a block finds the rule through the skill text and the block message. [source: draft-accepted (initiative)]
+- Scope Lock (error path): if no sanctioned route exists, the step logs Blocked: and stops. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the Blocked: line stays in the committed build log, so a resumed step sees the stop. [source: draft-accepted (initiative)]
+- Design confirmation: draft-accepted (initiative) (2026-12-05T01:16:17Z)
+
+- Backlog pickup: pulled in entry 0000719 from the step 3 row, and filed entry 0000754 (2026-12-05T01:16:26Z)
+- Version: 0.190.0 planned, minor over 0.189.0
+- Scope Lock (happy path): a blocked step uses the Write tool for file content and carries on. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): a new step finds the rule in the skill text and the block message. [source: draft-accepted (initiative)]
+- Scope Lock (error path): if no sanctioned route exists, the step logs `Blocked:` and stops. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the committed build log keeps the `Blocked:` line for a resumed step. [source: draft-accepted (initiative)]
+- Design confirmation: draft-accepted (initiative) (2026-12-05T01:16:26Z)
