@@ -1,16 +1,16 @@
 ---
-title: "ADR 0385: Reuse a suite run for an unmoved tree"
+title: "ADR 0386: Reuse a suite run for an unmoved tree"
 summary: "P3 reuses the P2 full suite run when a script confirms that the tested tree has not moved."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0385 - Reuse a suite run for an unmoved tree
+# ADR-0386 - Reuse a suite run for an unmoved tree
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000747-ship-order-and-suite-reuse
 **Component:** ravintio-zero
-**File:** `docs/adr/0385-reuse-a-suite-run-for-an-unmoved-tree.md`
+**File:** `docs/adr/0386-reuse-a-suite-run-for-an-unmoved-tree.md`
 **Date:** 2026-12-05
 
 ## Context

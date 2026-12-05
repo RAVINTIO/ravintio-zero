@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000777 - The plan asks for a real sample of a host-written input"
+title: "Backlog Entry: 0000782 - The plan asks for a real sample of a host-written input"
 summary: "A parser passed its tests and refused every real file, because no requirement held a captured sample."
 status: "open"
 priority: "medium"
 theme: "planning"
 ---
-# Backlog Entry: 0000777 - The plan asks for a real sample of a host-written input
+# Backlog Entry: 0000782 - The plan asks for a real sample of a host-written input
 
 **Source feature:** 0000747-ship-order-and-suite-reuse
 

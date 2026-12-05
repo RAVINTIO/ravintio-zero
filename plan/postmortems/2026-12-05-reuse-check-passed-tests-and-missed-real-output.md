@@ -39,5 +39,5 @@ First missed chance to catch it: the P1 requirement described the saved output w
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Accept the host trailer, refuse the three wrong runs, and rename the suite variable | done | step 14 | `ravintio-zero/scripts/suite-reuse.mjs` | `test-0000747-req-003-suite-reuse.sh` | b624fdda |
-| preventive | Ask the plan skill for a captured sample of each host-written input | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/SKILL.md` | a skill text suite | 0000777 |
+| preventive | Ask the plan skill for a captured sample of each host-written input | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/SKILL.md` | a skill text suite | 0000782 |
 | detective | Add cases with the trailer shape to the suite | done | step 14 | `ravintio-zero/tests/test-0000747-req-003-suite-reuse.sh` | the suite itself | b624fdda |

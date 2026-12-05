@@ -14,7 +14,7 @@
 // and ignored files do not reach the clone. On a setup failure it prints one
 // line to stderr and exits 2.
 //
-// suite-reuse.mjs reads two more lines (0000747 REQ-003, ADR-0385). Before the
+// suite-reuse.mjs reads two more lines (0000747 REQ-003, ADR-0386). Before the
 // command, stdout gets "clean-clone-test: head {sha} command {JSON array}".
 // After the command ends, stderr gets "clean-clone-test: exit {code}", or
 // "clean-clone-test: exit signal {name}" if a signal ends the command.

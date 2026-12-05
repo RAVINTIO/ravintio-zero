@@ -55,7 +55,7 @@ Hook block (between 2026-12-05T04:20:54Z and 2026-12-05T04:21:30Z): `gate-write`
 
 Baseline: started on base commit `09b69a00` between 2026-12-05T04:20:54Z and 2026-12-05T04:21:30Z. Output: `/private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-14/413761a9-e93e-4d1e-93f4-0b6f9949654a/tasks/b7s42v1g5.output`
 
-Queue item changelog-path-shared-by-implement-and-ship: filed as backlog entry 0000775.
+Queue item changelog-path-shared-by-implement-and-ship: filed as backlog entry 0000781.
 
 Adoption mode: standard-iterative (signal: `plan/_archive/` and `docs/about.md` exist)
 

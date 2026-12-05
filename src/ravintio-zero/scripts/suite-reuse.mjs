@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Says if P3 may reuse a saved full suite run (0000747 REQ-003, ADR-0385).
+// Says if P3 may reuse a saved full suite run (0000747 REQ-003, ADR-0386).
 //
 // Usage: node suite-reuse.mjs check <output>
 //   <output>  the saved output of a clean-clone-test.mjs run. 50 MB or less.

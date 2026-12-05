@@ -20,7 +20,7 @@ version: "0.1.0"
 - Reuse of the P0 baseline run
 - CI jobs
 - Named suite runs
-- The changelog path clash in backlog entry 0000775
+- The changelog path clash in backlog entry 0000781
 
 ## Deferred
 

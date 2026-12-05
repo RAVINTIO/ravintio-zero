@@ -43,7 +43,7 @@ Markdown skills, Node.js ESM scripts with no new packages, and Bash test suites.
 - The P0 baseline run
 - CI jobs
 - Running named suites, which step 11 builds
-- The changelog path clash in entry 0000775
+- The changelog path clash in entry 0000781
 
 ### Deferred
 - None.

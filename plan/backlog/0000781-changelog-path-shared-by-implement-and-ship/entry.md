@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000775 - Implement and ship write the same changelog path"
+title: "Backlog Entry: 0000781 - Implement and ship write the same changelog path"
 summary: "The ship changelog overwrites the iteration log that implement writes at the same path."
 status: "open"
 priority: "low"
 theme: "pipeline-records"
 ---
-# Backlog Entry: 0000775 - Implement and ship write the same changelog path
+# Backlog Entry: 0000781 - Implement and ship write the same changelog path
 
 **Source feature:** 0000091-install-stamps-the-version, in the `claude-code-launcher` repo
 

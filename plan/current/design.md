@@ -49,7 +49,7 @@ Decisions:
 
 ## Scope
 - In: the ship, validate, and implement skills, `clean-clone-test.mjs`, the new script, and tests
-- Out: the P0 baseline run, CI jobs, named suite runs, and entry 0000775
+- Out: the P0 baseline run, CI jobs, named suite runs, and entry 0000781
 - Deferred: nothing deferred
 
 ## Assumptions
