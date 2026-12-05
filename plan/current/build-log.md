@@ -134,6 +134,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: test-0000739-req-001-002-uncommitted-entries.sh (254 passed), test-0000450-req-001, test-0000164-req-008, test-0000042-req-010 (2026-12-05T05:01:22Z)
 - Complete: P2 (2026-12-05T05:01:22Z)
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T05:01:43Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | The docs edit pass and the security review run in one batch |
+
+- In progress: P3 docs edit (2026-12-05T05:01:43Z)
+- In progress: P3 security review (2026-12-05T05:01:43Z)
+
 ---
 
 ## Summary (filled at ship, P4)
