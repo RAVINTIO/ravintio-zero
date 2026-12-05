@@ -142,7 +142,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 8 | 0000741-new-plan-scan-causes | New plan scan causes | 0000665, 0000684, 0000698 | minor | 0.194.0 | merged | plan | |
 | 9 | 0000742-plan-batch-guard-pin-rules | Plan rules for batches, guard bypasses, and pins | 0000681, 0000701, 0000721 | minor | 0.197.0 | merged | plan | |
 | 10 | 0000743-implement-preflight-and-linters | Implement runs the pre-flight and linters | 0000667, 0000702 | minor | 0.198.0 | merged | implement | |
-| 11 | 0000744-runner-named-suites | The runner runs named suites | 0000726 | minor | | pending | runner | |
+| 11 | 0000744-runner-named-suites | The runner runs named suites | 0000726 | minor | 0.200.0 | merged | runner | |
 | 12 | 0000745-late-reply-test-marker | The late-reply test waits on a marker | 0000718 | minor | | pending | flaky | |
 | 13 | 0000746-build-log-check-fixes | Build log check fixes | 0000680, 0000711, 0000731 | minor | 0.199.0 | merged | build-log | 10 |
 | 14 | 0000747-ship-order-and-suite-reuse | Ship order and one full suite run | 0000723, 0000729, 0000730 | minor | 0.196.0 | merged | ship | |
@@ -169,3 +169,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 9 | #317 | tag v0.197.0 | 0.197.0 | 2026-12-05T06:57:49Z |
 | 10 | #318 | tag v0.198.0 | 0.198.0 | 2026-12-05T07:26:19Z |
 | 13 | #320 | tag v0.199.0 | 0.199.0 | 2026-12-05T10:31:57Z |
+| 11 | #321 | tag v0.200.0 | 0.200.0 | 2026-12-05T10:58:26Z |

@@ -208,3 +208,4 @@ converted: test-0000574-req-001-rule-6-order.sh
 converted: test-0000577-req-001-diff-reader-cause.sh
 converted: test-0000578-req-001-pass-signal-paths.sh
 converted: test-0000620-req-001-002-anchor-edit-cause.sh
+converted: test-0000744-req-001-skill-text.sh
