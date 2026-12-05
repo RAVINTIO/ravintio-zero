@@ -56,6 +56,7 @@ flowchart LR
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | req-001 |
 | New test file, in both trees | `test-0000164-req-008-no-process-substitution-loops.sh`, `test-0000042-req-010-pack-wording-allowlist.sh` | req-001 |
 | Flow doc edit | `test-0000646-req-001-how-zero-works.sh` | req-001 |
+| Exception stop row count, found by the full suite in P2 | `test-0000042-req-011-exception-stop-records-and-redaction.sh`, `test-0000151-req-014-chart-clarity-and-dependency-stop.sh` | req-001 |
 | Backlog entry id | none found | req-001 |
 | Fixture-pinned line | none found | req-001 |
 

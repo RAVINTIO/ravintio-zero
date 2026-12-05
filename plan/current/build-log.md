@@ -102,3 +102,8 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - GREEN: req-001 (2026-12-05T01:19:41Z)
 - Done: req-001 (content, inline, none, 2026-12-05T01:19:41Z)
 - Tests run: REQ-001: test-0000736-req-001-hook-block-rule.sh and the 22 suites of the Test impact table (2026-12-05T01:19:41Z)
+- Tests run: full suite: 586 passed, 3 failed (2026-12-05T02:24:07Z)
+- Rework: REQ-001: two unplanned suites pinned six exception rows, and the new stop row makes seven (2026-12-05T02:24:07Z)
+- Decision applied (initiative chart): A test pins text that the step edits
+- Hook block: gate-write refused a scratch script outside the design, so the agent edited the declared test files with the Edit tool (2026-12-05T02:24:07Z)
+- Full suite note: test-0000031-req-001-rename.sh counted old names in the step temp folder, and passes alone (2026-12-05T02:24:07Z)

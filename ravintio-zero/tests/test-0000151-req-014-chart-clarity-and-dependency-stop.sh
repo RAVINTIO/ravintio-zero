@@ -56,7 +56,7 @@ assert_equals "yes" "$(has 'Approved dependencies' "$DESIGN")" "design template 
 echo "=== (b) Exception Stops ==="
 STOPS=$(orch_section "## Exception Stops")
 ROWS=$(echo "$STOPS" | grep -c '^| [^E-]')
-assert_equals "6" "$ROWS" "six exception rows"
+assert_equals "7" "$ROWS" "seven exception rows"
 assert_contains 'Blocked: new dependency {name} is not on the approved list. Approve it or choose an approved alternative.' "$STOPS" "dependency message"
 assert_contains 'Approved dependencies' "$STOPS" "names design list"
 assert_contains '## Dependencies' "$STOPS" "names roadmap list"
