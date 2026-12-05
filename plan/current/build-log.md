@@ -66,3 +66,19 @@ Backlog entry 0000726 pulled into the brief.
 Design confirmation: draft-accepted (initiative) (2026-12-05T08:32:07Z)
 
 Complete: P0 (2026-12-05T08:32:07Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T08:33:03Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | No subagents, because the artifacts are short and depend on one another. The stack is unchanged, so no stack ADR. |
