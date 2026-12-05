@@ -102,3 +102,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Deviation: the driver header holds the stop record text in its own section, because suite 0000511 limits the header (2026-12-05T04:54:29Z)
 - Deviation: step-stops.mjs joins the restart watch list, because blockIn moved out of a watched file (2026-12-05T04:54:29Z)
 - Dispatch note: the green subagent started the full suite by mistake and stopped its own task (2026-12-05T04:54:29Z)
+- Rework: REQ-001: review found that a restart queues a ready step with a live record, and an old archive folder never clears one (2026-12-05T04:56:45Z)
