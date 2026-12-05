@@ -154,6 +154,7 @@ Complete: P3 (2026-12-05T10:13:13Z)
 | Notes | none |
 
 - Hook block: `gate-write` stopped a call that wrote a helper script under `.t`. The agent wrote no such script and filled this log with the Edit tool.
+- CI duration: 441s (run 47508376898, 2026-12-05T10:22:39Z)
 
 Complete: P4 (2026-12-05T10:13:51Z)
 

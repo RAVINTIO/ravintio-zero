@@ -17,7 +17,7 @@ version: "0.1.0"
 
 - No critical or high finding.
 - Three low findings. The first is that check 13 skips a phase whose artefact commits all arrive through a merge.
-- See `plan/current/security-report.md`.
+- See `plan/_archive/0000746-build-log-check-fixes-2026-12-05/security-report.md`.
 
 ## Execution evidence
 
