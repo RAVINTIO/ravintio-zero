@@ -95,6 +95,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Backlog ids 0000775 and 0000776 reserved for discoveries in dispatched units.
 - In progress: REQ-001 test-writer (2026-12-05T04:24:38Z)
+- RED: REQ-001 (2026-12-05T04:27:31Z)
+- Done: REQ-001 test-writer (test, primary, high, 2026-12-05T04:27:31Z)
+- In progress: REQ-001 implementer (2026-12-05T04:27:31Z)
 
 ---
 
