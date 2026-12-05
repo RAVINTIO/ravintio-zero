@@ -87,6 +87,8 @@ Complete: P1 (2026-12-05T08:33:51Z)
 | Notes | none |
 - In progress: U-all (2026-12-05T08:34:22Z)
 - Departure: the three test writers run in one parallel batch, then one implementer builds the three requirements, because they share one script (2026-12-05T08:34:22Z)
+- RED: U-all (2026-12-05T08:36:00Z)
+- Lint: U-all: prose-check.mjs check on the test files: clean (2026-12-05T08:36:00Z)
 
 ---
 
