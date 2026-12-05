@@ -124,7 +124,7 @@ Complete: P2 (2026-12-05T10:09:58Z)
 | Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
@@ -139,18 +139,44 @@ Complete: P2 (2026-12-05T10:09:58Z)
 
 Complete: P3 (2026-12-05T10:13:13Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T10:13:27Z` |
+| End | `2026-12-05T10:13:51Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Hook block: `gate-write` stopped a call that wrote a helper script under `.t`. The agent wrote no such script and filled this log with the Edit tool.
+
+Complete: P4 (2026-12-05T10:13:51Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
+| Phase | Agents | Parallel batches | Wall clock (minutes) | Self-corrections |
+|-------|--------|------------------|----------------------|------------------|
+| P0 | 0 | 0 | 3 | 0 |
+| P1 | 0 | 0 | 1 | 0 |
+| P2 | 9 | 1 | 96 | 0 |
+| P3 | 1 | 0 | 3 | 0 |
+| P4 | 0 | 0 | 0 | 0 |
+
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{{count}}` |
-| Total wall clock | `{{minutes}}` |
-| Total agents spawned | `{{count}}` |
-| Total MCP calls | `{{count}}` |
-| Phases using parallelism | `{{count}}` |
-| Primary tier agent calls | `{{count}}` |
-| Cheaper tier agent calls | `{{count}}` |
-| Self-corrections | `{{count}}` |
-| Phases skipped | `{{list or "none"}}` |
+| Total phases completed | `5` |
+| Total wall clock | `105` |
+| Total agents spawned | `10` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `10` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |

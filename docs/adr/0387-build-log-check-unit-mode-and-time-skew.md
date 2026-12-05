@@ -1,7 +1,7 @@
 ---
 title: "ADR 0387: Build log check unit mode and time skew"
 summary: "build-log-check.mjs gains a unit mode for check 7. Check 6 allows 5 seconds of clock skew, and check 13 skips merged commits."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000746-build-log-check-fixes"
