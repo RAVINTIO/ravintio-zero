@@ -72,6 +72,22 @@ Complete: P0 (2026-12-05T08:31:50Z)
 
 Complete: P1 (2026-12-05T08:33:51Z)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T08:34:22Z` |
+| End | `{{pending}}` |
+| Wall clock | `{{pending}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- In progress: U-all (2026-12-05T08:34:22Z)
+- Departure: the three test writers run in one parallel batch, then one implementer builds the three requirements, because they share one script (2026-12-05T08:34:22Z)
+
 ---
 
 ## Summary (filled at ship, P4)
