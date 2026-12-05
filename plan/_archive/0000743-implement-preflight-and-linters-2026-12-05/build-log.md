@@ -174,3 +174,4 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Lint: base-merge: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T07:07:43Z)
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
 - Renumbered: a second base merge brought backlog id 0000781, so the plan skill entry is now 0000786 (2026-12-05T07:09:01Z)
+- CI duration: 468s (run 47492609163, 2026-12-05T07:17:58Z)
