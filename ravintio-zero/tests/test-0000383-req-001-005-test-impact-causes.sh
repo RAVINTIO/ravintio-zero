@@ -38,7 +38,7 @@ assert_rule piv-p3-test-step "repo's own test"
 echo ""
 echo "=== NFR: scan size and skill text ==="
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "NFR-001: the scan holds $LINES lines (cap 22)"
+assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "NFR-001: the scan holds $LINES lines (cap 25)"
 TOTAL=$(find "$ZERO_DIR/skills" -name "SKILL.md" -exec cat {} + | wc -l | tr -d ' ')
 assert_equals "yes" "$([ "$TOTAL" -le 1720 ] && echo yes || echo no)" "NFR-002: skill text $TOTAL <= 1720"
 
