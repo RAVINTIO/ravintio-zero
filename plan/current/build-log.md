@@ -114,6 +114,9 @@ Complete: P1 (2026-12-05T04:25:56Z)
 - In progress: U-2 (2026-12-05T04:27:34Z)
 - RED: U-2 (code, 2026-12-05T04:29:52Z)
 - GREEN: U-2 (code, 2026-12-05T04:33:10Z)
+- Improve: REQ-003: cycle 1: no change worth making (2026-12-05T04:35:47Z)
+- Tests run: REQ-003: test-0000747-req-003-suite-reuse.sh and the impact suites (2026-12-05T04:35:47Z)
+- Done: U-2 (code, primary, high, 2026-12-05T04:35:47Z)
 
 ---
 
