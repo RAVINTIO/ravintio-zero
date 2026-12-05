@@ -22,6 +22,10 @@ version: "0.1.0"
 
 The first P3 run failed `test-0000646-req-001-how-zero-works.sh`. The docs edit pass had split a flow doc item into two sentences. The base merge then pushed the same doc past its word limit. The step shortened the item.
 
+A second base merge brought steps 9 and 14. After it, the 42 suites at risk, the new suites of those steps, and the lint checks passed locally. No full local run covered that head, so CI on this pull request does.
+
+That merge passed the 1720 line cap by one. One anchor line joined its bullet, and all skill files now hold 1720 lines.
+
 ## Security
 
 No critical or high finding.
@@ -36,7 +40,6 @@ No critical or high finding.
 - The named pre-flight command exited 0 on a clean clone. It exited 1 on a planted file and named it.
 - The installed copy check exited 1 after a planted difference.
 - The two rules sit in `src/ravintio-zero/skills/ravintio-implement/SKILL.md`. The template line is at `src/ravintio-zero/templates/design.template.md:27`.
-- All skill files hold 1717 of 1720 lines.
 - No hook file changed.
 - `unverified (docs only)`: no run observed a later agent that obeys the two rules.
 
