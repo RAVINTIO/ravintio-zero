@@ -83,14 +83,14 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:23:36Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T05:53:16Z` |
+| Wall clock | `89` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | two inline units, so no subagent ran |
 - RED: p2-checks (2026-12-05T04:23:56Z)
 - GREEN: p2-checks (2026-12-05T04:24:18Z)
 - Done: p2-checks (content, inline, none, 2026-12-05T04:26:19Z)
@@ -106,3 +106,19 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh, 13 passed (2026-12-05T04:26:56Z)
 - Baseline recorded: 593 feature suites and 19 regression suites passed, 0 failed (2026-12-05T05:13:13Z)
 - Full suite started: 2026-12-05T05:13:13Z
+- Tests run: full suite: 613 passed, 0 failed (2026-12-05T05:53:16Z)
+- Complete: P2 (2026-12-05T05:53:16Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T05:53:16Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
