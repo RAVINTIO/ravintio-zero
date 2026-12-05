@@ -161,3 +161,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - CI duration: 484s (run 47467934843, 2026-12-05T02:39:01Z)
 - Tests run: full suite in CI: every Bash and PowerShell shard passed on head 6a9cd117 (2026-12-05T02:39:01Z)
+- Hook block: block-forced-add rejected a closing command that staged a file through a shell variable. The ship skill and the hook name a literal path as the required form. The agent ran the command with literal paths. (2026-12-05T02:39:53Z)
