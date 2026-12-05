@@ -117,8 +117,8 @@ Complete: P2 (2026-12-05T05:44:04Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T06:15:42Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T06:20:48Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -131,3 +131,24 @@ Complete: P2 (2026-12-05T05:44:04Z)
 - Docs edit pass: one cycle, one subagent (`sonnet`). It split packed bullets, defined bypass form, and gave one reason for each cause. `prose-check.mjs` exit 0.
 - Tests run: REQ-001: the new suite and the impact suites in a clean clone of 66e85ad3: 0 failed (2026-12-05T06:19:18Z)
 - The full suite did not run locally, as the chart row on the tool time limit allows. CI runs it.
+- Hook block: `block-forced-add` blocked a command whose `git add` held a loop variable. The agent read `hook-enforcement.md` and ran `git add` with literal paths, the route that the block message and the standard name. No forced add ran.
+- Self-correction cycles: 0.
+
+Complete: P3 (2026-12-05T06:20:48Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T06:20:48Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
+
