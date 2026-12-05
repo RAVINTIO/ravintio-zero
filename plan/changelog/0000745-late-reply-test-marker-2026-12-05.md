@@ -33,7 +33,7 @@ None.
 - The suite passed 20 runs in a row under a parallel load.
 - With the late reply removed, the suite failed 3 assertions in 7 seconds.
 - The security review found one informational item and nothing higher.
-- The step filed backlog entry 0000789.
+- The step filed backlog entry 0000793.
 
 ## Skipped phases
 

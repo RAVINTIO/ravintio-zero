@@ -37,5 +37,5 @@ The late reply case now orders its write after the first hook read. The step had
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Run the docs edit pass before the P2 full suite | pack maintainer | the implement and validate skills | a skill text suite | 0000789 |
+| Run the docs edit pass before the P2 full suite | pack maintainer | the implement and validate skills | a skill text suite | 0000793 |
 | Fix the scratch file guidance without a hook change | pack maintainer | the implement skill | review at pickup | 0000669, filed earlier |

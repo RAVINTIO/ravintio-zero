@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000789 - The docs edit pass runs before the P2 full suite"
+title: "Backlog Entry: 0000793 - The docs edit pass runs before the P2 full suite"
 summary: "A docs edit in P3 makes the P2 full run stale, so a step pays for a second full run."
 status: "open"
 priority: "medium"
 theme: "pipeline-speed"
 ---
-# Backlog Entry: 0000789 - The docs edit pass runs before the P2 full suite
+# Backlog Entry: 0000793 - The docs edit pass runs before the P2 full suite
 
 **Source feature:** 0000745-late-reply-test-marker
 
