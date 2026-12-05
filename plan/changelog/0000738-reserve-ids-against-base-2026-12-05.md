@@ -2,7 +2,7 @@
 
 **Feature:** Steps reserve ids against the base counter
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 311
 
 ## What changed
 
