@@ -23,6 +23,8 @@ A step worktree held the counter value that its branch started with. Parallel st
 
 The plan renamed REQ-002 after design confirmation, so the Skill Map in `design.md` changed to match.
 
+Step 2 merged first with the same ADR number and three backlog ids. This run renumbered its ADR to 0383 and its entries to 0000760 to 0000762.
+
 ## Validation results
 
 - The new suite passes 60 checks.

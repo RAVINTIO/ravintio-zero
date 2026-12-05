@@ -31,10 +31,15 @@ P1 and P2 ran in sequence. P1 planned one small script change. The P2 docs unit 
 - P2: avoid two full suite runs at the same time.
 - P3: run touched suites through the runner, so they get its environment.
 
+## Rework after the archive
+
+PR 311 conflicted after step 2 merged. The step merged the base and renumbered its ADR and entries. Avoidable: no, per ADR-0383.
+
 ## Postmortems
 
 - `plan/postmortems/2026-12-05-base-read-trusted-repo-config.md`
 - `plan/postmortems/2026-12-05-new-anchor-split-a-rule.md`
+- `plan/postmortems/2026-12-05-sibling-step-took-the-same-ids.md`
 
 ## Inherited failures
 
