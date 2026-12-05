@@ -97,3 +97,10 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Tests run: REQ-001: test-0000743-req-001-002-p2-checks.sh and the 42 suites of the Test impact table, 0 failed (2026-12-05T04:26:19Z)
 - Tests run: REQ-002: test-0000743-req-001-002-p2-checks.sh and the 42 suites of the Test impact table, 0 failed (2026-12-05T04:26:19Z)
 - Lint: p2-checks: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T04:26:19Z)
+- RED: living-docs (docs, 2026-12-05T04:26:46Z)
+- GREEN: living-docs (docs, 2026-12-05T04:26:56Z)
+- Done: living-docs (docs, inline, none, 2026-12-05T04:26:56Z)
+- Note: living-docs has no executable check, so its RED and GREEN lines state no failing test run
+- Lint: living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T04:26:56Z)
+- Backlog: filed entry 0000775 for the deferred plan skill change
+- Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh, 13 passed (2026-12-05T04:26:56Z)
