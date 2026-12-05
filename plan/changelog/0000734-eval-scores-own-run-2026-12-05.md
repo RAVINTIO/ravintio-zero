@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** The eval runner scores only the brief's own run
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #313
 
 ## What changed
 
