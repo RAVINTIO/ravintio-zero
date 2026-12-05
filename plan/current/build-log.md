@@ -112,14 +112,37 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T02:26:12Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T02:37:51Z` |
+| Wall clock | `13` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | One small change, so the agent reviews inline unless the skill requires an agent |
 - P3 self-correct cycle 1: security review. Error: a tracked folder posing as a bare repository ran a command during the base read (High). Root cause: git ran from a root that the folder chose. Fix: require a .git entry at the root, set safe.bareRepository=explicit and protocol.ext.allow=never, require a regular chart file, drop GIT_DIR, and ignore an oversized base. Result: suite 60 of 60.
 - Rework: REQ-001: security review findings on the base read (2026-12-05T02:33:03Z)
 - Tests run: REQ-001: test-0000738-req-001-002-reserve-above-base.sh (2026-12-05T02:33:03Z)
+- OS gap: local macos, CI ubuntu, windows
+- Docs edit pass: 1 cycle, 3 edits in docs/architecture-overview.md, docs/how-zero-works.md, and the changelog. prose-check exit 0.
+- Agents: docs edit (sonnet) and security review (sonnet), dispatched in one message.
+- Touched suites in a clean clone: 973 checks passed, 3 failed in test-0000493-req-001-003-handoff.sh. The base commit 019a7576 fails it the same way when run alone, and both full runs passed it. Filed as backlog 0000755.
+- Full suite after the security fix: not run locally. CI runs it, per the chart decision on the full local suite run.
+- Gate: autonomous, evidence in plan/current/acceptance-evidence.md (2026-12-05T02:37:51Z)
+
+- Complete: P3 (2026-12-05T02:37:51Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T02:37:51Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: ship ends at a ready PR |
+

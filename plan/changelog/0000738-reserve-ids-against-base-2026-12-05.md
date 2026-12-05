@@ -13,6 +13,7 @@
 - ADR-0382
 - One rule in `roadmap-standards.md`
 - Updates to `docs/architecture-overview.md`, `docs/how-zero-works.md`, and `component.yml`
+- Guards that stop tracked repo content from supplying git configuration to the read
 
 ## Why
 
@@ -24,7 +25,10 @@ The plan renamed REQ-002 after design confirmation, so the Skill Map in `design.
 
 ## Validation results
 
-Pending.
+- The new suite passes 60 checks.
+- The full local suite passed 607 suites and failed 1, which passes alone (backlog 0000754).
+- The security review found one High fault, which let a hostile repo run a command. This change fixes it.
+- Six acceptance criteria verified by running the script against GitHub
 
 ## Skipped phases
 
