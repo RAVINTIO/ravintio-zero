@@ -217,4 +217,27 @@ assert_equals "0" "$(count_matching_events "old brief")" "REQ-001 AC-1: the seri
 assert_equals "2" "$(count_events)" "REQ-001 AC-1: the inserted event, the marker, and no other event"
 assert_equals "0" "$(count_unclocked)" "REQ-001 AC-1: every serial line starts with hh:mm"
 
+# --- REQ-001 AC-1: a later serial log of another feature -----------------
+echo ""
+echo "=== REQ-001 AC-1: a later step's serial log repeats an earlier text ==="
+R="$(make_repo serial-next)"
+mkdir -p "$R/plan/current"
+LOG="$R/plan/current/build-log.md"
+printf '# Build Log - 0000001-first\n\n- P4 Ship: Blocked: no remote\n' > "$LOG"
+start_watch "$R" "$WORK/serial-next.out"
+
+up=no
+wait_for has_text "I-C Run: heartbeat: step 1" && up=yes
+assert_equals "yes" "$up" "REQ-001 AC-1: the watcher prints a first heartbeat for the first log"
+
+printf '# Build Log - 0000002-second\n\n- P4 Ship: Blocked: no remote\n' > "$LOG.tmp"
+mv -f "$LOG.tmp" "$LOG"
+REPEATED="I-C Run: event: P4 Ship: Blocked: no remote"
+seen=no
+[ "$up" = yes ] && WAIT_SECONDS=10 && wait_for has_lines "$REPEATED" && seen=yes
+WAIT_SECONDS=60
+assert_equals "yes" "$seen" "REQ-001 AC-1: the second step's repeated stop prints"
+stop_watch
+assert_equals "1" "$(count_line "$REPEATED")" "REQ-001 AC-1: the repeated stop prints once"
+
 print_summary
