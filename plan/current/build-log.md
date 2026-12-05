@@ -106,3 +106,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Tests run: REQ-001: test-0000737-req-001-live-stop.sh and the 0000250, 0000354, 0000379, 0000493, and 0000511 driver suites, 62 passed in the new suite (2026-12-05T05:03:25Z)
 - Improve: REQ-001: cycle 1 found two bugs, and both have a fix and a case (2026-12-05T05:03:25Z)
 - Done: req-001 (code, primary, high, 2026-12-05T05:03:26Z)
+- In progress: req-002 (2026-12-05T05:03:45Z)
