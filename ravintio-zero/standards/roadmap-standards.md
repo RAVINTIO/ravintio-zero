@@ -31,6 +31,7 @@ The driver still requires status `active` before it runs a step.
 - Filing a draft has no prefix. It works on any branch and in any phase, as filing a backlog entry does.
 - You may suggest a draft and help the human structure it. Write the draft only after the human confirms.
 - The draft reaches `main` with the PR of the branch that holds it.
+- <!-- rule: rm-reserve-base --> In an active initiative, `reserve-id.mjs` compares its counter with the same counter on the initiative branch on `origin`. The block starts at the higher value. This covers `plan/backlog/.next-id` and `docs/adr/.next-id`. If the script can't read `origin`, it warns and uses the local counter (0000738, ADR-0383).
 
 ### Stages
 
