@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T02:49:02Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-05T02:49:54Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -54,3 +54,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue: no item names step 8.
 - Version: last known 0.189.0, minor bump to 0.190.0. The merge queue sets the released version.
 - Track: light, which the initiative chart accepts.
+- Design confirmed: draft-accepted (initiative). Version 0.190.0 planned.
+- Run mode: autonomous (2026-12-05T02:49:54Z)
+
+Complete: P0 (2026-12-05T02:49:54Z)
