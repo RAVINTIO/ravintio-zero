@@ -168,3 +168,8 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- Base merge: merged the initiative branch at 9f183989 after steps 9 and 14 merged. The flow doc conflict kept item 14 of this step and item 15 of step 14 (2026-12-05T07:07:43Z)
+- Rework: REQ-002: the merged skills passed the 1720 line cap by one, so an anchor line joined its bullet in the implement skill (2026-12-05T07:07:43Z)
+- Postmortem: plan/postmortems/2026-12-05-flow-doc-item-failed-after-edits.md REQ-002 (2026-12-05T07:07:43Z)
+- Lint: base-merge: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T07:07:43Z)
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
