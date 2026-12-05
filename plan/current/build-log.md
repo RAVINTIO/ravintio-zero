@@ -105,4 +105,4 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Backlog: filed entry 0000775 for the deferred plan skill change
 - Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh, 13 passed (2026-12-05T04:26:56Z)
 - Baseline recorded: 593 feature suites and 19 regression suites passed, 0 failed (2026-12-05T05:13:13Z)
-- In progress: full-suite (2026-12-05T05:13:13Z)
+- Full suite started: 2026-12-05T05:13:13Z
