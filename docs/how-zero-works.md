@@ -48,20 +48,21 @@ summary: "The steps of a feature run and of an initiative."
 8. The initiative skill starts the driver and the watch script as background tasks.
 9. The driver starts each step with a free lane and merged `After` steps in I-C Run.
 10. The step session runs one feature from P0 to P4 in its own worktree with no human present.
-11. The initiative skill reports progress and stops to the human.
-12. The initiative skill brings each open decision to the human.
-13. The step session raises a pull request into the initiative branch in I-D Advance.
-14. The step session waits for green CI, then archives its plan.
-15. The step session pushes the closing commit.
-16. The step session writes the pull request number to its `ready` file after CI passes again.
-17. The merge queue sets the version and squash-merges the step pull request.
-18. The merge queue tags the merge commit.
-19. The driver starts more steps as lanes free up, and exits when every step has merged.
-20. The driver starts no further steps after a step stops, and reports the stop line.
-21. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
-22. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
-23. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
-24. The initiative skill runs the history check and the full suite on the reshaped branch.
-25. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
-26. The human merges the initiative pull request with a merge commit.
-27. The initiative skill deletes the old branch and cleans up the driver folders.
+11. The step session reserves each id at or above the counter on the initiative branch.
+12. The initiative skill reports each phase event and stop from the watch script to the human.
+13. The initiative skill brings each open decision to the human.
+14. The step session raises a pull request into the initiative branch in I-D Advance.
+15. The step session waits for green CI, then archives its plan.
+16. The step session pushes the closing commit.
+17. The step session writes the pull request number to its `ready` file after CI passes again.
+18. The merge queue sets the version and squash-merges the step pull request.
+19. The merge queue tags the merge commit.
+20. The driver starts more steps as lanes free up, and exits when every step has merged.
+21. The driver starts no further steps after a step stops, and reports the stop line.
+22. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
+23. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
+24. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
+25. The initiative skill runs the history check and the full suite on the reshaped branch.
+26. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
+27. The human merges the initiative pull request with a merge commit.
+28. The initiative skill deletes the old branch and cleans up the driver folders.

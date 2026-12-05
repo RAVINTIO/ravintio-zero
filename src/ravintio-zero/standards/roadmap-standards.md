@@ -31,6 +31,7 @@ The driver still requires status `active` before it runs a step.
 - Filing a draft has no prefix. It works on any branch and in any phase, as filing a backlog entry does.
 - You may suggest a draft and help the human structure it. Write the draft only after the human confirms.
 - The draft reaches `main` with the PR of the branch that holds it.
+- <!-- rule: rm-reserve-base --> In an active initiative, `reserve-id.mjs` compares its counter with the same counter on the initiative branch on `origin`. The block starts at the higher value. This covers `plan/backlog/.next-id` and `docs/adr/.next-id`. If the script can't read `origin`, it warns and uses the local counter (0000738, ADR-0383).
 
 ### Stages
 
@@ -492,7 +493,9 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 
 - <!-- rule: step-clock-check --> `node ravintio-zero/scripts/step-clock-check.mjs plan/.initiative-logs/step-{n}.log` shows whether a step received the clock. It exits 1 and prints `Blocked:` if the log holds tool calls and no `PostToolUse` output with `Local time: hh:mm`. It exits 0 if the log holds clock output or no tool calls, and 2 for a usage error. It reads one file and prints counts only (0000534 ADR-0342).
 - <!-- rule: rm-steplog-watch --> `initiative-watch.mjs` reads new bytes of the current step's log every 10 seconds. It prints one `I-C Run: activity:` line per tool call, subagent start, and assistant text, in the order received. Each line is 200 characters or fewer. It never prints tool results.
-- <!-- rule: watch-own-build-log --> The watcher reads only the running step's own build log. A concurrent step reads `plan/.initiative-worktrees/step-{n}/plan/current/build-log.md`. If the file does not exist, the heartbeat reads `I-C Run: heartbeat: step {n}: no build log yet` and names no phase. The serial path reads an archived build log only if its folder name starts with the running step's feature id (0000675).
+- <!-- rule: watch-own-build-log --> The watcher reads only the running step's own build log. A concurrent step reads `plan/.initiative-worktrees/step-{n}/plan/current/build-log.md`. After ship moves that file, the watcher reads the archived build log of the step feature in the same worktree. If neither file exists, the heartbeat reads `I-C Run: heartbeat: step {n}: no build log yet` and names no phase. The serial path reads an archived build log only if its folder name starts with the running step's feature id (0000675).
+<!-- rule: watch-new-events -->
+- The watcher prints one `event:` line for each new `Complete:`, `Blocked:`, `Question:`, or `Resolved:` line, wherever the step writes it. It counts each line text it has seen, so a moved or restored log repeats nothing (0000735 ADR-0382).
 - The watcher prints a stale line only when a commit is at least 15 minutes newer than the last build log write. It prints each stale state once. If the last-seen commit is not an ancestor of `HEAD`, it prints one `branch changed` line instead of a line for each commit. Each heartbeat reads the lock file again.
 - The initiative skill does not relay activity lines. It relays watcher lines only at phase events, blocks, and stops, and it reads step test output only after a stop.
 
