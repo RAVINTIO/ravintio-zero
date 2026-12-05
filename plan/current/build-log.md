@@ -114,8 +114,8 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:53:16Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T07:06:15Z` |
+| Wall clock | `72` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -133,3 +133,20 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
 - Renumbered: backlog 0000775 to 0000781. The id-collisions script has no command, so the agent called its exported function.
 - Lint: base-merge: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T06:33:11Z)
+- Tests run: full suite: 614 passed, 0 failed (2026-12-05T07:06:15Z)
+- Complete: P3 (2026-12-05T07:06:15Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T07:06:15Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
