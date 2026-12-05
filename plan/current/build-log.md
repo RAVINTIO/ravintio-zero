@@ -1,0 +1,72 @@
+---
+title: "Build Log - 0000746-build-log-check-fixes"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000746-build-log-check-fixes
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000746-build-log-check-fixes` |
+| Pipeline start | `2026-12-05T08:29:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `haiku` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T08:29:00Z` |
+| End | `2026-12-05T08:31:50Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative step 13, light track |
+
+- Initiative step 13 of 0000733. Branch `feat/0000746-build-log-check-fixes`, cut by the driver. Queue: no item names step 13. Context hygiene: fresh step session.
+- Baseline: started 2026-12-05T08:30:00Z in a clean clone of 94f09830, output `/private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-13/1b3a40c3-0953-40d9-8d3d-5ebe57cc0515/tasks/biw6gwaff.output`.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no `Setup:` stop has reached this step
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+- Decision applied (initiative chart): Clock skew between a logged time and its commit
+- Decisions rows: the 14 lines above cover every row that names step 13.
+- Run mode: autonomous (2026-12-05T08:31:50Z)
+- Design confirmed: draft-accepted (initiative)
+
+Complete: P0 (2026-12-05T08:31:50Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `{{count}}` |
+| Total wall clock | `{{minutes}}` |
+| Total agents spawned | `{{count}}` |
+| Total MCP calls | `{{count}}` |
+| Phases using parallelism | `{{count}}` |
+| Primary tier agent calls | `{{count}}` |
+| Cheaper tier agent calls | `{{count}}` |
+| Self-corrections | `{{count}}` |
+| Phases skipped | `{{list or "none"}}` |
