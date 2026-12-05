@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** The watcher relays every phase event
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #310
 
 ## What changed
 
