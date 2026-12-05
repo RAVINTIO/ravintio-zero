@@ -9,8 +9,10 @@
 - In an active initiative, `reserve-id.mjs` starts a block at the higher of the local counter and the counter on `origin/{initiative branch}`.
 - The rule covers `plan/backlog/.next-id` and `docs/adr/.next-id`.
 - If the script can't read `origin`, it warns and uses the local counter.
-- A new suite, `test-0000738-req-001-002-reserve-above-base.sh`, in both pack trees.
-- ADR-0382, one rule in `roadmap-standards.md`, and updates to `docs/architecture-overview.md`, `docs/how-zero-works.md`, and `component.yml`.
+- A new suite, `test-0000738-req-001-002-reserve-above-base.sh`, in both pack trees
+- ADR-0382
+- One rule in `roadmap-standards.md`
+- Updates to `docs/architecture-overview.md`, `docs/how-zero-works.md`, and `component.yml`
 
 ## Why
 

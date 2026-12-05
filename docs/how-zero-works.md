@@ -48,7 +48,7 @@ summary: "The steps of a feature run and of an initiative."
 8. The initiative skill starts the driver and the watch script as background tasks.
 9. The driver starts each step with a free lane and merged `After` steps in I-C Run.
 10. The step session runs one feature from P0 to P4 in its own worktree with no human present.
-11. The step session reserves each id above the counter on the initiative branch.
+11. The step session reserves each id at or above the counter on the initiative branch.
 12. The initiative skill reports progress and stops to the human.
 13. The initiative skill brings each open decision to the human.
 14. The step session raises a pull request into the initiative branch in I-D Advance.
