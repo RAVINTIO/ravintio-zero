@@ -150,3 +150,4 @@ Decision applied (initiative chart): Which linters P2 runs before a unit commit
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Postmortem: plan/postmortems/2026-12-05-flow-doc-item-failed-after-edits.md REQ-002 (2026-12-05T07:06:47Z)
