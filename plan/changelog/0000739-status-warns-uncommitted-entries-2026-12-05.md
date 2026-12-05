@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** The status script warns about uncommitted entries
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 315
 
 ## What changed
 
