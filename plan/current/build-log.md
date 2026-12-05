@@ -149,3 +149,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Decision applied (initiative chart): A hook blocks a command
 - Postmortem: plan/postmortems/2026-12-05-p3-hand-run-script-refused.md (2026-12-05T08:31:25Z)
 - Postmortem: plan/postmortems/2026-12-05-stop-record-reworks.md REQ-001, REQ-002 (2026-12-05T08:31:25Z)
+- Checks: backlog index, pack facts, installed copy, prose, prose baseline, docs, README structure, and ignored files all pass. Archetype gates: none installed.
+- Not run locally: actionlint and zizmor, which command -v and the common install folders do not hold. No workflow file changed.
+- Security findings: S-001 to S-006 stay open, and backlog entry 0000791 holds them
+- OS gap: local macos, CI ubuntu, windows
