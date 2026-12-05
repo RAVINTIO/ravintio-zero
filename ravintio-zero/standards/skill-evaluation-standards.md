@@ -14,7 +14,7 @@ Read this file when you change a skill and want a before-and-after score. The sc
 node ravintio-zero/scripts/eval-run.mjs --yes
 ```
 
-The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in name order. The folder holds three briefs. It clones the repo at `HEAD` once for each brief into the output folder. It then runs `claude -p` in the clone with the brief as the prompt.
+The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in name order. The folder holds three briefs. It clones the repo at `HEAD` once for each brief into the output folder. It prepares each clone, then runs `claude -p` there with the brief as the prompt.
 
 | Option | Effect |
 |--------|--------|
@@ -23,8 +23,34 @@ The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in n
 | `--out {dir}` | Keeps the clones and results in this folder. The default is a new folder in the system temp folder. |
 | `--repo {dir}` | Clones this repo. The default is the repo that holds the working folder. |
 | `--claude {command}` | Names the command to run. The default is `claude`. |
-| `--claude-args "{args}"` | Adds arguments after the prompt, such as a permission mode. |
+| `--claude-args "{args}"` | Adds arguments after the prompt and the runner's own flags. An argument here can widen what a brief may do. |
 | `--timeout {seconds}` | Fails a brief that runs longer. The default is 3600. |
+
+## The brief clone
+
+Before a brief starts, the runner prepares its clone (ADR-0382):
+
+1. It removes the run state of the source repo and commits the removal:
+   - `plan/current/`
+   - `plan/current-initiative/`
+   - the sentinels `.orchestrator-active`, `.orchestrator-ack`, `.run-mode`, `.run-speed`, and `.feature-id` in `plan/`
+2. After a removal, `main` is the only local branch and points at that commit.
+3. It removes the `origin` remote, so a brief has no route back to your repo.
+4. It writes `.claude/settings.local.json` and tells git to ignore it.
+
+| Setting in the clone | Effect |
+|----------------------|--------|
+| `sandbox.enabled` and `sandbox.autoAllowBashIfSandboxed` | Shell commands run in the sandbox with no prompt. |
+| `sandbox.failIfUnavailable` | `claude` does not start on a machine with no sandbox, and the brief scores 0. |
+| `sandbox.allowUnsandboxedCommands: false` | No command leaves the sandbox. |
+| `sandbox.network.allowedDomains: []` | The settings allow no network domain. |
+| `permissions.defaultMode: acceptEdits` | File edits need no prompt. |
+| `permissions.blockWritesOutsideWorkingDirectories` | File edits stay inside the clone. |
+| `permissions.allow` | The brief may use `Skill` and `Agent`. |
+
+The runner also passes `--setting-sources project,local`, so your user settings do not apply to a brief. Managed settings on the machine still apply. The sandbox limits writes, and a brief can still read files outside its clone.
+
+The clone holds only the files that git tracks. If git ignores your installed skills and hooks, a brief runs without them.
 
 ## Local only
 
@@ -43,10 +69,11 @@ The runner scores each run from `ravintio-zero/scripts/workflow-metrics.mjs`. Th
 
 - The score is 100 minus 20 for each breach, with a floor of 0.
 - A failed run scores 0. A run fails in any of these cases:
+  - The runner cannot prepare the clone.
   - The command exits non-zero.
   - The command times out.
-  - The run leaves no run folder with a `build-log.md`.
-- The run folder is a new folder in the clone's `plan/_archive/`, or `plan/current/` if the run did not ship.
+  - The brief creates no run folder with a `build-log.md`. The note reads `no run folder`.
+- The run folder is a new folder in the clone's `plan/_archive/`, or `plan/current/` if the run did not ship. Its `build-log.md` must differ from the inherited one.
 
 The score tracks workflow breaches. It does not grade the quality of the built feature.
 
@@ -109,7 +136,7 @@ The runner reads the keys from the environment only. It never prints or writes a
 
 If Langfuse rejects any event or an upload fails, the runner prints one line with the server message and exits 1. The score table and `results.json` stay in the output folder.
 
-The `claude` command gets a copy of the environment without any `LANGFUSE_` variable, and without an `OTEL_` variable that holds a key. It runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
+The `claude` command gets a copy of the environment without any `LANGFUSE_`, `RAVINTIO_INITIATIVE_`, or `RAVINTIO_STEP_` variable. It also drops an `OTEL_` variable that holds a key. It runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
 
 The runner loads the Langfuse and OpenTelemetry packages from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks one, the runner exits 2 and asks you to run `npm ci`.
 

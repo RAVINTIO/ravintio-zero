@@ -91,6 +91,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-05T01:20:58Z)
 - Done: U1 (content, inline, none, 2026-12-05T01:20:58Z)
 - Tests run: REQ-001: test-0000734-req-001-eval-own-run.sh, test-0000642-req-001-002-runner.sh, test-0000643-req-002-runner-options.sh, test-0000643-req-004-no-key.sh, test-0000643-req-007-rejected-upload.sh (2026-12-05T01:21:06Z)
+- RED: U2 (2026-12-05T01:22:11Z)
+- GREEN: U2 (2026-12-05T01:22:40Z)
+- Done: U2 (content, inline, none, 2026-12-05T01:22:40Z)
+- Tests run: REQ-003: test-0000734-req-001-eval-own-run.sh, test-0000642-req-004-score-standard.sh, test-0000643-req-006-docs.sh (2026-12-05T01:22:40Z)
+- Hook note: `gate-write` blocked a command that wrote a scratch script under `.t/`. Nothing in it ran. The agent made the edits with the edit tools. Entry 0000669 covers the scratch path case.
+- Earlier in P2, one scratch script under `$RAVINTIO_STEP_TMP` edited `eval-run.mjs` in both trees. Both paths are in `## Component Paths`.
 
 ---
 

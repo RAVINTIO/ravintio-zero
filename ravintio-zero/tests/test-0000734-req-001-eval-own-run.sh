@@ -130,4 +130,11 @@ if ln -s "$TMP_ROOT/outside" "$LINKREPO/.claude" 2>/dev/null && [ -L "$LINKREPO/
   assert_equals "" "$(ls -A "$TMP_ROOT/outside")" "REQ-003 AC-3: nothing is written through the link"
 fi
 
+# The standard and the overview describe the clean clone.
+standard="$(cat "$SCRIPT_DIR/../standards/skill-evaluation-standards.md" 2>/dev/null || true)"
+assert_contains "settings.local.json" "$standard" "docs: the standard names the clone settings file"
+assert_contains "no run folder" "$standard" "docs: the standard names the note"
+overview="$(cat "$(repo_root "$SCRIPT_DIR")/docs/architecture-overview.md" 2>/dev/null || true)"
+assert_contains "ADR-0382" "$overview" "docs: the overview names the decision"
+
 print_summary
