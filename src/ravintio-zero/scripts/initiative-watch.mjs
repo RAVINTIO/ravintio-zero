@@ -60,7 +60,9 @@
 //   Waiting: with no plan/current/build-log.md, it prints "I-C Run: waiting for the build log" once
 //   per absence and skips the stale check, because a step has not written its log yet (0000354).
 //   With no build log to read, a heartbeat reads "step {n}: no build log yet" and names no phase
-//   (0000675). A concurrent step reads only plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
+//   (0000675). A concurrent step reads plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
+//   With no such file, it reads the newest archived build log of its own feature in that worktree.
+//   The chart gives the feature id (0000735).
 //   The heartbeat and the activity lines name the running step from the newest
 //   plan/.initiative-logs/step-{n}.log by modification time, not from the chart position.
 //   Heartbeat: every HEARTBEAT_MS it prints "I-C Run: heartbeat: ..." with the step (the
@@ -229,6 +231,20 @@ function newestArchived(root, featureId) {
     }
   }
   return best;
+}
+
+// The build log of a concurrent step: { rel, text }, with a null text when it has none. With no
+// current log, the newest archived log of the step's own feature in its worktree stands in
+// (0000735). Each read checks every path part from the main root for a symlink.
+function stepBuildLog(root, n, featureId) {
+  const tree = `${WORKTREES}/step-${n}`;
+  const current = `${tree}/${BUILD_LOG}`;
+  const text = readText(root, current);
+  if (text !== null) return { rel: current, text };
+  const archived = newestArchived(join(root, tree), featureId);
+  if (!archived) return { rel: current, text };
+  const rel = `${tree}/${archived}`;
+  return { rel, text: readText(root, rel) };
 }
 
 // The number of the step that runs now: the newest plan/.initiative-logs/step-{n}.log by
@@ -490,8 +506,8 @@ function pass(opts) {
   // Concurrent steps: events and activity per step, each tagged with the step number.
   const stepLines = new Map();
   for (const s of steps) {
-    const brel = `${WORKTREES}/step-${s.n}/${BUILD_LOG}`;
-    const text = readText(root, brel);
+    const featureId = chart.find((c) => c.step === s.n)?.featureId ?? '';
+    const { rel: brel, text } = stepBuildLog(root, s.n, featureId);
     const sl = text === null ? [] : text.split(/\r?\n/);
     while (sl.length && sl[sl.length - 1] === '') sl.pop();
     stepLines.set(s.n, { lines: sl, mtime: text === null ? null : statSync(join(root, brel)).mtimeMs });
