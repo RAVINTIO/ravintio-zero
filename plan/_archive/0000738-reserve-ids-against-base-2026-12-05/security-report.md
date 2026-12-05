@@ -4,7 +4,7 @@ summary: "Review of the base counter read in reserve-id.mjs. One High finding, f
 ---
 # Security Report - Steps reserve ids against the base counter
 
-**Skill:** [validate-and-accept](../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
+**Skill:** [validate-and-accept](../../../ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md)
 **Feature:** 0000738-reserve-ids-against-base
 **Version:** 0.190.0
 
