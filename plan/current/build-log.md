@@ -78,3 +78,24 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 
 - Inline: one requirement and one suite, too small to split into subagents
 - Complete: P1 (2026-12-05T08:32:30Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T08:32:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | one inline unit and one docs unit, so no subagent ran |
+
+- In progress: late-reply-case (2026-12-05T08:32:50Z)
+- RED: late-reply-case (test, 2026-12-05T08:33:14Z)
+- GREEN: late-reply-case (test, 2026-12-05T08:33:45Z)
+- Done: late-reply-case (test, inline, none, 2026-12-05T08:33:45Z)
+- Tests run: REQ-001: test-0000320-req-004-final-reply-prefix.sh, 41 passed (2026-12-05T08:33:45Z)
+- Lint: late-reply-case: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:33:52Z)
