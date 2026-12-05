@@ -1,4 +1,5 @@
-// step-stops.mjs - keeps a stop live while a step session runs (0000737, ADR 0385).
+// step-stops.mjs - reads the step build log for the driver (0000737, ADR 0385). It keeps a stop live
+// while a step session runs, and it finds a session that ended on a Resolved: line.
 //
 // A step can rewrite its own Blocked: or Question: line before the session ends. The driver reads
 // the step build log while the session runs. It records an open line with the count of Resolved:
@@ -6,6 +7,10 @@
 //
 // The record is plan/.initiative-logs/step-{position}.stop.json under the main root, with mode 600.
 // It holds featureId, line, and resolved. The line is data only. It never reaches a shell or a path.
+//
+// The driver reads the log at both ends of a session. The added lines are the non-blank lines of the
+// end text that the start text does not account for. A real log ends with a summary table, so the
+// last added line counts and the end of the file does not.
 //
 // Exports:
 //   MAX_LINE                              the longest line the driver prints or records
@@ -15,6 +20,9 @@
 //                                         { observe(cwd, since), line() }, or null when the
 //                                         record path is a symlink
 //   removeStopRecord(root, position)      removes the record
+//   sessionLog(cwd, featureId)            the step build log, '' when none exists, or null when
+//                                         the driver cannot read it
+//   endsOnResolve(start, end)             true when the last added line is a Resolved: line
 
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative } from 'node:path';
@@ -93,6 +101,49 @@ function stepLog(cwd, featureId, since) {
   } catch {
     return null;
   }
+}
+
+// True when neither a live log nor an archived log of the feature exists. A symlinked folder and a
+// failed read return false.
+function noLog(cwd, featureId) {
+  try {
+    const archive = join(cwd, ARCHIVE);
+    if ([join(cwd, 'plan'), join(cwd, dirname(BUILD_LOG)), archive].some(isLink)) return false;
+    if (lstatSync(join(cwd, BUILD_LOG), { throwIfNoEntry: false })) return false;
+    if (!featureId || !existsSync(archive)) return true;
+    return !readdirSync(archive)
+      .filter((n) => n.startsWith(featureId))
+      .some((n) => lstatSync(join(archive, n, 'build-log.md'), { throwIfNoEntry: false }));
+  } catch {
+    return false;
+  }
+}
+
+// Returns the build log of the step at one end of a session. It returns '' when no log exists and
+// null when the driver cannot read the log. An archived log of any age counts, so both ends of a
+// session read the same file.
+export function sessionLog(cwd, featureId) {
+  return stepLog(cwd, featureId, 0) ?? (noLog(cwd, featureId) ? '' : null);
+}
+
+// Returns the non-blank lines of the end text that the start text does not account for, in file
+// order. Each start line accounts for one equal end line.
+function addedLines(start, end) {
+  const left = new Map();
+  for (const line of start.split(/\r?\n/)) left.set(line, (left.get(line) ?? 0) + 1);
+  return end.split(/\r?\n/).filter((line) => {
+    const known = left.get(line) ?? 0;
+    if (known > 0) left.set(line, known - 1);
+    return known === 0 && line.trim() !== '';
+  });
+}
+
+// True when the last line that a session added to the build log is a Resolved: line. A session
+// with no readable log at either end adds nothing.
+export function endsOnResolve(start, end) {
+  if (start === null || end === null) return false;
+  const last = addedLines(start, end).at(-1);
+  return last !== undefined && RESOLVED_LINE.test(last);
 }
 
 const recordPath = (root, position) => join(root, LOGS, `step-${position}.stop.json`);

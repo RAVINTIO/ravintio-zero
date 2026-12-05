@@ -107,3 +107,6 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Improve: REQ-001: cycle 1 found two bugs, and both have a fix and a case (2026-12-05T05:03:25Z)
 - Done: req-001 (code, primary, high, 2026-12-05T05:03:26Z)
 - In progress: req-002 (2026-12-05T05:03:45Z)
+- RED: req-002 (2026-12-05T05:05:46Z)
+- GREEN: req-002 (2026-12-05T05:07:32Z)
+- Tests run: REQ-002: test-0000737-req-002-uncounted-resume.sh and 63 driver and resume suites, all passed (2026-12-05T05:13:28Z)

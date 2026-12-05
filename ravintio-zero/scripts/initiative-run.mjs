@@ -240,6 +240,17 @@
 // and queues nothing unless a "Resolved:" line follows. A handoff driver does not queue an adopted
 // step with a live record. It stops new starts. While the old driver still runs that session, the
 // handoff driver adopts the step and starts no second session.
+//
+// Uncounted resumes (0000737, ADR 0385):
+// A session that ends on a Resolved: line does not use up a resume, in serial and concurrent mode.
+// The driver compares the step build log at the start and at the end of each session. It reads the
+// live log, or the archived log of the step. The added lines are the non-blank end lines that the
+// start text does not hold, counted by copies and kept in file order. If the last added line is a
+// "Resolved:" line, the next resume does not count against the cap of 2. The driver prints this line:
+// "I-C Run: Resuming: step {n} ended its turn on a Resolved: line, this resume is not counted ({k} of 5)".
+// A step gets at most 5 uncounted resumes in one driver run, and later resumes count. A session
+// with no readable log at either end adds nothing. A missing log at the start reads as empty text
+// only when no log exists. The block, ready, delivery, and session id checks run first.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, chmodSync, closeSync, constants as fsConstants, cpSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
@@ -250,7 +261,7 @@ import { withInitiativeLabels } from './initiative-labels.mjs';
 import { namedItems } from './initiative-queue.mjs';
 import { findSetupCommand } from './setup-command.mjs';
 import { sandboxEnabled, sandboxSettings, withSandboxPrompt } from './step-sandbox-settings.mjs';
-import { MAX_LINE, archivedLog, blockIn, openStopRecord, removeStopRecord } from './step-stops.mjs';
+import { MAX_LINE, archivedLog, blockIn, endsOnResolve, openStopRecord, removeStopRecord, sessionLog } from './step-stops.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -292,6 +303,8 @@ const DEFAULT_MODEL = 'sonnet';
 const SESSION = /^[A-Za-z0-9_-]{8,128}$/;
 const SESSION_FIELD = /"session_id"\s*:\s*"([^"]*)"/g;
 const MAX_RESUMES = 2;
+const MAX_UNCOUNTED = 5;
+const UNCOUNTED_LINE = (n, k) => `I-C Run: Resuming: step ${n} ended its turn on a Resolved: line, this resume is not counted (${k} of ${MAX_UNCOUNTED})`;
 const REPLY_MAX = 4 * 1024 * 1024;
 const CONTINUE_PROMPT = (n, log, queue = '') => `Continue initiative step ${n}. ${log}. Do not end your turn before I-D Advance: Complete:, a Blocked: line, or a Question: line.${queue}`;
 const LOG_LINE = 'Read plan/current/build-log.md first';
@@ -875,9 +888,11 @@ async function main() {
     // block may have ended its turn early (0000334), so the driver resumes its session.
     let session = '';
     let resumes = 0;
+    let uncounted = 0;
     try {
     for (;;) {
-      const res = await runStep(root, position, cfg, log.fd, { id, slug }, resumes > 0 ? session : '', { featureId, watch });
+      const logBefore = sessionLog(root, featureId);
+      const res = await runStep(root, position, cfg, log.fd, { id, slug }, resumes + uncounted > 0 ? session : '', { featureId, watch });
       activeChild = null;
       if (res.error) throw new Stop(`I-C Run: Blocked: could not start claude (${res.error})`);
       if (res.code !== 0) {
@@ -900,6 +915,10 @@ async function main() {
       if (rm.position !== position) break;
       if (!SESSION.test(session)) {
         throw new Stop(`I-C Run: Blocked: step ${position} is not merged into the initiative branch, position stayed at ${position}`);
+      }
+      if (uncounted < MAX_UNCOUNTED && endsOnResolve(logBefore, sessionLog(root, featureId))) {
+        out(UNCOUNTED_LINE(position, ++uncounted));
+        continue;
       }
       if (resumes >= MAX_RESUMES) {
         throw new Stop(`I-C Run: Blocked: step ${position} exited without merging after ${MAX_RESUMES} resumes, position stayed at ${position}`);
@@ -1624,8 +1643,10 @@ async function runScheduledStep(root, rec, cfg, rm) {
     };
     let session = '';
     let resumes = 0;
+    let uncounted = 0;
     for (;;) {
-      const res = await runStep(wt, position, cfg, log.fd, { id: rm.id, slug: rm.slug }, resumes > 0 ? session : '', opts);
+      const logBefore = sessionLog(wt, rec.featureId);
+      const res = await runStep(wt, position, cfg, log.fd, { id: rm.id, slug: rm.slug }, resumes + uncounted > 0 ? session : '', opts);
       rec.child = null;
       // A pause stopped the session at a phase end. The step keeps its worktree and running file.
       if (rec.paused) return null;
@@ -1646,6 +1667,10 @@ async function runScheduledStep(root, rec, cfg, rm) {
         return green;
       }
       if (!SESSION.test(session)) throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready`);
+      if (uncounted < MAX_UNCOUNTED && endsOnResolve(logBefore, sessionLog(wt, rec.featureId))) {
+        out(UNCOUNTED_LINE(position, ++uncounted));
+        continue;
+      }
       if (resumes >= MAX_RESUMES) {
         throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready after ${MAX_RESUMES} resumes`);
       }
