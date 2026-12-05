@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:14:00Z` |
-| End | `{unset}` |
-| Wall clock | `{unset}` |
+| End | `2026-12-05T01:17:50Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `1` |
@@ -56,6 +56,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): How a brief run gets the permissions it needs (0000722)
 - Decision applied (initiative chart): A live paid eval run
 - Decision applied (initiative chart): The source repo holds `plan/current/` or an active initiative
+- Complete: P0 (2026-12-05T01:17:50Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T01:17:26Z` |
+| End | `{unset}` |
+| Wall clock | `{unset}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Inline plan. Three short requirements share one script, so no split. |
 
 ---
 
