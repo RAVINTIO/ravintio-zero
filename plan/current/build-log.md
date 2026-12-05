@@ -191,6 +191,8 @@ Complete: P3 (2026-12-05T06:12:39Z)
 - The step follows the new ship order: ADR 0386 entered the decisions index before the docs check. `docs-check.mjs ship` passed.
 
 Complete: P4 (2026-12-05T06:14:36Z)
+- PR 316: every check passed on head `ccddbb07`.
+CI duration: 424s (run 47487953333, 2026-12-05T06:22:34Z)
 
 ---
 
