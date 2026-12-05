@@ -84,8 +84,8 @@ Complete: P1 (2026-12-05T05:39:06Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T05:39:38Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T05:44:04Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -103,3 +103,9 @@ Complete: P1 (2026-12-05T05:39:06Z)
 - GREEN: U-2 (docs, 2026-12-05T05:40:48Z)
 - Done: U-2 (docs, inline, none, 2026-12-05T05:40:48Z)
 - U-2 has no executable check, so its RED and GREEN lines record no test run.
+- Rework: REQ-002: test-0000646-req-001-how-zero-works.sh needs one sentence for each step, so U-2 joined its two sentences (2026-12-05T05:43:51Z)
+- Tests run: REQ-002: 58 impact suites in a clean clone: 57 passed, 1 failed (2026-12-05T05:43:51Z)
+- Tests run: REQ-002: test-0000646-req-001-how-zero-works.sh passed after the rework (2026-12-05T05:44:04Z)
+- The full local suite did not run in P2, as the chart row on the tool time limit allows. CI runs it.
+
+Complete: P2 (2026-12-05T05:44:04Z)
