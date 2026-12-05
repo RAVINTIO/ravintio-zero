@@ -1,0 +1,56 @@
+---
+title: "Build Log - 0000741-new-plan-scan-causes"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000741-new-plan-scan-causes
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000741-new-plan-scan-causes` |
+| Pipeline start | `2026-12-05T02:49:02Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T02:49:02Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Initiative 0000733 step 8. The baseline run started just before 2026-12-05T02:49:02Z in a clean clone of 019a7576. Its output is in `$TMPDIR/ravintio-0000741-baseline.log`. |
+
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A pinned dependency
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no setup stop has occurred.
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
+- Decision not applicable (initiative chart): A base merge brings an ADR number or backlog id that the step also took: no base merge has occurred.
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
+- Adoption mode: standard-iterative (signal: `plan/_archive/` beside `src/`).
+- Backlog pickup: entries 0000665, 0000684, and 0000698 come from the step 8 row. The step pulls them in.
+- Backlog review: the script listed stale entries. The step keeps them, because its row names its own entries.
+- Queue: no item names step 8.
+- Version: last known 0.189.0, minor bump to 0.190.0. The merge queue sets the released version.
+- Track: light, which the initiative chart accepts.
