@@ -120,8 +120,8 @@ Complete: P2 (2026-12-05T10:09:58Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T10:10:13Z` |
-| End | `{{pending}}` |
-| Wall clock | `{{pending}}` |
+| End | `2026-12-05T10:13:13Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -136,6 +136,8 @@ Complete: P2 (2026-12-05T10:09:58Z)
 - Suite reuse: reuse: 4136cc043ebc458cd39f55f587ed523bdff2e8c5, checked before the docs edit pass. Baseline check: exit 0.
 - Tests run: REQ-002: test-0000646-req-001, test-0000743-req-001-002, and test-0000042-req-008 after the docs edit, 64 assertions passed, 0 failed (2026-12-05T10:12:21Z)
 - OS gap: local macos, CI ubuntu, windows
+
+Complete: P3 (2026-12-05T10:13:13Z)
 
 ---
 
