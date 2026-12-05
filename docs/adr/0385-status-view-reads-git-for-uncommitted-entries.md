@@ -1,7 +1,7 @@
 ---
 title: "ADR 0385: The status view reads git for uncommitted entries"
 summary: "The status script reports untracked backlog entries through read-only git commands, and `backlog-uncommitted.mjs --apply` renumbers clashing ones."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
