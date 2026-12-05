@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** Implement runs the pre-flight and linters
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 318
 
 ## What changed
 
