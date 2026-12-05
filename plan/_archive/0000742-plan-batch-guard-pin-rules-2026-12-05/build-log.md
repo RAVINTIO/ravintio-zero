@@ -142,8 +142,8 @@ Complete: P3 (2026-12-05T06:20:48Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T06:20:48Z` |
-| End | `2026-12-05T06:21:42Z` |
-| Wall clock | `1` |
+| End | `2026-12-05T06:30:26Z` |
+| Wall clock | `10` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -160,7 +160,9 @@ Postmortem: plan/postmortems/2026-12-05-living-doc-edit-broke-its-shape-suite.md
 - Queue: no item names step 9 before the PR.
 - Hook block: `gate-write` blocked a Write of the PR body to the step scratch folder, which the design does not list. The agent read `hook-enforcement.md` and wrote the body to `plan/current/pr-body.md`. The design lists `plan/`, and the standard names it as permitted. (2026-12-05T06:22:32Z)
 
-Complete: P4 (2026-12-05T06:21:42Z)
+Complete: P4 (2026-12-05T06:30:26Z)
+
+CI duration: 423s (run 47488607501, 2026-12-05T06:30:26Z)
 
 ---
 
@@ -169,7 +171,7 @@ Complete: P4 (2026-12-05T06:21:42Z)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `46` |
+| Total wall clock | `54` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
