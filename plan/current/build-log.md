@@ -114,8 +114,8 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T02:24:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T03:03:58Z` |
+| Wall clock | `40` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -129,3 +129,18 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Postmortem: plan/postmortems/2026-12-05-hook-block-rule-rework.md REQ-001 (2026-12-05T02:26:57Z)
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: full suite: 589 passed, 0 failed (2026-12-05T03:03:49Z)
+- Complete: P3 (2026-12-05T03:03:58Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T03:03:58Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | one unit of shared text, so the step runs inline |
