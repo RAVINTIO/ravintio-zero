@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:20:38Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T04:22:12Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -54,3 +54,23 @@ Decision applied (initiative chart): A hook blocks a command
 Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
 Decision applied (initiative chart): Which linters P2 runs before a unit commit
 ```
+
+- Backlog pickup: pulled in entries 0000667 and 0000702 from the step 10 row (2026-12-05T04:22:12Z)
+- Track: light, accepted by the chart
+- Version: 0.195.0 planned, minor over 0.194.0
+- Design confirmation: draft-accepted (initiative) (2026-12-05T04:22:12Z)
+- Complete: P0 (2026-12-05T04:22:12Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:22:12Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
