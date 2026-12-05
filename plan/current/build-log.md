@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T08:29:55Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T08:31:35Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -56,3 +56,24 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 
 - Backlog review: 24 stale entries listed. A step takes its entries from its row, so the step asked nothing.
 - Queue: no item names step 12
+- Backlog pickup: pulled in entry 0000718 from the step 12 row (2026-12-05T08:31:05Z)
+- Track: light, accepted by the chart
+- Version: 0.199.0 planned, minor over 0.198.0
+- Design confirmation: draft-accepted (initiative) (2026-12-05T08:31:30Z)
+- Complete: P0 (2026-12-05T08:31:35Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T08:31:35Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Inline: one requirement and one suite, too small to split into subagents
