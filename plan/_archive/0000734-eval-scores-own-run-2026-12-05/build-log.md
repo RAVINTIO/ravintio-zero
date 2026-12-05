@@ -98,7 +98,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Hook note: `gate-write` blocked a command that wrote a scratch script under `.t/`. Nothing in it ran. The agent made the edits with the edit tools. Entry 0000669 covers the scratch path case.
 - Earlier in P2, one scratch script under `$RAVINTIO_STEP_TMP` edited `eval-run.mjs` in both trees. Both paths are in `## Component Paths`.
 - Tests run: full suite: 607 passed, 1 failed (2026-12-05T02:25:57Z)
-- Full suite failure: `test-0000031-req-001-rename.sh` counted a repo clone under `.t/`. It passed alone, and a probe clone under `.t/` made it fail again. Filed as backlog entry 0000767.
+- Full suite failure: `test-0000031-req-001-rename.sh` counted a repo clone under `.t/`. It passed alone, and a probe clone under `.t/` made it fail again. Backlog entry 0000760 covers it.
 - Baseline recorded: 0 failures, in a clean clone of the base commit
 - Complete: P2 (2026-12-05T02:25:57Z)
 

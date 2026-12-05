@@ -22,7 +22,7 @@ The step shipped the runner isolation and scoring fix in PR #313. Most of the wa
 
 - P2 took 68 minutes, mostly on two full suite runs that overlapped (build log P2 block).
 - The P3 full suite ran on a commit that the security fixes then replaced (build log P3 block).
-- A full run in the step worktree failed on a clone under `.t/` (backlog entry 0000767).
+- A full run in the step worktree failed on a clone under `.t/` (backlog entry 0000760).
 - Step 2 merged first and took one ADR number and three backlog ids (commit subject `0000734: Renumber colliding ids`).
 
 ## Keep

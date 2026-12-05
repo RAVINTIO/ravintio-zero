@@ -9,7 +9,7 @@ summary: "Checks, security findings, and execution evidence for the eval runner 
 | Check | Result |
 |-------|--------|
 | Baseline suite, clean clone of the base commit | 588 feature and 19 regression suites passed |
-| Full suite, step worktree, end of P2 | 607 passed, 1 failed. The failed suite is `test-0000031-req-001-rename.sh`, which reads clones under `.t/` (backlog entry 0000767). |
+| Full suite, step worktree, end of P2 | 607 passed, 1 failed. The failed suite is `test-0000031-req-001-rename.sh`, which reads clones under `.t/` (backlog entry 0000760). |
 | Full suite, clean clone, before the security fixes | 589 feature and 19 regression suites passed |
 | Eleven targeted suites on the final commit | passed |
 | `node --check`, prose check, docs check, installed copy sync, backlog index | passed |
