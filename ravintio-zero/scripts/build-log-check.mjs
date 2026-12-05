@@ -354,20 +354,34 @@ findings.push(...checkUnits(text).found.keys());
   }
 }
 
+// Shared by checks 10 and 13.
+/** Artefact paths of P1 to P3. P2 counts any path outside plan/ and docs/. */
+const ARTEFACT_PATHS = {
+  1: ["requirements", "scope.md", "execution-plan.md", "risk-register.md", "story-map.md", "domain-glossary.md"]
+    .map((p) => `:(top)plan/current/${p}`),
+  2: [":(top)", ":(top,exclude)plan", ":(top,exclude)docs"],
+  3: ["verification-report.md", "security-report.md", "acceptance-evidence.md"].map((p) => `:(top)plan/current/${p}`),
+};
+
+/** Trimmed output of a git command. Throws when git fails. */
+const git = (cwd, args) =>
+  execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+
+/**
+ * Committer time in ms of the first commit after `added` that touches `paths`,
+ * on the first-parent line without merges. Null when there is none.
+ */
+function firstOwnCommitMs(cwd, added, paths) {
+  const first = git(cwd, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...paths]).split("\n")[0];
+  return first ? Number(first) * 1000 : null;
+}
+
 // Check 10: a phase Start is not later than the first commit of its artifacts (0000576).
 // The first artifact commit is the oldest commit after the one that added the log
-// that touches the phase's artifact paths, on the first-parent line without merges. P2 counts any path outside plan/ and docs/.
+// that touches the phase's artifact paths, on the first-parent line without merges.
 // A phase with no such commit, a skipped phase, and a log outside git are skipped.
 {
-  const PHASE_PATHS = {
-    1: ["requirements", "scope.md", "execution-plan.md", "risk-register.md", "story-map.md", "domain-glossary.md"]
-      .map((p) => `:(top)plan/current/${p}`),
-    2: [":(top)", ":(top,exclude)plan", ":(top,exclude)docs"],
-    3: ["verification-report.md", "security-report.md", "acceptance-evidence.md"].map((p) => `:(top)plan/current/${p}`),
-    4: [":(top)plan/current/build-report.md"],
-  };
-  const git = (cwd, args) =>
-    execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const PHASE_PATHS = { ...ARTEFACT_PATHS, 4: [":(top)plan/current/build-report.md"] };
   try {
     const dir = dirname(file);
     const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
@@ -377,9 +391,8 @@ findings.push(...checkUnits(text).found.keys());
         if (body === undefined || skipped.has(Number(n))) continue;
         const start = field(body, "Start");
         if (blank(start) || !ISO.test(start)) continue;
-        const first = git(dir, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...paths]).split("\n")[0];
-        if (!first) continue;
-        const firstMs = Number(first) * 1000;
+        const firstMs = firstOwnCommitMs(dir, added, paths);
+        if (firstMs === null) continue;
         const startMs = Date.parse(start.length === 17 ? start.replace("Z", ":00Z") : start);
         if (startMs > firstMs + 60000) {
           findings.push(`P${n}: Start ${start} is later than the first artifact commit at ${new Date(firstMs).toISOString().replace(".000", "")}`);
@@ -397,15 +410,7 @@ findings.push(...checkUnits(text).found.keys());
 // The range is the first-parent line without merges, as in check 10 (0000746).
 // A phase with no such commit, a log outside git, and a git failure are skipped.
 {
-  const COMPLETE_PATHS = {
-    1: ["requirements", "scope.md", "execution-plan.md", "risk-register.md", "story-map.md", "domain-glossary.md"]
-      .map((p) => `:(top)plan/current/${p}`),
-    2: [":(top)", ":(top,exclude)plan", ":(top,exclude)docs"],
-    3: ["verification-report.md", "security-report.md", "acceptance-evidence.md"].map((p) => `:(top)plan/current/${p}`),
-    4: [":(top)plan/changelog"],
-  };
-  const git = (cwd, args) =>
-    execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const COMPLETE_PATHS = { ...ARTEFACT_PATHS, 4: [":(top)plan/changelog"] };
   try {
     const dir = dirname(file);
     const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
@@ -420,10 +425,10 @@ findings.push(...checkUnits(text).found.keys());
         if (!m) return;
         const n = Number(m[1]);
         if (!(n in first)) {
-          first[n] = git(dir, ["log", "--first-parent", "--no-merges", "--reverse", "--format=%ct", `${added}..HEAD`, "--", ...COMPLETE_PATHS[n]]).split("\n")[0];
+          first[n] = firstOwnCommitMs(dir, added, COMPLETE_PATHS[n]);
         }
-        if (!first[n]) return;
-        const firstMs = Number(first[n]) * 1000;
+        const firstMs = first[n];
+        if (firstMs === null) return;
         const doneMs = Date.parse(m[2].length === 17 ? m[2].replace("Z", ":00Z") : m[2]);
         if (doneMs + 60000 < firstMs) {
           findings.push(`Early Complete: P${n} (line ${i + 1}) is timed ${m[2]}, before the first artefact commit at ${new Date(firstMs).toISOString().replace(".000", "")}`);

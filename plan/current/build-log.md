@@ -94,6 +94,10 @@ Complete: P1 (2026-12-05T08:33:51Z)
 - Tests run: REQ-002: test-0000746-req-002-unit-check.sh and the Test impact suites, 29 passed, 0 failed (2026-12-05T08:40:21Z)
 - Tests run: REQ-003: test-0000746-req-003-commit-time.sh and the Test impact suites, 29 passed, 0 failed (2026-12-05T08:40:21Z)
 - Lint: U-all: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:40:21Z)
+- Improve: REQ-001: cycle 1: checks 10 and 13 duplicate the git lookup: one shared helper and path table: suite pass (2026-12-05T08:43:17Z)
+- Improve: REQ-002: cycle 1: checks 10 and 13 duplicate the git lookup: one shared helper and path table: suite pass (2026-12-05T08:43:17Z)
+- Improve: REQ-003: cycle 1: checks 10 and 13 duplicate the git lookup: one shared helper and path table: suite pass (2026-12-05T08:43:17Z)
+- Lint: U-all: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-05T08:43:17Z)
 
 ---
 
