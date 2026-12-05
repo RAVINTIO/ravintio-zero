@@ -196,3 +196,4 @@ Complete: P4 (2026-12-05T10:23:57Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+- Docs check: `docs-check.mjs ship` listed `docs/how-zero-works.md` as not updated. The agent changed one flow step, and its suite passed (2026-12-05T10:24:24Z)
