@@ -152,6 +152,7 @@ Postmortem: plan/postmortems/2026-12-05-eval-runner-isolation-gaps.md REQ-001, R
 | Parallel task batches | `0` |
 | Notes | Initiative step. Ship steps run in order. |
 
+- CI duration: 464s (run 47471532789, 2026-12-05T03:16:17Z)
 - Complete: P4 (2026-12-05T03:06:30Z)
 
 
