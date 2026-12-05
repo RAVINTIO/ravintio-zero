@@ -46,7 +46,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A pinned dependency
 - Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no setup stop has occurred.
 - Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred.
-- Decision not applicable (initiative chart): A base merge brings an ADR number or backlog id that the step also took: no base merge has occurred.
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred.
 - Adoption mode: standard-iterative (signal: `plan/_archive/` beside `src/`).
 - Queue: no item names step 9.
