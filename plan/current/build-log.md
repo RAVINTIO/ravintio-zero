@@ -120,6 +120,7 @@ Complete: P1 (2026-12-05T04:25:56Z)
 - RED: U-3 (docs, 2026-12-05T04:35:49Z)
 - GREEN: U-3 (docs, 2026-12-05T04:36:05Z)
 - Done: U-3 (docs, inline, none, 2026-12-05T04:36:05Z)
+- P2 full suite: started in a clean clone (2026-12-05T04:36:17Z). The step uses the new P2 rule from this run on.
 
 ---
 
