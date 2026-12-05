@@ -605,6 +605,70 @@ blocked "req-002 unknown option" "$R" --apply --bogus
 blocked "req-002 stray word" "$R" apply
 blocked "req-002 --root with no value" "$R" --apply --root
 
+# no_root_path <label> <root>...: the output holds none of these roots, as given or resolved.
+no_root_path() {
+  local label="$1" root; shift
+  for root in "$@"; do
+    assert_not_contains "$root" "$HOUT" "$label: no root path in the output"
+    assert_not_contains "$(cd "$root" && pwd -P)" "$HOUT" "$label: no resolved root path in the output"
+  done
+}
+
+echo "=== req-002: a held counter lock gives paths from the root ==="
+R="$(make_repo r2p)"
+entry "$R" 0000090-local-entry
+: > "$R/plan/backlog/.next-id.lock"
+# The root goes in through a link, so the given path and the resolved path differ.
+ln -s "$R" "$WORK/r2p-link"
+for GIVEN in "$R" "$WORK/r2p-link"; do
+  blocked "req-002 held lock at ${GIVEN##*/}" "$GIVEN" --apply
+  assert_contains "the lock at plan/backlog/.next-id.lock is held" "$(said "$STOP")" \
+    "req-002 held lock at ${GIVEN##*/}: the line names the lock from the root"
+  assert_equals "yes" "$(there "$R/plan/backlog/0000090-local-entry/entry.md")" "req-002 held lock at ${GIVEN##*/}: no folder is renamed"
+  no_root_path "req-002 held lock at ${GIVEN##*/}" "$GIVEN" "$R"
+done
+
+echo "=== req-002: a read-only entry folder stops the run before any write ==="
+if [ "$(id -u)" -eq 0 ]; then
+  echo "  skip: root can write to a read-only folder"
+else
+  R="$(make_repo r2q)"
+  put "$R" plan/backlog/0000090-local-entry/entry.md 'id: 0000090\n'
+  chmod a-w "$R/plan/backlog/0000090-local-entry"
+  blocked "req-002 read-only entry" "$R" --apply
+  chmod u+w "$R/plan/backlog/0000090-local-entry"
+  assert_contains "plan/backlog/0000090-local-entry" "$(said "$STOP")" "req-002 read-only entry: the line names the folder"
+  no_root_path "req-002 read-only entry" "$R"
+fi
+
+echo "=== req-002: two clashing entries share one id ==="
+R="$(make_repo r2r)"
+put "$R" plan/backlog/0000095-one/entry.md 'id: 0000095\n'
+put "$R" plan/backlog/0000095-two/entry.md 'id: 0000095\n'
+put "$R" plan/backlog/0000200-above/ref.md 'See 0000095.\n'
+helper "$R" --apply
+assert_exit_zero "$HCODE" "req-002 shared id: exits 0"
+renumbered "req-002 shared id" "$R" 0000095-one 0000100
+renumbered "req-002 shared id" "$R" 0000095-two 0000100
+ONE="$(new_name 0000095-one)"
+TWO="$(new_name 0000095-two)"
+assert_equals "2" "$(printf '%s\n' "${ONE%%-*}" "${TWO%%-*}" | grep . | LC_ALL=C sort -u | grep -c .)" \
+  "req-002 shared id: the fresh ids differ"
+same_bytes "req-002 shared id: a reference in the first entry stays" "$R/plan/backlog/${ONE:-missing}/entry.md" 'id: 0000095\n'
+same_bytes "req-002 shared id: a reference in the second entry stays" "$R/plan/backlog/${TWO:-missing}/entry.md" 'id: 0000095\n'
+same_bytes "req-002 shared id: a reference in another entry stays" "$R/plan/backlog/0000200-above/ref.md" 'See 0000095.\n'
+assert_equals "$SAYS warning: two or more clashing entries share id 0000095. References to 0000095 stay as they are" \
+  "$(said "$SAYS warning: two or more")" "req-002 shared id: one warning line"
+
+echo "=== req-002: apply refuses a folder name it can't renumber ==="
+R="$(make_repo r2s)"
+entry "$R" 0000090-local-entry
+entry "$R" 0000095-Upper_Case
+blocked "req-002 unfit name" "$R" --apply
+assert_contains "plan/backlog/0000095-Upper_Case" "$(said "$STOP")" "req-002 unfit name: the line names the folder"
+assert_equals "yes" "$(there "$R/plan/backlog/0000090-local-entry/entry.md")" "req-002 unfit name: no folder is renamed"
+assert_equals "0000060" "$(cat "$R/plan/backlog/.next-id")" "req-002 unfit name: the counter stays"
+
 echo "=== req-001 and req-002: the standard names the warning and the helper ==="
 assert_rule rm-status-view "initiative-status.mjs" "uncommitted"
 assert_rule rm-delivery-renumber "backlog-uncommitted.mjs" "--apply" "coordinator PR"

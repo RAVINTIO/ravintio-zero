@@ -34,7 +34,7 @@ import {
   accessSync, chmodSync, constants, existsSync, lstatSync, readFileSync, readdirSync, realpathSync, renameSync,
   rmSync, writeFileSync,
 } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
@@ -352,8 +352,30 @@ function renumber(root, renames, rewrites, pattern, range) {
   }
 }
 
+// An error from node or from reserve-id.mjs can name absolute paths. This makes each path
+// under the root relative. The longer form goes first, because it can contain the shorter one.
+function fromRoot(root, text) {
+  let real = root;
+  try {
+    real = realpathSync(root);
+  } catch {
+    // A root that does not resolve has one form only.
+  }
+  return [real, root].sort((a, b) => b.length - a.length)
+    .reduce((out, form) => out.replaceAll(`${form}${sep}`, '').replaceAll(form, '.'), text);
+}
+
 function main(argv) {
-  const { root, apply } = parseArgs(argv);
+  const opts = parseArgs(argv);
+  try {
+    runMode(opts);
+  } catch (e) {
+    throw new Error(fromRoot(opts.root, String(e.message)));
+  }
+}
+
+// Prints the plan, or applies it.
+function runMode({ root, apply }) {
   if (!existsSync(join(root, '.git'))) throw new Error('the root holds no .git entry');
   refuseLinkedPath(root, BACKLOG);
   const chartText = planText(root, CHART) ?? '';
