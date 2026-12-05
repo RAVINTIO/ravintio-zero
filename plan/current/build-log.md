@@ -84,11 +84,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:24:38Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T05:01:22Z` |
+| Wall clock | `37` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `` |
+| Agents spawned | `8` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | U1, U2, and U3 form one dependency chain, so no two units can run in parallel |
@@ -129,6 +129,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A full local suite run passes the tool time limit
 - Rework: REQ-002: a Blocked line prints absolute paths from a raw error, and four failure paths have no case (2026-12-05T04:57:49Z)
 - In progress: REQ-002 rework (2026-12-05T04:57:49Z)
+- GREEN: REQ-002 (2026-12-05T05:01:17Z)
+- Done: REQ-002 rework (code, primary, high, 2026-12-05T05:01:17Z)
+- Tests run: REQ-002: test-0000739-req-001-002-uncommitted-entries.sh (254 passed), test-0000450-req-001, test-0000164-req-008, test-0000042-req-010 (2026-12-05T05:01:22Z)
+- Complete: P2 (2026-12-05T05:01:22Z)
 
 ---
 
