@@ -23,4 +23,4 @@ version: "0.1.0"
 
 ## Deferred
 
-- Pack install in each clone (backlog entry 0000766). It blocks a meaningful live score.
+- Pack install in each clone (backlog entry 0000771). It blocks a meaningful live score.

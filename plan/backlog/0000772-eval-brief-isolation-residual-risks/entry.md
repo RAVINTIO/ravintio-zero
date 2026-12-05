@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000768 - Eval brief isolation keeps three medium risks"
+title: "Backlog Entry: 0000772 - Eval brief isolation keeps three medium risks"
 summary: "A leftover brief process, unproven sandbox settings, and the model login variables stay open after the step 1 security review."
 status: "open"
 priority: "medium"
 theme: "eval"
 ---
-# Backlog Entry: 0000768 - Eval brief isolation keeps three medium risks
+# Backlog Entry: 0000772 - Eval brief isolation keeps three medium risks
 
 **Source feature:** 0000734-eval-scores-own-run
 

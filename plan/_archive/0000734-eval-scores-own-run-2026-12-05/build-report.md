@@ -30,7 +30,7 @@ The two P3 agents ran at once beside the clean-clone suite. The two P2 units ran
 ## Improvement suggestions
 
 - P2: a full run in a step worktree can fail on a clone under `.t/`. Entry 0000760 covers it.
-- P3: run the security review before the full suite. Filed as entry 0000769.
+- P3: run the security review before the full suite. Filed as entry 0000773.
 
 Postmortems: `plan/postmortems/2026-12-05-eval-runner-isolation-gaps.md` and `plan/postmortems/2026-12-05-eval-pr-conflict-after-archive.md`
 

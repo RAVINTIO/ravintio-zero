@@ -22,7 +22,7 @@ OS gap: local macos, CI ubuntu and windows.
 
 ## Security
 
-The review found 2 high findings, and the step fixed both. No critical or high finding stays open. Three medium findings stay open (backlog entry 0000768):
+The review found 2 high findings, and the step fixed both. No critical or high finding stays open. Three medium findings stay open (backlog entry 0000772):
 
 - A process that a brief leaves running could swap an output path.
 - No live run shows how a real `claude` applies the clone settings.
@@ -34,7 +34,7 @@ See `security-report.md` in the run archive.
 
 The runner ran against this worktree with a stub command. The inherited open run scored 0 with the note `no run folder`. The clone held no remote, no run state, and no initiative variable. The run and the suite verified all nine acceptance criteria.
 
-One claim stays `unverified (docs only)`: a real `claude` applies the sandbox and permission settings. The chart barred a live eval run in this step. Entry 0000766 also limits a live score, because a clone holds no installed skill.
+One claim stays `unverified (docs only)`: a real `claude` applies the sandbox and permission settings. The chart barred a live eval run in this step. Entry 0000771 also limits a live score, because a clone holds no installed skill.
 
 ## Docs edit pass
 

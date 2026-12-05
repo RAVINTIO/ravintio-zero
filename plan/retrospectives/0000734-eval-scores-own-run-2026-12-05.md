@@ -38,5 +38,5 @@ The step shipped the runner isolation and scoring fix in PR #313. Most of the wa
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Security review before the full suite | validate skill | `ravintio-zero/skills/ravintio-validate-and-accept/` | a P3 build log with one full run on the final commit | backlog entry 0000769 |
-| Abuse cases at plan time | plan skill | `ravintio-zero/skills/ravintio-plan/` | the plan consistency check | backlog entry 0000765 |
+| Security review before the full suite | validate skill | `ravintio-zero/skills/ravintio-validate-and-accept/` | a P3 build log with one full run on the final commit | backlog entry 0000773 |
+| Abuse cases at plan time | plan skill | `ravintio-zero/skills/ravintio-plan/` | the plan consistency check | backlog entry 0000770 |
