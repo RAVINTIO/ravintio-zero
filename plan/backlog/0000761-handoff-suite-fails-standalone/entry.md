@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000755 - The handoff suite fails when a step runs it alone"
+title: "Backlog Entry: 0000761 - The handoff suite fails when a step runs it alone"
 summary: "test-0000493-req-001-003-handoff.sh passes under the runner and fails three checks when a step session runs it directly."
 status: "open"
 priority: "low"
 theme: "testing"
 ---
-# Backlog Entry: 0000755 - The handoff suite fails when a step runs it alone
+# Backlog Entry: 0000761 - The handoff suite fails when a step runs it alone
 
 **Source feature:** 0000738-reserve-ids-against-base
 

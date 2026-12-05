@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000756 - A plan scan cause for git run in a caller's repo"
+title: "Backlog Entry: 0000762 - A plan scan cause for git run in a caller's repo"
 summary: "A plan must treat repo content and git config as untrusted input when a script runs git in a folder the caller names."
 status: "open"
 priority: "medium"
 theme: "plan"
 ---
-# Backlog Entry: 0000756 - A plan scan cause for git run in a caller's repo
+# Backlog Entry: 0000762 - A plan scan cause for git run in a caller's repo
 
 **Source feature:** 0000738-reserve-ids-against-base
 

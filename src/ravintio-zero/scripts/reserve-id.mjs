@@ -10,7 +10,7 @@
 //             It refuses on a branch that starts with initiative/ (0000352).
 //
 // In an active initiative, the block starts at the higher of the local counter
-// and the same counter on the initiative branch on origin (0000738, ADR-0382).
+// and the same counter on the initiative branch on origin (0000738, ADR-0383).
 // The read writes no ref and no FETCH_HEAD. If origin can't be read, the script
 // warns on stderr and uses the local counter.
 //

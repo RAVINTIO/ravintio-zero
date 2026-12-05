@@ -39,5 +39,5 @@ First missed chance to catch it: the P1 risk register, which named no risk from 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Guard the base read against repo content | done | ravintio-zero | `ravintio-zero/scripts/reserve-id.mjs` | `test-0000738-req-001-002-reserve-above-base.sh` | 2a8ed4b8 |
-| preventive | Add a plan scan cause for git run in a caller's repo | filed | ravintio-plan | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | plan review | 0000756 |
+| preventive | Add a plan scan cause for git run in a caller's repo | filed | ravintio-plan | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | plan review | 0000762 |
 | detective | none, because the fresh-context security review in P3 detected the fault before merge | none | ravintio-validate-and-accept | `ravintio-zero/skills/ravintio-validate-and-accept/SKILL.md` | P3 security report | none |

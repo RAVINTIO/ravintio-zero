@@ -10,7 +10,7 @@
 - The rule covers `plan/backlog/.next-id` and `docs/adr/.next-id`.
 - If the script can't read `origin`, it warns and uses the local counter.
 - A new suite, `test-0000738-req-001-002-reserve-above-base.sh`, in both pack trees
-- ADR-0382
+- ADR-0383
 - One rule in `roadmap-standards.md`
 - Updates to `docs/architecture-overview.md`, `docs/how-zero-works.md`, and `component.yml`
 - Guards that stop tracked repo content from supplying git configuration to the read
@@ -26,7 +26,7 @@ The plan renamed REQ-002 after design confirmation, so the Skill Map in `design.
 ## Validation results
 
 - The new suite passes 60 checks.
-- The full local suite passed 607 suites and failed 1, which passes alone (backlog 0000754).
+- The full local suite passed 607 suites and failed 1, which passes alone (backlog 0000760).
 - The security review found one High fault, which let a hostile repo run a command. This change fixes it.
 - Six acceptance criteria verified by running the script against GitHub
 

@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000754 - The rename suite scans the step scratch folder"
+title: "Backlog Entry: 0000760 - The rename suite scans the step scratch folder"
 summary: "A full suite run in a step worktree fails the rename suite, because its search reads the scratch copies under .t."
 status: "open"
 priority: "medium"
 theme: "testing"
 ---
-# Backlog Entry: 0000754 - The rename suite scans the step scratch folder
+# Backlog Entry: 0000760 - The rename suite scans the step scratch folder
 
 **Source feature:** 0000738-reserve-ids-against-base
 

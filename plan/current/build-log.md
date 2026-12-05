@@ -102,7 +102,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: test-0000738-req-001-002, test-0000043-req-001, test-0000646-req-001, test-0000382-req-006, test-0000151-req-011 (2026-12-05T01:23:02Z)
 - Rework: U2: the new rule bullet split the rm-filing-draft rule text, so it moved to the end of the section (2026-12-05T01:23:02Z)
 - Tests run: full suite: 607 passed, 1 failed (2026-12-05T02:26:12Z)
-- The one failure, test-0000031-req-001-rename.sh, searched the scratch copies under .t during the run. It passed alone, 13 of 13. Filed as backlog 0000754.
+- The one failure, test-0000031-req-001-rename.sh, searched the scratch copies under .t during the run. It passed alone, 13 of 13. Filed as backlog 0000760.
 - Baseline recorded: 1 inherited failure, test-0000037-req-008-non-array-hook-events.ps1. It passed in the run on the change.
 
 - Complete: P2 (2026-12-05T02:26:12Z)
@@ -126,7 +126,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - OS gap: local macos, CI ubuntu, windows
 - Docs edit pass: 1 cycle, 3 edits in docs/architecture-overview.md, docs/how-zero-works.md, and the changelog. prose-check exit 0.
 - Agents: docs edit (sonnet) and security review (sonnet), dispatched in one message.
-- Touched suites in a clean clone: 973 checks passed, 3 failed in test-0000493-req-001-003-handoff.sh. The base commit 019a7576 fails it the same way when run alone, and both full runs passed it. Filed as backlog 0000755.
+- Touched suites in a clean clone: 973 checks passed, 3 failed in test-0000493-req-001-003-handoff.sh. The base commit 019a7576 fails it the same way when run alone, and both full runs passed it. Filed as backlog 0000761.
 - Full suite after the security fix: not run locally. CI runs it, per the chart decision on the full local suite run.
 - Gate: autonomous, evidence in plan/current/acceptance-evidence.md (2026-12-05T02:37:51Z)
 
