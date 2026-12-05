@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000754 - An eval clone holds no installed pack"
+title: "Backlog Entry: 0000758 - An eval clone holds no installed pack"
 summary: "Git ignores .claude/ and CLAUDE.md, so a brief clone holds no skill or hook for the pipeline that the runner scores."
 status: "open"
 priority: "high"
 theme: "eval"
 ---
-# Backlog Entry: 0000754 - An eval clone holds no installed pack
+# Backlog Entry: 0000758 - An eval clone holds no installed pack
 
 **Source feature:** 0000734-eval-scores-own-run
 

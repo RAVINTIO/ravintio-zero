@@ -1,17 +1,17 @@
 ---
-title: "ADR 0382: Eval brief isolation and permissions"
+title: "ADR 0383: Eval brief isolation and permissions"
 summary: "Each brief runs in a clone with no origin and no inherited run state. It runs in the Claude Code sandbox, and its edits stay in the clone."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000734-eval-scores-own-run"
 ---
-# ADR-0382 - Eval brief isolation and permissions
+# ADR-0383 - Eval brief isolation and permissions
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000734-eval-scores-own-run
 **Component:** ravintio-zero
-**File:** `docs/adr/0382-eval-brief-isolation.md`.
+**File:** `docs/adr/0383-eval-brief-isolation.md`.
 **Date:** 2026-12-05
 
 ## Context

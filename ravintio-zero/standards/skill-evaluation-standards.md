@@ -28,7 +28,7 @@ The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in n
 
 ## The brief clone
 
-Before a brief starts, the runner prepares its clone (ADR-0382):
+Before a brief starts, the runner prepares its clone (ADR-0383):
 
 1. It removes the run state of the source repo and commits the removal:
    - `plan/current/`

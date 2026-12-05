@@ -32,7 +32,7 @@ Every brief score must measure that brief's run. In two live evaluations, six se
 
 ### Deferred
 
-- Installing the pack skills and hooks in each clone (backlog entry 0000754). A live score stays limited until then.
+- Installing the pack skills and hooks in each clone (backlog entry 0000758). A live score stays limited until then.
 
 ## Acceptance Criteria
 

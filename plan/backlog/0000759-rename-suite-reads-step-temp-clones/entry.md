@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000755 - The rename suite reads clones in the step temp folder"
+title: "Backlog Entry: 0000759 - The rename suite reads clones in the step temp folder"
 summary: "A full local run in a step worktree fails test-0000031 when another suite holds a repo clone under .t."
 status: "open"
 priority: "medium"
 theme: "tests"
 ---
-# Backlog Entry: 0000755 - The rename suite reads clones in the step temp folder
+# Backlog Entry: 0000759 - The rename suite reads clones in the step temp folder
 
 **Source feature:** 0000734-eval-scores-own-run
 

@@ -16,4 +16,4 @@ summary: "The activities of an evaluation run and the requirement that covers ea
 
 ## Gaps
 
-- Pack install in the clone: out of scope, filed as backlog entry 0000754.
+- Pack install in the clone: out of scope, filed as backlog entry 0000758.
