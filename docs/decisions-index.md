@@ -397,3 +397,4 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0381](adr/0381-process-reference-triggered-by-flow-sources.md) | A process reference that the flow sources trigger | accepted |
 | [ADR-0383](adr/0383-eval-brief-isolation.md) | Eval brief isolation and permissions | accepted |
 | [ADR-0382](adr/0382-watcher-counts-seen-events.md) | The watcher counts seen event lines | accepted |
+| [ADR-0383](adr/0383-reserve-ids-above-the-base-counter.md) | Reserve ids above the base counter | accepted |
