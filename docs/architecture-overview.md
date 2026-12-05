@@ -355,10 +355,10 @@ A suite that checks what a skill, standard, or template says reads the rule by i
 
 The plan skill runs a test impact scan with one cause for each kind of edit, in `skills/ravintio-plan/references/test-impact-causes.md`. The `Anchor edit` cause covers a rule anchor added to a file. The first grep finds suites that count bytes of the file with `wc -c`. The second finds the files that setup renders into installs. The third finds ratchet suites that count `assert_` lines. Suites cap the scan at 25 lines, so an added cause raises each cap on purpose (ADR-0358). The `New test file` cause also names the `src/ravintio-zero/tests/` copy as a second write target. `sync-installed.mjs --check` fails on a test in one tree only. The source copy rule is on the line of that cause. The `Driver environment` cause lists the suites that diff or print the child environment of the driver. The `Rule edit` cause greps the tests for `assert_rule {id}` for each edited rule anchor. The `New pack folder` cause applies when a run adds a top-level folder under `ravintio-zero/`. It lists two suites to check. It asks for a folder row in the README pack table. It also lists `README.md` in `## Component Paths`.
 
-Three more plan rules live in `skills/ravintio-plan/references/plan-rules.md`:
+The file `skills/ravintio-plan/references/plan-rules.md` holds the plan rules for the cases below.
 
-- Units that share a batch and run inline count as one unit.
-- A requirement that changes a guard or a hook lists each bypass form, with one acceptance criterion for each. The requirement template holds a `## Bypass forms` section for the list.
+- If two or more units share a batch and run inline, the plan lists them as one unit.
+- A requirement that changes a guard or a hook lists each bypass form, with one acceptance criterion for each. A bypass form is an input that could get past that check. The requirement template holds a `## Bypass forms` section for the list.
 - Each dependency that a run adds or edits gets a `Pin:` line in the build log. The plan compares the pin with the server that the project installs.
 
 `ravintio-zero/tests/e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes model calls, so a person runs it on request. The runner lists it as a known non-suite file and never runs it. CI never names it, and `test-0000640-codex-e2e-script.sh` checks both rules. The script copies the sign-in into a temp `CODEX_HOME`. It reaches the trusted state only with a trust record that the person made by hand. It never bypasses hook trust (ADR-0375, ADR-0376).

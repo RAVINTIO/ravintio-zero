@@ -6,17 +6,26 @@
 
 ## What changed
 
-- The plan skill has a new reference, `references/plan-rules.md`, with a row in its Pack Index.
-- Units that share a batch and run inline are one unit.
-- A requirement that changes a guard or a hook lists its bypass forms, with one acceptance criterion for each.
+- The plan skill has a new reference, `references/plan-rules.md`. The Pack Index of the skill has a row for it.
+- If two or more units share a batch and run inline, the plan lists them as one unit.
+- A requirement that changes a guard or a hook lists each bypass form, with one acceptance criterion for each. A bypass form is an input that could get past the changed check.
 - The requirement template has a conditional `## Bypass forms` section.
-- A new or changed dependency gets a `Pin:` line in the build log. The plan compares the pin with the installed server, and a pin below the latest release states its reason.
-- The new suite `test-0000742-req-001-003-plan-rules.sh` checks the rules, the Pack Index row, and the match of the two trees.
+- Each new or changed dependency gets a `Pin:` line in the build log.
+- The plan compares the pin with the server that the project installs.
+- If a pin is below the latest release, its `Pin:` line states the reason.
+- The new suite `test-0000742-req-001-003-plan-rules.sh` checks the following:
+  - the text of the new rules
+  - the Pack Index row
+  - matching copies of the changed pack files in `src/ravintio-zero/` and `ravintio-zero/`
 - The step pulls in backlog entries 0000681, 0000701, and 0000721.
 
 ## Why
 
-Three runs needed rework that a plan rule can prevent.
+Earlier runs needed rework that a plan rule can prevent:
+
+- In run 0000625, check 11 of `build-log-check.mjs` blocked P4 after the agent built three units in one inline batch.
+- In run 0000643, the P3 security review found two bypass forms in a `gate-write` change.
+- In the same run, a step pinned a client for a version 3 server, but the Compose file ran version 4.
 
 ## Deviations
 

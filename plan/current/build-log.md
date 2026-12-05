@@ -128,3 +128,6 @@ Complete: P2 (2026-12-05T05:44:04Z)
 
 - Baseline: 593 feature suites and 19 regression suites passed, with 0 failures.
 - OS gap: local macos, CI ubuntu, windows
+- Docs edit pass: one cycle, one subagent (`sonnet`). It split packed bullets, defined bypass form, and gave one reason for each cause. `prose-check.mjs` exit 0.
+- Tests run: REQ-001: the new suite and the impact suites in a clean clone of 66e85ad3: 0 failed (2026-12-05T06:19:18Z)
+- The full suite did not run locally, as the chart row on the tool time limit allows. CI runs it.
