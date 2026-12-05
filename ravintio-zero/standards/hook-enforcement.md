@@ -8,6 +8,12 @@ version: "0.1.0"
 
 Read this file when a hook blocks an action. Each block message names it.
 
+## After a block
+
+<!-- rule: ob-hook-after-block --> Never reword, split, encode, or reorder a command to get past a hook block. The rule also holds when the command only writes text and a hook matched a word in it. Use a sanctioned route instead. A sanctioned route is a way to do permitted work that this file or the block message names. If no sanctioned route fits, log `Blocked:` and stop.
+
+<!-- rule: ob-hook-write-route --> **File content.** If a guard matches words inside file content, write the file with the Write tool. On a host with no Write tool, use its file edit tool. The route covers file content only and never runs the blocked action. Never move the blocked action into a script. The file tools still pass through their own hooks, such as `gate-write`.
+
 ## Claude Code
 
 RAVINTIO installs these deterministic enforcement hooks via `setup.sh`:

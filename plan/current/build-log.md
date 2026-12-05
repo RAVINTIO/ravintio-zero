@@ -98,3 +98,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | one unit of shared text, so the step runs inline |
+- RED: req-001 (2026-12-05T01:18:05Z)
+- GREEN: req-001 (2026-12-05T01:19:41Z)
+- Done: req-001 (content, inline, none, 2026-12-05T01:19:41Z)
+- Tests run: REQ-001: test-0000736-req-001-hook-block-rule.sh and the 22 suites of the Test impact table (2026-12-05T01:19:41Z)
