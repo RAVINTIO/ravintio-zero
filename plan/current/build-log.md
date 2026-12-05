@@ -71,11 +71,27 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T04:23:45Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T04:24:39Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | both requirements edit one driver file, so the step runs inline |
+
+- Complete: P1 (2026-12-05T04:24:39Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T04:24:39Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary / cheaper |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | both requirements edit one driver file, so the batches run in sequence |
