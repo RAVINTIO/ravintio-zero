@@ -154,6 +154,15 @@ Postmortem: plan/postmortems/2026-12-05-eval-runner-isolation-gaps.md REQ-001, R
 
 - CI duration: 464s (run 47471532789, 2026-12-05T03:16:17Z)
 - Complete: P4 (2026-12-05T03:06:30Z)
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+
+Rework: the PR conflicted with the initiative branch after the archive, on the backlog counter and index (2026-12-05T03:18:10Z)
+
+Postmortem: plan/postmortems/2026-12-05-eval-pr-conflict-after-archive.md (2026-12-05T03:18:10Z)
+
+- Removed this step's entry for the rename suite as a duplicate. Entry 0000760 from step 5 covers the rename suite.
+- CI duration: 476s (run 47472514292, 2026-12-05T03:26:57Z)
+- CI passed on the merged and restored head. The step then archived the run again.
 
 
 ---
