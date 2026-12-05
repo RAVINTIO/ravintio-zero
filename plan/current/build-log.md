@@ -58,3 +58,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run mode: autonomous (2026-12-05T02:49:54Z)
 
 Complete: P0 (2026-12-05T02:49:54Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T02:49:54Z` |
+| End | `2026-12-05T02:51:29Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Three requirements and no ADR, because ADR-0358 already covers a cap raise. No subagents, because the artifacts are short and depend on one another. |
+
+Complete: P1 (2026-12-05T02:51:29Z)
