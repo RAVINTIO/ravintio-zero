@@ -9,8 +9,8 @@
 //   --root <dir>   The working tree that holds plan/. Defaults to the current directory.
 //   --once         Run one pass, print the heartbeat, and exit 0.
 //   --since-lines <n>
-//                  Test aid, with --once. Treat the first n lines of the watched build log
-//                  as already seen, to simulate an earlier pass.
+//                  Test aid, with --once. On the first sight of a build log, treat its first n
+//                  lines as already seen, to simulate an earlier pass.
 //   --since-commit <sha>
 //                  Test aid, with --once. Treat commits up to and including sha as already
 //                  seen, to simulate an earlier pass.
@@ -18,6 +18,8 @@
 //                  Test aid, with --once. Treat the first n bytes of the step log as already
 //                  seen. Without it the first pass starts at the end of the log.
 //   --passes <n>   Test aid, with --once. Run n passes in one process, then exit 0.
+//   --poll-ms <n>  Test aid. Wait n milliseconds between passes instead of POLL_MS. n is a
+//                  positive integer of 1 to 6 digits.
 //   --now <iso>    Test aid. Use this time as the clock instead of the system clock.
 //   There is no --state flag. The script keeps its state in memory and writes no file.
 //
@@ -30,8 +32,13 @@
 //     - a new "Question:" line
 //     - a new "Resolved:" line
 //     - a new commit, with its subject only
-//   When the watched build log is a different file from the last pass, it also prints the
-//   "Complete:" lines already in the new file.
+//
+//   New events (0000735): the event text is a build log line without its bullet or heading marks.
+//   The watcher counts how often it has seen each event text. Each pass prints each copy above
+//   that count, so a new line prints wherever the step writes it. A count never falls. A missing,
+//   shorter, or restored log therefore repeats nothing. The serial path keeps one record, also
+//   when the watched file changes. Each concurrent step keeps its own record. Lines present on
+//   the first sight of the serial log, or of a concurrent step, count as seen.
 //
 //   Activity: the driver starts each step with --output-format stream-json, so the step log
 //   (plan/.initiative-logs/step-{position}.log) holds one JSON event per line. The watcher
@@ -142,7 +149,7 @@ const out = (line) => {
 };
 
 function parseArgs(argv) {
-  const opts = { root: process.cwd(), once: false, sinceLines: null, sinceCommit: null, sinceBytes: null, now: null, passes: 1 };
+  const opts = { root: process.cwd(), once: false, sinceLines: null, sinceCommit: null, sinceBytes: null, now: null, passes: 1, pollMs: POLL_MS };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--once') opts.once = true;
@@ -151,7 +158,8 @@ function parseArgs(argv) {
     else if (a === '--since-commit' && /^[0-9a-f]{4,64}$/i.test(argv[i + 1] || '')) opts.sinceCommit = argv[++i];
     else if (a === '--since-bytes' && /^[0-9]{1,12}$/.test(argv[i + 1] || '')) opts.sinceBytes = Number(argv[++i]);
     else if (a === '--passes' && /^[1-9][0-9]{0,2}$/.test(argv[i + 1] || '')) opts.passes = Number(argv[++i]);
-    else if (a === '--now' && argv[i + 1] && !Number.isNaN(Date.parse(argv[i + 1]))) opts.now = Date.parse(argv[++i]);
+    else if (a === '--poll-ms' && /^[1-9][0-9]{0,5}$/.test(argv[i + 1] || '')) opts.pollMs = Number(argv[++i]);
+    else if (a === '--now' && argv[i + 1]&& !Number.isNaN(Date.parse(argv[i + 1]))) opts.now = Date.parse(argv[++i]);
     else throw new Stop(`I-C Run: Blocked: unknown argument "${a.slice(0, 40)}"`);
   }
   opts.root = resolve(opts.root);
@@ -315,6 +323,30 @@ function eventLine(line) {
   return '';
 }
 
+// Returns, in file order, each event text copy in lines above its count in seen, and raises that
+// count. A count never falls (0000735).
+function newEvents(seen, lines) {
+  const found = new Map();
+  const added = [];
+  for (const l of lines) {
+    const e = eventLine(l);
+    if (!e) continue;
+    const n = (found.get(e) ?? 0) + 1;
+    found.set(e, n);
+    if (n <= (seen.get(e) ?? 0)) continue;
+    seen.set(e, n);
+    added.push(e);
+  }
+  return added;
+}
+
+// A record for a log on first sight. The first n lines count as seen: --since-lines, else all.
+function seenRecord(opts, lines) {
+  const seen = new Map();
+  newEvents(seen, lines.slice(0, opts.sinceLines ?? lines.length));
+  return seen;
+}
+
 function ago(ms) {
   const m = Math.max(0, Math.floor(ms / 60000));
   return m < 1 ? 'under 1 minute' : `${m} minute${m === 1 ? '' : 's'}`;
@@ -322,7 +354,7 @@ function ago(ms) {
 
 const stepStates = new Map();
 const newLogState = () => ({ logPath: null, logOffset: 0, logRest: '' });
-const state = { readySeen: null, lockPrev: null, path: null, seen: 0, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
+const state = { readySeen: null, lockPrev: null, seen: null, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
 
 // Collapses control characters and whitespace runs to one space.
 const oneLine = (text) => String(text).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -447,20 +479,8 @@ function pass(opts) {
 
   // Build log events.
   if (rel) {
-    if (state.path !== null && state.path !== rel) {
-      for (const l of lines) if (/\bComplete:/.test(l)) out(`I-C Run: event: ${eventLine(l)}`);
-    } else {
-      // First pass: --since-lines if given, else treat the existing lines as seen.
-      const first = opts.sinceLines ?? lines.length;
-      const from = state.path === null ? first : state.seen;
-      const start = from > lines.length ? lines.length : from;
-      for (const l of lines.slice(start)) {
-        const e = eventLine(l);
-        if (e) out(`I-C Run: event: ${e}`);
-      }
-    }
-    state.path = rel;
-    state.seen = lines.length;
+    state.seen ??= seenRecord(opts, lines);
+    for (const e of newEvents(state.seen, lines)) out(`I-C Run: event: ${e}`);
   }
 
   // Concurrent steps: events and activity per step, each tagged with the step number.
@@ -473,14 +493,10 @@ function pass(opts) {
     stepLines.set(s.n, { lines: sl, mtime: text === null ? null : statSync(join(root, brel)).mtimeMs });
     let st = stepStates.get(s.n);
     if (!st) {
-      st = { ...newLogState(), seen: opts.sinceLines ?? sl.length, init: true };
+      st = { ...newLogState(), seen: seenRecord(opts, sl) };
       stepStates.set(s.n, st);
     }
-    for (const l of sl.slice(Math.min(st.seen, sl.length))) {
-      const e = eventLine(l);
-      if (e) out(`I-C Run: event: step ${s.n}: ${e}`);
-    }
-    st.seen = sl.length;
+    for (const e of newEvents(st.seen, sl)) out(`I-C Run: event: step ${s.n}: ${e}`);
     activity(opts, `${LOGS}/step-${s.n}.log`, st, `step ${s.n}: `, merged);
   }
 
@@ -585,7 +601,7 @@ function main() {
       clearInterval(timer);
       process.exit(0);
     }
-  }, POLL_MS);
+  }, opts.pollMs);
 }
 
 main();
