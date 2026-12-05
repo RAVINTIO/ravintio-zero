@@ -42,7 +42,7 @@ The watcher keeps, for each running step, a count of each event text it has seen
 - A line that a step removes and writes again unchanged prints once only.
 
 **Risks:**
-- A step that rewords an old event line prints it as a new event.
+- If a step rewords an old event line, the watcher prints it as a new event.
 
 ## Related ADRs
 
