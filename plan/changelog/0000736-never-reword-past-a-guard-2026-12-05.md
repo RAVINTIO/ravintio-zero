@@ -2,7 +2,7 @@
 
 **Feature:** A step never rewords a command past a guard
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 312
 
 ## What changed
 
