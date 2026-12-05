@@ -150,6 +150,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - In progress: P3 docs edit (2026-12-05T05:01:43Z)
 - In progress: P3 security review (2026-12-05T05:01:43Z)
+- Done: P3 docs edit (content, primary, medium, 2026-12-05T05:13:31Z)
+- Done: P3 security review (code, primary, high, 2026-12-05T05:13:31Z)
+- Docs edit pass: 2 cycles, edits in docs/architecture-overview.md and docs/adr/0385. prose-check exit 0. The agent also tightened one sentence of rm-delivery-renumber in roadmap-standards.md (2026-12-05T05:13:31Z)
+- Hook block in the P3 security review: block-forced-add refused a reproduction script that staged files through shell variables. Nothing in it ran, and the reviewer built no commit another way (2026-12-05T05:13:31Z)
+- Security review: no Critical or High finding. 1 Medium, 5 Low, and 3 informational findings filed as backlog 0000777 (2026-12-05T05:13:31Z)
+- Verification: 6 of 6 acceptance criteria verified by running both scripts on a fixture repo (2026-12-05T05:13:31Z)
+- Baseline recorded: no inherited failure. The base run passed 593 feature suites and 19 regression suites (2026-12-05T05:13:31Z)
+- OS gap: local macos, CI ubuntu, windows
 
 ---
 
