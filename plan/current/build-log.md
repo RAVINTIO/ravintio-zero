@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T01:17:13Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-05T02:26:12Z` |
+| Wall clock | `69` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -101,3 +101,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-05T01:23:02Z)
 - Tests run: REQ-001: test-0000738-req-001-002, test-0000043-req-001, test-0000646-req-001, test-0000382-req-006, test-0000151-req-011 (2026-12-05T01:23:02Z)
 - Rework: U2: the new rule bullet split the rm-filing-draft rule text, so it moved to the end of the section (2026-12-05T01:23:02Z)
+- Tests run: full suite: 607 passed, 1 failed (2026-12-05T02:26:12Z)
+- The one failure, test-0000031-req-001-rename.sh, searched the scratch copies under .t during the run. It passed alone, 13 of 13. Filed as backlog 0000754.
+- Baseline recorded: 1 inherited failure, test-0000037-req-008-non-array-hook-events.ps1. It passed in the run on the change.
+
+- Complete: P2 (2026-12-05T02:26:12Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T02:26:12Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | One small change, so the agent reviews inline unless the skill requires an agent |
+
