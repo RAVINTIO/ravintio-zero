@@ -173,3 +173,4 @@ Complete: P4 (2026-12-05T03:29:36Z)
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
 - The step added no ADR and no backlog id. Both scripts ran clean.
 - Tests run: full suite not run locally. The impact suites and the process reference suite passed after the merge (2026-12-05T03:32:37Z)
+CI duration: 409s (run 47473895471, 2026-12-05T03:40:46Z)
