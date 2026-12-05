@@ -159,6 +159,7 @@ Complete: P2 (2026-12-05T05:27:47Z)
 - Cycle 2: check `security review`. Error: the check could accept a one-shard run, a run that a signal ended, or a moved `HEAD` over restored files. Root cause: those inputs had no condition. Fix: three conditions and a signal exit line. Result: the new suite passes with 68 cases.
 - Rework: REQ-003: the security review found three runs that the reuse check wrongly accepted (2026-12-05T05:33:15Z)
 - Tests run: REQ-003: test-0000747-req-003-suite-reuse.sh and five impact suites (2026-12-05T05:33:15Z)
+- Postmortem: plan/postmortems/2026-12-05-reuse-check-passed-tests-and-missed-real-output.md REQ-003 (2026-12-05T05:34:22Z)
 
 ---
 
