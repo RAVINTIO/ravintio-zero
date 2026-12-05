@@ -101,3 +101,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (docs, 2026-12-05T01:41:45Z)
 - Done: U3 (docs, inline, none, 2026-12-05T01:41:46Z)
 - U3 markers: the docs unit has no executable check. GREEN follows the docs check, the prose check, and the pinned suites. (2026-12-05T01:41:46Z)
+- Postmortem: plan/postmortems/2026-12-05-watcher-serial-record-outlives-step.md REQ-001 (2026-12-05T01:42:39Z)
