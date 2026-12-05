@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000754 - The shell guard advice can read as a way round a guard"
+title: "Backlog Entry: 0000758 - The shell guard advice can read as a way round a guard"
 summary: "A roadmap standards rule tells the coordinator to move a guarded command form into a script."
 status: "open"
 priority: "medium"
 theme: "guards"
 ---
-# Backlog Entry: 0000754 - The shell guard advice can read as a way round a guard
+# Backlog Entry: 0000758 - The shell guard advice can read as a way round a guard
 
 **Source feature:** 0000736-never-reword-past-a-guard
 

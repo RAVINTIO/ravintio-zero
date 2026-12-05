@@ -56,7 +56,7 @@ Text changes:
 
 - In: the rule in three places, the Write tool route, and one suite
 - Out: hook scripts, setup, and block messages
-- Deferred: the `rm-shell-guards` script advice (entry 0000754), which blocks nothing
+- Deferred: the `rm-shell-guards` script advice (entry 0000758), which blocks nothing
 
 ## Assumptions
 

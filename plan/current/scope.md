@@ -24,4 +24,4 @@ version: "0.1.0"
 
 ## Deferred
 
-- The `rm-shell-guards` script advice, backlog entry 0000754. It blocks nothing.
+- The `rm-shell-guards` script advice, backlog entry 0000758. It blocks nothing.
