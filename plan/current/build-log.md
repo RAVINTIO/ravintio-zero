@@ -141,3 +141,5 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Decision applied (initiative chart): A hook blocks a command
 - Blocked: P3 needs a hand run of the driver, and gate-write refused its scratch script. Option 1 approves the script in a folder outside the project. Option 2 accepts the committed suites and marks the hand run not-verifiable. (2026-12-05T05:36:01Z)
 - Docs edit pass: one cycle, one fresh subagent, six edits in four files, prose-check exit 0 (2026-12-05T05:36:13Z)
+- Security review: one fresh subagent, 0 critical, 0 high, 2 medium, 4 low, none fixed yet (2026-12-05T05:37:28Z)
+- Deviation: the security subagent wrote a probe script by Bash heredoc into a new folder under /tmp, ran it, and removed the folder. It had not seen the open stop. The probe is not approval for the hand run, and its results are not P3 execution evidence. (2026-12-05T05:37:28Z)
