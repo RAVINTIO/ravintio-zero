@@ -7,10 +7,10 @@
 ## What changed
 
 - While a step session runs, the driver reads its build log and records an open `Blocked:` or `Question:` line.
-- The stop stays live until a later `Resolved:` line, even if the step removes the line.
+- The stop stays live until a later `Resolved:` line, even if the step removes the stop line.
 - A new driver reads the record before it runs the step or queues its ready PR.
-- A session whose last added line is a `Resolved:` line does not use up a resume. The limit is 5 such resumes.
-- A new module, `step-stops.mjs`, which also triggers the restart stop
+- A session whose last added line is a `Resolved:` line does not use up a resume. A step gets at most 5 such resumes in one driver run.
+- A change to the new module, `step-stops.mjs`, also triggers the restart stop.
 - Two new suites in both pack trees
 - ADR-0385, and updates to the roadmap standards and living docs
 - Backlog entry 0000775 for the status view
