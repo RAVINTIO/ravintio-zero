@@ -16,7 +16,7 @@ version: "0.1.0"
 
 | Criterion | Method | Outcome | Evidence |
 |-----------|--------|---------|----------|
-| REQ-001 AC-1: the index comes first | Read both ship skill copies with the new suite, and ran the docs check | verified | The docs check reports `docs/decisions-index.md` as not updated while ADR 0385 has no row. Ship Step 3 adds the row first. |
+| REQ-001 AC-1: the index comes first | Read both ship skill copies with the new suite, and ran the docs check | verified | The docs check reports `docs/decisions-index.md` as not updated while ADR 0386 has no row. Ship Step 3 adds the row first. |
 | REQ-002 AC-1: the stop names and reads a proof output | Read the rule `p3-live-run-output` with the new suite | verified for the rule text | The behaviour of an agent at a live-run stop is not-verifiable here, because this step has no live run. |
 | REQ-003 AC-1: the clone run names what it tested | Read the real P2 output, and ran the new suite | verified | The head line follows the `OS gap:` line. The exit line comes after the totals. |
 | REQ-003 AC-2: P3 reuses only a matching, finished run | Ran the script on real outputs | verified | Clone of the tested commit: `reuse:`, exit 0. Moved branch: `run:`, exit 1. Output with no head line: `run:`, exit 1. |

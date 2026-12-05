@@ -26,7 +26,7 @@ No critical or high finding. The step fixed S-001, S-003, and part of S-002. Bac
 - `suite-reuse.mjs` gave `reuse:` for the real P2 output in a clone of its tested commit.
 - It gave `run:` for the same output on the moved branch, and `run:` for an output with no head line.
 - It refused every harness output at first, because of the harness trailer line. The step fixed that fault and added cases for it.
-- The ship docs check failed on ADR 0385 while the decisions index held no row. The new ship order adds the row first.
+- The ship docs check failed on ADR 0386 while the decisions index held no row. The new ship order adds the row first.
 - Not verifiable: the behaviour of an agent at a live-run stop. The step has no live run.
 
 ## Hook blocks
@@ -37,4 +37,4 @@ No critical or high finding. The step fixed S-001, S-003, and part of S-002. Bac
 
 ## Docs edit pass
 
-One cycle on ADR 0385, `docs/how-zero-works.md`, both `tests/README.md` copies, and the changelog. `prose-check.mjs` exit 0.
+One cycle on ADR 0386, `docs/how-zero-works.md`, both `tests/README.md` copies, and the changelog. `prose-check.mjs` exit 0.

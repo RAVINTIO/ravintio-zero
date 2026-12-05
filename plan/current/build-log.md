@@ -152,7 +152,7 @@ Complete: P2 (2026-12-05T05:27:47Z)
 - Cycle 1 fix: the script now accepts one host trailer with the same exit code after the exit line. Result: the new suite passes with 63 cases. The real P2 output gives `reuse:` in a clone of its tested commit, and `run:` on the moved tree.
 - Rework: REQ-003: the reuse check refused every output that the harness task file saved (2026-12-05T05:29:23Z)
 - Tests run: REQ-003: test-0000747-req-003-suite-reuse.sh (2026-12-05T05:29:23Z)
-- Docs edit pass: one cycle, one subagent (`sonnet`). It split lists of three in ADR 0385, fixed the order in step 24 of `docs/how-zero-works.md`, and reworded steps 15 and 18. It also moved a condition first in both `tests/README.md` copies and updated the changelog row. `prose-check.mjs` exit 0.
+- Docs edit pass: one cycle, one subagent (`sonnet`). It split lists of three in ADR 0386, fixed the order in step 24 of `docs/how-zero-works.md`, and reworded steps 15 and 18. It also moved a condition first in both `tests/README.md` copies and updated the changelog row. `prose-check.mjs` exit 0.
 - Security review: one subagent (`sonnet`). No critical or high finding, two medium, and six low.
 - Hook block (reviewing subagent): `gate-write` blocked a fixture script that redirected into a scratch repo under `.t/`. The subagent did not run it again or work around it, so its attack experiments did not run.
 - Hook block (before 2026-12-05T05:32:19Z): `block-forced-add` blocked a call whose test text held a `git add` line. The agent read `hook-enforcement.md` and wrote the test text with the Edit tool, which that file names for file content. The other commands of the call hold literal paths.

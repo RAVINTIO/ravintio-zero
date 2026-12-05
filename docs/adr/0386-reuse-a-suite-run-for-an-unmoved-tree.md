@@ -1,7 +1,7 @@
 ---
 title: "ADR 0386: Reuse a suite run for an unmoved tree"
 summary: "P3 reuses the P2 full suite run when a script confirms that the tested tree has not moved."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
