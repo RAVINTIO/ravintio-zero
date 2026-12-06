@@ -159,3 +159,4 @@ Complete: P2 (2026-12-06T03:29:59Z)
 - Done: P3 cycle 1 (code, primary, high, 2026-12-06T03:35:50Z)
 - Lint: P3 cycle 1: prose-check.mjs check, docs-check.mjs check, sync-installed.mjs --check: clean (2026-12-06T03:35:50Z)
 - P3 full suite: started in a clean clone (2026-12-06T03:35:50Z). The fix moved the tree, so the P2 run no longer applies.
+- Postmortem: plan/postmortems/2026-12-06-guard-read-the-working-tree-for-its-schema.md REQ-001 REQ-003 (2026-12-06T03:37:26Z)
