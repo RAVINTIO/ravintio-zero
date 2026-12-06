@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** I-D Advance waits for the pipeline and fixes ids
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #324
 
 ## What changed
 
