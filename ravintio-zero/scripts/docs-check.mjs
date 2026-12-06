@@ -89,7 +89,7 @@ function manifestOf(rel, text) {
 
 function loadManifests(root, textOf = read) {
   return walk(root, "docs/manifest")
-    .filter((f) => f.endsWith(".yml"))
+    .filter(isManifest)
     .map((rel) => manifestOf(rel, textOf(root, rel) ?? ""));
 }
 
@@ -185,6 +185,20 @@ function committed(root, commit, rel) {
   }
 }
 
+// Prints a weakened: line for each removed update_when glob and each raised limit. A
+// deleted manifest has no later value, so each of its globs counts as removed.
+function reportWeakenings(file, before, after = {}) {
+  const say = (what) => console.log(`docs-check: ${file} weakened: ${what}`);
+  const kept = new Set(after.update_when);
+  for (const glob of new Set(before.update_when)) {
+    if (!kept.has(glob)) say(`removed update_when glob ${JSON.stringify(glob.slice(0, 200))}`);
+  }
+  for (const [limit, to] of Object.entries(after.limits ?? {})) {
+    const from = before.limits?.[limit];
+    if (to > from) say(`raised limits.${limit} from ${from} to ${to}`);
+  }
+}
+
 // Compares each changed manifest at the merge base and at HEAD. Returns the number of
 // breaches. A weakened: line is a report for the reviewer and is no breach.
 function compareManifests(root, mergeBase, changes, reported) {
@@ -205,14 +219,7 @@ function compareManifests(root, mergeBase, changes, reported) {
       bad++;
       console.log(`${file} starter-added: remove "mode: starter", which turns each breach into a warning`);
     }
-    const kept = new Set(head?.value.update_when);
-    for (const glob of new Set(base.value.update_when)) {
-      if (!kept.has(glob)) console.log(`docs-check: ${file} weakened: removed update_when glob ${JSON.stringify(glob.slice(0, 200))}`);
-    }
-    for (const [limit, to] of Object.entries(head?.value.limits ?? {})) {
-      const from = base.value.limits?.[limit];
-      if (to > from) console.log(`docs-check: ${file} weakened: raised limits.${limit} from ${from} to ${to}`);
-    }
+    reportWeakenings(file, base.value, head?.value);
   }
   return bad;
 }
