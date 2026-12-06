@@ -87,6 +87,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 ---
 
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})". -->
+- RED: unit-1 (2026-12-06T13:08:02Z)
+- GREEN: unit-1 (2026-12-06T13:08:02Z)
+- Done: unit-1 (docs, inline, none, 2026-12-06T13:08:02Z)
 
 ---
 
