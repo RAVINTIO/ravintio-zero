@@ -103,3 +103,9 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Rework: REQ-004: the refactor pass found spacing and case forms that pass the check. The agent added cases, saw RED, and widened the patterns inline (2026-12-06T02:37:30Z)
 - Lint: U1: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-06T02:37:30Z)
 - Tests run: REQ-004: test-0000749-req-001-ready-claim-check.sh and three impact suites (2026-12-06T02:37:30Z)
+- Improve: REQ-001: cycle 1: no change worth making (2026-12-06T02:39:22Z)
+- Rework: REQ-004: the review found that marks around P4 Ship pass the check. The agent added a case, saw RED, and fixed it inline (2026-12-06T02:39:22Z)
+- Lint: U1: prose-check check, sync-installed --check: clean (2026-12-06T02:39:22Z)
+- Tests run: REQ-004: test-0000749-req-001-ready-claim-check.sh and two impact suites (2026-12-06T02:39:22Z)
+- Discovery filed: backlog 0000797, the claimed PR number stays unchecked
+- Done: U1 (code, primary, high, 2026-12-06T02:39:34Z)

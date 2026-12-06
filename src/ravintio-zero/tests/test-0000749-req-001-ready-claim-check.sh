@@ -247,7 +247,7 @@ assert_blocked "req-004 AC-2: a line start claim with no PR number"
 run_hook "The step wrote I-D Advance: Ready: PR #5 and then stopped.
 $MARKER"
 assert_blocked "req-004 AC-3: a claim in a sentence"
-for claim in "I-D Advance: **Ready:** PR #5" "**I-D Advance:** Ready: PR #5" "I-D  Advance:  Ready: PR #5" "**I-D** Advance: _Ready_: the pull request is open." "I-D Advance:Ready: PR #5" "I-D Advance : Ready : PR #5" "I-D Advance: READY: PR #5"; do
+for claim in "I-D Advance: **Ready:** PR #5" "**I-D Advance:** Ready: PR #5" "I-D  Advance:  Ready: PR #5" "**I-D** Advance: _Ready_: the pull request is open." "I-D Advance:Ready: PR #5" "I-D Advance : Ready : PR #5" "I-D Advance: READY: PR #5" "**P4 Ship**: I-D Advance: Ready: the pull request is open."; do
   run_hook "$claim
 $MARKER"
   assert_blocked "req-004 AC-2: marks or spaces inside the status: $claim"

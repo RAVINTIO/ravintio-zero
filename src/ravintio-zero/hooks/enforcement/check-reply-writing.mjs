@@ -59,7 +59,7 @@ const RULES = new Set(["sentence-length", "blocklist"]);
 const FILL = "[ \\t\\u00a0*_`~]";
 const STATUS = `I-D${FILL}+Advance${FILL}*:${FILL}*Ready${FILL}*:`;
 const READY_LINE_RE = new RegExp(
-  `^[^\\p{L}\\r\\n\\u2028\\u2029]*(?:P4 Ship:[^\\p{L}\\r\\n\\u2028\\u2029]*)?${STATUS}`,
+  `^[^\\p{L}\\r\\n\\u2028\\u2029]*(?:P4${FILL}+Ship${FILL}*:[^\\p{L}\\r\\n\\u2028\\u2029]*)?${STATUS}`,
   "imu",
 );
 const READY_PR_RE = new RegExp(`${STATUS}[^\\p{L}\\d]*PR[^\\p{L}\\d]*\\d`, "iu");
