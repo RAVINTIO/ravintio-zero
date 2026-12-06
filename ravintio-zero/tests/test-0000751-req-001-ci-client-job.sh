@@ -27,7 +27,7 @@ INSTALL_AT="$(line_of "run: $INSTALL")"
 SUITE_AT="$(line_of "run: $SUITE")"
 assert_equals "yes" "$([ -n "$INSTALL_AT" ] && [ -n "$SUITE_AT" ] && [ "$INSTALL_AT" -lt "$SUITE_AT" ] && echo yes || echo no)" "AC-1: the approved npm ci command runs before the client suite"
 assert_contains 'RAVINTIO_REQUIRE_LANGFUSE: "1"' "$JOB" "AC-1: the job requires the packages"
-assert_contains "EVAL_RUN: ravintio-zero/scripts/eval-run.mjs" "$JOB" "AC-1: the suite runs beside the installed packages"
+assert_contains "EVAL_SCRIPTS: ravintio-zero/scripts" "$JOB" "AC-1: the suite runs beside the installed packages"
 assert_equals "1" "$(printf '%s\n' "$JOB" | grep -c 'npm ' || true)" "AC-1: the job runs one npm command"
 
 assert_contains "if: github.event_name == 'pull_request' && github.event.action != 'closed'" "$JOB" "AC-2: the job carries the pull request guard"
@@ -38,6 +38,7 @@ assert_contains "persist-credentials: false" "$JOB" "AC-2: the checkout keeps no
 assert_equals "1" "$(printf '%s\n' "$JOB" | grep -c 'uses:' || true)" "AC-2: the job uses one action"
 assert_equals "1" "$(printf '%s\n' "$JOB" | grep -cE 'uses: actions/checkout@[0-9a-f]{40}' || true)" "AC-2: that action is a checkout at a commit"
 
+assert_not_contains "eval-run" "$JOB" "AC-2: the job never names the runner (0000642 REQ-002 AC-3)"
 assert_not_contains "eval-langfuse" "$(cat "$SCRIPT_DIR/../hooks/ravintio.yml")" "the consumer template gets no install job"
 
 print_summary

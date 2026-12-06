@@ -24,7 +24,7 @@ As a pack maintainer, I get a failed check if a package upgrade breaks `sdk.mjs`
   - Given the workflow file
   - When a reader takes the `eval-langfuse-client` job
   - Then the approved `npm ci` command comes before the client suite
-  - And the job sets `RAVINTIO_REQUIRE_LANGFUSE` and `EVAL_RUN`
+  - And the job sets `RAVINTIO_REQUIRE_LANGFUSE` and `EVAL_SCRIPTS`
 - [ ] AC-2: the job holds no extra rights
   - Given the same job
   - When a reader takes its settings

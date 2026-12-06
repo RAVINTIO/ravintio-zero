@@ -231,7 +231,7 @@ jobs:
   # installs, so a package upgrade that breaks sdk.mjs fails here (0000751,
   # ADR-0389). The lockfile fixes each version, install scripts stay off, and the
   # job needs no key. The packages install beside the installed copy, which
-  # validate-branch holds equal to the source, so EVAL_RUN points there. With
+  # validate-branch holds equal to the source, so EVAL_SCRIPTS points there. With
   # RAVINTIO_REQUIRE_LANGFUSE a missing package folder fails the suite. Like
   # workflow-lint, it is deliberately NOT mirrored into the consumer template.
   eval-langfuse-client:
@@ -249,7 +249,7 @@ jobs:
 
       - name: Client suite against the stub server
         env:
-          EVAL_RUN: ravintio-zero/scripts/eval-run.mjs
+          EVAL_SCRIPTS: ravintio-zero/scripts
           RAVINTIO_REQUIRE_LANGFUSE: "1"
         run: bash src/ravintio-zero/tests/test-0000643-req-007-rejected-upload.sh
 

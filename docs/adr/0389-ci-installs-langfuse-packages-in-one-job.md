@@ -20,14 +20,14 @@ The real client tests for `scripts/eval-langfuse/sdk.mjs` run only after `npm ci
 
 A separate job, `eval-langfuse-client`, runs `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse` and then the client suite. The job has read-only contents and no secret. It sets `RAVINTIO_REQUIRE_LANGFUSE=1`, so a missing install fails the suite.
 
-The suite comes from `src/ravintio-zero/tests/`. The job sets `EVAL_RUN` to the installed `eval-run.mjs`, because the approved command installs beside it. The `validate-branch` job fails a pull request if the installed copy differs from the source.
+The suite comes from `src/ravintio-zero/tests/`. The job sets `EVAL_SCRIPTS` to the installed scripts folder, because the approved command installs beside it. The suite derives the runner path from that folder, so no workflow text names the runner, as `test-0000642-req-001-002-runner.sh` requires. The `validate-branch` job fails a pull request if the installed copy differs from the source.
 
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
 | Install in each Bash shard | No new job | Four jobs run third-party code and every suite sees the packages | It widens the exposure |
-| Install under `src/ravintio-zero/` | No `EVAL_RUN` setting | The command differs from the approved one | The chart approves one exact command |
+| Install under `src/ravintio-zero/` | No `EVAL_SCRIPTS` setting | The command differs from the approved one | The chart approves one exact command |
 | Add `actions/setup-node` | A fixed Node.js version | One more action to trust and update | The runner already ships Node.js |
 
 ## Affected Components

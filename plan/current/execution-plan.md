@@ -62,6 +62,7 @@ The job judges the client suite by exit 0. These paths lead to a result:
 | Workflow job or step edit | `test-0000382-req-006-pack-facts-file.sh`, `test-0000385-req-003-clean-clone.sh`, `test-0000390-req-003-enforcement-points.sh` | unit-2 |
 | Workflow job or step edit | `test-0000394-req-002-pinned-actions.sh`, `test-0000397-req-003-ci-uses-source.sh`, `test-0000409-req-002-workflow-shards.sh` | unit-2 |
 | Workflow job or step edit | `test-0000558-req-001-concurrency.sh`, `test-0000644-req-005-consumer-install.sh` | unit-2 |
+| Workflow job or step edit | `test-0000642-req-001-002-runner.sh`, which bans any workflow text that names the runner | unit-2 |
 | Backlog entry id | none found | unit-2 |
 | New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, and a second write target under `src/ravintio-zero/tests/` | unit-1 |
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | unit-1 |

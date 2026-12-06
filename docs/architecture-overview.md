@@ -371,7 +371,7 @@ The PowerShell suites run `setup.ps1` in temporary projects. Both runners read `
 
 The workflow guards each of those jobs to `pull_request` events. On a pull request, `validate-branch` also runs `scripts/check-attribution.mjs` on the PR description, which it reads from an `env:` entry. On a push to `main` or `master`, only the `release-tag` job runs. It holds `contents: write` and runs `scripts/release-tag.mjs`, which tags `HEAD` with `v{version}` from `product.yml` and skips a tag that exists. The consumer template `hooks/ravintio.yml` carries `validate-branch` and `release-tag` only.
 
-The `eval-langfuse-client` job in `ravintio.yml` runs the real Langfuse client tests (ADR-0389). It installs the locked packages with `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse`. It then runs `test-0000643-req-007-rejected-upload.sh` from the source tree, with `EVAL_RUN` set to the installed `eval-run.mjs`. The job has read-only contents and no secret. It sets `RAVINTIO_REQUIRE_LANGFUSE=1`, so a missing package folder fails the suite. The consumer template does not carry this job.
+The `eval-langfuse-client` job in `ravintio.yml` runs the real Langfuse client tests (ADR-0389). It installs the locked packages with `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse`. It then runs `test-0000643-req-007-rejected-upload.sh` from the source tree, with `EVAL_SCRIPTS` set to the installed scripts folder. The job has read-only contents and no secret. It sets `RAVINTIO_REQUIRE_LANGFUSE=1`, so a missing package folder fails the suite. The consumer template does not carry this job.
 
 ---
 

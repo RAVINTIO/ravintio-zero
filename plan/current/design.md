@@ -33,7 +33,7 @@
 
 ### Design decisions
 - A new job, `eval-langfuse-client`, goes in `.github/workflows/ravintio.yml`. It carries the same pull request guard as the other jobs. The consumer template does not get it.
-- The job runs the suite from `src/ravintio-zero/tests/`. It sets `EVAL_RUN=ravintio-zero/scripts/eval-run.mjs`, so the suite uses the packages that the approved command installs. The `validate-branch` job already fails if that copy differs from the source.
+- The job runs the suite from `src/ravintio-zero/tests/`. It sets `EVAL_SCRIPTS=ravintio-zero/scripts`, so the suite uses the packages that the approved command installs. The `validate-branch` job already fails if that copy differs from the source.
 - The job sets `RAVINTIO_REQUIRE_LANGFUSE=1`. With it, the suite fails if the packages are absent. This follows `RAVINTIO_REQUIRE_PWSH`.
 - The job runs the suite directly with `bash`, because `run-tests.sh` removes that variable.
 - The job adds no action beyond the pinned checkout.
