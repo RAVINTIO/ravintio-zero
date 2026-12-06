@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests for feature 0000749-hook-rejects-ready-without-file, REQ-001 to REQ-006: the reply
 # writing Stop hook blocks a step session that claims Ready with no confirmed ready file
-# (ADR-0389).
+# (ADR-0390).
 #
 # Each case sets or unsets RAVINTIO_INITIATIVE_STEP, RAVINTIO_INITIATIVE_CONTROL, and
 # CLAUDE_PROJECT_DIR for its own hook call. Each control folder is a fixture, so no case reads

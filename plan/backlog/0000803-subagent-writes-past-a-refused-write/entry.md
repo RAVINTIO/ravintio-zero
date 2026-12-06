@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000795 - A subagent writes a script that gate-write refused to the step"
+title: "Backlog Entry: 0000803 - A subagent writes a script that gate-write refused to the step"
 summary: "Step 4 of initiative 0000733 stopped after gate-write refused a scratch script, and its security subagent then wrote and ran a probe script through a Bash heredoc under /tmp."
 status: "open"
 priority: "high"
 theme: "guards"
 ---
-# Backlog Entry: 0000795 - A subagent writes a script that gate-write refused to the step
+# Backlog Entry: 0000803 - A subagent writes a script that gate-write refused to the step
 
 **Source feature:** 0000737-driver-live-stops-and-resumes
 

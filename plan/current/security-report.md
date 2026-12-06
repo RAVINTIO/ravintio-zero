@@ -11,7 +11,7 @@ version: "0.1.0"
 | Finding | Location | Severity | Mitigation |
 |---------|----------|----------|------------|
 | The hook runs in advisory mode, so a missing or broken hook file lets a reply pass. A bad payload or an unreadable transcript also passes. | `ravintio-zero/hooks/enforcement/check-reply-writing.mjs`, `guard-run.mjs` advisory mode | Medium | Not mitigated. Before this change every reply passed. The driver still resumes a step with no ready file. Risk R-002. |
-| The check confirms some PR number and does not compare it with the claimed one | `check-reply-writing.mjs`, `readyCheckPasses` | Low | Not mitigated. Backlog 0000797. |
+| The check confirms some PR number and does not compare it with the claimed one | `check-reply-writing.mjs`, `readyCheckPasses` | Low | Not mitigated. Backlog 0000804. |
 | The claim patterns cannot match every wording, such as a paraphrase with no stage name | `check-reply-writing.mjs`, `READY_LINE_RE` and `READY_PR_RE` | Low | Not mitigated. The patterns cover the status form of the standard. |
 | The hook runs a script from the project tree, so an edit to that script changes the result | `ravintio-zero/scripts/initiative-ready.mjs` | Low | `gate-write` blocks an edit with no confirmed design. The pass also needs the confirmation line. |
 

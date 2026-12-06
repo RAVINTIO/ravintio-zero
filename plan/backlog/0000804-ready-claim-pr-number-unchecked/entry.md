@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000797 - The Ready check ignores the claimed PR number"
+title: "Backlog Entry: 0000804 - The Ready check ignores the claimed PR number"
 summary: "A step reply can name one PR number while the ready file holds another, and the hook passes it."
 status: "open"
 priority: "low"
 theme: "hooks"
 ---
-# Backlog Entry: 0000797 - The Ready check ignores the claimed PR number
+# Backlog Entry: 0000804 - The Ready check ignores the claimed PR number
 
 **Source feature:** 0000749-hook-rejects-ready-without-file
 

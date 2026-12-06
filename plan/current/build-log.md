@@ -55,7 +55,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 ```
 
 - Backlog pickup: pulled in entry 0000691 from the step 16 row (2026-12-06T02:21:47Z)
-- Queue: items step-session-strict-ack and subagent-writes-past-a-refused-write name step 16. Filed as backlog entries 0000794 and 0000795.
+- Queue: items step-session-strict-ack and subagent-writes-past-a-refused-write name step 16. Filed as backlog entries 0000802 and 0000803.
 - Track: light, accepted by the chart
 - Version: 0.202.0 planned (minor over 0.201.0)
 - Complete: P0 (2026-12-06T02:23:11Z)
@@ -107,7 +107,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Rework: REQ-004: the review found that marks around P4 Ship pass the check. The agent added a case, saw RED, and fixed it inline (2026-12-06T02:39:22Z)
 - Lint: U1: prose-check check, sync-installed --check: clean (2026-12-06T02:39:22Z)
 - Tests run: REQ-004: test-0000749-req-001-ready-claim-check.sh and two impact suites (2026-12-06T02:39:22Z)
-- Discovery filed: backlog 0000797, the claimed PR number stays unchecked
+- Discovery filed: backlog 0000804, the claimed PR number stays unchecked
 - Done: U1 (code, primary, high, 2026-12-06T02:39:34Z)
 - RED: U2 (docs, 2026-12-06T02:39:44Z)
 - GREEN: U2 (docs, 2026-12-06T02:40:40Z)
@@ -154,3 +154,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Notes | |
 
 - Queue: both step 16 items hold a committed destination
+- Merged the initiative tip 2c6ceb21. id-collisions.mjs renumbered ADR-0389 to 0390 and backlog 0000794, 0000795, and 0000797 to 0000802, 0000803, and 0000804. The agent fixed one line that the script left half renumbered (2026-12-06T03:15:22Z)

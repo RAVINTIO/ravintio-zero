@@ -34,4 +34,4 @@ One cycle changed `docs/architecture-overview.md`, `docs/dependency-graph.md`, a
 ## For the human
 
 - After setup copies the hook, a step session that claims `Ready:` with no ready file cannot end on that reply.
-- `plan/backlog/0000797-ready-claim-pr-number-unchecked/` records that the hook does not compare PR numbers.
+- `plan/backlog/0000804-ready-claim-pr-number-unchecked/` records that the hook does not compare PR numbers.

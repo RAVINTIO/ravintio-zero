@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000794 - Strict mode stops a step session on a task notification"
+title: "Backlog Entry: 0000802 - Strict mode stops a step session on a task notification"
 summary: "A step session writes a timestamp to the ack file, and a later task notification then fires the strict-mode stop."
 status: "open"
 priority: "low"
 theme: "hooks"
 ---
-# Backlog Entry: 0000794 - Strict mode stops a step session on a task notification
+# Backlog Entry: 0000802 - Strict mode stops a step session on a task notification
 
 **Source feature:** none (human request)
 

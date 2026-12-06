@@ -7,7 +7,7 @@
  * no retries. It takes the last assistant message with text after the last user
  * prompt. The cwd is payload.cwd, else process.cwd().
  *
- * Ready check (feature 0000749, ADR-0389). It runs first, and only when
+ * Ready check (feature 0000749, ADR-0390). It runs first, and only when
  * RAVINTIO_INITIATIVE_STEP is "1". It reads the whole reply. A Ready claim is
  * the "I-D Advance: Ready:" status in one of two places:
  *
