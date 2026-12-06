@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-06T05:27:03Z` |
 | End | `2026-12-06T05:28:47Z` |
-| Wall clock | `3` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -129,4 +129,38 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 - Execution verification: 8 of 8 criteria verified. A live session restart: unverified (docs only)
 - Security: 0 critical, 0 high, 1 medium
 - Complete: P3 (2026-12-06T06:03:24Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T06:04:23Z` |
+| End | `2026-12-06T06:04:30Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | PR raised before the archive, per I-D Advance |
+
+- Queue: items driver-limits-concurrent-suites, held-chart-checks-a-pre-approved-target, held-ci-marker-order-in-an-initiative-step, held-design-names-a-hidden-ui-element, held-stale-index-fails-the-closing-push, shared-files-for-how-zero-works, status-shows-open-step-stops, watcher-heartbeat-last-event, and watcher-shows-running-suite hold a committed destination
+- Docs: how-zero-works.md updated for the restart merge, and item 4 shortened to stay within the word limit (2026-12-06T06:04:23Z)
+- Complete: P4 (2026-12-06T06:04:30Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `37` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
 
