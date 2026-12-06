@@ -43,10 +43,10 @@ One subagent reviewed the diff against `dfa13bbf`. It ran experiments in scratch
 ## Risk register check
 
 - R-001 stays open. The timeout line names the missing workflow.
-- R-002 stays open and now has entry 0000794.
+- R-002 stays open and now has entry 0000803.
 - R-003 has a mitigation. The command exits 2 when `HEAD` is no merge.
 
 ## Recommendations
 
 1. Pick up entry 0000802, starting with S-001.
-2. Pick up entry 0000794 so the merge queue and the driver call the wait.
+2. Pick up entry 0000803 so the merge queue and the driver call the wait.

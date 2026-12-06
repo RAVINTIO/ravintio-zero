@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000795 - shared-files.mjs has no command line"
+title: "Backlog Entry: 0000804 - shared-files.mjs has no command line"
 summary: "I-D Advance tells a step to resolve shared files with a script that a direct run cannot use."
 status: "open"
 priority: "medium"
 theme: "initiative"
 ---
-# Backlog Entry: 0000795 - shared-files.mjs has no command line
+# Backlog Entry: 0000804 - shared-files.mjs has no command line
 
 **Source feature:** 0000748-advance-waits-for-pipeline
 

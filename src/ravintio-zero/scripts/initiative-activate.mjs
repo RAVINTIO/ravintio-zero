@@ -223,7 +223,7 @@ while (checkCount() < 1) {
 }
 if (!gh("pr", "checks", prNumber, "--watch").ok) block(`checks failed on PR #${prNumber}`);
 // The watch judges only the checks listed so far. A repo with the pipeline workflow also waits for
-// the whole run of the head (0000748, ADR-0389).
+// the whole run of the head (0000748, ADR-0390).
 if (fs.existsSync(path.join(root, ".github", "workflows", "ravintio.yml"))) {
   const head = must(git("rev-parse", "HEAD"), "reading the head commit").out;
   const waiter = path.join(path.dirname(fileURLToPath(import.meta.url)), "pipeline-wait.mjs");

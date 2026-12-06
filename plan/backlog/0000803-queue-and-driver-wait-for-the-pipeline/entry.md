@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000794 - The merge queue and the driver wait for the pipeline run"
+title: "Backlog Entry: 0000803 - The merge queue and the driver wait for the pipeline run"
 summary: "Both judge only the listed checks, so a partial check list can pass."
 status: "open"
 priority: "medium"
 theme: "initiative-driver"
 ---
-# Backlog Entry: 0000794 - The merge queue and the driver wait for the pipeline run
+# Backlog Entry: 0000803 - The merge queue and the driver wait for the pipeline run
 
 **Source feature:** 0000748-advance-waits-for-pipeline
 
