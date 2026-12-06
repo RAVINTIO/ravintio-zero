@@ -1,7 +1,7 @@
 ---
 title: "ADR 0390: The reply writing Stop hook rejects a false Ready reply"
 summary: "The advisory reply hook blocks a step session stop when a Ready claim has no confirmed ready file."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

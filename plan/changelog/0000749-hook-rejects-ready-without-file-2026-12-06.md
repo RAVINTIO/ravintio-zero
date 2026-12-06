@@ -35,6 +35,16 @@ A session could reply `Ready:` with no ready file. Backlog entry 0000691 asked f
   - spacing
   - letter case
 
+## Validation results
+
+- 18 of 18 acceptance criteria behaved as written when the hook ran through the guard launcher.
+- 90 affected suites passed in a clean clone. The full suite on this branch runs in CI.
+- The baseline on the base commit passed 603 feature suites and 19 regression suites.
+- The security review found one medium and three low items, and nothing higher.
+- No live Claude Code session ran the new hook.
+- The step filed backlog entries 0000802 and 0000803 from the queue.
+- It filed backlog entries 0000804 and 0000805 from the run.
+
 ## Skipped phases
 
 None.
