@@ -23,6 +23,7 @@ Steps and activation now wait for the pipeline run of the PR head. The run had n
 
 - The P3 docs edit pass moved two doc lines after the P2 suite run, so P3 could not reuse the run (`build-log.md`, the `P3 suite reuse` line).
 - The base merge failed the docs check by one word in `docs/how-zero-works.md` (`build-log.md`, the base merge line).
+- The closing push started no workflow, because steps 16 and 17 merged and left the PR in conflict. The wait ran for 60 minutes before the step noticed (`plan/postmortems/2026-12-06-closing-push-ran-no-ci-on-a-conflict.md`).
 - The `RED:` line of U-1 reached the log late (`build-log.md`, the note under the U-1 markers).
 
 ## Keep
@@ -37,4 +38,5 @@ Steps and activation now wait for the pipeline run of the PR head. The run had n
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
+| Read `mergeable` before the closing wait and inside the wait script | backlog | `ravintio-zero/standards/` and `ravintio-zero/scripts/` | a rule pin and a suite with a fake `gh` | 0000815, which names the postmortem |
 | Move the docs edit pass before the P2 full suite | backlog | the implement and validate skills | a suite that pins the order | 0000814, which names this retrospective |
