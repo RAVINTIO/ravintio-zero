@@ -53,7 +53,7 @@ summary: "The steps of a feature run and of an initiative."
 12. The initiative skill reports each phase event and stop from the watch script to the human.
 13. The initiative skill brings each open decision to the human.
 14. The step session raises a pull request into the initiative branch in I-D Advance.
-15. The step session waits for green CI, then archives its plan.
+15. The step session waits for the pipeline, then archives its plan.
 16. The step session pushes the closing commit.
 17. The step session writes the pull request number to its `ready` file after CI passes again.
 18. The merge queue sets the version and squash-merges the step pull request.
