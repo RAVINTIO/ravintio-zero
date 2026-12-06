@@ -197,3 +197,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Deviation: id-collisions.mjs has no command line, so the step called its export, and fixed the spaced ADR references and two ID ranges by hand. Backlog entries 0000763 and 0000800 hold the faults. (2026-12-06T02:22:29Z)
 - Queue: item activation-archives-old-step-logs filed at plan/backlog/0000795-activation-archives-old-step-logs/entry.md (2026-12-06T02:22:29Z)
 - Postmortem: plan/postmortems/2026-12-06-step-pr-conflicts-on-shared-lists.md (2026-12-06T02:22:29Z)
+- Tests run: after the merge, the 115 suites that name a merged file passed in a clean clone of 4d0d0514 (2026-12-06T02:32:57Z)
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: CI on PR #319 at 4d0d0514: every check passed (2026-12-06T02:32:57Z)
+- CI duration: 427s (run 47597941099, 2026-12-06T02:32:57Z)
