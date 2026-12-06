@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000795 - Ship triggers read uncommitted manifests"
+title: "Backlog Entry: 0000807 - Ship triggers read uncommitted manifests"
 summary: "An uncommitted manifest edit removes a doc trigger, so ship passes a stale doc."
 status: "open"
 priority: "medium"
 theme: "docs-checks"
 ---
-# Backlog Entry: 0000795 - Ship triggers read uncommitted manifests
+# Backlog Entry: 0000807 - Ship triggers read uncommitted manifests
 
 **Source feature:** 0000750-ship-fails-weakened-manifest
 

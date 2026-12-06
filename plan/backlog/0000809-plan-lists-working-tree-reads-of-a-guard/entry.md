@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000802 - The plan lists each working tree read of a guard"
+title: "Backlog Entry: 0000809 - The plan lists each working tree read of a guard"
 summary: "A guard that compares commits can still read the working tree, and the bypass list does not ask where each input comes from."
 status: "open"
 priority: "low"
 theme: "pipeline"
 ---
-# Backlog Entry: 0000802 - The plan lists each working tree read of a guard
+# Backlog Entry: 0000809 - The plan lists each working tree read of a guard
 
 **Source feature:** 0000750-ship-fails-weakened-manifest
 

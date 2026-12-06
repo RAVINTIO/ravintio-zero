@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000794 - A docs unit logs RED only after a check fails"
+title: "Backlog Entry: 0000806 - A docs unit logs RED only after a check fails"
 summary: "Step 13 logged RED and GREEN for a docs unit 19 seconds apart, with a note that no check failed."
 status: "open"
 priority: "low"
 theme: "pipeline"
 ---
-# Backlog Entry: 0000794 - A docs unit logs RED only after a check fails
+# Backlog Entry: 0000806 - A docs unit logs RED only after a check fails
 
 **Source feature:** 0000746-build-log-check-fixes
 

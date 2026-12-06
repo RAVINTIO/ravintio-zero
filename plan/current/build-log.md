@@ -53,7 +53,7 @@ Run mode: autonomous (2026-12-06T02:21:14Z)
 
 Baseline: started on base commit `dfa13bbf` at about 2026-12-06T02:20:40Z. Output: `/tmp/ravintio-0000750-1VJFKT/baseline.log`
 
-Queue item docs-unit-red-without-failure: filed as backlog entry 0000794.
+Queue item docs-unit-red-without-failure: filed as backlog entry 0000806.
 
 Queue item raise-0000714-priority: replaced the entry of 0000714 and rebuilt the backlog index.
 
@@ -114,7 +114,7 @@ Complete: P1 (2026-12-06T02:24:23Z)
 - Rework: REQ-003: ship turned itself off on an uncommitted delete of the schema (2026-12-06T02:35:17Z)
 - Deviation: the agent fixed both inline, after the implementer report. The implementer found both.
 - Deviation: the test-writer also edited `run-tests.sh` to list the new `.mjs` file. The execution plan now names it.
-- Out of scope: the test-writer filed backlog entry 0000795, on triggers that ship reads from the working tree.
+- Out of scope: the test-writer filed backlog entry 0000807, on triggers that ship reads from the working tree.
 - Tests run: REQ-001: test-0000750-req-001-003-weakened-manifest.sh and 14 impact suites (2026-12-06T02:35:17Z)
 - Tests run: REQ-003: test-0000750-req-001-003-weakened-manifest.sh and three ship suites (2026-12-06T02:35:17Z)
 - Lint: U-1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T02:35:17Z)
@@ -161,8 +161,8 @@ Complete: P2 (2026-12-06T03:29:59Z)
 - P3 full suite: started in a clean clone (2026-12-06T03:35:50Z). The fix moved the tree, so the P2 run no longer applies.
 - Postmortem: plan/postmortems/2026-12-06-guard-read-the-working-tree-for-its-schema.md REQ-001 REQ-003 (2026-12-06T03:37:26Z)
 - Docs edit pass: one cycle, one subagent (`sonnet`). It changed the Manifest guard bullet of `docs/architecture-overview.md` in three places. It found nothing to change in `docs/how-zero-works.md` or the changelog. `prose-check.mjs` exit 0 (2026-12-06T03:37:46Z).
-- Security review: one subagent (`sonnet`). No critical or high finding. Cycle 1 fixes S-001 (medium). S-002 to S-005 stay open at low severity, and S-006 and S-007 sit in backlog entries 0000795 and 0000796.
-- Out of scope: the security review filed backlog entry 0000796, on a glob that skips file names with a newline.
+- Security review: one subagent (`sonnet`). No critical or high finding. Cycle 1 fixes S-001 (medium). S-002 to S-005 stay open at low severity, and S-006 and S-007 sit in backlog entries 0000807 and 0000808.
+- Out of scope: the security review filed backlog entry 0000808, on a glob that skips file names with a newline.
 - Hook block: `block-forced-add` blocked a commit call that passed a variable to `git add`. The agent read `hook-enforcement.md` and reran the call with literal paths.
 - P3 full suite: clean clone of \`f272f9b2\`. 604 feature suites and 19 regression suites passed, 0 failed. \`baseline-failures.mjs check\` exit 0.
 - OS gap: local macos, CI ubuntu, windows
@@ -170,3 +170,43 @@ Complete: P2 (2026-12-06T03:29:59Z)
 - Later commits change only files under \`plan/\`.
 
 Complete: P3 (2026-12-06T04:12:40Z)
+
+---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:14:10Z` |
+| End | `2026-12-06T04:14:18Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
+
+- Queue: the agent committed both items for step 17. `docs-unit-red-without-failure` is backlog entry 0000806 after the renumber below.
+- Base merge before the PR, because steps 4 and 16 merged. The conflicts were in the two id counters, the backlog index, and both `component.yml` copies. The agent kept the higher counters, rebuilt the index, and kept both manifest lines.
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Id collisions: ADR 0389 became 0391, and backlog 0000794, 0000795, 0000796, and 0000802 became 0000806 to 0000809. `id-collisions.mjs` is a module with no command line. Its function failed on the manual ADR rename, so the agent renumbered by hand.
+- The step follows the ship order: ADR 0391 entered the decisions index before the docs check.
+
+Complete: P4 (2026-12-06T04:14:18Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `113` |
+| Total agents spawned | `6` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `6` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |

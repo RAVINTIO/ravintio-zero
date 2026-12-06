@@ -44,5 +44,5 @@ First missed chance to catch it: the P1 bypass list for REQ-003. It listed manif
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Fail ship on a schema with status T, and keep ship on after an uncommitted schema delete | done | step 17 | `src/ravintio-zero/scripts/docs-check.mjs` | `test-0000750-req-001-003-weakened-manifest.sh` | commit `f272f9b2` |
-| preventive | List each working tree read of a guard in the plan bypass list | filed | plan skill | `src/ravintio-zero/skills/ravintio-plan/references/plan-rules.md` | a rule suite | 0000802 |
+| preventive | List each working tree read of a guard in the plan bypass list | filed | plan skill | `src/ravintio-zero/skills/ravintio-plan/references/plan-rules.md` | a rule suite | 0000809 |
 | detective | none, because the security review found the gap in the same run | none | none | none | none | none |

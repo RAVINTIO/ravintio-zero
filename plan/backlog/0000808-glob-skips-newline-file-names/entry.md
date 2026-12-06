@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000796 - Doc globs skip file names with a newline"
+title: "Backlog Entry: 0000808 - Doc globs skip file names with a newline"
 summary: "globToRegex has no s flag, so a changed file with a newline in its name never triggers a doc update."
 status: "open"
 priority: "low"
 theme: "docs-checks"
 ---
-# Backlog Entry: 0000796 - Doc globs skip file names with a newline
+# Backlog Entry: 0000808 - Doc globs skip file names with a newline
 
 **Source feature:** 0000750-ship-fails-weakened-manifest
 
