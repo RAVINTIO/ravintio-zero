@@ -80,11 +80,13 @@ Complete: P0 (2026-12-06T02:22:23Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:23:22Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-06T02:24:23Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | No subagents, because the artifacts are short and depend on one another. The stack is unchanged, so no stack ADR. |
+
+Complete: P1 (2026-12-06T02:24:23Z)
