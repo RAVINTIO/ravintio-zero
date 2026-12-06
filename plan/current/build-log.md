@@ -109,3 +109,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Tests run: REQ-004: test-0000749-req-001-ready-claim-check.sh and two impact suites (2026-12-06T02:39:22Z)
 - Discovery filed: backlog 0000797, the claimed PR number stays unchecked
 - Done: U1 (code, primary, high, 2026-12-06T02:39:34Z)
+- RED: U2 (docs, 2026-12-06T02:39:44Z)
+- GREEN: U2 (docs, 2026-12-06T02:40:40Z)
+- Lint: U2: prose-check check, pack-facts --check, sync-installed --check, docs-check check: clean (2026-12-06T02:40:40Z)
+- Done: U2 (docs, inline, none, 2026-12-06T02:40:40Z)

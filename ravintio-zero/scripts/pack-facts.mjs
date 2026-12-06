@@ -30,7 +30,7 @@ const HOOK_FACTS = {
   "check-orchestrator-presence": "Warns once per session when the orchestrator is not loaded. In strict mode it asks for an acknowledgement first.",
   "check-design": "Adds the confirmed design scope to the context of each prompt.",
   "check-reply-prefix": "Warns when a reply lacks the phase prefix.",
-  "check-reply-writing": "Warns when a reply breaks the sentence-length or blocklist rule of the writing standard.",
+  "check-reply-writing": "Warns when a reply breaks the sentence-length or blocklist rule of the writing standard. Blocks a step session's Ready reply when the ready file check fails.",
   "clock-context": "Returns the local time as hh:mm in additionalContext after every tool call.",
 };
 
@@ -130,7 +130,7 @@ function build() {
   const hooks = install.hooks
     .map(h => {
       if (!HOOK_FACTS[h.module]) throw new Error(`hook ${h.module} has no entry in HOOK_FACTS`);
-      return { ...h, blocks: h.mode === "guard", does: HOOK_FACTS[h.module] };
+      return { ...h, blocks: h.mode === "guard" || h.module === "check-reply-writing", does: HOOK_FACTS[h.module] };
     })
     .sort((a, b) => (a.event + a.matcher + a.module).localeCompare(b.event + b.matcher + b.module));
 
