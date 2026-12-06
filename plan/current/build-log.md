@@ -71,8 +71,8 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T13:37:27Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T13:42:10Z` |
+| Wall clock | `4` |
 | Model tier | primary, cheaper for anchor research |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `2` |
@@ -80,6 +80,7 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Parallel task batches | `1` |
 | Notes | none |
 
-- Skipped: none
+- Audit: not applicable, no dependency target
+- Complete: P1 (2026-12-06T13:42:10Z)
 
 ---
