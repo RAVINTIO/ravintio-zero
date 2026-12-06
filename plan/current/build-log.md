@@ -82,14 +82,14 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:25:12Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-06T02:46:45Z` |
+| Wall clock | `21` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | two units, built inline |
+| Notes | U1 through subagents, U2 inline, batches in sequence |
 
 - In progress: U1 test-writer (2026-12-06T02:25:40Z)
 - RED: U1 (code, 2026-12-06T02:28:34Z)
@@ -113,3 +113,21 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - GREEN: U2 (docs, 2026-12-06T02:40:40Z)
 - Lint: U2: prose-check check, pack-facts --check, sync-installed --check, docs-check check: clean (2026-12-06T02:40:40Z)
 - Done: U2 (docs, inline, none, 2026-12-06T02:40:40Z)
+- Tests run: affected suites: 90 passed, 0 failed, in a clean clone of 64d2cc19 (2026-12-06T02:46:45Z)
+- Decision applied (initiative chart): A full local suite run passes the tool time limit: the full run stays with CI
+- Complete: P2 (2026-12-06T02:46:45Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:46:45Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | |
+
