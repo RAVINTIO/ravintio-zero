@@ -39,5 +39,5 @@ First missed chance to catch it: the P1 plan, which can name how P3 runs each ac
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Accept the committed suites and mark the hand run not-verifiable | done | step 4 | `plan/current/build-log.md` | the human decision in the `Resolved:` line | 2fe7049d |
-| preventive | Name the P3 execution method in the plan, with any driving script under the Component Paths | filed | backlog | `plan/backlog/` | review at pickup | 0000789 |
+| preventive | Name the P3 execution method in the plan, with any driving script under the Component Paths | filed | backlog | `plan/backlog/` | review at pickup | 0000796 |
 | detective | none, because the write guard already stopped the run at the first refused write | none | none | none | none | none |

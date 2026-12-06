@@ -226,7 +226,7 @@
 // and the request, and restarts each step in its worktree. A block or a failure during a pause
 // reports the stop and writes no record. An adopted step reaches ready or a stop first.
 //
-// Stop records (0000737, ADR 0385):
+// Stop records (0000737, ADR 0389):
 // A step can rewrite its own stop line. So the driver also reads the step build log on each stream
 // event and once a second. In concurrent mode it reads the log in the step worktree. If the live
 // log is gone, it reads the archived log of the step. It records an open Blocked: or Question: line
@@ -241,7 +241,7 @@
 // step with a live record. It stops new starts. While the old driver still runs that session, the
 // handoff driver adopts the step and starts no second session.
 //
-// Uncounted resumes (0000737, ADR 0385):
+// Uncounted resumes (0000737, ADR 0389):
 // A session that ends on a Resolved: line does not use up a resume, in serial and concurrent mode.
 // The driver compares the step build log at the start and at the end of each session. It reads the
 // live log, or the archived log of the step. The added lines are the non-blank end lines that the
@@ -581,14 +581,14 @@ function archivedBlock(root, featureId, since) {
   }
 }
 
-// Opens the stop record of a step under the root (0000737, ADR 0385).
+// Opens the stop record of a step under the root (0000737, ADR 0389).
 function stopRecord(root, position, featureId) {
   const stops = openStopRecord(root, position, featureId);
   if (!stops) throw new Stop('I-C Run: Blocked: refused a symlinked step stop record path');
   return stops;
 }
 
-// Returns the live stop line of a concurrent step that wrote ready, or '' (0000737, ADR 0385). It
+// Returns the live stop line of a concurrent step that wrote ready, or '' (0000737, ADR 0389). It
 // reads the log in the step worktree first, so a Resolved: line there clears the record. A missing
 // worktree keeps the record.
 function readyStop(root, n, featureId) {

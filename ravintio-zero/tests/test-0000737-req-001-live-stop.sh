@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for feature 0000737-driver-live-stops-and-resumes, req-001: live stop record (ADR 0385).
+# Tests for feature 0000737-driver-live-stops-and-resumes, req-001: live stop record (ADR 0389).
 #
 # A stub claude on PATH stands in for the model. It writes a Blocked: line to the step build log,
 # then waits until the driver has written plan/.initiative-logs/step-{n}.stop.json under the main

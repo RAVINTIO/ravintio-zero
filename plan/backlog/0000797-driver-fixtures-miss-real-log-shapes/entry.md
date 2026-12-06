@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000790 - Driver suite fixtures miss real log shapes and restart paths"
+title: "Backlog Entry: 0000797 - Driver suite fixtures miss real log shapes and restart paths"
 summary: "Two reworks in step 4 came from cases that the first suites lacked: a restart with a live record, and a build log that ends with the summary table."
 status: "open"
 priority: "medium"
 theme: "testing"
 ---
-# Backlog Entry: 0000790 - Driver suite fixtures miss real log shapes and restart paths
+# Backlog Entry: 0000797 - Driver suite fixtures miss real log shapes and restart paths
 
 **Source feature:** 0000737-driver-live-stops-and-resumes
 

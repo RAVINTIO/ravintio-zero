@@ -144,17 +144,17 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - Security review: one fresh subagent, 0 critical, 0 high, 2 medium, 4 low, none fixed yet (2026-12-05T05:37:28Z)
 - Deviation: the security subagent wrote a probe script by Bash heredoc into a new folder under /tmp, ran it, and removed the folder. It had not seen the open stop. The probe is not approval for the hand run, and its results are not P3 execution evidence. (2026-12-05T05:37:28Z)
 - Resolved: the human accepts the committed suites, which is option 2 of the stop. Mark the hand run of the driver not-verifiable. The driver suites and CI cover the change. (2026-12-05T08:29:12Z)
-- Queue: item activation-archives-old-step-logs filed as backlog entry 0000788 (2026-12-05T08:30:04Z)
+- Queue: item activation-archives-old-step-logs filed as backlog entry 0000795 (2026-12-05T08:30:04Z)
 - Hook block: gate-write refused a Bash heredoc that wrote a helper script in the step temp folder, so no part of that command ran. The agent wrote each plan record with the Write tool and no script. (2026-12-05T08:31:25Z)
 - Decision applied (initiative chart): A hook blocks a command
 - Postmortem: plan/postmortems/2026-12-05-p3-hand-run-script-refused.md (2026-12-05T08:31:25Z)
 - Postmortem: plan/postmortems/2026-12-05-stop-record-reworks.md REQ-001, REQ-002 (2026-12-05T08:31:25Z)
 - Checks: backlog index, pack facts, installed copy, prose, prose baseline, docs, README structure, and ignored files all pass. Archetype gates: none installed.
 - Not run locally: actionlint and zizmor, which command -v and the common install folders do not hold. No workflow file changed.
-- Security findings: S-001 to S-006 stay open, and backlog entry 0000791 holds them
+- Security findings: S-001 to S-006 stay open, and backlog entry 0000798 holds them
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: full suite: 591 feature suites passed and 4 failed with a PowerShell stack overflow, and 19 regression suites passed (2026-12-05T09:22:52Z)
-- Tests run: the 4 failed suites passed on a rerun in a clean clone, with no change. Backlog entry 0000792 records the fault. (2026-12-05T09:22:52Z)
+- Tests run: the 4 failed suites passed on a rerun in a clean clone, with no change. Backlog entry 0000799 records the fault. (2026-12-05T09:22:52Z)
 - Tests run: full suite, second run in a clean clone: 595 feature suites and 19 regression suites passed (2026-12-05T10:10:41Z)
 - Complete: P3 (2026-12-05T10:10:41Z)
 

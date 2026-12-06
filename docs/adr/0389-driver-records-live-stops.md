@@ -1,16 +1,16 @@
 ---
-title: "ADR 0385: The driver records live stops"
+title: "ADR 0389: The driver records live stops"
 summary: "The driver reads each step build log while the session runs and keeps a stop live until a Resolved line follows. A session that ends on a Resolved line does not use up a resume."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0385 - The driver records live stops
+# ADR-0389 - The driver records live stops
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000737-driver-live-stops-and-resumes
 **Component:** ravintio-zero
-**File:** `docs/adr/0385-driver-records-live-stops.md`
+**File:** `docs/adr/0389-driver-records-live-stops.md`
 **Date:** 2026-12-05
 
 ## Context

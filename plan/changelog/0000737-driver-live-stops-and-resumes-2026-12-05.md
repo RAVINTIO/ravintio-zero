@@ -12,8 +12,8 @@
 - A session whose last added line is a `Resolved:` line does not use up a resume. A step gets at most 5 such resumes in one driver run.
 - A change to the new module, `step-stops.mjs`, also triggers the restart stop.
 - Two new suites in both pack trees
-- ADR-0385, and updates to the roadmap standards and living docs
-- Backlog entry 0000775 for the status view, and entries 0000788 to 0000792
+- ADR-0389, and updates to the roadmap standards and living docs
+- Backlog entry 0000794 for the status view, and entries 0000795 to 0000799
 
 ## Why
 
@@ -28,7 +28,7 @@ A step rewrote its own `Blocked:` line and ran past a chart stop condition. Anot
 
 - Full suite in a clean clone: 595 feature suites and 19 regression suites passed.
 - An earlier full run failed 4 `setup.ps1` suites with a PowerShell stack overflow. They passed on a rerun with no change.
-- Security review: no critical or high finding. Two medium and four low findings stay open in backlog entry 0000791.
+- Security review: no critical or high finding. Two medium and four low findings stay open in backlog entry 0000798.
 - No hand run of the driver. The human accepted the committed suites instead.
 
 ## Skipped phases

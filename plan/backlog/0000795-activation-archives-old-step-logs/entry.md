@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000788 - Activation archives old step logs"
+title: "Backlog Entry: 0000795 - Activation archives old step logs"
 summary: "Step logs from the last initiative stay in plan/.initiative-logs/, so the status script reports a stop that belongs to an older initiative."
 status: "open"
 priority: "low"
 theme: "initiative-tooling"
 ---
-# Backlog Entry: 0000788 - Activation archives old step logs
+# Backlog Entry: 0000795 - Activation archives old step logs
 
 **Source feature:** claude-code-launcher initiative 0000089
 

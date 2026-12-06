@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000792 - PowerShell setup suites stopped once with a stack overflow"
+title: "Backlog Entry: 0000799 - PowerShell setup suites stopped once with a stack overflow"
 summary: "Four setup.ps1 suites failed with a stack overflow in one full local run, and passed when run again."
 status: "open"
 priority: "low"
 theme: "testing"
 ---
-# Backlog Entry: 0000792 - PowerShell setup suites stopped once with a stack overflow
+# Backlog Entry: 0000799 - PowerShell setup suites stopped once with a stack overflow
 
 **Source feature:** 0000737-driver-live-stops-and-resumes
 

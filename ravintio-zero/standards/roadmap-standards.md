@@ -406,7 +406,7 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - The line may carry an `hh:mm` time and a short prefix, as in `13:41 I-D Advance: Blocked:`.
 - A later `Resolved:` line clears the block.
 - The driver treats reply text as data. It never passes it to a shell or builds a path from it. A line that fails to parse adds no block.
-- A step can't clear a stop by changing the line. While a session runs, the driver reads the step build log on each stream event and once a second. It records an open line with the count of `Resolved:` lines (0000737, ADR-0385).
+- A step can't clear a stop by changing the line. While a session runs, the driver reads the step build log on each stream event and once a second. It records an open line with the count of `Resolved:` lines (0000737, ADR-0389).
 - The recorded stop stays live until the log holds more `Resolved:` lines. The driver stops the step when the session ends.
 - The record is `plan/.initiative-logs/step-{n}.stop.json`. A new driver reads it before it runs the step or queues a ready PR.
 - If `plan/current/build-log.md` is missing on a resume, the continue prompt names the archived build log, or says none exists.

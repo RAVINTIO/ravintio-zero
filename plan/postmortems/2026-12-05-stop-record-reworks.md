@@ -39,5 +39,5 @@ First missed chance to catch it: the first failing suites, which can hold a rest
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Check the record before a ready step queues, and skip the summary table in added lines | done | step 4 | `src/ravintio-zero/scripts/` | the two suites of feature 0000737 | 36ae7996, 05ff1261 |
-| preventive | Add test impact causes for real record fixtures and for each path into a changed decision | filed | backlog | `plan/backlog/` | review at pickup | 0000790 |
+| preventive | Add test impact causes for real record fixtures and for each path into a changed decision | filed | backlog | `plan/backlog/` | review at pickup | 0000797 |
 | detective | none, because the P2 review and suite 0000646 found each fault before ship | none | none | none | none | none |

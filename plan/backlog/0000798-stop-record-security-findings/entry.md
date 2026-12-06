@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000791 - Open security findings on the driver stop record"
+title: "Backlog Entry: 0000798 - Open security findings on the driver stop record"
 summary: "The security review of the stop record left two medium and four low findings open."
 status: "open"
 priority: "medium"
 theme: "initiative-tooling"
 ---
-# Backlog Entry: 0000791 - Open security findings on the driver stop record
+# Backlog Entry: 0000798 - Open security findings on the driver stop record
 
 **Source feature:** 0000737-driver-live-stops-and-resumes
 

@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000775 - The status view does not show a recorded stop"
+title: "Backlog Entry: 0000794 - The status view does not show a recorded stop"
 summary: "The status script and the watcher read the build log only, so they miss a stop that the driver holds in its record file."
 status: "open"
 priority: "low"
 theme: "initiative-tooling"
 ---
-# Backlog Entry: 0000775 - The status view does not show a recorded stop
+# Backlog Entry: 0000794 - The status view does not show a recorded stop
 
 **Source feature:** 0000737-driver-live-stops-and-resumes
 

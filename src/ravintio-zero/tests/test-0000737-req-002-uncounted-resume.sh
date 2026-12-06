@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for feature 0000737-driver-live-stops-and-resumes, req-002: uncounted resume (ADR 0385).
+# Tests for feature 0000737-driver-live-stops-and-resumes, req-002: uncounted resume (ADR 0389).
 #
 # A stub claude on PATH stands in for the model. It prints a session id, adds lines to the step
 # build log, and ends its turn without merging. The build log ends with a "---" divider and a

@@ -1,4 +1,4 @@
-// step-stops.mjs - reads the step build log for the driver (0000737, ADR 0385). It keeps a stop live
+// step-stops.mjs - reads the step build log for the driver (0000737, ADR 0389). It keeps a stop live
 // while a step session runs, and it finds a session that ended on a Resolved: line.
 //
 // A step can rewrite its own Blocked: or Question: line before the session ends. The driver reads

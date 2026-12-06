@@ -5,11 +5,11 @@
 - A new driver reads the record before it runs the step or queues its ready PR.
 - A session whose last added line is a `Resolved:` line does not use up a resume.
 - In one driver run, each step gets at most 5 uncounted resumes.
-- Files backlog entries 0000775 and 0000788 to 0000792. Entry 0000788 comes from the initiative queue.
+- Files backlog entries 0000794 to 0000799. Entry 0000795 comes from the initiative queue.
 
 ## Key decisions
 
-- ADR-0385: the driver records live stops.
+- ADR-0389: the driver records live stops.
 - The resume rule reads the lines that a session added, because a real build log ends with a summary table.
 
 ## Validation results
@@ -26,13 +26,13 @@
 
 ### Checks
 
-- Full suite, first run: 591 feature suites passed and 4 `setup.ps1` suites failed with a PowerShell stack overflow. All 4 passed on a rerun with no change. The cause is unknown (backlog entry 0000792).
+- Full suite, first run: 591 feature suites passed and 4 `setup.ps1` suites failed with a PowerShell stack overflow. All 4 passed on a rerun with no change. The cause is unknown (backlog entry 0000799).
 - Full suite, second run: all passed.
 - `actionlint` and `zizmor` did not run locally. `command -v` and the common install folders did not hold them. No workflow file changed.
 
 ### Security
 
-- 0 critical, 0 high, 2 medium, 4 low. All stay open in backlog entry 0000791.
+- 0 critical, 0 high, 2 medium, 4 low. All stay open in backlog entry 0000798.
 - S-001, medium: a save failure can make the driver exit and lose a recorded stop (`src/ravintio-zero/scripts/step-stops.mjs:184`).
 - S-002, medium: a step can get 8 sessions in a driver run, not 3 (`src/ravintio-zero/scripts/step-stops.mjs:152`). REQ-002 allows this.
 
