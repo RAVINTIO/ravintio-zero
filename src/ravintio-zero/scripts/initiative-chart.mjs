@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Parses an initiative chart: the `## Steps` table by header name and the `**Concurrency:**` field.
+// An optional `**Suite concurrency:** {n}` field (a positive integer, default 2) sets the suite slots (0000840 REQ-009).
 // Exports parseChart(text) and readySteps(steps, states), which ranks by chain length. No packages.
 
 function splitRow(line) {
@@ -18,6 +19,13 @@ function parseConcurrency(text) {
   if (raw === "") return { concurrency: 1, hasConcurrency: false };
   if (!/^[1-9]$/.test(raw)) throw new Error(`Concurrency must be a whole number from 1 to 9, got: ${raw}`);
   return { concurrency: Number(raw), hasConcurrency: true };
+}
+
+function parseSuiteConcurrency(text) {
+  const raw = fieldIn(text, "Suite concurrency");
+  if (raw === "") return { suiteConcurrency: 2, hasSuiteConcurrency: false };
+  if (!/^[1-9][0-9]*$/.test(raw)) throw new Error(`Suite concurrency must be a positive whole number, got: ${raw}`);
+  return { suiteConcurrency: Number(raw), hasSuiteConcurrency: true };
 }
 
 /** Expand `4`, `6, 13`, `5-18`, empty, or `none` into a list of step numbers. */
@@ -51,6 +59,7 @@ export const FEATURE_ID = /^[0-9]{7}-[a-z0-9]+(-[a-z0-9]+)*$/;
 
 export function parseChart(text) {
   const { concurrency, hasConcurrency } = parseConcurrency(text);
+  const { suiteConcurrency, hasSuiteConcurrency } = parseSuiteConcurrency(text);
   const steps = [];
   let header = null;
   for (const line of stepsSection(text)) {
@@ -79,7 +88,7 @@ export function parseChart(text) {
       after: parseAfter(col("After"), step),
     });
   }
-  return { concurrency, hasConcurrency, steps };
+  return { concurrency, hasConcurrency, suiteConcurrency, hasSuiteConcurrency, steps };
 }
 
 /**
