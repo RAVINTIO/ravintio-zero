@@ -90,3 +90,21 @@ Complete: P0 (2026-12-06T02:22:23Z)
 | Notes | No subagents, because the artifacts are short and depend on one another. The stack is unchanged, so no stack ADR. |
 
 Complete: P1 (2026-12-06T02:24:23Z)
+
+---
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:24:46Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `{{count}}` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U-2 depends on U-1, so the two units run in order. |
+
+- In progress: U-1 (2026-12-06T02:24:46Z)
