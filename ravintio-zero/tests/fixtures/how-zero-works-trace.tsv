@@ -50,8 +50,8 @@ initiative	19	rm-advance-queue-merge	9cd3f69f436a5377	99d543b27f240256
 initiative	20	rm-run-sequence	c5fe46c952394333	bef9c9b9cb8d0f6b
 initiative	21	driver-stop-stays-live	9ba4754a9819f03a	e630d3630ae415b6
 initiative	22	rm-delivery-renumber	b42fa4a85ab8382c	385d9ff87d42b1d8
-initiative	23	rm-delivery-steps	3ca69df6d1c0e906	09b5f275f9679b0e
-initiative	24	rm-delivery-retro	ab8de52dabe229be	50dfddfb2e35ced1
+initiative	23	rm-delivery-steps	3ca69df6d1c0e906	42a042217bf0b417
+initiative	24	rm-delivery-steps	ab8de52dabe229be	42a042217bf0b417
 initiative	25	rm-ini-delivery	55a01c212718b5b2	b348e334e080aa4b
 initiative	26	rm-delivery-history-check	06e23e91e9d7ed45	e7293b9b3d8d632e
 initiative	27	rm-delivery-pr-title	71013546174555b5	8ff57edf0bb12ff0

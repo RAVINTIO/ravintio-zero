@@ -106,6 +106,8 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 - Tests run: REQ-001: test-0000753-req-001-trace-process-reference.sh (2026-12-06T13:49:10Z)
 - Tests run: REQ-002: test-0000753-req-001-trace-process-reference.sh (2026-12-06T13:49:10Z)
 - Tests run: REQ-003: test-0000380-req-002-rule-anchors.sh, test-0000151-req-011-orchestrator-references-split.sh, test-0000620-req-001-002-anchor-edit-cause.sh (2026-12-06T13:49:10Z)
+- Rework: anchors-initiative: the `rm-delivery-retro` anchor cut the rule text of `rm-delivery-steps` and failed test-0000204 and test-0000657. Removed it and mapped step 24 to `rm-delivery-steps` (2026-12-06T14:46:05Z)
+- Lint: anchors-initiative: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T14:46:05Z)
 ---
 - RED: trace-suite (2026-12-06T13:42:35Z)
 - RED: anchors-run (2026-12-06T13:42:36Z)
