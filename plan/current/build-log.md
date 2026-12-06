@@ -106,3 +106,27 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 - Done: U2 (docs, inline, none, 2026-12-06T05:36:33Z)
 - Decision applied (initiative chart): A full local suite run passes the tool time limit: the full run stays with CI and the baseline run
 - Complete: P2 (2026-12-06T05:36:38Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T05:36:48Z` |
+| End | `2026-12-06T06:03:24Z` |
+| Wall clock | `27` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | waited for the baseline run |
+
+- Docs edit pass: 1 cycle in the main session with no subagent, changed docs/architecture-overview.md and docs/dependency-graph.md. prose-check exit 0 (2026-12-06T05:36:48Z)
+- Baseline recorded: 0 failures on 0be6828f, 614 feature suites and 19 regression suites passed (2026-12-06T06:03:24Z)
+- OS gap: local macos, CI ubuntu, windows
+- Full suite on this branch: left to CI, per the Decisions row
+- Discovery filed: backlog 0000827, a restart with uncommitted tracked changes stops the step
+- Execution verification: 8 of 8 criteria verified. A live session restart: unverified (docs only)
+- Security: 0 critical, 0 high, 1 medium
+- Complete: P3 (2026-12-06T06:03:24Z)
+
