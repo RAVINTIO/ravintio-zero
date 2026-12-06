@@ -143,3 +143,13 @@ Complete: P1 (2026-12-06T02:25:07Z)
 - The U-6 `RED:` and `GREEN:` lines mark a docs unit with no executable check. They claim no test run.
 - Done: U-6 (docs, inline, none, 2026-12-06T02:33:46Z)
 - Lint: U-6: prose-check, pack-facts: clean. sync-installed differs only in the two U-1 files under refactor (2026-12-06T02:33:46Z)
+- RED: U-1 (code, 2026-12-06T02:35:40Z)
+- The U-1 `RED:` line is late. The test writer confirmed the red run, exit 1, before the implementer started. The log line did not follow at once.
+- GREEN: U-1 (code, 2026-12-06T02:35:40Z)
+- Improve: REQ-002: cycle 1: fixed two fail-open paths, a truncated run list and unnamed runs (2026-12-06T02:35:40Z)
+- One subagent ran the refactor step and the single improvement cycle together. No second cycle ran.
+- Tests run: REQ-001: test-0000748-req-001-002-pipeline-wait.sh and five impact suites (2026-12-06T02:35:40Z)
+- Tests run: REQ-002: test-0000748-req-001-002-pipeline-wait.sh (2026-12-06T02:35:40Z)
+- Done: U-1 (code, primary, high, 2026-12-06T02:35:40Z)
+- Lint: U-1: prose-check, pack-facts, sync-installed: clean (2026-12-06T02:35:40Z)
+- Hook block (U-1 subagents): `gate-write` rejected one log redirect to `.t/pw-red.log`. The test writer ran the same suite command with no redirect.

@@ -24,6 +24,7 @@ A check watch passed before the pipeline listed a job. A direct run of the id sc
 ## Deviations
 
 - Entry 0000763 joined the four chart entries, because entry 0000693 needs the command line.
+- The wait is stricter than the requirement first asked. A truncated run list and unnamed runs cannot hide a failure.
 
 ## Skipped phases
 

@@ -18,6 +18,8 @@ As a step agent, I get a failure when the wait cannot read the runs, so that an 
 
 - The script calls `gh` and `git` with argument arrays. `GH_BIN` overrides the `gh` binary.
 - The script retries a failed or unparsable read until the limit.
+- A list of 100 runs whose oldest run is of the sha never passes, because it may omit runs.
+- A run with an empty workflow name counts on its own.
 
 ## Acceptance Criteria
 
