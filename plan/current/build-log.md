@@ -28,8 +28,8 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T13:34:30Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T13:36:49Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -52,5 +52,16 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 - Decision applied (initiative chart): A hook blocks a command
 - Decision applied (initiative chart): A pinned dependency
 - Decision applied (initiative chart): A process reference step has no rule anchor
+- Run speed: standard (2026-12-06T13:36:49Z)
+- Adoption mode: standard-iterative, assumed from its only signal (`plan/_archive/` beside `src/`)
+- Version: 0.209.0, a minor bump from 0.208.0 (initiative row)
+- Backlog: pulled in entry 0000728 and deleted its folder
+- Queue: `plan/.initiative-queue/` is absent, so no item names step 20
+- Scope Lock (happy path): The suite reads the trace, finds each anchor once, and matches both hashes. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): `record` writes the first trace from the chosen anchors. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A missing anchor, changed rule text, or changed step fails the suite and names the step. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The trace is a tracked file and the suite keeps no state. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Design confirmed: draft-accepted (initiative)
 
 ---
