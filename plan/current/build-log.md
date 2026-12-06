@@ -103,6 +103,11 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 - Done: unit-1 (content, inline, none, 2026-12-06T02:48:47Z)
 - Lint: unit-1: prose-check, pack-facts, sync-installed: clean (2026-12-06T02:49:04Z)
 - Tests run: REQ-002: test-0000751-req-002-require-switch.sh, test-0000643-req-007-rejected-upload.sh, test-0000493-req-004-handoff-text.sh, test-0000164-req-008-no-process-substitution-loops.sh (2026-12-06T02:49:04Z)
+- RED: unit-2 (content, 2026-12-06T02:49:25Z)
+- GREEN: unit-2 (content, 2026-12-06T02:51:21Z)
+- Done: unit-2 (content, inline, none, 2026-12-06T02:51:21Z)
+- Lint: unit-2: prose-check, pack-facts, sync-installed: clean (2026-12-06T02:51:27Z)
+- Tests run: REQ-001: the 32 impact and new suites and one regression suite, 33 passed (2026-12-06T02:51:27Z)
 
 ---
 
