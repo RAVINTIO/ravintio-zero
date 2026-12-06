@@ -98,11 +98,11 @@ Complete: P1 (2026-12-06T02:24:23Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:24:46Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-06T03:29:59Z` |
+| Wall clock | `65` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `{{count}}` |
+| Agents spawned | `4` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | U-2 depends on U-1, so the two units run in order. |
@@ -127,3 +127,10 @@ Complete: P1 (2026-12-06T02:24:23Z)
 - Note: before the U-2 commit, the docs checks found one change word, a word limit breach, and a two-sentence step. The agent fixed each one.
 - Lint: U-2: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T02:39:50Z)
 - P2 full suite: started in a clean clone (2026-12-06T02:40:11Z). The baseline run is still in progress beside it.
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-17/8d139422-6f4f-419f-b2e8-04763dad078b/tasks/bz61hclq6.output
+- Baseline: 603 feature suites and 19 regression suites passed on \`dfa13bbf\`, with 0 failures.
+- Tests run: full suite: 623 passed, 0 failed (2026-12-06T03:29:59Z)
+- OS gap: local macos, CI ubuntu, windows
+- Subagents: test-writer, implementer, refactor, and one improvement reviewer, each \`sonnet\`. Effort was high.
+
+Complete: P2 (2026-12-06T03:29:59Z)
