@@ -65,12 +65,29 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:23:11Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-06T02:25:12Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | one requirement, so planned inline |
+
+- Design revised at P1: the plan bypass list widens the Ready claim forms, and a pass needs the confirmation line. Both tighten the check.
+- Complete: P1 (2026-12-06T02:25:12Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:25:12Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | two units, built inline |
 
