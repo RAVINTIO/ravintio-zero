@@ -193,3 +193,7 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Self-corrections | `4` |
 | Phases skipped | `none` |
 - Resolved: the human approves option 1. Merge the initiative branch, keep the lines of both sides in `docs/how-zero-works.md` and both `component.yml` copies, renumber the list, and run the affected suites. (2026-12-06T02:19:45Z)
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took. ADR 0385 is now ADR 0389. Entries 0000775 and 0000788 to 0000792 are now 0000794 to 0000799. (2026-12-06T02:22:29Z)
+- Deviation: id-collisions.mjs has no command line, so the step called its export, and fixed the spaced ADR references and two ID ranges by hand. Backlog entries 0000763 and 0000800 hold the faults. (2026-12-06T02:22:29Z)
+- Queue: item activation-archives-old-step-logs filed at plan/backlog/0000795-activation-archives-old-step-logs/entry.md (2026-12-06T02:22:29Z)
+- Postmortem: plan/postmortems/2026-12-06-step-pr-conflicts-on-shared-lists.md (2026-12-06T02:22:29Z)
