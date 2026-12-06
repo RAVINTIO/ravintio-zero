@@ -70,6 +70,22 @@
 //   heading), the last build log line cut to 200 characters, the time since the last change,
 //   and whether plan/.initiative-runner.lock is held. With --once it always prints one.
 //
+//   Heartbeat parts (0000840): the quoted last line is the last line that starts with "- " above
+//   the "## Summary" heading, or the last such line when no heading exists. With no such line it is
+//   the last non-empty line. The change age counts from the later of the file time and the time in
+//   that line, a trailing "(hh:mm)" or a leading "hh:mm". When a process runs under the step's
+//   .t/ravintio-clean-clone-* folder, the heartbeat adds "suite running {name}, {age}" after the
+//   change age. The name is the test-*.sh file in the command line, else "full suite". The age
+//   counts from the creation of the clean-clone folder. The watcher reads the process list with
+//   one `ps -axo pid=,command=` call through spawnSync with an argument array. RAVINTIO_WATCH_PS
+//   names another executable for tests. The stale check prints nothing while a suite runs.
+//
+//   Stop events (0000840): the driver writes plan/.initiative-logs/step-{n}.stop.json, JSON with
+//   featureId, line, and resolved. The watcher reads it as data. It prints one
+//   "I-C Run: stop: step {n}: {line}" line for each new or changed line, and prints a line again
+//   only when it changes. A record on the first pass counts as seen. A malformed, oversized, or
+//   symlinked record prints nothing.
+//
 //   Concurrent run (0000379 REQ-006): when one or more plan/.initiative-control/step-{n}/running
 //   files exist, the watcher reports every step with a running or ready file, in step order, and
 //   no longer reads plan/current/build-log.md. Step numbers must match ^[1-9][0-9]{0,2}$. For each
@@ -111,7 +127,7 @@
 // It has no dependencies beyond Node.
 
 import { spawnSync } from 'node:child_process';
-import { closeSync, existsSync, lstatSync, openSync, readFileSync, readSync, readdirSync, statSync, writeSync } from 'node:fs';
+import { closeSync, existsSync, lstatSync, openSync, readFileSync, readSync, readdirSync, realpathSync, statSync, writeSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseChart } from './initiative-chart.mjs';
 
@@ -123,6 +139,7 @@ const MAX_TAIL = 200;
 const MAX_ACTIVITY = 200;
 const LOGS = 'plan/.initiative-logs';
 const MAX_COMMITS = 100;
+const MAX_STOP_RECORD = 65536;
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -369,9 +386,100 @@ function ago(ms) {
   return m < 1 ? 'under 1 minute' : `${m} minute${m === 1 ? '' : 's'}`;
 }
 
+// The line a heartbeat quotes (0000840 REQ-003): the last line that starts with "- " above the
+// "## Summary" heading, or the last such line when no heading exists. With no such line, the last
+// non-empty line.
+function lastEvent(lines) {
+  const end = lines.findIndex((l) => /^##\s+Summary\b/.test(l));
+  const body = end === -1 ? lines : lines.slice(0, end);
+  const event = [...body].reverse().find((l) => l.startsWith('- '));
+  return cut(event ?? ([...lines].reverse().find((l) => l.trim() !== '') ?? ''), MAX_TAIL);
+}
+
+// The time of an event line in ms, from a trailing "(hh:mm)" or a leading "hh:mm", read as local
+// time on the day of now. A time after now yields null.
+function eventTime(line, now) {
+  const m = /\(([0-2][0-9]):([0-5][0-9])\)\s*$/.exec(line) ?? /^-?\s*([0-2][0-9]):([0-5][0-9])\s/.exec(line);
+  if (!m || Number(m[1]) > 23) return null;
+  const d = new Date(now);
+  d.setHours(Number(m[1]), Number(m[2]), 0, 0);
+  return d.getTime() > now ? null : d.getTime();
+}
+
+// The change age of a heartbeat: the later of the quoted event time and the file time.
+function changeAge(lines, mtime, now) {
+  if (mtime === null) return 'unknown';
+  const t = eventTime(lastEvent(lines), now);
+  return ago(now - Math.max(mtime, t ?? 0));
+}
+
+// The process list as lines, from one ps call with an argument array (0000840 REQ-004).
+// RAVINTIO_WATCH_PS names the executable, for tests. It defaults to ps. A failed call yields [].
+function processLines() {
+  const r = spawnSync(process.env.RAVINTIO_WATCH_PS || 'ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
+  return r.status === 0 && typeof r.stdout === 'string' ? r.stdout.split('\n') : [];
+}
+
+// "suite running {name}, {age}" when a process runs under {dir}/.t/ravintio-clean-clone-*, or ''.
+// The name is the suite file of the command line, else "full suite". The age is the time since
+// the clean-clone folder came into being. The clean-clone script makes that folder in the
+// step's private temp folder, which the driver sets to {worktree}/.t.
+function suiteRunning(dir, procs, now) {
+  let real = dir;
+  try {
+    real = realpathSync(dir);
+  } catch {
+    // A missing folder keeps the given path.
+  }
+  for (const base of new Set([dir, real])) {
+    const prefix = `${base}/.t/ravintio-clean-clone-`;
+    for (const line of procs) {
+      const at = line.indexOf(prefix);
+      if (at === -1) continue;
+      const folder = /^[^/\s"']+/.exec(line.slice(at + prefix.length));
+      const name = /\btest-[A-Za-z0-9._-]+\.sh\b/.exec(line)?.[0] ?? 'full suite';
+      let since = 'unknown';
+      try {
+        const st = statSync(`${prefix}${folder ? folder[0] : ''}`);
+        since = ago(now - (st.birthtimeMs > 0 ? st.birthtimeMs : st.mtimeMs));
+      } catch {
+        // The folder is gone, so the age is unknown.
+      }
+      return `suite running ${name}, ${since}`;
+    }
+  }
+  return '';
+}
+
+const suiteBeat = (text) => (text ? `, ${text}` : '');
+
+// The stop records of the driver (0000840 REQ-005): [{ n, line }] in step order. The record is
+// plan/.initiative-logs/step-{n}.stop.json, JSON with a string line. The watcher reads it as
+// data only. It skips a malformed, oversized, or symlinked record and a merged step.
+function stopRecords(root, merged) {
+  refuseLinks(root, LOGS);
+  const dir = join(root, LOGS);
+  if (!existsSync(dir)) return [];
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    const m = name.match(/^step-([0-9]{1,4})\.stop\.json$/);
+    if (!m || merged.has(Number(m[1]))) continue;
+    const file = join(dir, name);
+    try {
+      if (isLink(file) || statSync(file).size > MAX_STOP_RECORD) continue;
+      const rec = JSON.parse(readFileSync(file, 'utf8'));
+      const line = rec && typeof rec === 'object' && typeof rec.line === 'string' ? oneLine(rec.line) : '';
+      if (line) found.push({ n: Number(m[1]), line });
+    } catch {
+      // A malformed or vanished record prints nothing.
+    }
+  }
+  return found.sort((a, b) => a.n - b.n);
+}
+
 const stepStates = new Map();
 const newLogState = () => ({ logPath: null, logOffset: 0, logRest: '' });
-const state = { readySeen: null, lockPrev: null, serial: null, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
+const state = { stopSeen: null, readySeen: null, lockPrev: null, serial: null, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
 
 // Collapses control characters and whitespace runs to one space.
 const oneLine = (text) => String(text).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -476,6 +584,17 @@ function pass(opts) {
     state.readySeen = new Set(readyNow.map((s) => s.n));
   }
 
+  // Stop events: one line for each new or changed stop record. Records on the first pass count as seen.
+  const stopsNow = stopRecords(root, merged);
+  if (state.stopSeen === null) state.stopSeen = new Map(stopsNow.map((r) => [r.n, r.line]));
+  else {
+    for (const r of stopsNow) {
+      if (state.stopSeen.get(r.n) === r.line) continue;
+      state.stopSeen.set(r.n, r.line);
+      out(cut(`I-C Run: stop: step ${r.n}: ${r.line}`, MAX_ACTIVITY));
+    }
+  }
+
   // Driver exit: the lock was present on an earlier pass and is gone while the initiative remains.
   if (state.lockPrev === true && !lockHeld && initText !== null) out('I-C Run: event: driver exited');
   state.lockPrev = lockHeld;
@@ -538,9 +657,13 @@ function pass(opts) {
     state.head = head;
   }
 
-  // Stale log: report each stale state once.
+  // The process list, read once and only when a heartbeat or the stale check needs it.
+  let procs = null;
+  const suiteOf = (dir) => suiteRunning(dir, (procs ??= processLines()), now);
+
+  // Stale log: report each stale state once. A quiet log during a suite run is not stale (0000840).
   const [latest] = readCommits(root, null, 1);
-  if (!conc && hasCurrentLog && mtime !== null && latest && latest.time - mtime >= STALE_MS && now - mtime > STALE_MS) {
+  if (!conc && hasCurrentLog && mtime !== null && latest && latest.time - mtime >= STALE_MS && now - mtime > STALE_MS && !suiteOf(root)) {
     const key = `${mtime}:${latest.sha}`;
     if (key !== state.staleKey) {
       state.staleKey = key;
@@ -567,8 +690,8 @@ function pass(opts) {
           const m = l.match(/^###\s+(P[0-9]+):/);
           if (m) ph = m[1];
         }
-        const lastLine = cut([...sl].reverse().find((l) => l.trim() !== '') ?? '', MAX_TAIL);
-        out(`I-C Run: heartbeat: step ${s.n}, phase ${ph}, last "${lastLine}", last change ${sm === null ? 'unknown' : ago(now - sm)} ago, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
+        const lastLine = lastEvent(sl);
+        out(`I-C Run: heartbeat: step ${s.n}, phase ${ph}, last "${lastLine}", last change ${changeAge(sl, sm, now)} ago${suiteBeat(suiteOf(join(root, WORKTREES, `step-${s.n}`)))}, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
       }
       return false;
     }
@@ -582,9 +705,9 @@ function pass(opts) {
       const m = l.match(/^###\s+(P[0-9]+):/);
       if (m) phase = m[1];
     }
-    const last = cut([...lines].reverse().find((l) => l.trim() !== '') ?? '', MAX_TAIL);
-    const since = mtime === null ? 'unknown' : ago(now - mtime);
-    out(`I-C Run: heartbeat: step ${step}, phase ${phase}, last "${last}", last change ${since} ago, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
+    const last = lastEvent(lines);
+    const since = changeAge(lines, mtime, now);
+    out(`I-C Run: heartbeat: step ${step}, phase ${phase}, last "${last}", last change ${since} ago${suiteBeat(suiteOf(root))}, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
   }
   return false;
 }

@@ -57,7 +57,7 @@ A host monitor expires after 30 minutes. Start a new one until the driver exits.
 
 <!-- rule: ini-relay-events -->While steps run, the monitor also prints `I-C Run: activity:` lines with the step number. Do not relay them. Relay watcher lines only at phase events, blocks, and stops. Read step test output only after a stop, because each step already checks its own tests.
 
-If nothing changed, say so and give the time since the last change. If the step keeps committing and its build log has not changed for 15 minutes, say the log is stale.
+If nothing changed, say so and give the time since the last change. If the step keeps committing and its build log has not changed for 15 minutes, say the log is stale. A quiet log during a suite run is not stale. The heartbeat then ends its change age with `suite running {name}, {age}`.
 
 A progress report, on request and at each phase end, has two parts:
 
