@@ -131,3 +131,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Parallel task batches | `0` |
 | Notes | |
 
+- Docs edit pass: 1 cycle, changed docs/architecture-overview.md, docs/dependency-graph.md, and the changelog. prose-check exit 0 (2026-12-06T02:48:20Z)
