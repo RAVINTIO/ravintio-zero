@@ -59,7 +59,7 @@ summary: "The steps of a feature run and of an initiative."
 18. The merge queue sets the version and squash-merges the step pull request.
 19. The merge queue tags the merge commit.
 20. The driver starts more steps as lanes free up, and exits when every step has merged.
-21. The driver starts no further steps after a step stops, and reports the stop line.
+21. The driver reports a stop and starts no further steps, even if the step removes its stop line.
 22. The initiative skill renumbers clashing uncommitted backlog entries.
 23. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
 24. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
