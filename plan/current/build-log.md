@@ -144,15 +144,32 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T03:14:27Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-06T03:16:58Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | |
+| Notes | merged the initiative tip and renumbered ids |
 
 - Queue: both step 16 items hold a committed destination
 - Merged the initiative tip 2c6ceb21. id-collisions.mjs renumbered ADR-0389 to 0390 and backlog 0000794, 0000795, and 0000797 to 0000802, 0000803, and 0000804. The agent fixed one line that the script left half renumbered (2026-12-06T03:15:22Z)
 - Postmortem: plan/postmortems/2026-12-06-ready-claim-text-forms.md REQ-004 (2026-12-06T03:16:40Z)
+- Complete: P4 (2026-12-06T03:16:58Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `56` |
+| Total agents spawned | `5` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `5` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |
