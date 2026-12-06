@@ -10,7 +10,7 @@ version: "1.0.0"
 
 ### Discovery Audit Trail
 
-For every coaching question asked and answered, immediately append to the build log under the P0 block:
+<!-- rule: records-audit-trail --> For every coaching question asked and answered, immediately append to the build log under the P0 block:
 
 ```
 P0 exchange ({topic}): Q: {question} / A: {human answer, summarised}

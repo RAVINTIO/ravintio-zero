@@ -27,7 +27,7 @@ Work through the steps in order. Write each step's artifacts to disk and commit 
 
 ### Step 1: Changelog
 
-Write `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`. Audience: PR reviewers, the what and why, not the execution trace.
+<!-- rule: shp-changelog --> Write `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`. Audience: PR reviewers, the what and why, not the execution trace.
 
 ```markdown
 # Changelog ({feature-id}, {DD MMM YYYY})

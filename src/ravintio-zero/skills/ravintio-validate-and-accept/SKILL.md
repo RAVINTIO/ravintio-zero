@@ -102,7 +102,7 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 
 ## Security review
 
-Produce `plan/current/security-report.md`. Every finding names a specific file, endpoint, or configuration. Generic advice is not acceptable. Cover:
+<!-- rule: p3-security-report --> Produce `plan/current/security-report.md`. Every finding names a specific file, endpoint, or configuration. Generic advice is not acceptable. Cover:
 
 - <!-- rule: piv-p3-injection-points --> **Injection points**: unvalidated input, query construction, template rendering, and incomplete escaping or sanitising. This includes an escape that misses a character, such as a backslash before an escaped pipe, quote, or delimiter
 - **Credential handling**: hardcoded secrets, environment exposure, token handling

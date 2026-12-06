@@ -62,7 +62,7 @@ summary: "The steps of a feature run and of an initiative."
 21. The driver reports a stop and starts no further steps, even if the step removes its stop line.
 22. The initiative skill renumbers clashing uncommitted backlog entries.
 23. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
-24. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
+24. The initiative skill runs the retrospective skill, which writes its record in `plan/retrospectives/`.
 25. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
 26. The initiative skill runs the history check and the full suite on the reshaped branch.
 27. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
