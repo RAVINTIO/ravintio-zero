@@ -1,28 +1,45 @@
 #!/usr/bin/env node
 /**
- * Stop hook: advisory reply writing check (feature 0000390, REQ-005, ADR-0285).
+ * Stop hook: reply checks. One check blocks and the writing rules stay advisory.
  *
- * Checks the last reply for two rules of the writing standard: sentence-length
- * and blocklist. A reply that opens with a run prefix also gets the rule
- * actor-pronoun (feature 0000521, ADR-0321): it flags "I" and "you", because a
- * run reply names each actor by role. A breach prints a short note. The note
- * never blocks a turn.
+ * Both checks read the same reply. It is payload.last_assistant_message when
+ * that is a string with text. Otherwise the hook reads the transcript once, with
+ * no retries. It takes the last assistant message with text after the last user
+ * prompt. The cwd is payload.cwd, else process.cwd().
  *
- * The reply is payload.last_assistant_message when it is a string with text.
- * Otherwise the hook reads the transcript once, with no retries, and takes the
- * last assistant message that follows the last user prompt and has text.
- * The hook checks at most 20000 characters.
+ * Ready check (feature 0000749, ADR-0389). It runs first, and only when
+ * RAVINTIO_INITIATIVE_STEP is "1". It reads the whole reply. A Ready claim is
+ * the "I-D Advance: Ready:" status in one of two places:
  *
- * The hook runs only when <cwd>/.claude/output-styles/ravintio-writing.md
- * exists. The cwd is payload.cwd, else process.cwd().
+ * - at a line start, after any non-letter characters and an optional "P4 Ship:"
+ * - anywhere, when "PR" and a number follow it
  *
- * Outputs: JSON { systemMessage } on stdout for a breach. The message quotes
- * the first 40 characters of up to 3 offending sentences with the rule detail.
- * A clean reply prints nothing. The hook writes no log file.
+ * Spaces and Markdown marks may sit between the words of the status.
  *
- * Always exits 0, including for bad JSON.
+ * A claim runs initiative-ready.mjs --check with the script under the project
+ * root. The root is CLAUDE_PROJECT_DIR, else the cwd. The reply passes only on
+ * exit 0 with the line "initiative-ready: ready holds PR #{n}". Any other
+ * result blocks the stop, and so does an error in the check. A block prints JSON
+ * { decision: "block", reason } on stdout. The hook blocks each such stop, also
+ * when stop_hook_active is true. The reason is fixed text.
+ *
+ * Writing check (feature 0000390, REQ-005, ADR-0285). It checks two rules of the
+ * writing standard: sentence-length and blocklist. A reply that opens with a run
+ * prefix also gets the rule actor-pronoun (feature 0000521, ADR-0321). That
+ * rule flags "I" and "you", because a run reply names each actor by role. A
+ * breach prints a short note. The note never blocks a turn.
+ *
+ * The writing check reads at most 20000 characters. It runs only when
+ * <cwd>/.claude/output-styles/ravintio-writing.md exists.
+ *
+ * Outputs for a writing breach: JSON { systemMessage } on stdout. The message
+ * quotes the first 40 characters of up to 3 offending sentences with the rule
+ * detail. A clean reply prints nothing. The hook writes no log file.
+ *
+ * Always exits 0, including for bad JSON. A block travels in the JSON on stdout.
  */
 
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -33,6 +50,25 @@ const MAX_CHARS = 20000;
 const MAX_SHOWN = 3;
 const QUOTE_LENGTH = 40;
 const RULES = new Set(["sentence-length", "blocklist"]);
+
+// Both claim patterns run on replies of any length. The line start pattern leaves
+// every line break out of its classes, so one scan never leaves its line. Spaces
+// and Markdown marks may sit between the words of the status.
+const MARKS = "[*_`~]*";
+const GAP = "[ \\t\\u00a0*_`~]+";
+const STATUS = `I-D${GAP}Advance${MARKS}:${GAP}Ready${MARKS}:`;
+const READY_LINE_RE = new RegExp(
+  `^[^\\p{L}\\r\\n\\u2028\\u2029]*(?:P4 Ship:[^\\p{L}\\r\\n\\u2028\\u2029]*)?${STATUS}`,
+  "mu",
+);
+const READY_PR_RE = new RegExp(`${STATUS}[^\\p{L}\\d]*PR[^\\p{L}\\d]*\\d`, "u");
+const CONFIRMED_RE = /^initiative-ready: ready holds PR #[1-9]\d{0,6}$/m;
+const CHECK_TIMEOUT_MS = 10000;
+const BLOCK_REASON =
+  "[RAVINTIO] Ready check: this reply claims Ready, but the ready file check did not pass. " +
+  "After the closing push is green, run " +
+  "`node ravintio-zero/scripts/initiative-ready.mjs --pr {k}`, where {k} is the PR number. " +
+  "If you can't, reply with a `Blocked:` line instead.";
 
 // A run reply opens with hh:mm and a run prefix. The tail "-" guard keeps the
 // "I" in a prefix such as "I-C" from counting as a pronoun.
@@ -105,18 +141,51 @@ function replyFromTranscript(transcript) {
   return null;
 }
 
+function replyOf(input) {
+  const given = input?.last_assistant_message;
+  if (typeof given === "string" && given.trim()) return given;
+  const path = input?.transcript_path;
+  if (typeof path === "string" && existsSync(path)) {
+    return replyFromTranscript(readFileSync(path, "utf-8"));
+  }
+  return null;
+}
+
+function readyCheckPasses(root) {
+  const script = join(root, "ravintio-zero", "scripts", "initiative-ready.mjs");
+  const result = spawnSync(process.execPath, [script, "--check"], {
+    encoding: "utf-8",
+    timeout: CHECK_TIMEOUT_MS,
+    killSignal: "SIGKILL",
+  });
+  return result.status === 0 && CONFIRMED_RE.test(result.stdout);
+}
+
+// True for a Ready claim that the check does not confirm. An error also counts.
+function falseReadyClaim(reply, root) {
+  try {
+    if (!READY_LINE_RE.test(reply) && !READY_PR_RE.test(reply)) return false;
+    return !readyCheckPasses(root);
+  } catch {
+    return true;
+  }
+}
+
 try {
   const input = JSON.parse(await readStdin());
   const cwd = typeof input?.cwd === "string" && input.cwd ? input.cwd : process.cwd();
-  if (!existsSync(join(cwd, ".claude", "output-styles", "ravintio-writing.md"))) process.exit(0);
-
-  const given = input?.last_assistant_message;
-  let reply = typeof given === "string" && given.trim() ? given : null;
-  const path = input?.transcript_path;
-  if (reply === null && typeof path === "string" && existsSync(path)) {
-    reply = replyFromTranscript(readFileSync(path, "utf-8"));
-  }
+  const reply = replyOf(input);
   if (reply === null) process.exit(0);
+
+  if (
+    process.env.RAVINTIO_INITIATIVE_STEP === "1" &&
+    falseReadyClaim(reply, process.env.CLAUDE_PROJECT_DIR || cwd)
+  ) {
+    process.stdout.write(JSON.stringify({ decision: "block", reason: BLOCK_REASON }));
+    process.exit(0);
+  }
+
+  if (!existsSync(join(cwd, ".claude", "output-styles", "ravintio-writing.md"))) process.exit(0);
 
   const checked = reply.slice(0, MAX_CHARS);
   const breaches = [
@@ -137,6 +206,6 @@ try {
   process.stdout.write(JSON.stringify({ systemMessage }));
   process.exit(0);
 } catch {
-  // Stop must never block a turn.
+  // An error outside the Ready check never blocks a turn.
   process.exit(0);
 }

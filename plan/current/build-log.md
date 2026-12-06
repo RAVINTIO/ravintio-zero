@@ -95,3 +95,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - RED: U1 (code, 2026-12-06T02:28:34Z)
 - Plan fix: the plan named the wrong 0000164 suite, and the agent corrected the Test impact row.
 - In progress: U1 implementer (2026-12-06T02:28:47Z)
+- GREEN: U1 (code, 2026-12-06T02:34:36Z)
+- Rework: REQ-004: the implementer found marks inside the status that pass the check. The agent added cases, saw RED, and fixed it inline (2026-12-06T02:34:36Z)
+- Lint: U1: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-06T02:34:36Z)
+- Tests run: REQ-001 to REQ-006: test-0000749-req-001-ready-claim-check.sh and six impact suites (2026-12-06T02:34:36Z)
