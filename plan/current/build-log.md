@@ -92,3 +92,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Notes | two units, built inline |
 
 - In progress: U1 test-writer (2026-12-06T02:25:40Z)
+- RED: U1 (code, 2026-12-06T02:28:34Z)
