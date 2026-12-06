@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** Ship fails a weakened doc manifest
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 325
 
 ## What changed
 
