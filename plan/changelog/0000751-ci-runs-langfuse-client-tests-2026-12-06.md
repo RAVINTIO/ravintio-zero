@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** CI runs the real Langfuse client tests
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 326
 
 ## What changed
 
