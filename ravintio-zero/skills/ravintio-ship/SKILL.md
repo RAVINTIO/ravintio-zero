@@ -61,7 +61,7 @@ node ravintio-zero/scripts/build-log-check.mjs plan/current/build-log.md
 
 <!-- rule: shp-archive-adrs --> Next, set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy. Commit both before the docs check, which fails an ADR with no index change.
 
-<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1 in both run modes. Update each doc that it lists as `NOT updated`, then rerun.
+<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1 in both run modes. Update each doc that it lists as `NOT updated`, then rerun. Copy each `weakened:` line that it prints into the PR body.
 
 ### Step 4: Archive
 

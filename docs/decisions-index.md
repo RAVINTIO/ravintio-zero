@@ -403,4 +403,6 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0386](adr/0386-reuse-a-suite-run-for-an-unmoved-tree.md) | Reuse a suite run for an unmoved tree | accepted |
 | [ADR-0387](adr/0387-build-log-check-unit-mode-and-time-skew.md) | Build log check unit mode and time skew | accepted |
 | [ADR-0388](adr/0388-suite-time-limit-in-the-runner.md) | The runner limits each suite with an inline Perl program | accepted |
-| [ADR-0390](adr/0390-a-step-waits-for-the-pipeline-run.md) | A step waits for the pipeline run of the PR head | accepted |
+| [ADR-0390](adr/0390-stop-hook-rejects-a-false-ready-reply.md) | The reply writing Stop hook rejects a false Ready reply | accepted |
+| [ADR-0391](adr/0391-ship-compares-manifests-with-the-base.md) | Ship compares doc manifests with the base | accepted |
+| [ADR-0392](adr/0392-a-step-waits-for-the-pipeline-run.md) | A step waits for the pipeline run of the PR head | accepted |

@@ -181,7 +181,7 @@ Complete: P2 (2026-12-06T03:26:20Z)
 - P3 suite reuse: `suite-reuse.mjs check` exited 0 for `62f63f4f` before the docs edit pass and exited 1 after it. Two doc lines moved.
 - P3 full suite: the P2 run of `62f63f4f` counts. 608 feature suites and 19 regression suites passed, 0 failed. `baseline-failures.mjs check` exit 0.
 - Tests run: 54 suites that read the changed docs, 0 failed (2026-12-06T03:38:17Z). CI runs the full suite after the docs edit pass, as the chart decision allows.
-- Security review: one subagent (`sonnet`). No critical or high finding, one medium, and six low. Entry 0000802 holds them. The agent fixed none, because each fails closed or needs control of the caller.
+- Security review: one subagent (`sonnet`). No critical or high finding, one medium, and six low. Entry 0000811 holds them. The agent fixed none, because each fails closed or needs control of the caller.
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: full suite: 627 passed, 0 failed (2026-12-06T03:38:17Z)
 
@@ -206,7 +206,7 @@ Complete: P3 (2026-12-06T03:38:17Z)
 - Queue: no item named step 15. `initiative-queue.mjs check --step 15` exit 0.
 - Base merge before the PR, because step 0000737 merged. The conflicts were in `plan/backlog/.next-id`, `plan/backlog/index.md`, and both `component.yml` copies. The agent kept the higher counter and kept both script names in the manifest line. It took the base index with `git checkout --theirs` and rebuilt it with `backlog-index.mjs`.
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
-- Id collisions: the new `id-collisions.mjs` command ran on the merge in progress. ADR 0389 became 0390, backlog 0000794 became 0000803, and backlog 0000795 became 0000804.
+- Id collisions: the new `id-collisions.mjs` command ran on the merge in progress. ADR 0389 became 0390, backlog 0000794 became 0000812, and backlog 0000795 became 0000804.
 - The merge commit then failed the docs check by one word in `docs/how-zero-works.md`. The agent cut one word from its own line and committed.
 - Tests run: 11 suites after the base merge, 0 failed (2026-12-06T03:49:22Z)
 - ADR 0390 entered `docs/decisions-index.md` before the docs check. `docs-check.mjs ship` passed.

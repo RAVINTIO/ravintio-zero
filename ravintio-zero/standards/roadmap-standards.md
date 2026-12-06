@@ -696,7 +696,7 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
       I-D Advance: Blocked: CI failed on PR #{n}. Fix the failing check, then tell me to retry.
       ```
 
-   <!-- rule: rm-advance-pipeline-wait --> After each check watch passes, run `node ravintio-zero/scripts/pipeline-wait.mjs --branch {branch}`. A watch judges only the checks that GitHub lists so far (0000690, ADR-0390). The script waits until the pipeline run for the PR head has finished, read from `gh run list --branch {branch}`. A Claude session runs it as a background task if CI takes over 10 minutes. A `pipeline-wait: failed` line counts as a failed check in part 2. On a `pipeline-wait: timed out` line, push the branch, print the line below, and exit:
+   <!-- rule: rm-advance-pipeline-wait --> After each check watch passes, run `node ravintio-zero/scripts/pipeline-wait.mjs --branch {branch}`. A watch judges only the checks that GitHub lists so far (0000690, ADR-0392). The script waits until the pipeline run for the PR head has finished, read from `gh run list --branch {branch}`. A Claude session runs it as a background task if CI takes over 10 minutes. A `pipeline-wait: failed` line counts as a failed check in part 2. On a `pipeline-wait: timed out` line, push the branch, print the line below, and exit:
 
    <!-- rule: rm-advance-pipeline-timeout -->
    ```

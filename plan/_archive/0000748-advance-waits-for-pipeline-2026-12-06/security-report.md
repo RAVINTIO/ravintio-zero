@@ -18,13 +18,13 @@ One subagent reviewed the diff against `dfa13bbf`. It ran experiments in scratch
 
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
-| S-001 | medium | injection | ravintio-zero | `scripts/id-collisions.mjs` rewrites and stages any file where a PR line holds the old id, such as `src/app.js`. The module did this before. The new command line runs it on each conflicting merge. | Limit the rewrite to `docs/adr/`, `plan/backlog/`, and the files that the PR added there | open, filed as entry 0000802 |
-| S-002 | low | config | ravintio-zero | `scripts/pipeline-wait.mjs` reads the workflow file with no `lstat` or size cap. A symlink to `/dev/zero` exhausts memory. The attacker needs commit rights. | Require a regular file under 64 KB | open, filed as entry 0000802 |
-| S-003 | low | config | ravintio-zero | `scripts/initiative-activate.mjs` uses `fs.existsSync` on the workflow file, so a dangling symlink skips the wait | Use `lstatSync` | open, filed as entry 0000802 |
-| S-004 | low | injection | ravintio-zero | `scripts/initiative-queue.mjs check` passes `--base` to `git diff` with no `--end-of-options`. The caller controls the value. | Reject a base that starts with a dash | open, filed as entry 0000802 |
-| S-005 | low | injection | ravintio-zero | The final `git add -A` in `scripts/id-collisions.mjs` reads a path such as `src/[ab].js` as a glob | Stage with `--literal-pathspecs` | open, filed as entry 0000802 |
-| S-006 | low | config | ravintio-zero | `PIPELINE_WAIT_POLL=1e-9` makes a hot loop of `gh` calls. The variable is trusted. | Clamp the poll to at least 1 second | open, filed as entry 0000802 |
-| S-007 | low | config | ravintio-zero | `scripts/id-collisions.mjs` crashes with a stack message on a mismatched `--ours` and `--theirs` pair. It fails closed. | Check that `--ours` is `HEAD` or an ancestor | open, filed as entry 0000802 |
+| S-001 | medium | injection | ravintio-zero | `scripts/id-collisions.mjs` rewrites and stages any file where a PR line holds the old id, such as `src/app.js`. The module did this before. The new command line runs it on each conflicting merge. | Limit the rewrite to `docs/adr/`, `plan/backlog/`, and the files that the PR added there | open, filed as entry 0000811 |
+| S-002 | low | config | ravintio-zero | `scripts/pipeline-wait.mjs` reads the workflow file with no `lstat` or size cap. A symlink to `/dev/zero` exhausts memory. The attacker needs commit rights. | Require a regular file under 64 KB | open, filed as entry 0000811 |
+| S-003 | low | config | ravintio-zero | `scripts/initiative-activate.mjs` uses `fs.existsSync` on the workflow file, so a dangling symlink skips the wait | Use `lstatSync` | open, filed as entry 0000811 |
+| S-004 | low | injection | ravintio-zero | `scripts/initiative-queue.mjs check` passes `--base` to `git diff` with no `--end-of-options`. The caller controls the value. | Reject a base that starts with a dash | open, filed as entry 0000811 |
+| S-005 | low | injection | ravintio-zero | The final `git add -A` in `scripts/id-collisions.mjs` reads a path such as `src/[ab].js` as a glob | Stage with `--literal-pathspecs` | open, filed as entry 0000811 |
+| S-006 | low | config | ravintio-zero | `PIPELINE_WAIT_POLL=1e-9` makes a hot loop of `gh` calls. The variable is trusted. | Clamp the poll to at least 1 second | open, filed as entry 0000811 |
+| S-007 | low | config | ravintio-zero | `scripts/id-collisions.mjs` crashes with a stack message on a mismatched `--ours` and `--theirs` pair. It fails closed. | Check that `--ours` is `HEAD` or an ancestor | open, filed as entry 0000811 |
 
 ## Dependency Audit
 
@@ -43,10 +43,10 @@ One subagent reviewed the diff against `dfa13bbf`. It ran experiments in scratch
 ## Risk register check
 
 - R-001 stays open. The timeout line names the missing workflow.
-- R-002 stays open and now has entry 0000803.
+- R-002 stays open and now has entry 0000812.
 - R-003 has a mitigation. The command exits 2 when `HEAD` is no merge.
 
 ## Recommendations
 
-1. Pick up entry 0000802, starting with S-001.
-2. Pick up entry 0000803 so the merge queue and the driver call the wait.
+1. Pick up entry 0000811, starting with S-001.
+2. Pick up entry 0000812 so the merge queue and the driver call the wait.

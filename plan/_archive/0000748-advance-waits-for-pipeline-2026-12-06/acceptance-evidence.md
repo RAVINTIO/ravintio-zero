@@ -11,7 +11,7 @@
 
 ## Security
 
-- No critical or high finding. One medium and six low findings are open, filed as entry 0000802. See `plan/current/security-report.md`.
+- No critical or high finding. One medium and six low findings are open, filed as entry 0000811. See `plan/current/security-report.md`.
 
 ## Execution
 

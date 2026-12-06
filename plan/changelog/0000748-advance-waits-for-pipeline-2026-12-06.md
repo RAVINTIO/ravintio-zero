@@ -30,7 +30,7 @@ A check watch passed before the pipeline listed a job. A direct run of the id sc
 
 - The full suite in a clean clone of `62f63f4f` passed 608 feature suites and 19 regression suites.
 - The agent ran 54 suites that read the changed docs after the docs edit pass, and all passed. CI runs the full suite on the PR head.
-- The security review found no critical or high finding. Entry 0000802 holds the open findings.
+- The security review found no critical or high finding. Entry 0000811 holds the open findings.
 
 ## Skipped phases
 

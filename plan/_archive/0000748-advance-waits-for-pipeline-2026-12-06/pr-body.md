@@ -8,12 +8,12 @@
 
 - ADR 0390 records the wait. It judges the newest run of each workflow for the head and requires the pipeline workflow when the repo holds it.
 - Entry 0000763 joined the four chart entries, because entry 0000693 needs the command line.
-- The merge queue and the driver still judge only the listed checks. Entry 0000803 holds that follow-up.
+- The merge queue and the driver still judge only the listed checks. Entry 0000812 holds that follow-up.
 
 ## Validation
 
 - The full suite in a clean clone passed 608 feature suites and 19 regression suites.
-- The security review found no critical or high finding. Entry 0000802 holds one medium and six low findings.
+- The security review found no critical or high finding. Entry 0000811 holds one medium and six low findings.
 
 ## Test plan
 
@@ -33,7 +33,7 @@
 
 ### Security
 
-- No critical or high finding. One medium and six low findings are open, filed as entry 0000802. See `plan/current/security-report.md`.
+- No critical or high finding. One medium and six low findings are open, filed as entry 0000811. See `plan/current/security-report.md`.
 
 ### Execution
 

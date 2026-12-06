@@ -31,10 +31,10 @@ Steps and activation now wait for the pipeline run of the PR head. The run had n
 
 ## Change
 
-- Run the docs edit pass in P2 before the full suite, so P3 reuses the run (backlog entry 0000806).
+- Run the docs edit pass in P2 before the full suite, so P3 reuses the run (backlog entry 0000814).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Move the docs edit pass before the P2 full suite | backlog | the implement and validate skills | a suite that pins the order | 0000806, which names this retrospective |
+| Move the docs edit pass before the P2 full suite | backlog | the implement and validate skills | a suite that pins the order | 0000814, which names this retrospective |
