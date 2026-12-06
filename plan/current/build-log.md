@@ -120,3 +120,9 @@ Complete: P1 (2026-12-06T02:24:23Z)
 - Lint: U-1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T02:35:17Z)
 - Improve: REQ-001: cycle 1: no change worth making (2026-12-06T02:38:25Z)
 - Done: U-1 (code, primary, high, 2026-12-06T02:38:25Z)
+- RED: U-2 (docs, 2026-12-06T02:38:27Z)
+- GREEN: U-2 (docs, 2026-12-06T02:39:50Z)
+- Done: U-2 (docs, inline, none, 2026-12-06T02:39:50Z)
+- Note: U-2 has no new test. Its `GREEN:` line follows passing runs of `docs-check.mjs check`, the prose check, and three docs suites.
+- Note: before the U-2 commit, the docs checks found one change word, a word limit breach, and a two-sentence step. The agent fixed each one.
+- Lint: U-2: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T02:39:50Z)

@@ -71,7 +71,7 @@ Ship judges `docs-check.mjs ship` by exit 0.
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | U-1 |
 | Backlog entry id 0000725 | none found | U-1 |
 | Fixture-pinned line | none found | U-1 |
-| Living doc | `test-0000644-req-007-existing-docs-pass.sh` | U-2 |
+| Living doc | `test-0000644-req-007-existing-docs-pass.sh`, `test-0000646-req-001-how-zero-works.sh` | U-2 |
 
 ## Branch-point reads
 
@@ -90,6 +90,7 @@ Ship judges `docs-check.mjs ship` by exit 0.
 | `src/ravintio-zero/component.yml` | dfa13bbf | U-2 |
 | `ravintio-zero/component.yml` | dfa13bbf | U-2 |
 | `docs/architecture-overview.md` | dfa13bbf | U-2 |
+| `docs/how-zero-works.md` | dfa13bbf | U-2 |
 
 ## Concurrency plan
 
@@ -98,7 +99,7 @@ U-1 covers REQ-001 to REQ-003, because all three share one script and one suite.
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U-1 | none | both copies of `docs-check.mjs`, the ship skill, `run-tests.sh`, and the new suite | 1 | One script and one suite hold all three requirements | none |
-| U-2 | U-1 | `docs/architecture-overview.md` and both copies of `component.yml` | 2 | It describes the result of U-1 | none |
+| U-2 | U-1 | `docs/architecture-overview.md`, `docs/how-zero-works.md`, and both copies of `component.yml` | 2 | It describes the result of U-1 | none |
 
 ## Assumptions
 

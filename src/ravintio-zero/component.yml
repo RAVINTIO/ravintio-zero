@@ -152,6 +152,7 @@ scope:
     - "Workflow governance standard and thresholds: standards/workflow-governance-standards.md"
     - "Shared hook modules: read-stdin.mjs, prose-rules.mjs, and docs-rules.mjs"
     - "Governed living docs: one manifest for each doc in docs/manifest/, a gate-write rule, scripts/docs-check.mjs in pre-commit, CI, setup, and ship"
+    - "Manifest guard at ship: starter mode on a base manifest fails, and each removed update_when glob and raised limit prints a weakened: line"
     - "Prose checks: scripts/prose-check.mjs with a per-file baseline at plan/state/prose-baseline.json, a prose job in CI, prose checks in commit-msg and pre-commit, the P3 docs edit pass, and the advisory check-reply-writing Stop hook"
     - "Orchestrator sentinel enforcement"
     - "Capability skill intake via ravintio-overrides/capability-skills/"
