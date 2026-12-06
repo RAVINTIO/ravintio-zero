@@ -5,7 +5,7 @@
 - A new driver reads the record before it runs the step or queues its ready PR.
 - A session whose last added line is a `Resolved:` line does not use up a resume.
 - In one driver run, each step gets at most 5 uncounted resumes.
-- Files backlog entries 0000794 to 0000800. Entry 0000795 comes from the initiative queue.
+- Files backlog entries 0000794 to 0000801. Entry 0000795 comes from the initiative queue.
 
 ## Key decisions
 
@@ -51,3 +51,15 @@
 ### Docs edit pass
 
 - One cycle, six edits in four files, final `prose-check.mjs` exit 0.
+
+## Workflow governance
+
+| Metric | Value | Threshold | Result |
+|--------|-------|-----------|--------|
+| Rework loops per requirement (highest) | 1 (REQ-001) | 2 | ok |
+| `Blocked:` stops | 2 | 1 | breach |
+| Mid-pipeline design changes | 0 | 1 | ok |
+| Human corrections at gates | 0 | 2 | ok |
+| Longest CI run (seconds) | 427 (run 47597941099) | 420 | breach |
+
+Breaches: 2. The gate reports and does not block. Counts come from marker lines only.

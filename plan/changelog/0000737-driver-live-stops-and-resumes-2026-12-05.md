@@ -13,7 +13,7 @@
 - A change to the new module, `step-stops.mjs`, also triggers the restart stop.
 - Two new suites in both pack trees
 - ADR-0389, and updates to the roadmap standards and living docs
-- Backlog entry 0000794 for the status view, and entries 0000795 to 0000799
+- Backlog entry 0000794 for the status view, and entries 0000795 to 0000801
 
 ## Why
 
@@ -30,6 +30,7 @@ A step rewrote its own `Blocked:` line and ran past a chart stop condition. Anot
 - An earlier full run failed 4 `setup.ps1` suites with a PowerShell stack overflow. They passed on a rerun with no change.
 - Security review: no critical or high finding. Two medium and four low findings stay open in backlog entry 0000798.
 - No hand run of the driver. The human accepted the committed suites instead.
+- After the merge of the initiative branch, the 115 suites that name a merged file passed. CI passed on the same commit.
 
 ## Skipped phases
 
