@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:43:27Z` |
-| End | `{filled when the phase completes}` |
-| Wall clock | `{filled when the phase completes}` |
+| End | `2026-12-06T02:45:32Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -65,6 +65,21 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 - Scope Lock (error path): a failed install, a missing package, or a failed client test fails the job [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): not applicable, because the job keeps no state between runs [source: draft-accepted (initiative)]
 - Scope Lock Complete. All four scenario paths captured.
+- Complete: P0 (2026-12-06T02:45:32Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:45:32Z` |
+| End | `{filled when the phase completes}` |
+| Wall clock | `{filled when the phase completes}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
 
 ---
 
