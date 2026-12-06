@@ -1,0 +1,73 @@
+---
+title: "Build Log - 0000752-codex-real-run"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000752-codex-real-run
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000752-codex-real-run` |
+| Pipeline start | `2026-12-06T07:05:24Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T07:05:24Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000733 step 19, backlog entry 0000699 |
+
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): Confirmation: model calls on the human's OpenAI account and the hand-made trust record (0000699)
+- Decision applied (initiative chart): The human answer on 2026-12-06 to the Codex run stop
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no setup stop has occurred
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict has occurred
+- Decision not applicable (initiative chart): When to write `ready`: applies at I-D Advance
+- Decision not applicable (initiative chart): A base merge brings an ADR number or backlog id that the step also took: no base merge has occurred
+- Decision not applicable (initiative chart): A test pins text that the step edits: the plan names no pin edit
+- Decision not applicable (initiative chart): Two or more units run in one inline batch with one `RED:` time: the plan names no batch
+- Decision not applicable (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it: none
+- Decision not applicable (initiative chart): A full local suite run passes the tool time limit: not reached
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred
+- Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
+- Baseline suite started 2026-12-06T07:05:24Z in a clean clone, output at `/tmp/claude-step19/baseline.out`
+
+---
+
+<!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})". -->
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
