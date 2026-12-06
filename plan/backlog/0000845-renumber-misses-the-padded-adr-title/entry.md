@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000819 - A renumbered ADR keeps its old title number"
+title: "Backlog Entry: 0000845 - A renumbered ADR keeps its old title number"
 summary: "The id collision renumber leaves the old number in a zero-padded ADR frontmatter title."
 status: "open"
 priority: "medium"
 theme: "initiative"
 ---
-# Backlog Entry: 0000819 - A renumbered ADR keeps its old title number
+# Backlog Entry: 0000845 - A renumbered ADR keeps its old title number
 
 **Source feature:** 0000092-script-renders-the-tui-images (repo claude-code-launcher)
 

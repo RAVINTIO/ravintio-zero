@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000818 - Proposals cite the archived chart"
+title: "Backlog Entry: 0000844 - Proposals cite the archived chart"
 summary: "A migration proposal that a step writes cites plan/current-initiative/initiative.md, and the link goes stale at delivery."
 status: "open"
 priority: "medium"
 theme: "initiative"
 ---
-# Backlog Entry: 0000818 - Proposals cite the archived chart
+# Backlog Entry: 0000844 - Proposals cite the archived chart
 
 **Source feature:** claude-code-launcher initiative 0000089
 
@@ -23,7 +23,7 @@ Step 1 of claude-code-launcher initiative 0000089 wrote `src/projects/docs/migra
 
 ## Suggested Action
 
-The migration proposal template tells a step to cite the chart by its archive path, `plan/_archive/0000818-{slug}-initiative-{date}/initiative.md`. A check fails a step PR that adds `plan/current-initiative` to a file under `src/`. A test covers both.
+The migration proposal template tells a step to cite the chart by its archive path, `plan/_archive/0000844-{slug}-initiative-{date}/initiative.md`. A check fails a step PR that adds `plan/current-initiative` to a file under `src/`. A test covers both.
 
 ## Why Deferred
 
