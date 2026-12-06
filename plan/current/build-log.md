@@ -175,3 +175,8 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-21/f2c65677-8fd0-43f7-9efb-6e2cad3b7b65/tasks/brqw6rybn.output
+- Tests run: full suite: 630 passed, 0 failed (2026-12-06T17:28:12Z)
+- Docs edit pass: changed docs docs/architecture-overview.md, docs/decisions-index.md, docs/how-zero-works.md, 1 cycle, prose-check exit 0, no subagent for short insertions
+- Decision applied (initiative chart): criteria row for step 21 is `The watcher quotes the last event and names a running suite. The status script prints each open stop, including one asked before the build log.`, checked in CI
+- Question: P3 Validate: Question: Approve each file to join `SHARED_DOCS` in `shared-files.mjs`? The agent built the resolver and its suites, and the list is empty. The candidates from entry 0000823 are `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`. Answer approve or decline for each file.
