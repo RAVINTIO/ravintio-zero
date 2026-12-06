@@ -145,6 +145,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | none |
 
+- CI duration: 529s (run 47653435168, 2026-12-06T13:20:09Z)
+- CI: all 19 checks passed on PR 330 (2026-12-06T13:20:09Z)
 - Complete: P4 (2026-12-06T13:09:53Z)
 
 ---
