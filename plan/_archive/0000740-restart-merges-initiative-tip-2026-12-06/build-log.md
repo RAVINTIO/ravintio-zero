@@ -167,3 +167,4 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 | Self-corrections | `1` |
 | Phases skipped | `none` |
 
+- CI duration: 374s (run 47617289385, 2026-12-06T06:25:51Z)

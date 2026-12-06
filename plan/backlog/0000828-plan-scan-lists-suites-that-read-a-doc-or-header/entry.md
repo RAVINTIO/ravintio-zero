@@ -11,7 +11,7 @@ theme: "plan"
 
 **Source phase:** P4
 
-**Deferral source:** postmortem 2026-12-06-edit-broke-doc-limit-and-header-pins
+**Deferral source:** postmortem 2026-12-06-edit-broke-doc-limit-and-header-pins and retrospective 0000740-restart-merges-initiative-tip-2026-12-06
 
 ---
 
