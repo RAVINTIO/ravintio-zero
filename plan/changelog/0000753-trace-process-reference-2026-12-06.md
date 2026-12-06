@@ -16,6 +16,7 @@ version: "0.1.0"
 - `tests/helpers/process-trace.mjs` has a `check` mode and a `record` mode.
 - `test-0000753-req-001-trace-process-reference.sh` fails a step with a missing or duplicate anchor, a changed rule or step, or no row.
 - Ten rules gained an anchor. They sit in the orchestrator, plan, test-writer, implementer, validate, and ship skills, and in the roadmap standards.
+- Initiative step 24 of `docs/how-zero-works.md` names the retrospective skill, because the doc must change when a traced skill changes.
 - `docs/architecture-overview.md` describes the trace. ADR-0394 records the design.
 
 ## Why
