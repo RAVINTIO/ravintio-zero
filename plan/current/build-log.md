@@ -93,3 +93,5 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 
 - In progress: U1 test-writer (2026-12-06T02:25:40Z)
 - RED: U1 (code, 2026-12-06T02:28:34Z)
+- Plan fix: the plan named the wrong 0000164 suite, and the agent corrected the Test impact row.
+- In progress: U1 implementer (2026-12-06T02:28:47Z)

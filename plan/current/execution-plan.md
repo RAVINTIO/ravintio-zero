@@ -53,7 +53,7 @@ The hook judges `initiative-ready.mjs --check`. It runs the script with Node and
 | Hook change: hook count words | none found, because the hook count does not change | U1 |
 | Hook change: status text | none found | U1 |
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | U1 |
-| New test file | `test-0000164-req-008-english-and-commit-scopes.sh`, and the same suite under `src/ravintio-zero/tests/` | U1 |
+| New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, and the same suite under `src/ravintio-zero/tests/` | U1 |
 | Reference text in `hook-enforcement.md` | `test-0000245-req-001-hook-enforcement-reference.sh`, `test-0000736-req-001-hook-block-rule.sh`, `test-0000458-req-001-refuse-step-merge.sh` | U2 |
 | Prose rewrite | none found for the changed sentences | U2 |
 | Backlog entry id | none found | U1 |
