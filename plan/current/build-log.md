@@ -147,6 +147,8 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 - Queue: items driver-limits-concurrent-suites, held-chart-checks-a-pre-approved-target, held-ci-marker-order-in-an-initiative-step, held-design-names-a-hidden-ui-element, held-stale-index-fails-the-closing-push, shared-files-for-how-zero-works, status-shows-open-step-stops, watcher-heartbeat-last-event, and watcher-shows-running-suite hold a committed destination
 - Docs: how-zero-works.md updated for the restart merge, and item 4 shortened to stay within the word limit (2026-12-06T06:04:23Z)
 - Rework: REQ-001: CI shard 4 failed two suites. The driver header edit pushed the Summary line past line 200, and item 9 of how-zero-works.md held two sentences. The agent fixed both and ran 58 suites that name the driver or the doc (2026-12-06T06:17:57Z)
+- Postmortem: plan/postmortems/2026-12-06-edit-broke-doc-limit-and-header-pins.md REQ-001 (2026-12-06T06:18:44Z)
+- Discovery filed: backlog 0000828, the plan scan lacks causes for a manifest doc edit and a script header edit
 - Complete: P4 (2026-12-06T06:04:30Z)
 
 ---
