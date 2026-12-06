@@ -173,7 +173,7 @@ Chart asks no fallback question. A dependency that no row lists stops the step. 
 
 ### Chart-time decisions
 
-A step stops when it meets a fork that no one approved. The human is present at Chart and absent during the steps, so Chart takes these decisions up front. Chart writes three tables in `initiative.md`: `## Decisions`, `## Baselines`, and `## Criteria`. The human's confirmation of the chart approves every row left in them.
+<!-- rule: rm-decisions-approval --> A step stops when it meets a fork that no one approved. The human is present at Chart and absent during the steps, so Chart takes these decisions up front. Chart writes three tables in `initiative.md`: `## Decisions`, `## Baselines`, and `## Criteria`. The human's confirmation of the chart approves every row left in them.
 
 At Chart, for each step:
 
@@ -406,7 +406,7 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - The line may carry an `hh:mm` time and a short prefix, as in `13:41 I-D Advance: Blocked:`.
 - A later `Resolved:` line clears the block.
 - The driver treats reply text as data. It never passes it to a shell or builds a path from it. A line that fails to parse adds no block.
-- A step can't clear a stop by changing the line. While a session runs, the driver reads the step build log on each stream event and once a second. It records an open line with the count of `Resolved:` lines (0000737, ADR-0389).
+- <!-- rule: driver-stop-stays-live --> A step can't clear a stop by changing the line. While a session runs, the driver reads the step build log on each stream event and once a second. It records an open line with the count of `Resolved:` lines (0000737, ADR-0389).
 - The recorded stop stays live until the log holds more `Resolved:` lines. The driver stops the step when the session ends.
 - The record is `plan/.initiative-logs/step-{n}.stop.json`. A new driver reads it before it runs the step or queues a ready PR.
 - If `plan/current/build-log.md` is missing on a resume, the continue prompt names the archived build log, or says none exists.
@@ -749,7 +749,7 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
 <!-- rule: rm-delivery-renumber --> Before step 1, while the initiative is still active, run `node ravintio-zero/scripts/backlog-uncommitted.mjs` from the main working tree. It prints a plan to renumber each uncommitted backlog entry that clashes, and writes nothing. Check the plan, then run it again with `--apply`. The helper gives each clashing entry an unused id above the base counter. It rewrites old ids in uncommitted entries only (0000739, ADR-0385). Then run `node ravintio-zero/scripts/backlog-index.mjs`, and land the entries and `plan/backlog/.next-id` as a coordinator PR.
 
 1. <!-- rule: rm-delivery-steps --> Move `plan/current-initiative/` to `plan/_archive/{id}-{slug}-initiative-{date}/` and set the initiative `status: delivered`. Update links that point at the old path. Land the move as a coordinator PR.
-2. Run `ravintio-retrospective` in initiative mode. It writes `plan/retrospectives/{id}-{slug}-initiative-{date}.md`. Land the record as a coordinator PR, so the initiative PR carries it. Run `node ravintio-zero/scripts/initiative-retro-check.mjs` and report each step it lists, because every step should hold a record. A missing retrospective never blocks delivery.
+2. <!-- rule: rm-delivery-retro --> Run `ravintio-retrospective` in initiative mode. It writes `plan/retrospectives/{id}-{slug}-initiative-{date}.md`. Land the record as a coordinator PR, so the initiative PR carries it. Run `node ravintio-zero/scripts/initiative-retro-check.mjs` and report each step it lists, because every step should hold a record. A missing retrospective never blocks delivery.
 3. <!-- rule: rm-delivery-reshape --> Reshape the branch with the driver stopped. Run the script from the initiative branch.
 
    <!-- rule: rm-delivery-reshape-command -->
