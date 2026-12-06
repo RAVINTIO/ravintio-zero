@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-06T07:05:24Z` |
 | End | `2026-12-06T13:06:53Z` |
-| Wall clock | `6h 1m` |
+| Wall clock | `361` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -47,13 +47,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): A test pins text that the step edits: the plan names no pin edit
 - Decision not applicable (initiative chart): Two or more units run in one inline batch with one `RED:` time: the plan names no batch
 - Decision not applicable (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it: none
-- Decision not applicable (initiative chart): A full local suite run passes the tool time limit: not reached
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred
 - Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
 - Baseline suite started 2026-12-06T07:05:24Z in a clean clone, output at `/tmp/claude-step19/baseline.out`
 - Prepare run (2026-12-06T07:06:19Z): `codex-setup-e2e.sh --prepare` built `/tmp/ravintio-codex-e2e` with 3 passes, 0 failures, and no model call
 - Question: waiting for the trust record path (2026-12-06T07:06:19Z)
-- Resolved: the human passes step 19 on trial evidence and defers the real-run check to a later build. Make no model call. Delete `/tmp/ravintio-codex-e2e`, which holds a sign-in copy. Record AC-1 to AC-3 as not verified, with this evidence. The human ran Codex in a nested trial repo, trusted the project hooks with `/hooks`, and took a feature from P0 to P4. The run ended at the 5-hour usage limit before the planned merge attempt, so no hook refusal is on record. (2026-12-06T13:05:00Z)
+- Resolved: the human passes step 19 on trial evidence and defers the real-run check to a later build. Make no model call. Delete `/tmp/ravintio-codex-e2e`, which holds a sign-in copy. Record AC-1 to AC-3 as not verified, with this evidence. The human ran Codex in a nested trial repo, trusted the project hooks with `/hooks`, and took a feature from P0 to P4. The run ended at the 5-hour usage limit before the planned merge attempt, so no hook refusal is on record. (2026-12-06T13:04:18Z)
 - Resolved: the agent deleted the sign-in copy `/tmp/ravintio-codex-e2e` (2026-12-06T13:06:47Z)
 - Run mode: autonomous (2026-12-06T13:06:47Z)
 - Scope Lock (happy path): the record lists each criterion as not verified, with the trial evidence beside it [source: draft-accepted (initiative)]
@@ -61,6 +60,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a reader mistakes the trial for a refusal, so the record says none is on file [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): the records live in `plan/`, so a session change loses nothing [source: draft-accepted (initiative)]
 - Scope Lock Complete. All four scenario paths captured.
+- Rework: the `Resolved:` time came ahead of its commit, so the agent set it to the commit time (2026-12-06T13:08:45Z)
 - Brief pulled in entry 0000699 and deleted its folder
 - Complete: P0 (2026-12-06T13:06:53Z)
 
@@ -84,12 +84,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Plan written inline, because the artifacts are short and share one fact
 - Complete: P1 (2026-12-06T13:07:47Z)
 
----
+### P2: Implement
 
-<!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})". -->
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T13:07:50Z` |
+| End | `2026-12-06T13:08:35Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
 - RED: unit-1 (2026-12-06T13:08:02Z)
 - GREEN: unit-1 (2026-12-06T13:08:02Z)
 - Done: unit-1 (docs, inline, none, 2026-12-06T13:08:02Z)
+- RED: unit-2 (2026-12-06T13:08:08Z)
+- GREEN: unit-2 (2026-12-06T13:08:23Z)
+- Done: unit-2 (docs, inline, none, 2026-12-06T13:08:23Z)
+- unit-1 and unit-2 have no executable check, so their RED and GREEN lines record no failing test
+- Lint: unit-1: prose-check: clean (2026-12-06T13:08:02Z)
+- Lint: unit-2: prose-check, docs-check, pack-facts, sync-installed: clean (2026-12-06T13:08:35Z)
+- Tests run: REQ-001: test-0000204-req-003-living-docs.sh, test-0000205-req-005-living-docs-and-counts.sh, test-0000643-req-006-docs.sh, test-0000640-codex-e2e-script.sh, test-0000042-req-008-pack-prose.sh, test-0000642-req-004-score-standard.sh: 6 passed (2026-12-06T13:08:35Z)
+- Decision applied (initiative chart): A full local suite run passes the tool time limit: the agent ran the suites for the touched files. CI runs the full suite.
+- Complete: P2 (2026-12-06T13:08:35Z)
+
+---
+
+<!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})". -->
 
 ---
 

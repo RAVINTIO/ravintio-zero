@@ -17,7 +17,7 @@ As a pack maintainer, I read which Codex criteria hold and which stay open, so t
 ## Functional Requirements
 - `plan/current/codex-criteria-record.md` lists the four criteria of entry 0000699 and assumptions A-001 and A-002. Each row holds a result and its evidence.
 - The record states the trial evidence and the 5-hour usage-limit stop.
-- `docs/architecture-overview.md` states in one sentence that no real run has verified the criteria. The sentence names entry 0000846.
+- `docs/architecture-overview.md` states in one sentence that no real run has verified the criteria. The sentence says a later build runs it.
 
 ## Acceptance Criteria
 - [ ] AC-1: each criterion has a result
@@ -32,7 +32,7 @@ As a pack maintainer, I read which Codex criteria hold and which stay open, so t
 - [ ] AC-3: the overview names the open work
   - Given `docs/architecture-overview.md`
   - When a reader reads the Codex e2e paragraph
-  - Then it says no real run has verified the criteria and names entry 0000846
+  - Then it says no real run has verified the criteria and a later build runs it
 
 ## Dependencies
 - none
