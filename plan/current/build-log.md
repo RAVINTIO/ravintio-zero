@@ -177,3 +177,4 @@ Complete: P2 (2026-12-06T03:26:20Z)
 | Parallel task batches | `0` |
 | Notes | The step reuses the P2 suite run. |
 
+- Docs edit pass: one cycle, one subagent (`sonnet`). It changed one phrase in `docs/architecture-overview.md` and one in ADR 0389. `prose-check.mjs` exit 0 and `docs-check.mjs` exit 0 (2026-12-06T03:27:56Z)

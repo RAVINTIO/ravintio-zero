@@ -14,7 +14,7 @@ version: "0.1.0"
 
 ## Context
 
-`gh pr checks --watch` exited 0 on PR 295 while the pipeline run listed no job (entry 0000690). It judges only the checks that GitHub lists at that moment. The chart of initiative 0000733 approves a wait read from `gh run list --branch {branch}`.
+`gh pr checks --watch` exited 0 on PR 295 while the pipeline run listed no job (entry 0000690). It judges only the checks that GitHub lists at that moment. The chart of initiative 0000733 approves a wait that reads `gh run list --branch {branch}`.
 
 ## Decision
 
