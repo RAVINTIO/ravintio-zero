@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** A hook rejects a Ready reply with no ready file
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 323
 
 ## What changed
 
