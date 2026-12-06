@@ -20,7 +20,7 @@ summary: "Results of the checks, the security review, and the execution evidence
 
 - REQ-001 AC-1 and AC-2: verified from the parsed job at `.github/workflows/ravintio.yml:237`.
 - REQ-002 AC-1 and AC-2: verified by running the client suite on a pack copy with no packages, with and without `RAVINTIO_REQUIRE_LANGFUSE=1`.
-- REQ-001 AC-3: not-verifiable here. It has the `CI` mark, so the first CI run of this pull request decides it.
+- REQ-001 AC-3: verified in CI run 47610005079. The job passed in 10 seconds, ran 25 client tests, and printed no `SKIP` line.
 
 ## Docs edit pass
 
@@ -30,5 +30,5 @@ summary: "Results of the checks, the security review, and the execution evidence
 ## For the reviewer
 
 - A repository admin must add `eval-langfuse-client` to the required checks. Backlog entry 0000812 files it.
-- The workflow runs `ubuntu-latest`, and the job assumes Node.js 22 or later. The first CI run shows whether that holds.
+- The job assumed Node.js 22 or later on `ubuntu-latest`, and the first CI run held that assumption.
 - `test-0000642-req-001-002-runner.sh` bans the text `eval-run` in any workflow. The job meets that rule with a suite variable. The ban suite keeps its text.

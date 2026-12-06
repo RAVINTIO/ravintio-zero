@@ -155,6 +155,9 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Base merge: merged the initiative branch after steps 4, 16, and 17 merged. ADR 0389 became 0392, backlog entry 0000802 became 0000812, and the agent rebuilt the backlog index (2026-12-06T04:56:19Z)
+- CI: all checks passed on PR 326, and the job eval-langfuse-client ran 25 client tests with no SKIP line (2026-12-06T04:56:19Z)
+- CI duration: 417s (run 47610005079, 2026-12-06T04:56:19Z)
 - Complete: P4 (2026-12-06T04:46:25Z)
 
 ---
