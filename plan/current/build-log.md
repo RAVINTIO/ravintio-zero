@@ -194,8 +194,8 @@ Complete: P3 (2026-12-06T03:38:17Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T03:38:41Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T03:49:22Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -203,3 +203,30 @@ Complete: P3 (2026-12-06T03:38:17Z)
 | Parallel task batches | `0` |
 | Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
 
+- Queue: no item named step 15. `initiative-queue.mjs check --step 15` exit 0.
+- Base merge before the PR, because step 0000737 merged. The conflicts were in `plan/backlog/.next-id`, `plan/backlog/index.md`, and both `component.yml` copies. The agent kept the higher counter and kept both script names in the manifest line. It took the base index with `git checkout --theirs` and rebuilt it with `backlog-index.mjs`.
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Id collisions: the new `id-collisions.mjs` command ran on the merge in progress. ADR 0389 became 0390, backlog 0000794 became 0000803, and backlog 0000795 became 0000804.
+- The merge commit then failed the docs check by one word in `docs/how-zero-works.md`. The agent cut one word from its own line and committed.
+- Tests run: 11 suites after the base merge, 0 failed (2026-12-06T03:49:22Z)
+- ADR 0390 entered `docs/decisions-index.md` before the docs check. `docs-check.mjs ship` passed.
+- PR 324: every check passed on head `ee7f0a92`. `pipeline-wait.mjs` exit 0 for the same head.
+- CI duration: 432s (run 47604538106, 2026-12-06T03:49:22Z)
+
+Complete: P4 (2026-12-06T03:49:22Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `89` |
+| Total agents spawned | `5` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `5` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
