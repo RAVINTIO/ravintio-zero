@@ -18,7 +18,7 @@ Security finding S-002 shows that any new final Resolved: line earns an uncounte
 
 ## Decision
 
-A session earns an uncounted resume only if a stop record held a stop at its start. A record stores the creation time of its build log, and a log of an older attempt never clears it. The wider cap is not adopted.
+A session earns an uncounted resume only if a stop record held a stop at its start. A record stores the creation time of its build log, and a log of an older attempt never clears it. The driver does not adopt the wider cap.
 
 ## Alternatives Considered
 

@@ -18,7 +18,7 @@ At Concurrency 4, four steps ran the full suite at once and one run took over 45
 
 ## Decision
 
-The chart accepts a Suite concurrency field with a default of 2. clean-clone-test.mjs takes a slot as a lock file before it runs and frees it on every exit. A step that waits prints the wait and its length. The default of 2 is the entry's stated value. The step took no wall-clock measurement.
+The chart accepts a Suite concurrency field. Its default is 2. clean-clone-test.mjs takes a slot as a lock file before it runs and frees it on every exit. A step that waits prints the wait and its length. The default of 2 comes from the entry. The step took no wall-clock measurement.
 
 ## Alternatives Considered
 
