@@ -35,7 +35,7 @@ Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
 
 ## Phases and Response Prefixes
 
-Every request is a feature change. It runs one route: the five-phase pipeline. Every response begins with the phase prefix. Messages shorten P3 to "Validate". Skills and the build log keep "Validate and Accept".
+<!-- rule: orc-one-route --> Every request is a feature change. It runs one route: the five-phase pipeline. Every response begins with the phase prefix. Messages shorten P3 to "Validate". Skills and the build log keep "Validate and Accept".
 
 | N | Phase | Prefix | Owner |
 |---|-------|--------|-------|
