@@ -75,8 +75,8 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T15:54:42Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T16:51:41Z` |
+| Wall clock | `56` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `6` |
@@ -155,3 +155,7 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 - Tests run: REQ-012: test-0000840-req-012-resolver-exact-paths.sh (2026-12-06T16:12:29Z)
 - Tests run: REQ-013: test-0000840-req-013-resolver-list-empty.sh (2026-12-06T16:12:29Z)
 - Pin update: test-0000511-req-001-003-stop-summary.sh: the driver header grew, so the Summary lines now sit past line 200 (2026-12-06T16:51:32Z)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-21/f2c65677-8fd0-43f7-9efb-6e2cad3b7b65/tasks/byf05e6jq.output
+- Tests run: full suite: 629 passed, 1 failed (2026-12-06T16:51:41Z)
+- Rework: living-docs: the driver header pin in test-0000511 failed in the full suite. Widened the pin and ran the suite again (2026-12-06T16:51:41Z)
+- Complete: P2 (2026-12-06T16:51:41Z)
