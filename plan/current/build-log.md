@@ -51,6 +51,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no failure has occurred
 - Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
 - Baseline suite started 2026-12-06T07:05:24Z in a clean clone, output at `/tmp/claude-step19/baseline.out`
+- Prepare run (2026-12-06T07:06:19Z): `codex-setup-e2e.sh --prepare` built `/tmp/ravintio-codex-e2e` with 3 passes, 0 failures, and no model call
+- Question: waiting for the trust record path (2026-12-06T07:06:19Z)
 
 ---
 
