@@ -10,9 +10,12 @@
 //
 // Output: every line starts with "I-C Run: status:". The lines are, in order:
 //   - the driver state: "driver running" if plan/.initiative-runner.lock exists, else "driver stopped"
-//   - the counts: "merged {m}, ready {r}, running {u}, pending {p} of {total}"
+//   - the counts: "merged {m}, ready {r}, running {u}, pending {p} of {total}, stopped {s}".
+//     The stopped count is the number of running steps with a live stop (0000840). It is a part
+//     of the running count, so older readers of the line keep working.
 //   - one "ready step {n} PR #{k}" line for each ready step
-//   - one "running step {n}" line for each running step
+//   - one "running step {n}" line for each running step with no live stop
+//   - one "stopped step {n}" line for each running step with a live stop
 //   - one "stop step {n}: {text}" line for each live stop, cut to 200 characters,
 //     or "no live stops"
 //   - one "warning: uncommitted backlog entry plan/backlog/{folder}" line for each folder
@@ -28,7 +31,11 @@
 //
 // Live stops: an open "Blocked:" or "Question:" line in the worktree build log
 // plan/.initiative-worktrees/step-{n}/plan/current/build-log.md, or in plan/current/build-log.md
-// for the step at the chart position. A later "Resolved:" line clears the earlier ones. A raw
+// for the step at the chart position. A line may start with a list marker such as "- ". A later
+// "Resolved:" line clears the earlier ones. The driver stop record
+// plan/.initiative-logs/step-{n}.stop.json also counts, through step-stops.mjs. Its line prints
+// as a stop. A record whose "resolved" count is below the count of Resolved: lines in the build
+// log is cleared. The script ignores a malformed, foreign, or symlinked record without an error. A raw
 // "I-D Advance: Blocked: queue stopped on step {n}" line in plan/.initiative-logs/step-{n}.log
 // also counts. Log text is data. The script prints only the matched stop line.
 //
@@ -40,16 +47,19 @@
 //   0  The view printed.
 //   1  A bad argument, a missing initiative, or a refused symlink.
 //
-// It has no dependencies beyond Node, git, initiative-chart.mjs, and backlog-uncommitted.mjs.
+// It has no dependencies beyond Node, git, initiative-chart.mjs, backlog-uncommitted.mjs, and
+// step-stops.mjs.
 //
 // Importing the file runs nothing. It exports collect, Stop, and the path readers, which
-// console-read.mjs uses so the console status never forks from this view (0000641).
+// console-read.mjs uses so the console status never forks from this view (0000641). The collect
+// result also holds stopped, the set of running steps with a live stop.
 
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseChart } from './initiative-chart.mjs';
 import { uncommittedEntries } from './backlog-uncommitted.mjs';
+import { openStopRecord } from './step-stops.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -101,6 +111,7 @@ export function field(text, name) {
   return m ? m[1].trim() : '';
 }
 
+const MARKER = /^[-*+]\s+/;
 const CLOCK = /^\d\d:\d\d\s+/;
 const OPEN = /^[A-Za-z0-9-]+(?: [A-Za-z]+)?:\s*(Blocked|Question):/;
 const CLOSE = /^[A-Za-z0-9-]+(?: [A-Za-z]+)?:\s*Resolved:/;
@@ -109,11 +120,31 @@ const CLOSE = /^[A-Za-z0-9-]+(?: [A-Za-z]+)?:\s*Resolved:/;
 function openStops(text) {
   let open = [];
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim().replace(CLOCK, '');
+    const line = raw.trim().replace(MARKER, '').replace(CLOCK, '');
     if (CLOSE.test(line)) open = [];
     else if (OPEN.test(line)) open.push(line);
   }
   return open;
+}
+
+// The count of Resolved: lines that step-stops.mjs counts against a stop record.
+const RESOLVED_COUNT = /^\s*(?:[-*+]\s+)?Resolved:/;
+const resolvedCount = (text) => text.split(/\r?\n/).filter((l) => RESOLVED_COUNT.test(l)).length;
+
+// The line of the stop record of a step, or null. A missing, malformed, symlinked, or foreign
+// record gives null, and so does a record that a later Resolved: line has cleared (0000840).
+// The reader only loads the record. It never calls observe, so it writes nothing.
+function recordedStop(root, n, featureId, logText) {
+  try {
+    const record = openStopRecord(root, n, featureId);
+    const line = record ? record.line() : null;
+    if (line === null) return null;
+    const file = readText(root, `${LOGS}/step-${n}.stop.json`);
+    if (file === null || resolvedCount(logText ?? '') > Number(JSON.parse(file).resolved)) return null;
+    return line;
+  } catch {
+    return null;
+  }
 }
 
 const QUEUE_STOP = /^(?:\d\d:\d\d )?(I-D Advance: Blocked: queue stopped on step ([1-9][0-9]{0,2})\b.*)$/;
@@ -150,15 +181,15 @@ export function collect(root) {
     const text = cut(line.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim(), MAX_STOP);
     if (!stops.get(n).includes(text)) stops.get(n).push(text);
   };
-  const known = new Set(chart.steps.map((s) => s.step));
-  for (const n of known) {
+  const position = Number(field(initiative, 'position'));
+  for (const st of chart.steps) {
+    const n = st.step;
     const text = readText(root, `${WORKTREES}/step-${n}/plan/current/build-log.md`);
     if (text !== null) for (const l of openStops(text)) add(n, l);
-  }
-  const position = Number(field(initiative, 'position'));
-  if (known.has(position)) {
-    const text = readText(root, BUILD_LOG);
-    if (text !== null) for (const l of openStops(text)) add(position, l);
+    const mainText = n === position ? readText(root, BUILD_LOG) : null;
+    if (mainText !== null) for (const l of openStops(mainText)) add(n, l);
+    const recorded = recordedStop(root, n, st.featureId, text ?? mainText);
+    if (recorded !== null) add(n, recorded);
   }
   for (const name of listDir(root, LOGS)) {
     if (!/^step-[1-9][0-9]{0,2}\.log$/.test(name)) continue;
@@ -169,7 +200,9 @@ export function collect(root) {
       if (m) add(Number(m[2]), m[1]);
     }
   }
-  return { chart, merged, ready, running, pending, stops };
+  // A running step with an open stop is stopped, not running.
+  const stopped = new Set([...running].filter((n) => stops.has(n)));
+  return { chart, merged, ready, running, stopped, pending, stops };
 }
 
 function main(argv) {
@@ -182,9 +215,9 @@ function main(argv) {
   refuseLinks(root, LOCK);
   refuseLinks(root, BACKLOG);
   out(`${PREFIX} driver ${existsSync(join(root, LOCK)) ? 'running' : 'stopped'}`);
-  out(`${PREFIX} merged ${s.merged.size}, ready ${s.ready.size}, running ${s.running.size}, pending ${s.pending} of ${s.chart.steps.length}`);
+  out(`${PREFIX} merged ${s.merged.size}, ready ${s.ready.size}, running ${s.running.size}, pending ${s.pending} of ${s.chart.steps.length}, stopped ${s.stopped.size}`);
   for (const n of [...s.ready.keys()].sort((a, b) => a - b)) out(`${PREFIX} ready step ${n} PR #${s.ready.get(n)}`);
-  for (const n of [...s.running].sort((a, b) => a - b)) out(`${PREFIX} running step ${n}`);
+  for (const n of [...s.running].sort((a, b) => a - b)) out(`${PREFIX} ${s.stopped.has(n) ? 'stopped' : 'running'} step ${n}`);
   const nums = [...s.stops.keys()].sort((a, b) => a - b);
   if (nums.length === 0) out(`${PREFIX} no live stops`);
   for (const n of nums) for (const t of s.stops.get(n)) out(`${PREFIX} stop step ${n}: ${t}`);

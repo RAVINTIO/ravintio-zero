@@ -19,7 +19,7 @@ As a coordinator, I see a running step with an open Blocked: line as stopped, so
 - `initiative-status.mjs` reads the build log of each running step. It already lists an open `Blocked:` or `Question:` line as `stop step {n}`.
 - A step with an open stop prints `stopped step {n}` and no `running step {n}` line.
 - The open-stop reader also matches a line that starts with a list marker, such as `- ` or `* `.
-- The counts line moves a stopped step from `running` to a `stopped` count.
+- The counts line ends with `, stopped {s}`. The `running` count still includes stopped steps, because three suites pin it.
 
 ## Acceptance Criteria
 - [ ] AC-1: An open stop reads as stopped
