@@ -41,8 +41,10 @@ Both runners give each suite a temporary global git config that holds `user.useC
 
 ## Test scope in a run
 
-A TDD cycle runs the new test and the tests that cover the changed files. P3 runs
+A TDD cycle runs the new test and the tests that cover the changed files. P2 runs
 the full suite once, in a clean clone of `HEAD`, with `scripts/clean-clone-test.mjs`.
+If `scripts/suite-reuse.mjs check` exits 0, P3 reuses that run. If not, P3 runs the
+suite again in a clean clone.
 `scripts/baseline-failures.mjs` compares the failed suites with the ones P0
 recorded, so P3 stops only on a new failure. `record` refuses runner output with no
 `Feature suites:` line, and `check` refuses a missing baseline file. `testing-standards.md` section 9
@@ -91,7 +93,33 @@ Git ignores `.claude/skills/`, so the tree check cannot see it. Both runners
 list that folder before the first suite and after the last. If a suite adds or
 removes a path, the run fails and names it with `Skills changed during the run`.
 
-You can also run a single suite directly:
+### Named suites
+
+To run some suites, name them as arguments:
+
+```bash
+RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh test-commit-msg-hook.sh regression/test-0000036-req-001-003-runner.sh
+```
+
+An argument takes one of these forms:
+
+- a file name
+- `regression/{name}`
+- a path to a suite in `tests/` or `tests/regression/`
+
+If both folders hold a file name, the runner picks the suite in `tests/`. A named run gives each suite the same environment as a full run (0000744). It also keeps these parts of a full run:
+
+- the pre-flight
+- the tree check
+- the totals lines
+
+The runner runs named regression suites after the other named suites. If an argument names no suite, the runner runs nothing and exits 2. If you name a suite and also set `RAVINTIO_SHARD`, the runner exits 2.
+
+### Time limit
+
+By default, each suite can run for 1800 seconds. `RAVINTIO_SUITE_TIMEOUT` sets another limit in whole seconds. At the limit, the runner stops the suite and its child processes. It prints `Suite passed its time limit of {n} s: {name}` and lists the name under `Timed out suites:`. The runner counts that suite as failed. The limit needs `perl` and `ps`. Without `perl`, the runner prints one warning and sets no limit. `run-tests.ps1` takes no suite names and sets no limit.
+
+You can also run a single suite directly, without the runner's environment:
 
 ```bash
 bash ravintio-zero/tests/test-commit-msg-hook.sh

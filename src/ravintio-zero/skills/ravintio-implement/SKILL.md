@@ -92,19 +92,18 @@ Every requirement must have a mapped test whose name includes the requirement ID
 <!-- rule: implement-inline-unit -->
 - **An inline unit runs the TDD loop in your own context.** It is a unit of class `content` that applies agreed text or changes one file. Write its failing test, then run `node ravintio-zero/scripts/build-log-mark.mjs RED {unit}`. Make the change, run the test, then run the script with `GREEN {unit}`. Then run it with `Done {unit} --class content --tier inline --effort none`. The script reads the clock and appends the `RED:`, `GREEN:`, and `Done:` lines, so never type a time. It dispatches no subagent and skips the refactor step and the improvement loop.
 
-<!-- rule: implement-non-inline-subagents -->
-- **A unit that is not inline still runs the test-writer, implementer, and refactor subagents.** The loop above applies to it unchanged.
+- <!-- rule: implement-non-inline-subagents --> **A unit that is not inline still runs the test-writer, implementer, and refactor subagents.** The loop above applies to it unchanged.
+- <!-- rule: implement-unit-check --> **Check each unit at its `Done:` line.** After each `Done:` line, run `node ravintio-zero/scripts/build-log-check.mjs --unit {unit}`. Fix each finding before the next unit starts.
 
 ## Test scope
 
 <!-- rule: implement-affected-tests -->
-- **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite.
+- **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite. In the pack repo, name those suites to the runner, as `RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh {suite} {suite}`. Never run them in a hand-written loop, which lacks the runner's environment and time limit.
 
 <!-- rule: implement-full-suite-once -->
-- **One full suite run before P2 completes.** After the last requirement is GREEN, write docs before the suite starts. Then start one full suite run in the background with the command that `node ravintio-zero/scripts/baseline-command.mjs` prints, and change no file until it ends. The runner fails on a changed tree. Fix any failure before you close P2.
+- **One full suite run before P2 completes.** After the last requirement is GREEN, write docs before the suite starts. Commit your work. Then start one full suite run in the background as `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "{command}"`. `node ravintio-zero/scripts/baseline-command.mjs` prints `{command}`. Give the run a `timeout` of 7200000. Add no command after the clone command, because `suite-reuse.mjs` needs the exit line last. Keep the background output file outside the repo and add no redirect. If the host gives no task output file, save the output outside the repo. Then change no file until the run ends. After it ends, log `Suite output: {path}` in the build log. Fix any failure before you close P2.
 
-<!-- rule: implement-tests-run-line -->
-- **Record the tests.** After each cycle, append `Tests run: REQ-{nnn}: {test files} ({ISO-8601 timestamp})` to the build log. After the full run, append `Tests run: full suite: {n} passed, {m} failed ({ISO-8601 timestamp})`.
+- <!-- rule: implement-tests-run-line --> **Record the tests.** After each cycle, append `Tests run: REQ-{nnn}: {test files} ({ISO-8601 timestamp})` to the build log. After the full run, append `Tests run: full suite: {n} passed, {m} failed ({ISO-8601 timestamp})`.
 
 ## Improvement loop
 
@@ -116,6 +115,8 @@ Every requirement must have a mapped test whose name includes the requirement ID
 - **Implement against the requirements.** The OpenAPI spec defines the contract. Do not add or remove endpoints. Follow the ADRs. Flag a wrong ADR rather than overriding it silently. Do not introduce technology the stack does not declare.
 - <!-- rule: rm-impl-schema-changes --> **Schema changes.** Write a migration proposal at `src/{component-id}/docs/migrations/proposed-{desc}.md` and STOP for human approval in both run modes, with `P2 Implement: Blocked: schema change proposed at {path}. Approve or reject the migration proposal.` (agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`). Never modify a schema directly. Destructive operations (drop, rename) always stop. This is a hard limit. In an initiative step, a chart-approved additive change does not stop (see `ravintio-zero/standards/roadmap-standards.md`).
 - <!-- rule: implement-hook-block --> **Hook blocks.** Never reword, split, encode, or reorder a command to get past a hook block. Read `ravintio-zero/standards/hook-enforcement.md`, then use a sanctioned route from it, or log `Blocked:` and stop.
+- <!-- rule: implement-test-preflight --> **New test files.** After you add a file under a `tests/` folder, run the test runner's pre-flight check, if it has one. In the pack repo, run `RAVINTIO_TEST_QUIET=1 RAVINTIO_PREFLIGHT_ONLY=1 bash ravintio-zero/tests/run-tests.sh`. Fix each `Undiscovered file` line before the commit.
+- <!-- rule: implement-lint-before-commit --> **Lint before each unit commit.** Run the lint and format commands that the stack declaration in `design.md` names. Fix each finding. Then, before each unit commit, append `Lint: {unit}: {command}: clean ({ISO-8601 timestamp})` to the build log. If the declaration names no command, append `Lint: {unit}: none declared ({ISO-8601 timestamp})`. In the pack repo, run `prose-check.mjs check`, `pack-facts.mjs --check`, and `sync-installed.mjs --check` from `ravintio-zero/scripts/`.
 - **Data ownership.** Never write to data owned by another component. Create a data contract before writing any schema code for a component that owns data.
 - **Rollbacks are human-initiated, never automatic.** No agent rolls back a deployment, migration, or artifact on its own.
 - **Deviation.** If implementation deviates from the spec, plan, or design, update the affected `plan/` or `docs/` artifacts in the same commit. Record the deviation in `docs/quirks.md` and the component manifest, or stop and ask when continuing would be wasteful.

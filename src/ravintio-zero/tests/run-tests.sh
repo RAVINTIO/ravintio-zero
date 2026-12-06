@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Test runner for ravintio-zero tests
-# Usage: bash ravintio-zero/tests/run-tests.sh
-#
+# Usage: bash ravintio-zero/tests/run-tests.sh [suite ...]
+#   With no suite, every suite runs. A suite is a file name, regression/{name}, or a path (0000744).
 # Environment:
+#   RAVINTIO_SUITE_TIMEOUT=<s>  seconds each suite may run, default 1800 (0000744 ADR-0388)
+#   RAVINTIO_TIMEOUT_NO_PERL=1  run with no time limit, as on a machine with no perl
 #   RAVINTIO_PWSH=<path>        PowerShell 7 program to run .ps1 suites (default: pwsh)
 #   RAVINTIO_REQUIRE_PWSH=1     fail the run when pwsh is missing (0000036 ADR-002)
 #   RAVINTIO_PREFLIGHT_ONLY=1   check for stray files, run no suite, and exit
@@ -30,6 +32,77 @@ unset RAVINTIO_INITIATIVE_STEP RAVINTIO_INITIATIVE_ROOT RAVINTIO_INITIATIVE_CONT
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGRESSION_DIR="$SCRIPT_DIR/regression"
 PWSH="${RAVINTIO_PWSH:-pwsh}"
+
+# ── Arguments and time limit (0000744) ───────────────────────────────────────
+#
+# Every suite name and the limit are checked here, so a bad request runs nothing.
+SUITE_LIMIT="${RAVINTIO_SUITE_TIMEOUT:-1800}"
+if ! [[ "$SUITE_LIMIT" =~ ^[1-9][0-9]{0,5}$ ]]; then
+  echo "RAVINTIO_SUITE_TIMEOUT must be a whole number of seconds from 1, not '$SUITE_LIMIT'"
+  exit 2
+fi
+
+NAMED=$#
+NAMED_FEATURE=()
+NAMED_REGRESSION=()
+if [ "$NAMED" -gt 0 ] && [ -n "${RAVINTIO_SHARD:-}" ]; then
+  echo "RAVINTIO_SHARD cannot be set when you name suites"
+  exit 2
+fi
+for arg in "$@"; do
+  case "$arg" in
+    regression/*) file="$SCRIPT_DIR/$arg"; [ -f "$file" ] || file="$arg" ;;
+    */*) file="$arg" ;;
+    *) file="$SCRIPT_DIR/$arg"; [ -f "$file" ] || file="$REGRESSION_DIR/$arg" ;;
+  esac
+  base="$(basename "$file")"
+  parent="$(dirname "$file")"
+  case "$base" in test-*.sh|test-*.ps1) ;; *) parent="" ;; esac
+  if [ -f "$file" ] && [ -n "$parent" ] && [ "$parent" -ef "$SCRIPT_DIR" ]; then
+    NAMED_FEATURE+=("$SCRIPT_DIR/$base")
+  elif [ -f "$file" ] && [ -n "$parent" ] && [ "$parent" -ef "$REGRESSION_DIR" ]; then
+    NAMED_REGRESSION+=("$REGRESSION_DIR/$base")
+  else
+    echo "No such suite in $SCRIPT_DIR: $arg"
+    exit 2
+  fi
+done
+
+# Runs its arguments for at most $1 seconds (0000744 ADR-0388). At the limit it ends the command
+# and its child processes and exits 124. A command that exits 124 by itself exits 1 instead.
+LIMIT_PL='
+use strict; use warnings;
+my $limit = shift @ARGV;
+my $pid = fork();
+defined $pid or die "fork: $!\n";
+if (!$pid) { exec { $ARGV[0] } @ARGV; exit 127 }
+my $late = 0;
+$SIG{ALRM} = sub {
+  $late = 1;
+  my %kids;
+  for (`ps -A -o pid= -o ppid=`) { my ($p, $pp) = split; push @{ $kids{$pp} }, $p }
+  my @tree = ($pid);
+  for (my $i = 0; $i < @tree; $i++) { push @tree, @{ $kids{ $tree[$i] } || [] } }
+  kill "TERM", @tree;
+  sleep 2;
+  kill "KILL", @tree;
+};
+alarm $limit;
+my $status;
+while (1) {
+  my $got = waitpid($pid, 0);
+  if ($got == $pid) { $status = $?; last }
+  die "waitpid: $!\n" unless $!{EINTR};
+}
+alarm 0;
+exit 124 if $late;
+my $code = $status & 127 ? 128 + ($status & 127) : $status >> 8;
+exit($code == 124 ? 1 : $code);
+'
+HAVE_PERL=1
+if [ "${RAVINTIO_TIMEOUT_NO_PERL:-0}" = "1" ] || ! command -v perl >/dev/null 2>&1; then
+  HAVE_PERL=0
+fi
 
 # Every exported RAVINTIO_ variable except the three that pass through is removed for each suite.
 CLEAR_ARGS=()
@@ -112,6 +185,7 @@ TOTAL_PASS=0
 TOTAL_FAIL=0
 PS_SKIPPED=0
 FAILED_SUITES=()
+TIMED_OUT=()
 
 # ── Pre-flight: every file under tests/ is a suite or a known non-suite ──────
 #
@@ -227,19 +301,34 @@ in_shard() {
 HAVE_PWSH=0
 command -v "$PWSH" >/dev/null 2>&1 && HAVE_PWSH=1
 
-# Runs one suite and prints its name. Returns 0 on pass, 1 on fail, and 2 when
-# a PowerShell suite can't run because pwsh is missing. With
-# RAVINTIO_TEST_QUIET=1 the output of a passing suite is dropped, and a
-# failing suite prints its output with its name once (0000151 req-008).
+if [ "$HAVE_PERL" -eq 0 ]; then
+  echo "perl not available: suites run with no time limit"
+elif [ "${RAVINTIO_TEST_QUIET:-0}" != "1" ]; then
+  echo "Time limit: $SUITE_LIMIT s for each suite"
+fi
+
+# Runs one suite and prints its name. Returns 0 on pass, 1 on fail, 2 when a
+# PowerShell suite can't run because pwsh is missing, and 3 when the suite passes
+# its time limit. With RAVINTIO_TEST_QUIET=1 the output of a passing suite is
+# dropped, and a failing suite prints its output with its name once (0000151
+# req-008). Quiet output goes to a file, so a process that outlives its suite
+# can't hold the runner (0000744).
 run_one() {
-  local file="$1" quiet_out code name
+  local file="$1" quiet_file quiet_out code name
   name="$(basename "$file")"
   if [ "${RAVINTIO_TEST_QUIET:-0}" = "1" ]; then
     case "$file" in
       *.ps1) [ "$HAVE_PWSH" -eq 0 ] && return 2 ;;
     esac
-    quiet_out="$(run_suite_body "$file" 2>&1)"
+    quiet_file="$(mktemp "${TMPDIR:-/tmp}/ravintio-suite.XXXXXX")" || quiet_file=""
+    if [ -z "$quiet_file" ]; then
+      echo "mktemp gave no file for the output of $name"
+      return 1
+    fi
+    run_suite_body "$file" >>"$quiet_file" 2>&1
     code=$?
+    quiet_out="$(cat "$quiet_file")"
+    rm -f "$quiet_file"
     if [ "$code" -ne 0 ]; then
       case "$quiet_out" in
         *"--- $name ---"*) ;;
@@ -247,7 +336,8 @@ run_one() {
       esac
       printf '%s\n' "$quiet_out"
     fi
-    return "$code"
+    suite_result "$code" "$name"
+    return
   fi
   echo ""
   echo "--- $name ---"
@@ -260,13 +350,34 @@ run_one() {
       ;;
   esac
   run_suite_body "$file"
+  suite_result "$?" "$name"
 }
 
-run_suite_body() {
+# Maps the exit code of a suite to the result of run_one. Only 0 is a pass.
+suite_result() {
   case "$1" in
-    *.ps1) env ${CLEAR_ARGS[@]+"${CLEAR_ARGS[@]}"} RAVINTIO_TEMP_PATH_LIMIT=4096 "$PWSH" -NoProfile -File "$1" ;;
-    *) env ${CLEAR_ARGS[@]+"${CLEAR_ARGS[@]}"} RAVINTIO_TEMP_PATH_LIMIT=4096 bash "$1" ;;
+    0) return 0 ;;
+    124) echo "Suite passed its time limit of $SUITE_LIMIT s: $2"; return 3 ;;
+    *) return 1 ;;
   esac
+}
+
+# Exits 124 only when the suite passes its time limit.
+run_suite_body() {
+  local cmd code
+  case "$1" in
+    *.ps1) cmd=("$PWSH" -NoProfile -File "$1") ;;
+    *) cmd=(bash "$1") ;;
+  esac
+  cmd=(env ${CLEAR_ARGS[@]+"${CLEAR_ARGS[@]}"} RAVINTIO_TEMP_PATH_LIMIT=4096 "${cmd[@]}")
+  if [ "$HAVE_PERL" -eq 1 ]; then
+    perl -e "$LIMIT_PL" "$SUITE_LIMIT" "${cmd[@]}"
+    return
+  fi
+  "${cmd[@]}"
+  code=$?
+  [ "$code" -eq 124 ] && code=1
+  return "$code"
 }
 
 run_suite() {
@@ -274,6 +385,7 @@ run_suite() {
   case $? in
     0) TOTAL_PASS=$((TOTAL_PASS + 1)) ;;
     2) PS_SKIPPED=$((PS_SKIPPED + 1)) ;;
+    3) TOTAL_FAIL=$((TOTAL_FAIL + 1)); FAILED_SUITES+=("$(basename "$1")"); TIMED_OUT+=("$(basename "$1")") ;;
     *) TOTAL_FAIL=$((TOTAL_FAIL + 1)); FAILED_SUITES+=("$(basename "$1")") ;;
   esac
 }
@@ -281,7 +393,13 @@ run_suite() {
 # Every test-*.sh and test-*.ps1 in this directory is discovered and run
 # automatically. No suite needs to be registered by hand (backlog 0000004:
 # hardcoded list silently skipped 5 of 14 suites, including this feature's own).
-for suite in "$SCRIPT_DIR"/test-*.sh "$SCRIPT_DIR"/test-*.ps1; do
+# A named run takes only the suites in the arguments (0000744).
+if [ "$NAMED" -gt 0 ]; then
+  FEATURE_TESTS=(${NAMED_FEATURE[@]+"${NAMED_FEATURE[@]}"})
+else
+  FEATURE_TESTS=("$SCRIPT_DIR"/test-*.sh "$SCRIPT_DIR"/test-*.ps1)
+fi
+for suite in ${FEATURE_TESTS[@]+"${FEATURE_TESTS[@]}"}; do
   [ -e "$suite" ] || continue
   in_shard || continue
   run_suite "$suite"
@@ -296,12 +414,16 @@ echo ""
 echo "=== Regression Suite ==="
 
 REGRESSION_TESTS=()
-for regression_test in "$REGRESSION_DIR"/test-*.sh "$REGRESSION_DIR"/test-*.ps1; do
-  [ -e "$regression_test" ] && REGRESSION_TESTS+=("$regression_test")
-done
+if [ "$NAMED" -gt 0 ]; then
+  REGRESSION_TESTS=(${NAMED_REGRESSION[@]+"${NAMED_REGRESSION[@]}"})
+else
+  for regression_test in "$REGRESSION_DIR"/test-*.sh "$REGRESSION_DIR"/test-*.ps1; do
+    [ -e "$regression_test" ] && REGRESSION_TESTS+=("$regression_test")
+  done
+fi
 
 if [ "${#REGRESSION_TESTS[@]}" -eq 0 ]; then
-  echo "  No regression tests yet."
+  if [ "$NAMED" -gt 0 ]; then echo "  No regression suite named."; else echo "  No regression tests yet."; fi
 else
   for regression_test in "${REGRESSION_TESTS[@]}"; do
     in_shard || continue
@@ -309,6 +431,7 @@ else
     case $? in
       0) REGRESSION_PASS=$((REGRESSION_PASS + 1)) ;;
       2) PS_SKIPPED=$((PS_SKIPPED + 1)) ;;
+      3) REGRESSION_FAIL=$((REGRESSION_FAIL + 1)); FAILED_SUITES+=("regression/$(basename "$regression_test")"); TIMED_OUT+=("regression/$(basename "$regression_test")") ;;
       *) REGRESSION_FAIL=$((REGRESSION_FAIL + 1)); FAILED_SUITES+=("regression/$(basename "$regression_test")") ;;
     esac
   done
@@ -349,6 +472,10 @@ echo "Regression suite:  $REGRESSION_PASS passed, $REGRESSION_FAIL failed."
 if [ "${#FAILED_SUITES[@]}" -gt 0 ]; then
   echo "Failed suites:"
   for failed_suite in "${FAILED_SUITES[@]}"; do echo "  $failed_suite"; done
+fi
+if [ "${#TIMED_OUT[@]}" -gt 0 ]; then
+  echo "Timed out suites:"
+  for late_suite in "${TIMED_OUT[@]}"; do echo "  $late_suite"; done
 fi
 if [ "$PS_SKIPPED" -gt 0 ]; then
   echo "Skipped $PS_SKIPPED PowerShell suites: pwsh not found"

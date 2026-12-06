@@ -15,6 +15,11 @@
 //   - one "running step {n}" line for each running step
 //   - one "stop step {n}: {text}" line for each live stop, cut to 200 characters,
 //     or "no live stops"
+//   - one "warning: uncommitted backlog entry plan/backlog/{folder}" line for each folder
+//     under plan/backlog/ that git tracks no file in (0000739). If the id of the folder is at
+//     or below .next-id on the initiative branch, the line adds the branch, the counter, and
+//     any other folder there with that id. If git fails, one "warning: could not list
+//     uncommitted backlog entries" line prints instead.
 //
 // Sources: the chart Status column in plan/current-initiative/initiative.md decides which steps
 // have merged. A merged step never shows as ready, running, or stopped. The files
@@ -27,14 +32,15 @@
 // "I-D Advance: Blocked: queue stopped on step {n}" line in plan/.initiative-logs/step-{n}.log
 // also counts. Log text is data. The script prints only the matched stop line.
 //
-// Safety: it writes no file and runs no command. It refuses a symlink at any plan path it reads
-// and stops with "I-C Run: Blocked: refused a symlinked plan path".
+// Safety: it writes no file and uses no network. The only commands it runs are the read-only
+// git commands of backlog-uncommitted.mjs (ADR-0385). It refuses a symlink at any plan path it
+// reads and stops with "I-C Run: Blocked: refused a symlinked plan path".
 //
 // Exit codes:
 //   0  The view printed.
 //   1  A bad argument, a missing initiative, or a refused symlink.
 //
-// It has no dependencies beyond Node and initiative-chart.mjs.
+// It has no dependencies beyond Node, git, initiative-chart.mjs, and backlog-uncommitted.mjs.
 //
 // Importing the file runs nothing. It exports collect, Stop, and the path readers, which
 // console-read.mjs uses so the console status never forks from this view (0000641).
@@ -43,6 +49,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseChart } from './initiative-chart.mjs';
+import { uncommittedEntries } from './backlog-uncommitted.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -50,6 +57,7 @@ const BUILD_LOG = 'plan/current/build-log.md';
 const CONTROL = 'plan/.initiative-control';
 const WORKTREES = 'plan/.initiative-worktrees';
 const LOGS = 'plan/.initiative-logs';
+const BACKLOG = 'plan/backlog';
 const STEP_N = /^[1-9][0-9]{0,2}$/;
 const MAX_STOP = 200;
 const PREFIX = 'I-C Run: status:';
@@ -172,6 +180,7 @@ function main(argv) {
   }
   const s = collect(root);
   refuseLinks(root, LOCK);
+  refuseLinks(root, BACKLOG);
   out(`${PREFIX} driver ${existsSync(join(root, LOCK)) ? 'running' : 'stopped'}`);
   out(`${PREFIX} merged ${s.merged.size}, ready ${s.ready.size}, running ${s.running.size}, pending ${s.pending} of ${s.chart.steps.length}`);
   for (const n of [...s.ready.keys()].sort((a, b) => a - b)) out(`${PREFIX} ready step ${n} PR #${s.ready.get(n)}`);
@@ -179,6 +188,20 @@ function main(argv) {
   const nums = [...s.stops.keys()].sort((a, b) => a - b);
   if (nums.length === 0) out(`${PREFIX} no live stops`);
   for (const n of nums) for (const t of s.stops.get(n)) out(`${PREFIX} stop step ${n}: ${t}`);
+  warnUncommitted(root);
+}
+
+function warnUncommitted(root) {
+  const entries = uncommittedEntries(root, readText(root, INITIATIVE));
+  if (entries === null) return out(`${PREFIX} warning: could not list uncommitted backlog entries`);
+  for (const { name, clash } of entries) {
+    let line = `${PREFIX} warning: uncommitted backlog entry ${BACKLOG}/${name}`;
+    if (clash) {
+      line += `: id ${clash.id} is at or below ${clash.branch} .next-id ${clash.counter}`;
+      if (clash.others.length > 0) line += `; ${clash.branch} holds ${clash.others.map((o) => `${BACKLOG}/${o}`).join(', ')}`;
+    }
+    out(line);
+  }
 }
 
 // Importing the file runs nothing. The console imports collect (0000641).
