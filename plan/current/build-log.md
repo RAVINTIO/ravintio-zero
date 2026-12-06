@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:20:37Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-06T02:23:11Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -58,3 +58,19 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Queue: items step-session-strict-ack and subagent-writes-past-a-refused-write name step 16. Filed as backlog entries 0000794 and 0000795.
 - Track: light, accepted by the chart
 - Version: 0.202.0 planned (minor over 0.201.0)
+- Complete: P0 (2026-12-06T02:23:11Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:23:11Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | one requirement, so planned inline |
+
