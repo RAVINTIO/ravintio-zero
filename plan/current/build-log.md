@@ -118,14 +118,19 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T15:21:40Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T15:22:25Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Suite: reused the P2 run (suite-reuse.mjs verdict `reuse: bfb9bf768c8ab3c8850c80b0d287709790eb48f9`), baseline check found no new failure.
+- Docs edit pass: changed docs `docs/architecture-overview.md` and `docs/adr/0394-trace-each-process-step-to-a-rule.md`, 1 cycle, prose-check exit 0, no subagent for a one-paragraph change.
+- Decision applied (initiative chart): criteria rows for step 20 are `The full suite passes`, checked in CI
+- Complete: P3 (2026-12-06T15:22:25Z)
 
 ---
 - RED: trace-suite (2026-12-06T13:42:35Z)
