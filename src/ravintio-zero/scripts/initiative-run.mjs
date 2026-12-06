@@ -133,8 +133,7 @@
 //     rewrites the file, and carries on. With no single PR it stops (0000442, ADR-0304).
 //     A running file without ready restarts the session in the existing worktree, after a
 //     fast-forward onto the initiative ref if the step has no commit of its own ("Refreshed:",
-//     0000599). A step with a commit of its own gets the ref merged in, with the shared files
-//     resolved and ids renumbered ("Merged:", 0000740). A conflict elsewhere stops the run. If a session ends with no ready file, the driver writes ready and prints "Queued:"
+//     0000599). A step with commits gets the ref merged in ("Merged:", 0000740). If a session ends with no ready file, the driver writes ready and prints "Queued:"
 //     for an open PR with a green, archived head into the initiative branch (0000674, ADR-0362).
 //   - Each concurrent step also keeps a stop record. See "Stop records" below.
 //   - Before the queue removes a step worktree, the driver lists the untracked files under

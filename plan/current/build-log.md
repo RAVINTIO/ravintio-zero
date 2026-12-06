@@ -146,6 +146,7 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 
 - Queue: items driver-limits-concurrent-suites, held-chart-checks-a-pre-approved-target, held-ci-marker-order-in-an-initiative-step, held-design-names-a-hidden-ui-element, held-stale-index-fails-the-closing-push, shared-files-for-how-zero-works, status-shows-open-step-stops, watcher-heartbeat-last-event, and watcher-shows-running-suite hold a committed destination
 - Docs: how-zero-works.md updated for the restart merge, and item 4 shortened to stay within the word limit (2026-12-06T06:04:23Z)
+- Rework: REQ-001: CI shard 4 failed two suites. The driver header edit pushed the Summary line past line 200, and item 9 of how-zero-works.md held two sentences. The agent fixed both and ran 58 suites that name the driver or the doc (2026-12-06T06:17:57Z)
 - Complete: P4 (2026-12-06T06:04:30Z)
 
 ---
@@ -161,6 +162,6 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 | Phases using parallelism | `0` |
 | Primary tier agent calls | `0` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `0` |
+| Self-corrections | `1` |
 | Phases skipped | `none` |
 

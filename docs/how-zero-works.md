@@ -47,7 +47,7 @@ summary: "The steps of a feature run and of an initiative."
 6. The initiative skill cuts the initiative branch from `main` and pushes it in I-B Activate.
 7. The initiative skill lands the active chart on that branch through a coordinator pull request.
 8. The initiative skill starts the driver and the watch script as background tasks.
-9. The driver starts each step with a free lane and merged `After` steps in I-C Run. A restart merges in the tip.
+9. The driver starts each ready step in I-C Run and merges the tip on a restart.
 10. The step session runs one feature from P0 to P4 in its own worktree with no human present.
 11. The step session reserves each id at or above the counter on the initiative branch.
 12. The initiative skill reports each phase event and stop from the watch script to the human.
