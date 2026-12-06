@@ -140,8 +140,8 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T15:23:00Z` |
-| End | `2026-12-06T15:23:00Z` |
-| Wall clock | `1` |
+| End | `2026-12-06T15:33:54Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -149,7 +149,8 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
-- Complete: P4 (2026-12-06T15:23:00Z)
+- CI duration: 459s (run 47666855532, 2026-12-06T15:33:48Z)
+- Complete: P4 (2026-12-06T15:33:54Z)
 
 ---
 - RED: batch-one (2026-12-06T13:42:35Z)
@@ -167,7 +168,7 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `110` |
+| Total wall clock | `120` |
 | Total agents spawned | `5` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `2` |
