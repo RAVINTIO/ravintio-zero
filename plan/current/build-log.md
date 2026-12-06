@@ -188,3 +188,18 @@ Complete: P2 (2026-12-06T03:26:20Z)
 Complete: P3 (2026-12-06T03:38:17Z)
 
 ---
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T03:38:41Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step: the PR and CI wait come before the archive. The merge queue sets the version. |
+
