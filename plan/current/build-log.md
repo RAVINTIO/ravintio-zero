@@ -142,11 +142,11 @@ Complete: P2 (2026-12-06T03:29:59Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T03:30:11Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-06T04:12:40Z` |
+| Wall clock | `42` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `{{count}}` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
 | Parallel task batches | `1` |
 | Notes | The step reuses the P2 suite run if the check allows it. |
@@ -164,3 +164,9 @@ Complete: P2 (2026-12-06T03:29:59Z)
 - Security review: one subagent (`sonnet`). No critical or high finding. Cycle 1 fixes S-001 (medium). S-002 to S-005 stay open at low severity, and S-006 and S-007 sit in backlog entries 0000795 and 0000796.
 - Out of scope: the security review filed backlog entry 0000796, on a glob that skips file names with a newline.
 - Hook block: `block-forced-add` blocked a commit call that passed a variable to `git add`. The agent read `hook-enforcement.md` and reran the call with literal paths.
+- P3 full suite: clean clone of \`f272f9b2\`. 604 feature suites and 19 regression suites passed, 0 failed. \`baseline-failures.mjs check\` exit 0.
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: 623 passed, 0 failed (2026-12-06T04:12:40Z)
+- Later commits change only files under \`plan/\`.
+
+Complete: P3 (2026-12-06T04:12:40Z)
