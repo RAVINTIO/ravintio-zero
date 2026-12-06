@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** A restart merges the initiative tip
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 327
 
 ## What changed
 
