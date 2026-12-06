@@ -128,4 +128,7 @@ assert_equals "[2,false,3,1]" "$(chart "$WORK/none.md")" "a chart without the fi
 assert_equals "[4,true,3,1]" "$(chart "$WORK/four.md")" "the field sets the suite concurrency"
 assert_contains "ERR Suite concurrency" "$(chart "$WORK/zero.md")" "zero is refused"
 
+RUN_SRC="$(cat "$SCRIPT_DIR/../scripts/initiative-run.mjs")"
+assert_contains "RAVINTIO_SUITE_SLOTS: String(rec.suiteSlots" "$RUN_SRC" "the driver passes the chart's suite slot count to each step"
+
 print_summary
