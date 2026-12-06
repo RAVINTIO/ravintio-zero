@@ -160,3 +160,7 @@ Complete: P2 (2026-12-06T03:29:59Z)
 - Lint: P3 cycle 1: prose-check.mjs check, docs-check.mjs check, sync-installed.mjs --check: clean (2026-12-06T03:35:50Z)
 - P3 full suite: started in a clean clone (2026-12-06T03:35:50Z). The fix moved the tree, so the P2 run no longer applies.
 - Postmortem: plan/postmortems/2026-12-06-guard-read-the-working-tree-for-its-schema.md REQ-001 REQ-003 (2026-12-06T03:37:26Z)
+- Docs edit pass: one cycle, one subagent (`sonnet`). It changed the Manifest guard bullet of `docs/architecture-overview.md` in three places. It found nothing to change in `docs/how-zero-works.md` or the changelog. `prose-check.mjs` exit 0 (2026-12-06T03:37:46Z).
+- Security review: one subagent (`sonnet`). No critical or high finding. Cycle 1 fixes S-001 (medium). S-002 to S-005 stay open at low severity, and S-006 and S-007 sit in backlog entries 0000795 and 0000796.
+- Out of scope: the security review filed backlog entry 0000796, on a glob that skips file names with a newline.
+- Hook block: `block-forced-add` blocked a commit call that passed a variable to `git add`. The agent read `hook-enforcement.md` and reran the call with literal paths.
