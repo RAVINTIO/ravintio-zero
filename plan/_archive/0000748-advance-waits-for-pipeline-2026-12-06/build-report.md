@@ -23,16 +23,18 @@ P2 ran U-2 to U-6 inline and U-1 through three subagents. The full suite took ab
 | Correction | Avoidable |
 |------------|-----------|
 | The improvement review fixed two fail-open paths in the wait | yes, with a list of truncated and unnamed runs in the requirement |
+| The closing push conflicted with the initiative branch, and the step restored the run, merged the base, and archived again | yes, if the closing wait reread `mergeable` |
 
 ## Suggestions
 
 - P2: run the docs edit pass before the full suite, so P3 reuses the run.
 - P3: name the hook-blocked scratch paths in the security review prompt.
 - P4: leave one word of headroom under each doc word limit.
+- P4: reread `mergeable` before the closing wait (backlog entry 0000815).
 
 ## Postmortems
 
-Postmortems: none
+- `plan/postmortems/2026-12-06-closing-push-ran-no-ci-on-a-conflict.md`
 
 ## Inherited failures
 

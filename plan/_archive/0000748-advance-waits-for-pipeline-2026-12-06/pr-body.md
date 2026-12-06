@@ -6,7 +6,7 @@
 
 ## Key decisions
 
-- ADR 0390 records the wait. It judges the newest run of each workflow for the head and requires the pipeline workflow when the repo holds it.
+- ADR 0392 records the wait. It judges the newest run of each workflow for the head and requires the pipeline workflow when the repo holds it.
 - Entry 0000763 joined the four chart entries, because entry 0000693 needs the command line.
 - The merge queue and the driver still judge only the listed checks. Entry 0000812 holds that follow-up.
 
