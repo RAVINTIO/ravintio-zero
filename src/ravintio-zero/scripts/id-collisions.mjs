@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 // Renumbers an ADR or a backlog entry that two merged steps added under one id (0000485, ADR-0312).
 //
+// Usage (command): node id-collisions.mjs [--root dir] [--ours ref --theirs ref]
+//   With no refs, it reads HEAD and MERGE_HEAD during a merge, and otherwise the two parents of a merge
+//   commit at HEAD. It prints one `renumbered:` line for each change, or `renumbered: none`. It stages
+//   every change and never commits. Exit 0 after a read of both refs, 2 on bad usage or a refused state,
+//   and 1 if the renumber fails (0000748).
+//
 // Usage (module): renumberCollisions({ root, ours, theirs }) -> [{ kind, from, to }]
 //   root    the repository folder with the base merge done. Default is the current folder.
 //   ours    the PR head before the merge. Default is HEAD^1.
@@ -188,4 +194,72 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
 
   if (touched.size > 0) git(root, ['add', '-A', '--', ...touched]);
   return changes;
+}
+
+const USAGE = 'usage: id-collisions.mjs [--root dir] [--ours ref --theirs ref]';
+
+function refuse(message) {
+  process.stderr.write(`id-collisions: ${message}\n`);
+  process.exit(2);
+}
+
+function parseArgs(argv) {
+  const opts = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    const key = { '--root': 'root', '--ours': 'ours', '--theirs': 'theirs' }[argv[i]];
+    if (!key || argv[i + 1] === undefined) refuse(USAGE);
+    opts[key] = argv[i + 1];
+  }
+  if ((opts.ours === undefined) !== (opts.theirs === undefined)) refuse(`pass both --ours and --theirs, or neither. ${USAGE}`);
+  return opts;
+}
+
+/** The commit id of a ref, or null. The ref is never read as an option. */
+function commitOf(root, ref) {
+  const r = git(root, ['rev-parse', '-q', '--verify', '--end-of-options', `${ref}^{commit}`], true);
+  return r.status === 0 ? r.stdout.trim() : null;
+}
+
+/** The two sides of the base merge. Refuses when no merge can be read. */
+function mergeSides(root, opts) {
+  let { ours, theirs } = opts;
+  if (ours === undefined) {
+    if (commitOf(root, 'MERGE_HEAD')) [ours, theirs] = ['HEAD', 'MERGE_HEAD'];
+    else if (commitOf(root, 'HEAD^2')) [ours, theirs] = ['HEAD^1', 'HEAD^2'];
+    else refuse('HEAD is not a merge commit and no merge is in progress. Pass --ours and --theirs.');
+  }
+  const sides = { ours: commitOf(root, ours), theirs: commitOf(root, theirs) };
+  if (!sides.ours) refuse('the --ours ref does not resolve to a commit');
+  if (!sides.theirs) refuse('the --theirs ref does not resolve to a commit');
+  return sides;
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const top = git(opts.root ?? process.cwd(), ['rev-parse', '--show-toplevel'], true);
+  if (top.status !== 0) refuse('the root is not a git repository');
+  const root = top.stdout.trim();
+  if (git(root, ['ls-files', '-u']).stdout !== '') refuse('the index holds unmerged files. Resolve them first.');
+  const changes = renumberCollisions({ root, ...mergeSides(root, opts) });
+  if (changes.length === 0) process.stdout.write('renumbered: none\n');
+  for (const c of changes) process.stdout.write(`renumbered: ${c.kind} ${c.from} -> ${c.to}\n`);
+  if (changes.length > 0) process.stdout.write('The changes are staged. Commit them before the push.\n');
+}
+
+// Both paths are resolved, so a run through a symlink still runs the command.
+function isCommand() {
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isCommand()) {
+  try {
+    main();
+  } catch (e) {
+    process.stderr.write(`id-collisions: ${e.message}\n`);
+    process.exit(1);
+  }
 }

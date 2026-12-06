@@ -2,12 +2,13 @@
 // initiative-activate.mjs: runs I-B Activate in order after one confirmation.
 // Usage: node ravintio-zero/scripts/initiative-activate.mjs [draft-path] [--yes] [--dry-run]
 // Env: RAVINTIO_ACTIVATE_CHECK_WAIT (seconds, default 120) and RAVINTIO_ACTIVATE_CHECK_POLL (seconds, default 5) set the wait for a first check.
-// Runs only git and gh. Never force-pushes. Merges only into initiative/* branches.
+// Runs only git, gh, and pipeline-wait.mjs. Never force-pushes. Merges only into initiative/* branches.
 // A rerun after a stop resumes at the PR step. Prints the driver and watcher commands.
 
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const PREFIX = "I-B Activate:";
 const args = process.argv.slice(2);
@@ -126,7 +127,7 @@ const plan = [
   `on ${featBranch}: write plan/current-initiative/initiative.md with status active, delete ${draftRel}/`,
   `commit and push ${featBranch}`,
   `gh pr create --base ${initBranch} --title "${title}"`,
-  "wait for a first check, then gh pr checks --watch",
+  "wait for a first check, then gh pr checks --watch, then the pipeline wait",
   "gh pr merge --squash --delete-branch",
 ];
 
@@ -221,6 +222,14 @@ while (checkCount() < 1) {
   sleep(Math.min(pollSeconds * 1000, left));
 }
 if (!gh("pr", "checks", prNumber, "--watch").ok) block(`checks failed on PR #${prNumber}`);
+// The watch judges only the checks listed so far. A repo with the pipeline workflow also waits for
+// the whole run of the head (0000748, ADR-0392).
+if (fs.existsSync(path.join(root, ".github", "workflows", "ravintio.yml"))) {
+  const head = must(git("rev-parse", "HEAD"), "reading the head commit").out;
+  const waiter = path.join(path.dirname(fileURLToPath(import.meta.url)), "pipeline-wait.mjs");
+  const waited = spawnSync(process.execPath, [waiter, "--branch", featBranch, "--sha", head], { cwd: root, stdio: "inherit" });
+  if (waited.status !== 0) block(`the pipeline run for PR #${prNumber} did not pass. Nothing merged.`);
+}
 if (!initBranch.startsWith("initiative/")) block("refusing to merge into a non-initiative branch");
 must(gh("pr", "merge", prNumber, "--squash", "--delete-branch"), `merging PR #${prNumber}`);
 
