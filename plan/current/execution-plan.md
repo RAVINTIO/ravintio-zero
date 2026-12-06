@@ -85,6 +85,8 @@ Ship judges `docs-check.mjs ship` by exit 0.
 | `ravintio-zero/tests/test-0000750-req-001-003-weakened-manifest.sh` | new | U-1 |
 | `src/ravintio-zero/tests/test-0000750-req-001-003-weakened-manifest.mjs` | new | U-1 |
 | `ravintio-zero/tests/test-0000750-req-001-003-weakened-manifest.mjs` | new | U-1 |
+| `src/ravintio-zero/tests/run-tests.sh` | dfa13bbf | U-1 |
+| `ravintio-zero/tests/run-tests.sh` | dfa13bbf | U-1 |
 | `src/ravintio-zero/component.yml` | dfa13bbf | U-2 |
 | `ravintio-zero/component.yml` | dfa13bbf | U-2 |
 | `docs/architecture-overview.md` | dfa13bbf | U-2 |
@@ -95,7 +97,7 @@ U-1 covers REQ-001 to REQ-003, because all three share one script and one suite.
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U-1 | none | both copies of `docs-check.mjs`, the ship skill, and the new suite | 1 | One script and one suite hold all three requirements | none |
+| U-1 | none | both copies of `docs-check.mjs`, the ship skill, `run-tests.sh`, and the new suite | 1 | One script and one suite hold all three requirements | none |
 | U-2 | U-1 | `docs/architecture-overview.md` and both copies of `component.yml` | 2 | It describes the result of U-1 | none |
 
 ## Assumptions

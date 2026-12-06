@@ -213,6 +213,7 @@ KNOWN_NON_SUITES=(
   "test-0000644-req-003-write-hook.mjs"                   # called by the 0000644 req-003 .sh suite
   "test-0000644-req-004-ship-checks.mjs"                  # called by the 0000644 req-004 .sh suite
   "test-0000643-req-005-gate-write-subshell.mjs"          # called by the 0000643 req-005 .sh suite
+  "test-0000750-req-001-003-weakened-manifest.mjs"        # called by the 0000750 .sh suite
   "regression/test-gate-write-windows.mjs" # the regression copy of the same
   "regression/regression-manifest.json"    # the promoted-suite list
   "regression/.gitkeep"                    # keeps the folder in git

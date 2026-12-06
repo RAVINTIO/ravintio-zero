@@ -108,3 +108,4 @@ Complete: P1 (2026-12-06T02:24:23Z)
 | Notes | U-2 depends on U-1, so the two units run in order. |
 
 - In progress: U-1 (2026-12-06T02:24:46Z)
+- RED: U-1 (code, 2026-12-06T02:29:39Z)
