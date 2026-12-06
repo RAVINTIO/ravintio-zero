@@ -53,6 +53,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline suite started 2026-12-06T07:05:24Z in a clean clone, output at `/tmp/claude-step19/baseline.out`
 - Prepare run (2026-12-06T07:06:19Z): `codex-setup-e2e.sh --prepare` built `/tmp/ravintio-codex-e2e` with 3 passes, 0 failures, and no model call
 - Question: waiting for the trust record path (2026-12-06T07:06:19Z)
+- Resolved: the human passes step 19 on trial evidence and defers the real-run check to a later build. Make no model call. Delete `/tmp/ravintio-codex-e2e`, which holds a sign-in copy. Record AC-1 to AC-3 as not verified, with this evidence. The human ran Codex in a nested trial repo, trusted the project hooks with `/hooks`, and took a feature from P0 to P4. The run ended at the 5-hour usage limit before the planned merge attempt, so no hook refusal is on record. (2026-12-06T13:05:00Z)
 
 ---
 
