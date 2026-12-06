@@ -126,3 +126,4 @@ Complete: P1 (2026-12-06T02:24:23Z)
 - Note: U-2 has no new test. Its `GREEN:` line follows passing runs of `docs-check.mjs check`, the prose check, and three docs suites.
 - Note: before the U-2 commit, the docs checks found one change word, a word limit breach, and a two-sentence step. The agent fixed each one.
 - Lint: U-2: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T02:39:50Z)
+- P2 full suite: started in a clean clone (2026-12-06T02:40:11Z). The baseline run is still in progress beside it.
