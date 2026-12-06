@@ -168,13 +168,23 @@ Complete: P2 (2026-12-06T03:26:20Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T03:27:01Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T03:38:17Z` |
+| Wall clock | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | The step reuses the P2 suite run. |
 
 - Docs edit pass: one cycle, one subagent (`sonnet`). It changed one phrase in `docs/architecture-overview.md` and one in ADR 0389. `prose-check.mjs` exit 0 and `docs-check.mjs` exit 0 (2026-12-06T03:27:56Z)
+- P3 suite reuse: `suite-reuse.mjs check` exited 0 for `62f63f4f` before the docs edit pass and exited 1 after it. Two doc lines moved.
+- P3 full suite: the P2 run of `62f63f4f` counts. 608 feature suites and 19 regression suites passed, 0 failed. `baseline-failures.mjs check` exit 0.
+- Tests run: 54 suites that read the changed docs, 0 failed (2026-12-06T03:38:17Z). CI runs the full suite after the docs edit pass, as the chart decision allows.
+- Security review: one subagent (`sonnet`). No critical or high finding, one medium, and six low. Entry 0000802 holds them. The agent fixed none, because each fails closed or needs control of the caller.
+- OS gap: local macos, CI ubuntu, windows
+- Tests run: full suite: 627 passed, 0 failed (2026-12-06T03:38:17Z)
+
+Complete: P3 (2026-12-06T03:38:17Z)
+
+---
