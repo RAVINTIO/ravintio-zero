@@ -44,7 +44,7 @@ Hook change in `check-reply-writing.mjs`:
 - The ready check runs first, before the output style check and the writing rules.
 - It runs only when `RAVINTIO_INITIATIVE_STEP` is `1`.
 - It reads the whole reply, with no 20000-character cap.
-- It finds a Ready claim in two forms. The first is the `Ready:` status of stage I-D at the start of a line, after any marks, time, or `P4 Ship:`. The second is that status with a PR number, anywhere in the reply. Spaces and Markdown marks may sit between the words of the status.
+- It finds a Ready claim in two forms. The first is the `Ready:` status of stage I-D at the start of a line, after any marks, time, or `P4 Ship:`. The second is that status with a PR number, anywhere in the reply. Spaces and Markdown marks may sit between the words of the status. Case plays no part.
 - It runs `ravintio-zero/scripts/initiative-ready.mjs --check` under the project root, with Node and an argument array.
 - Exit 0 with the line `initiative-ready: ready holds PR #{n}` lets the reply pass, and the writing rules then run as before.
 - Any other result blocks the stop. That includes a missing script, a signal, and a timeout. The hook prints `{"decision":"block","reason":...}` and exits 0.

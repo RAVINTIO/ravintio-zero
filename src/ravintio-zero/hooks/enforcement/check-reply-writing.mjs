@@ -14,7 +14,8 @@
  * - at a line start, after any non-letter characters and an optional "P4 Ship:"
  * - anywhere, when "PR" and a number follow it
  *
- * Spaces and Markdown marks may sit between the words of the status.
+ * Spaces and Markdown marks may sit between the words of the status, and case
+ * plays no part.
  *
  * A claim runs initiative-ready.mjs --check with the script under the project
  * root. The root is CLAUDE_PROJECT_DIR, else the cwd. The reply passes only on
@@ -53,15 +54,15 @@ const RULES = new Set(["sentence-length", "blocklist"]);
 
 // Both claim patterns run on replies of any length. The line start pattern leaves
 // every line break out of its classes, so one scan never leaves its line. Spaces
-// and Markdown marks may sit between the words of the status.
-const MARKS = "[*_`~]*";
-const GAP = "[ \\t\\u00a0*_`~]+";
-const STATUS = `I-D${GAP}Advance${MARKS}:${GAP}Ready${MARKS}:`;
+// and Markdown marks may sit between the words of the status, and case plays no
+// part.
+const FILL = "[ \\t\\u00a0*_`~]";
+const STATUS = `I-D${FILL}+Advance${FILL}*:${FILL}*Ready${FILL}*:`;
 const READY_LINE_RE = new RegExp(
   `^[^\\p{L}\\r\\n\\u2028\\u2029]*(?:P4 Ship:[^\\p{L}\\r\\n\\u2028\\u2029]*)?${STATUS}`,
-  "mu",
+  "imu",
 );
-const READY_PR_RE = new RegExp(`${STATUS}[^\\p{L}\\d]*PR[^\\p{L}\\d]*\\d`, "u");
+const READY_PR_RE = new RegExp(`${STATUS}[^\\p{L}\\d]*PR[^\\p{L}\\d]*\\d`, "iu");
 const CONFIRMED_RE = /^initiative-ready: ready holds PR #[1-9]\d{0,6}$/m;
 const CHECK_TIMEOUT_MS = 10000;
 const BLOCK_REASON =

@@ -99,3 +99,7 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 - Rework: REQ-004: the implementer found marks inside the status that pass the check. The agent added cases, saw RED, and fixed it inline (2026-12-06T02:34:36Z)
 - Lint: U1: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-06T02:34:36Z)
 - Tests run: REQ-001 to REQ-006: test-0000749-req-001-ready-claim-check.sh and six impact suites (2026-12-06T02:34:36Z)
+- Hook block: block-forced-add refused a command that passed a variable to git add. The command ran nothing. The agent used literal paths, which the block message names (2026-12-06T02:37:30Z)
+- Rework: REQ-004: the refactor pass found spacing and case forms that pass the check. The agent added cases, saw RED, and widened the patterns inline (2026-12-06T02:37:30Z)
+- Lint: U1: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-06T02:37:30Z)
+- Tests run: REQ-004: test-0000749-req-001-ready-claim-check.sh and three impact suites (2026-12-06T02:37:30Z)
