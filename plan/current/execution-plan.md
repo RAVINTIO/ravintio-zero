@@ -50,44 +50,47 @@ The job judges the client suite by exit 0. These paths lead to a result:
 
 | Cause | Test | Unit |
 |-------|------|------|
-| Workflow job or step edit | `test-0000019-req-002-component-yml-matcher.sh` and its copy in `regression/` | unit-1 |
-| Workflow job or step edit | `test-0000031-req-002-single-route.sh`, `test-0000036-req-005-windows-ci-job.sh` | unit-1 |
-| Workflow job or step edit | `test-0000037-req-001-drop-telemetry-ci-job.sh`, `test-0000037-req-006-bash-suites-ci-job.sh` | unit-1 |
-| Workflow job or step edit | `test-0000042-req-008-pack-prose.sh`, `test-0000151-req-015-faster-powershell-ci.sh` | unit-1 |
-| Workflow job or step edit | `test-0000160-req-005-consumer-migration.sh` and `.ps1`, `test-0000189-req-002-renamed-names.sh`, `test-0000189-req-005-consumer-migration.sh` | unit-1 |
-| Workflow job or step edit | `test-0000169-req-003-attribution-check-in-ship-and-ci.sh`, `test-0000169-req-006-release-tag-ci-and-ship-flow.sh` | unit-1 |
-| Workflow job or step edit | `test-0000207-req-004-codex-ci-check.sh`, `test-0000317-req-001-003-004-rules-ignores-checks.sh` | unit-1 |
-| Workflow job or step edit | `test-0000319-req-002-ci-jobs.sh`, `test-0000321-req-003-ci-index-check.sh`, `test-0000327-req-002-ci-job.sh` | unit-1 |
-| Workflow job or step edit | `test-0000355-req-003-workflow-marker.sh`, `test-0000355-req-004-branch-cleanup.sh` | unit-1 |
-| Workflow job or step edit | `test-0000382-req-006-pack-facts-file.sh`, `test-0000385-req-003-clean-clone.sh`, `test-0000390-req-003-enforcement-points.sh` | unit-1 |
-| Workflow job or step edit | `test-0000394-req-002-pinned-actions.sh`, `test-0000397-req-003-ci-uses-source.sh`, `test-0000409-req-002-workflow-shards.sh` | unit-1 |
-| Workflow job or step edit | `test-0000558-req-001-concurrency.sh`, `test-0000644-req-005-consumer-install.sh` | unit-1 |
-| Backlog entry id | none found | unit-1 |
+| Workflow job or step edit | `test-0000019-req-002-component-yml-matcher.sh` and its copy in `regression/` | unit-2 |
+| Workflow job or step edit | `test-0000031-req-002-single-route.sh`, `test-0000036-req-005-windows-ci-job.sh` | unit-2 |
+| Workflow job or step edit | `test-0000037-req-001-drop-telemetry-ci-job.sh`, `test-0000037-req-006-bash-suites-ci-job.sh` | unit-2 |
+| Workflow job or step edit | `test-0000042-req-008-pack-prose.sh`, `test-0000151-req-015-faster-powershell-ci.sh` | unit-2 |
+| Workflow job or step edit | `test-0000160-req-005-consumer-migration.sh` and `.ps1`, `test-0000189-req-002-renamed-names.sh`, `test-0000189-req-005-consumer-migration.sh` | unit-2 |
+| Workflow job or step edit | `test-0000169-req-003-attribution-check-in-ship-and-ci.sh`, `test-0000169-req-006-release-tag-ci-and-ship-flow.sh` | unit-2 |
+| Workflow job or step edit | `test-0000207-req-004-codex-ci-check.sh`, `test-0000317-req-001-003-004-rules-ignores-checks.sh` | unit-2 |
+| Workflow job or step edit | `test-0000319-req-002-ci-jobs.sh`, `test-0000321-req-003-ci-index-check.sh`, `test-0000327-req-002-ci-job.sh` | unit-2 |
+| Workflow job or step edit | `test-0000355-req-003-workflow-marker.sh`, `test-0000355-req-004-branch-cleanup.sh` | unit-2 |
+| Workflow job or step edit | `test-0000382-req-006-pack-facts-file.sh`, `test-0000385-req-003-clean-clone.sh`, `test-0000390-req-003-enforcement-points.sh` | unit-2 |
+| Workflow job or step edit | `test-0000394-req-002-pinned-actions.sh`, `test-0000397-req-003-ci-uses-source.sh`, `test-0000409-req-002-workflow-shards.sh` | unit-2 |
+| Workflow job or step edit | `test-0000558-req-001-concurrency.sh`, `test-0000644-req-005-consumer-install.sh` | unit-2 |
+| Backlog entry id | none found | unit-2 |
 | New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, and a second write target under `src/ravintio-zero/tests/` | unit-1 |
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | unit-1 |
-| Prose rewrite or test docs edit | `test-0000037-req-006-bash-suites-ci-job.sh`, `test-0000643-req-006-docs.sh` | unit-2 |
+| Prose rewrite or test docs edit | `test-0000037-req-006-bash-suites-ci-job.sh`, `test-0000643-req-006-docs.sh` | unit-3 |
 
 ## Branch-point reads
 
 | File | Commit read | Unit |
 |------|-------------|------|
-| `.github/workflows/ravintio.yml` | 85db5455 | unit-1 |
+| `.github/workflows/ravintio.yml` | 85db5455 | unit-2 |
 | `src/ravintio-zero/tests/test-0000643-req-007-rejected-upload.sh` | a597e758 | unit-1 |
 | `ravintio-zero/tests/test-0000643-req-007-rejected-upload.sh` | a597e758 | unit-1 |
-| `src/ravintio-zero/tests/test-0000751-req-001-ci-client-job.sh` | new | unit-1 |
-| `ravintio-zero/tests/test-0000751-req-001-ci-client-job.sh` | new | unit-1 |
-| `src/ravintio-zero/tests/README.md` | 1026a6dd | unit-2 |
-| `ravintio-zero/tests/README.md` | 1026a6dd | unit-2 |
-| `src/ravintio-zero/standards/skill-evaluation-standards.md` | 8eeaa1b9 | unit-2 |
-| `ravintio-zero/standards/skill-evaluation-standards.md` | 8eeaa1b9 | unit-2 |
-| `docs/architecture-overview.md` | dfa13bbf | unit-2 |
+| `src/ravintio-zero/tests/test-0000751-req-001-ci-client-job.sh` | new | unit-2 |
+| `src/ravintio-zero/tests/test-0000751-req-002-require-switch.sh` | new | unit-1 |
+| `ravintio-zero/tests/test-0000751-req-001-ci-client-job.sh` | new | unit-2 |
+| `ravintio-zero/tests/test-0000751-req-002-require-switch.sh` | new | unit-1 |
+| `src/ravintio-zero/tests/README.md` | 1026a6dd | unit-3 |
+| `ravintio-zero/tests/README.md` | 1026a6dd | unit-3 |
+| `src/ravintio-zero/standards/skill-evaluation-standards.md` | 8eeaa1b9 | unit-3 |
+| `ravintio-zero/standards/skill-evaluation-standards.md` | 8eeaa1b9 | unit-3 |
+| `docs/architecture-overview.md` | dfa13bbf | unit-3 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| unit-1 | none | `.github/workflows/ravintio.yml`, the client suite and the new suite in both test trees | 1 | Two small edits that one agent builds with one failing suite | none |
-| unit-2 | unit-1 | `docs/architecture-overview.md`, the test README and the evaluation standard in both trees | 2 | The docs describe the finished job | none |
+| unit-1 | none | the client suite and the new REQ-002 suite in both test trees | 1 | The job in unit-2 sets the switch that this unit adds | none |
+| unit-2 | unit-1 | `.github/workflows/ravintio.yml` and the new REQ-001 suite in both test trees | 2 | It depends on unit-1 | none |
+| unit-3 | unit-2 | `docs/architecture-overview.md`, the test README and the evaluation standard in both trees | 3 | The docs describe the finished job | none |
 
 ## Assumptions
 
