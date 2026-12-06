@@ -406,4 +406,5 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0390](adr/0390-stop-hook-rejects-a-false-ready-reply.md) | The reply writing Stop hook rejects a false Ready reply | accepted |
 | [ADR-0391](adr/0391-ship-compares-manifests-with-the-base.md) | Ship compares doc manifests with the base | accepted |
 | [ADR-0393](adr/0393-ci-installs-langfuse-packages-in-one-job.md) | CI installs the Langfuse packages in one job | accepted |
+| [ADR-0394](adr/0394-trace-each-process-step-to-a-rule.md) | Trace each process step to a rule | accepted |
 | [ADR-0392](adr/0392-a-step-waits-for-the-pipeline-run.md) | A step waits for the pipeline run of the PR head | accepted |

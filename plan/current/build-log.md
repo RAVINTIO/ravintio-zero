@@ -90,7 +90,7 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 |-------|-------|
 | Start | `2026-12-06T13:42:34Z` |
 | End | `2026-12-06T15:21:25Z` |
-| Wall clock | `33` |
+| Wall clock | `99` |
 | Model tier | primary, cheaper for anchor edits |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `3` |
@@ -108,6 +108,9 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 - Tests run: REQ-003: test-0000380-req-002-rule-anchors.sh, test-0000151-req-011-orchestrator-references-split.sh, test-0000620-req-001-002-anchor-edit-cause.sh (2026-12-06T13:49:10Z)
 - Rework: anchors-initiative: the `rm-delivery-retro` anchor cut the rule text of `rm-delivery-steps` and failed test-0000204 and test-0000657. Removed it and mapped step 24 to `rm-delivery-steps` (2026-12-06T14:46:05Z)
 - Lint: anchors-initiative: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T14:46:05Z)
+- Rework: batch-one: units trace-suite, anchors-run, and anchors-initiative ran as one batch with one RED time, so the log holds one merged unit (2026-12-06T15:23:16Z)
+- Postmortem: plan/postmortems/2026-12-06-new-anchor-split-an-existing-rule.md (2026-12-06T15:23:59Z)
+- Postmortem: plan/postmortems/2026-12-06-parallel-units-shared-one-red-time.md (2026-12-06T15:24:23Z)
 - Suite output: /tmp/claude-step20/suite.out
 - Tests run: full suite: 635 passed, 0 failed (2026-12-06T15:21:25Z)
 - Complete: P2 (2026-12-06T15:21:25Z)
@@ -132,19 +135,43 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 - Decision applied (initiative chart): criteria rows for step 20 are `The full suite passes`, checked in CI
 - Complete: P3 (2026-12-06T15:22:25Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T15:23:00Z` |
+| End | `2026-12-06T15:23:00Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Complete: P4 (2026-12-06T15:23:00Z)
+
 ---
-- RED: trace-suite (2026-12-06T13:42:35Z)
-- RED: anchors-run (2026-12-06T13:42:36Z)
-- RED: anchors-initiative (2026-12-06T13:42:36Z)
-- GREEN: trace-suite (docs, 2026-12-06T13:48:51Z)
-- GREEN: anchors-run (docs, 2026-12-06T13:48:51Z)
-- GREEN: anchors-initiative (docs, 2026-12-06T13:48:51Z)
+- RED: batch-one (2026-12-06T13:42:35Z)
+- GREEN: batch-one (docs, 2026-12-06T13:48:51Z)
 - RED: trace (docs, 2026-12-06T13:49:02Z)
 - GREEN: trace (docs, 2026-12-06T13:49:02Z)
 - RED: living-docs (docs, 2026-12-06T13:49:02Z)
 - GREEN: living-docs (docs, 2026-12-06T13:49:02Z)
-- Done: trace-suite (code, sonnet, medium, 2026-12-06T13:49:03Z)
-- Done: anchors-run (docs, sonnet, low, 2026-12-06T13:49:03Z)
-- Done: anchors-initiative (docs, sonnet, low, 2026-12-06T13:49:03Z)
+- Done: batch-one (code, sonnet, medium, 2026-12-06T13:49:03Z)
 - Done: trace (docs, inline, none, 2026-12-06T13:49:03Z)
 - Done: living-docs (docs, inline, none, 2026-12-06T13:49:03Z)
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `110` |
+| Total agents spawned | `5` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `2` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `5` |
+| Self-corrections | `1` |
+| Phases skipped | none |

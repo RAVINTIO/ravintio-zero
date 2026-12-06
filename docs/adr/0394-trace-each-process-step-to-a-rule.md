@@ -1,7 +1,7 @@
 ---
 title: "ADR 394: Trace each process step to a rule"
 summary: "A tab-separated trace maps each doc step to one rule anchor, and a suite checks both hashes."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
