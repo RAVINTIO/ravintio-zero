@@ -21,14 +21,14 @@ summary: "Security review of the Langfuse client CI job and the suite switch."
 - **Injection points:** the job builds no command from user input. The step `run` lines hold fixed text. No pull request field reaches a shell.
 - **Credential handling:** the job uses no token, key, or secret. The suite unsets the Langfuse keys and uses placeholder keys against a local stub server.
 - **Path traversal:** no path comes from user input.
-- **Dependency risk:** no new package. The nine direct packages stay at their pinned versions. No Dependabot rule covers the npm lockfile, so upgrades stay manual. Backlog entry 0000802 covers the required check, and the upgrade gap is a known limit.
+- **Dependency risk:** no new package. The nine direct packages stay at their pinned versions. No Dependabot rule covers the npm lockfile, so upgrades stay manual. Backlog entry 0000812 covers the required check, and the upgrade gap is a known limit.
 - **Data exposure:** the stub server listens on `127.0.0.1` and the job logs no key.
 
 ## Risk register
 
 - R-001 (harmful package): mitigated as the first finding describes.
 - R-002 (registry failure): accepted. A rerun clears it.
-- R-003 (not a required check): open. Backlog entry 0000802 files it.
+- R-003 (not a required check): open. Backlog entry 0000812 files it.
 
 ## Top actions before production
 

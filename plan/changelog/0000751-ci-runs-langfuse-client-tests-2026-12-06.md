@@ -17,7 +17,7 @@ version: "0.1.0"
 - With `RAVINTIO_REQUIRE_LANGFUSE=1`, that suite fails if the packages are absent.
 - Two new suites check the job and the switch, in both test trees.
 - The test README, the evaluation standard, and the architecture overview describe the job.
-- ADR-0389 records the decision.
+- ADR-0392 records the decision.
 
 ## Why
 
@@ -34,7 +34,7 @@ CI installed no package, so the real client tests skipped there. A package upgra
 - The baseline held 0 failures, so the run inherits none.
 - The security review found no critical or high finding.
 - The job itself runs on GitHub only. The first CI run of the pull request checks it.
-- The step filed backlog entries 0000802 and 0000811.
+- The step filed backlog entries 0000812 and 0000811.
 
 ## Skipped phases
 

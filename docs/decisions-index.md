@@ -398,8 +398,11 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0384](adr/0384-eval-brief-isolation.md) | Eval brief isolation and permissions | accepted |
 | [ADR-0382](adr/0382-watcher-counts-seen-events.md) | The watcher counts seen event lines | accepted |
 | [ADR-0383](adr/0383-reserve-ids-above-the-base-counter.md) | Reserve ids above the base counter | accepted |
+| [ADR-0389](adr/0389-driver-records-live-stops.md) | The driver records live stops | accepted |
 | [ADR-0385](adr/0385-status-view-reads-git-for-uncommitted-entries.md) | The status view reads git for uncommitted entries | accepted |
 | [ADR-0386](adr/0386-reuse-a-suite-run-for-an-unmoved-tree.md) | Reuse a suite run for an unmoved tree | accepted |
 | [ADR-0387](adr/0387-build-log-check-unit-mode-and-time-skew.md) | Build log check unit mode and time skew | accepted |
 | [ADR-0388](adr/0388-suite-time-limit-in-the-runner.md) | The runner limits each suite with an inline Perl program | accepted |
-| [ADR-0389](adr/0389-ci-installs-langfuse-packages-in-one-job.md) | CI installs the Langfuse packages in one job | accepted |
+| [ADR-0390](adr/0390-stop-hook-rejects-a-false-ready-reply.md) | The reply writing Stop hook rejects a false Ready reply | accepted |
+| [ADR-0391](adr/0391-ship-compares-manifests-with-the-base.md) | Ship compares doc manifests with the base | accepted |
+| [ADR-0392](adr/0392-ci-installs-langfuse-packages-in-one-job.md) | CI installs the Langfuse packages in one job | accepted |
