@@ -64,3 +64,5 @@ Breaches: 2. The gate reports and does not block. Counts come from marker lines 
 | code | primary | 1 | 0 |
 | docs | inline | 1 | 0 |
 | unclassified | unclassified | 0 | 3 |
+
+Retrospective: plan/retrospectives/0000749-hook-rejects-ready-without-file-2026-12-06.md

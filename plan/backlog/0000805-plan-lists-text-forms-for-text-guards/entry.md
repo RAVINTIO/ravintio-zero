@@ -19,7 +19,7 @@ theme: "plan"
 
 ## Problem
 
-Rule `plan-guard-bypass-separators` lists the forms that a command tokenizer treats as separators. Feature 0000749 added a guard that matches free text in a reply. Its plan listed separators and wrapping text. It missed marks inside the phrase, spacing, letter case, and marks inside the prefix. Three later passes in P2 each found more forms.
+Rule `plan-guard-bypass-separators` lists the forms that a command tokenizer treats as separators. Feature 0000749 added a guard that matches free text in a reply. Its plan listed separators and wrapping text. It missed marks inside the phrase, spacing, letter case, and marks inside the prefix. Three later passes in P2 each found more forms. The source retrospective is `plan/retrospectives/0000749-hook-rejects-ready-without-file-2026-12-06.md`.
 
 ## Suggested Action
 
