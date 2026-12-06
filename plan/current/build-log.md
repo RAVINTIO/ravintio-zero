@@ -150,3 +150,6 @@ Complete: P2 (2026-12-06T03:29:59Z)
 | MCP calls | `0` |
 | Parallel task batches | `1` |
 | Notes | The step reuses the P2 suite run if the check allows it. |
+- Suite reuse: reuse: 8954419114ce0a530783ba4ce8bf312530a76fca (2026-12-06T03:34:14Z). P3 uses the P2 suite run, so the full suite does not run twice.
+- Cycle 1: check `security review`. Error: a schema that the branch replaces with a dangling link has status T, so `ship` ignores it and `check` turns the rules off. Root cause: `runShip` fails only a schema with status D (finding S-001).
+- In progress: P3 cycle 1 (2026-12-06T03:34:14Z)
