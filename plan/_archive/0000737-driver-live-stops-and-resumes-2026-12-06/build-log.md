@@ -201,3 +201,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: CI on PR #319 at 4d0d0514: every check passed (2026-12-06T02:32:57Z)
 - CI duration: 427s (run 47597941099, 2026-12-06T02:32:57Z)
+- Hook block: block-forced-add refused a command whose git add held a variable path, so no part of it ran. The agent wrote the build report with the Write tool and staged literal paths, as the block message asks (2026-12-06T02:33:52Z)
