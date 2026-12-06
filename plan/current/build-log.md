@@ -122,13 +122,35 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:46:45Z` |
+| End | `2026-12-06T03:14:27Z` |
+| Wall clock | `27` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | waited for the baseline run |
+
+- Docs edit pass: 1 cycle, changed docs/architecture-overview.md, docs/dependency-graph.md, and the changelog. prose-check exit 0 (2026-12-06T02:48:20Z)
+- Baseline recorded: 0 failures on dfa13bbf, 603 feature suites and 19 regression suites passed (2026-12-06T03:14:27Z)
+- OS gap: local macos, CI ubuntu, windows
+- Full suite on this branch: left to CI, per the Decisions row
+- Execution verification: 18 of 18 criteria verified. A-001 unverified (docs only)
+- Security: 0 critical, 0 high, 1 medium
+- Complete: P3 (2026-12-06T03:14:27Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T03:14:27Z` |
 | End | |
 | Wall clock | |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | |
 
-- Docs edit pass: 1 cycle, changed docs/architecture-overview.md, docs/dependency-graph.md, and the changelog. prose-check exit 0 (2026-12-06T02:48:20Z)
+- Queue: both step 16 items hold a committed destination
