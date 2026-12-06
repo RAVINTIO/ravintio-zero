@@ -1,0 +1,83 @@
+---
+title: "Build Log - 0000751-ci-runs-langfuse-client-tests"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000751-ci-runs-langfuse-client-tests
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000751-ci-runs-langfuse-client-tests` |
+| Pipeline start | `2026-12-06T02:43:27Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:43:27Z` |
+| End | `{filled when the phase completes}` |
+| Wall clock | `{filled when the phase completes}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000733 step 18 |
+
+- Run mode: autonomous (2026-12-06T02:45:04Z)
+- Run speed: standard (2026-12-06T02:45:04Z)
+- Baseline started: 2026-12-06T02:43:27Z, clean clone of dfa13bbf, output in the step temp folder as baseline.txt
+- Adoption mode: standard-iterative (signal: plan/_archive beside src/)
+- Track: light, accepted by the chart
+- Version: 0.202.0 planned (minor, from 0.201.0). The merge queue sets the released version.
+
+```text
+Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the step changes no skill, hook, or setup file, so no setup run is due
+Decision applied (initiative chart): The step PR conflicts after ship archived the run
+Decision applied (initiative chart): When to write `ready`
+Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+Decision applied (initiative chart): A test pins text that the step edits
+Decision applied (initiative chart): Pack edits
+Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+Decision applied (initiative chart): A build-log time
+Decision applied (initiative chart): A full local suite run passes the tool time limit
+Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+Decision applied (initiative chart): A hook blocks a command
+Decision applied (initiative chart): A pinned dependency
+Decision applied (initiative chart): Confirmation: a CI job that installs npm packages (0000720)
+```
+
+- Queue: no item names step 18
+- Backlog review: the review listed stale entries. A step takes its entries from its row, so the step asked nothing.
+- Backlog pickup: pulled in entry 0000720 from the step 18 row (2026-12-06T02:45:04Z)
+- Scope Lock (happy path): a pull request installs the locked packages, runs the client suite against the stub server, and passes [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): a fresh runner has no package folder, and `npm ci` fills it from the committed lockfile [source: draft-accepted (initiative)]
+- Scope Lock (error path): a failed install, a missing package, or a failed client test fails the job [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): not applicable, because the job keeps no state between runs [source: draft-accepted (initiative)]
+- Scope Lock Complete. All four scenario paths captured.
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `{count}` |
+| Total wall clock | `{minutes}` |
+| Total agents spawned | `{count}` |
+| Total MCP calls | `{count}` |
+| Phases using parallelism | `{count}` |
+| Primary tier agent calls | `{count}` |
+| Cheaper tier agent calls | `{count}` |
+| Self-corrections | `{count}` |
+| Phases skipped | `{list}` |
