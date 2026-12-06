@@ -5,7 +5,7 @@
 - A new driver reads the record before it runs the step or queues its ready PR.
 - A session whose last added line is a `Resolved:` line does not use up a resume.
 - In one driver run, each step gets at most 5 uncounted resumes.
-- Files backlog entries 0000794 to 0000799. Entry 0000795 comes from the initiative queue.
+- Files backlog entries 0000794 to 0000800. Entry 0000795 comes from the initiative queue.
 
 ## Key decisions
 
@@ -16,6 +16,7 @@
 
 - Full suite in a clean clone: 595 feature suites and 19 regression suites passed.
 - Build log check, docs checks, and prose check: pass.
+- That run came before the merge of the initiative branch. After the merge, CI runs the full suite.
 
 ## Test plan
 
