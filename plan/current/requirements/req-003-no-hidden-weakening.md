@@ -25,7 +25,7 @@ As a reviewer, I see each weakening that the branch commits, so that nothing hid
 
 - [ ] AC-1: uncommitted revert
   - Given a commit that adds `mode: starter` to a base manifest
-  - When the working tree copy drops the key without a commit
+  - When the working tree drops the key, or the schema, without a commit
   - Then ship exits 1 with `starter-added`
 - [ ] AC-2: unreadable manifest at `HEAD`
   - Given a committed manifest that is a link or holds a duplicate key
@@ -45,6 +45,7 @@ As a reviewer, I see each weakening that the branch commits, so that nothing hid
 | Redirect | AC-2 |
 | Brace group | AC-2 |
 | An uncommitted edit that hides a commit | AC-1 |
+| An uncommitted delete of the schema | AC-1 |
 | A link in place of a manifest | AC-2 |
 | A duplicate key | AC-2 |
 

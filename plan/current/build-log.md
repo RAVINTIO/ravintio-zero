@@ -109,3 +109,12 @@ Complete: P1 (2026-12-06T02:24:23Z)
 
 - In progress: U-1 (2026-12-06T02:24:46Z)
 - RED: U-1 (code, 2026-12-06T02:29:39Z)
+- GREEN: U-1 (code, 2026-12-06T02:35:11Z)
+- Rework: REQ-001: one fixture of the new suite could make two commits with one id (2026-12-06T02:35:17Z)
+- Rework: REQ-003: ship turned itself off on an uncommitted delete of the schema (2026-12-06T02:35:17Z)
+- Deviation: the agent fixed both inline, after the implementer report. The implementer found both.
+- Deviation: the test-writer also edited `run-tests.sh` to list the new `.mjs` file. The execution plan now names it.
+- Out of scope: the test-writer filed backlog entry 0000795, on triggers that ship reads from the working tree.
+- Tests run: REQ-001: test-0000750-req-001-003-weakened-manifest.sh and 14 impact suites (2026-12-06T02:35:17Z)
+- Tests run: REQ-003: test-0000750-req-001-003-weakened-manifest.sh and three ship suites (2026-12-06T02:35:17Z)
+- Lint: U-1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-06T02:35:17Z)

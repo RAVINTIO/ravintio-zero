@@ -85,7 +85,9 @@ put(root, M, aManifest({ mode: "starter" }));
 commit(root);
 git(root, "checkout", "-q", "main");
 put(root, M, aManifest({ mode: "starter" }));
-commit(root);
+// A distinct message, so the two branch commits never share an id.
+git(root, "add", "-A");
+git(root, "commit", "-qm", "main gains the key");
 git(root, "checkout", "-q", "feat/x");
 r = ship(root);
 ok(fails(r, M, "starter-added"), "REQ-001 AC-1 the compare reads the merge base, not the tip of the base", show(r));
@@ -251,6 +253,13 @@ commit(root);
 put(root, M, aManifest({ mode: "starter", updateWhen: [], words: 1000 }));
 r = ship(root);
 ok(passesWith(r), "REQ-003 AC-1 an uncommitted edit with no commit behind it reports nothing", show(r));
+
+root = world();
+put(root, M, aManifest({ mode: "starter" }));
+commit(root);
+rmSync(join(root, "docs/manifest/manifest.schema.json"));
+r = ship(root);
+ok(fails(r, M, "starter-added"), "REQ-003 AC-1 an uncommitted delete of the schema still fails", show(r));
 
 // Commits what `act` writes at a manifest path, then leaves a valid regular file on disk.
 function hidden(act, path = M, valid = aManifest()) {

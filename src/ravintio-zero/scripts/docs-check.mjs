@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Checks governed living docs against their manifests (0000644, ADR-0378, ADR-0380).
+// Checks governed living docs against their manifests (0000644, 0000750, ADR-0378,
+// ADR-0380, ADR-0389).
 //
 // Usage:
 //   node docs-check.mjs check [--files f...] [--staged]
@@ -11,9 +12,14 @@
 //        or --staged it checks the content of those docs only.
 // ship   Fails a doc that an update_when glob triggers and the branch leaves unchanged.
 //        Fails a rewrite, a deletion, or a rename of an ADR of the base.
+//        Compares each changed manifest at the merge base and at HEAD. Fails one that
+//        is invalid at HEAD, and a base manifest that gains mode: starter. Prints a
+//        weakened: line for each removed update_when glob and each raised limit.
+//        Those lines never change the exit code.
 // init   Writes the schema, the README, and a starter manifest for each doc that has
 //        none. It never overwrites a manifest.
-// Exit codes: 0 = ok, 1 = a breach, 2 = bad usage or input.
+// Exit codes: 0 = ok, 1 = a breach, 2 = bad usage or input, such as a changed
+// manifest that git cannot read.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -72,16 +78,19 @@ function read(root, rel) {
 
 const docOfManifest = (rel) => (rel === ADR_MANIFEST_REL ? ADR_DIR : `docs/${rel.slice("docs/manifest/".length, -".yml".length)}`);
 
+const isManifest = (rel) => rel.startsWith("docs/manifest/") && rel.endsWith(".yml");
+
+function manifestOf(rel, text) {
+  const doc = docOfManifest(rel);
+  const { value, errors } = parseManifest(text);
+  if (value.doc && value.doc !== doc) errors.push(`doc must be ${doc}`);
+  return { rel, doc, value, errors };
+}
+
 function loadManifests(root, textOf = read) {
   return walk(root, "docs/manifest")
     .filter((f) => f.endsWith(".yml"))
-    .map((rel) => {
-      const doc = docOfManifest(rel);
-      const text = textOf(root, rel);
-      const { value, errors } = parseManifest(text ?? "");
-      if (value.doc && value.doc !== doc) errors.push(`doc must be ${doc}`);
-      return { rel, doc, value, errors };
-    });
+    .map((rel) => manifestOf(rel, textOf(root, rel) ?? ""));
 }
 
 function enabled(root) {
@@ -164,6 +173,50 @@ function appendOnly(before, after) {
   return added === "" || /^\n\s*## Revision\b/.test(added);
 }
 
+// A committed manifest, read for ship. A link or another special entry is invalid.
+function committed(root, commit, rel) {
+  try {
+    if (!git(root, ["ls-tree", commit, "--", rel]).startsWith("100")) {
+      return { rel, value: {}, errors: ["a manifest must be a regular file"] };
+    }
+    return manifestOf(rel, git(root, ["show", `${commit}:${rel}`]));
+  } catch {
+    return fail(`could not read ${rel} at ${commit}`);
+  }
+}
+
+// Compares each changed manifest at the merge base and at HEAD. Returns the number of
+// breaches. A weakened: line is a report for the reviewer and is no breach.
+function compareManifests(root, mergeBase, changes, reported) {
+  let bad = 0;
+  for (const { status, file } of changes.filter((c) => isManifest(c.file))) {
+    const base = status === "A" ? null : committed(root, mergeBase, file);
+    const head = status === "D" ? null : committed(root, "HEAD", file);
+    if (head?.errors.length) {
+      // The working tree read may have reported this manifest already.
+      if (!reported.has(file)) {
+        bad++;
+        console.log(`${file} invalid-manifest: ${head.errors[0]}`);
+      }
+      continue;
+    }
+    if (!base) continue;
+    if (head?.value.mode === "starter" && base.value.mode !== "starter") {
+      bad++;
+      console.log(`${file} starter-added: remove "mode: starter", which turns each breach into a warning`);
+    }
+    const kept = new Set(head?.value.update_when);
+    for (const glob of new Set(base.value.update_when)) {
+      if (!kept.has(glob)) console.log(`docs-check: ${file} weakened: removed update_when glob ${JSON.stringify(glob.slice(0, 200))}`);
+    }
+    for (const [limit, to] of Object.entries(head?.value.limits ?? {})) {
+      const from = base.value.limits?.[limit];
+      if (to > from) console.log(`docs-check: ${file} weakened: raised limits.${limit} from ${from} to ${to}`);
+    }
+  }
+  return bad;
+}
+
 function runShip(root, opts) {
   if (!opts.base) fail("ship needs --base <ref>");
   if (opts.base.startsWith("-")) fail("the base ref must not start with a dash");
@@ -183,13 +236,16 @@ function runShip(root, opts) {
     console.log(`${SCHEMA_REL} schema-removed: the branch turns the doc rules off`);
     return 1;
   }
-  if (!enabled(root)) return 0;
+  // A committed schema keeps ship on, so an uncommitted delete turns nothing off.
+  if (!git(root, ["ls-tree", "HEAD", "--", SCHEMA_REL]) && !enabled(root)) return 0;
   let bad = 0;
   let triggered = 0;
   const manifests = loadManifests(root);
+  const reported = new Set();
   for (const m of manifests) {
     if (m.errors.length) {
       bad++;
+      reported.add(m.rel);
       console.log(`${m.rel} invalid-manifest: ${m.errors[0]}`);
       continue;
     }
@@ -204,6 +260,7 @@ function runShip(root, opts) {
     console.log(`docs-check: ${m.doc} ${updated ? "updated" : "NOT updated"}, triggered by ${causes[0]}${more}`);
   }
   if (!triggered) console.log("docs-check: no doc is triggered");
+  bad += compareManifests(root, mergeBase, changes, reported);
   for (const { status, file } of changes) {
     if (!file.startsWith(ADR_DIR) || !isMarkdown(file) || status === "A") continue;
     let before;
