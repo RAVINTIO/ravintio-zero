@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:20:30Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-06T02:22:23Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -60,3 +60,15 @@ Queue item raise-0000714-priority: replaced the entry of 0000714 and rebuilt the
 Adoption mode: standard-iterative (signal: `plan/_archive/` and `docs/about.md` exist)
 
 Version: 0.202.0 planned (minor from 0.201.0). The merge queue sets the released version.
+
+Scope Lock (happy path): a branch that adds `mode: starter` to a base manifest fails ship, and ship prints each removed glob and raised limit. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): a repo that adds manifests with `init` on the branch passes. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): an invalid changed manifest at `HEAD` fails ship, and an unknown base ref exits 2. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): ship reads commits only, so a rerun gives the same result. [source: draft-accepted (initiative)]
+
+Design confirmation: draft-accepted (initiative) (2026-12-06T02:22:23Z)
+
+Complete: P0 (2026-12-06T02:22:23Z)
