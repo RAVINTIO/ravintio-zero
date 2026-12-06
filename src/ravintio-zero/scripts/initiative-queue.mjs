@@ -12,6 +12,9 @@
 //   check  exits 1 and names each named item that has no committed destination in
 //          `git diff {base}...HEAD` and no "Queue item {folder}: {reason}" line in
 //          plan/current/build-log.md. The default base is origin/{branch} from the chart.
+//          A named item with a **Chart title:** line renames the step. check compares the title with
+//          the step row of the chart on the base ref. A different, empty, or repeated title prints an
+//          `I-D Advance: Blocked:` line and exits 1. A chart row it cannot read exits 2 (0000748).
 //   drain  removes each item folder that names {n} and prints "drained: {folder}", or
 //          "drained: none". The coordinator runs it after the step merges (0000474).
 // Item text is data. The helper never runs it, skips a symlinked folder or file, and prints a
@@ -27,6 +30,8 @@ const QUEUE = path.join('plan', '.initiative-queue');
 const MAX_BYTES = 64 * 1024;
 const STEP_LINE = /^\*\*Step:\*\* ([1-9][0-9]{0,2})[ \t]*$/m;
 const DEST_LINE = /^\*\*Destination:\*\* (\S[^\r\n]*?)[ \t]*$/m;
+const TITLE_LINE = /^[ \t]*(?:[-*+][ \t]+)?\*\*Chart title:\*\*([^\r\n]*)/gm;
+const CHART = 'plan/current-initiative/initiative.md';
 
 function isLink(p) {
   try {
@@ -36,18 +41,20 @@ function isLink(p) {
   }
 }
 
-// Returns { items: [{ name, dest }], warnings: [string] } for the items that name the step.
+// Returns { items: [{ name, dest }], renames: [{ name, titles }], warnings: [string] } for the items
+// that name the step. An item with a title line is in renames, with or without a valid destination.
 // A warning never holds a folder name that fails NAME, and never holds item content.
 export function namedItems(queueRoot, step) {
   const items = [];
+  const renames = [];
   const warnings = [];
   const dir = path.join(queueRoot, QUEUE);
-  if (isLink(path.join(queueRoot, 'plan')) || isLink(dir)) return { items, warnings: ['the queue path is a symbolic link'] };
+  if (isLink(path.join(queueRoot, 'plan')) || isLink(dir)) return { items, renames, warnings: ['the queue path is a symbolic link'] };
   let names;
   try {
     names = fs.readdirSync(dir).sort();
   } catch {
-    return { items, warnings };
+    return { items, renames, warnings };
   }
   for (const name of names) {
     const folder = path.join(dir, name);
@@ -81,6 +88,8 @@ export function namedItems(queueRoot, step) {
     const text = fs.readFileSync(file, 'utf8');
     const s = STEP_LINE.exec(text);
     const d = DEST_LINE.exec(text);
+    const titles = [...text.matchAll(TITLE_LINE)].map((m) => m[1].trim());
+    if (s && s[1] === String(step) && titles.length > 0) renames.push({ name, titles });
     if (!s || !d) {
       warnings.push(`${name}: item.md has no valid Step or Destination line`);
       continue;
@@ -93,7 +102,30 @@ export function namedItems(queueRoot, step) {
     }
     items.push({ name, dest });
   }
-  return { items, warnings };
+  return { items, renames, warnings };
+}
+
+// The Title cell of the step row in the `## Steps` table, or null.
+export function chartTitle(chartText, step) {
+  const section = chartText.split(/^## Steps[ \t]*$/m)[1]?.split(/^## /m)[0] ?? '';
+  const rows = section.split('\n').filter((l) => l.startsWith('|')).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+  const column = rows[0]?.indexOf('Title') ?? -1;
+  if (column < 0) return null;
+  return rows.find((r) => r[0] === String(step))?.[column] || null;
+}
+
+// Prints a Blocked line for each rename item whose title differs from the chart row on the base ref.
+// Returns true if one printed. A title is never printed.
+function blockedRenames(root, base, step, renames) {
+  if (renames.length === 0) return false;
+  const shown = git(root, ['show', '--end-of-options', `${base}:${CHART}`]);
+  const want = shown.status === 0 ? chartTitle(shown.stdout, step) : null;
+  if (want === null) fail(`cannot read the chart row of step ${step} on ${base}`);
+  const stale = renames.filter((r) => r.titles.length !== 1 || r.titles[0] !== want);
+  for (const r of stale) {
+    process.stdout.write(`I-D Advance: Blocked: queue item ${r.name} renames step ${step}, and the chart row holds another title.\n`);
+  }
+  return stale.length > 0;
 }
 
 function fail(message) {
@@ -143,7 +175,7 @@ function main() {
   const opts = parse(process.argv.slice(2));
   const root = opts.root ?? process.cwd();
   const queueRoot = opts.root ? root : process.env.RAVINTIO_INITIATIVE_ROOT || root;
-  const { items, warnings } = namedItems(queueRoot, opts.step);
+  const { items, renames, warnings } = namedItems(queueRoot, opts.step);
   for (const w of warnings) process.stderr.write(`initiative-queue: ${w}\n`);
   if (opts.cmd === 'list') {
     for (const it of items) process.stdout.write(`${it.name}\t${it.dest}\n`);
@@ -158,9 +190,10 @@ function main() {
     if (items.length === 0) process.stdout.write('drained: none\n');
     return;
   }
-  if (items.length === 0) return;
+  if (items.length === 0 && renames.length === 0) return;
   const base = opts.base || defaultBase(root);
   if (!base) fail('no base ref. Pass --base {ref}');
+  const blocked = blockedRenames(root, base, opts.step, renames);
   const diff = git(root, ['diff', '--name-only', `${base}...HEAD`]);
   if (diff.status !== 0) fail(`git diff against ${base} failed`);
   const changed = diff.stdout.split('\n').filter(Boolean);
@@ -176,7 +209,10 @@ function main() {
     const report = new RegExp(`^[-* ]*Queue item ${escapeRe(it.name)}:`, 'm');
     return !report.test(log);
   });
-  if (missing.length === 0) return;
+  if (missing.length === 0) {
+    if (blocked) process.exit(1);
+    return;
+  }
   for (const it of missing) process.stdout.write(`missing: ${it.name} (destination ${it.dest})\n`);
   process.stdout.write('Commit each destination, or add a build log line "Queue item {name}: {reason}".\n');
   process.exit(1);
