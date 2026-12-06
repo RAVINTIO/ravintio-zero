@@ -208,6 +208,7 @@ KNOWN_NON_SUITES=(
   "test-0000661-req-001-gate-write-bare-root-file.mjs"   # called by the 0000661 req-001 .sh suite
   "test-0000661-req-002-gate-write-path-after-cd.mjs"    # called by the 0000661 req-002 .sh suite
   "helpers/docs-fixture.mjs"                              # shared fixture for the 0000644 docs suites
+  "helpers/process-trace.mjs"                             # trace helper that the 0000753 suite calls
   "test-0000644-req-001-manifests-and-structure.mjs"      # called by the 0000644 req-001 .sh suite
   "test-0000644-req-002-history-and-sentence-rules.mjs"   # called by the 0000644 req-002 .sh suite
   "test-0000644-req-003-write-hook.mjs"                   # called by the 0000644 req-003 .sh suite
