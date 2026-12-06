@@ -8,7 +8,7 @@ version: "0.1.0"
 
 **Feature:** Trace each process reference step to a rule
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 331
 
 ## What changed
 
