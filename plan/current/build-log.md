@@ -64,6 +64,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Brief pulled in entry 0000699 and deleted its folder
 - Complete: P0 (2026-12-06T13:06:53Z)
 
+- Design amended before P1: `docs/` joined Component Paths for the living docs unit (2026-12-06T13:07:42Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T13:07:47Z` |
+| End | `2026-12-06T13:07:47Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Consistency check: clean
+- Plan written inline, because the artifacts are short and share one fact
+- Complete: P1 (2026-12-06T13:07:47Z)
+
 ---
 
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})". -->

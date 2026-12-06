@@ -33,9 +33,10 @@
 
 ## Component Paths
 - plan/
+- docs/
 
 ## Scope
-- In: the verification record, the pull-in of entry 0000699, and the build log
+- In: the verification record, one sentence in `docs/architecture-overview.md`, the pull-in of entry 0000699, and the build log
 - Out: a real run, a model call, a trust record, and any change to setup, hooks, skills, or the e2e script
 - Deferred: the real run and the fixes of entries 0000845 and 0000846. Until they land, no record shows a hook refusal.
 
