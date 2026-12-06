@@ -42,12 +42,12 @@ summary: "The steps of a feature run and of an initiative."
 1. The initiative skill drafts a chart of steps and lanes in I-A Chart.
 2. The initiative skill adds the version bumps and the decisions to the chart.
 3. The human confirms the chart and so approves its decisions.
-4. The human approves the schema changes and dependencies of the chart with the same confirmation.
+4. The same confirmation approves the schema changes and dependencies.
 5. The human approves each widening of a guard separately from the chart.
 6. The initiative skill cuts the initiative branch from `main` and pushes it in I-B Activate.
 7. The initiative skill lands the active chart on that branch through a coordinator pull request.
 8. The initiative skill starts the driver and the watch script as background tasks.
-9. The driver starts each step with a free lane and merged `After` steps in I-C Run.
+9. The driver starts each ready step in I-C Run and merges the tip on a restart.
 10. The step session runs one feature from P0 to P4 in its own worktree with no human present.
 11. The step session reserves each id at or above the counter on the initiative branch.
 12. The initiative skill reports each phase event and stop from the watch script to the human.

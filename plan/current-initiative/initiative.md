@@ -15,7 +15,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 7
+**Position:** 19
 
 **Step CI fixes:** allowed
 
@@ -47,6 +47,8 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | Step | Component | Change | Kind |
 |------|-----------|--------|------|
 | 1-20 | none | none | none |
+| 21 | none | none | none |
+| 22 | none | none | none |
 
 ## Dependencies
 
@@ -56,6 +58,8 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 18 | The existing `scripts/eval-langfuse` lockfile packages, installed in CI with `npm ci --ignore-scripts` | library | Run the real Langfuse client tests against the stub server in CI. No new package and no key. |
 | 19 | none | none | none |
 | 20 | none | none | none |
+| 21 | none | none | none |
+| 22 | none | none | none |
 
 ## Decisions
 
@@ -85,13 +89,18 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 15 | How I-D Advance waits for CI | Wait until the pipeline run for the PR head has finished, read from `gh run list --branch {branch}`, before writing `ready` | none |
 | 18 | Confirmation: a CI job that installs npm packages (0000720) | Approved at chart. The job runs `npm ci --ignore-scripts --prefix ravintio-zero/scripts/eval-langfuse` from the committed lockfile, then the client suite. It uses no key and calls no model. | none |
 | 19 | Confirmation: model calls on the human's OpenAI account and the hand-made trust record (0000699) | Human stop: the step waits at P3 for the human to create the trust record and approve up to 2 model calls | none |
+| 19 | The human answer on 2026-12-06 to the Codex run stop | Prepare: build the workspace with `--prepare` and make no model call. Then stop with a `Question:` line that asks for the trust record path. | none |
 | 20 | A process reference step has no rule anchor | Add the anchor to the rule it describes. If no rule supports the step, cut the step from the doc. | none |
+| 21 | Widening the shared file list (0000823) | Human stop: build the resolver and its suites, then stop before any file joins `shared-files.mjs`. The human approves each file. | none |
+| 22 | A change to `gate-write` (0000839) | Narrow only: refuse any change that lets through a write `gate-write` refuses today. List every write route in the plan. | none |
 
 ## Baselines
 
 | Step | Target | Baseline | Source |
 |------|--------|----------|--------|
 | 1-20 | none | none | none |
+| 21 | none | none | none |
+| 22 | none | none | none |
 
 ## Criteria
 
@@ -102,6 +111,8 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 11 | A suite that sleeps past its limit fails with its name | The limit must exceed the slowest suite by a wide margin | local |
 | 12 | The late-reply suite passes 20 runs in a row under parallel load | Load varies by machine. The bounded wait must cover CI load. | local |
 | 19 | The Codex end-to-end test prints pass or fail for each of the four criteria | Depends on the installed `codex` | local |
+| 21 | The watcher quotes the last event and names a running suite. The status script prints each open stop, including one asked before the build log. | none | CI |
+| 22 | `docs-check.mjs` flags each listed doc gap, and `gate-write` refuses a main-tree write from a step worktree | none | CI |
 
 ## P1 skips
 
@@ -127,6 +138,8 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 18 | no | Changes the CI workflow |
 | 19 | no | Runs a real end-to-end test and may fix the setup |
 | 20 | no | Adds a check and its suite |
+| 21 | no | Added after the chart. The human sets this at P1. |
+| 22 | no | Added after the chart. The human sets this at P1. |
 
 ## Steps
 
@@ -138,7 +151,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 4 | 0000737-driver-live-stops-and-resumes | The driver keeps live stops and spares resumes | 0000692, 0000706 | minor | 0.202.0 | merged | driver | |
 | 5 | 0000738-reserve-ids-against-base | Steps reserve ids against the base counter | 0000677, 0000697, 0000710 | minor | 0.191.0 | merged | ids | |
 | 6 | 0000739-status-warns-uncommitted-entries | The status script warns about uncommitted entries | 0000732 | minor | 0.195.0 | merged | ids | |
-| 7 | 0000740-restart-merges-initiative-tip | A restart merges the initiative tip | 0000688 | minor | | pending | driver | |
+| 7 | 0000740-restart-merges-initiative-tip | A restart merges the initiative tip | 0000688 | minor | 0.207.0 | merged | driver | |
 | 8 | 0000741-new-plan-scan-causes | New plan scan causes | 0000665, 0000684, 0000698 | minor | 0.194.0 | merged | plan | |
 | 9 | 0000742-plan-batch-guard-pin-rules | Plan rules for batches, guard bypasses, and pins | 0000681, 0000701, 0000721 | minor | 0.197.0 | merged | plan | |
 | 10 | 0000743-implement-preflight-and-linters | Implement runs the pre-flight and linters | 0000667, 0000702 | minor | 0.198.0 | merged | implement | |
@@ -152,6 +165,8 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 18 | 0000751-ci-runs-langfuse-client-tests | CI runs the real Langfuse client tests | 0000720 | minor | 0.206.0 | merged | eval | |
 | 19 | 0000752-codex-real-run | Verify the Codex setup with a real run | 0000699 | minor | | pending | codex | |
 | 20 | 0000753-trace-process-reference | Trace each process reference step to a rule | 0000728 | minor | | pending | docs | 1-19 |
+| 21 | 0000840-driver-watcher-report-stops | Driver and watcher report every stop and suite | 0000841, 0000794, 0000798, 0000818, 0000823, 0000824, 0000825, 0000826, 0000837, 0000838 | minor |  | pending | driver | 20 |
+| 22 | 0000842-docs-current-guards-cover-writes | Docs stay current and guards cover step writes | 0000843, 0000806, 0000829, 0000830, 0000831, 0000832, 0000833, 0000834, 0000839 | minor |  | pending | docs | 20-21 |
 
 ## Merges
 
@@ -176,3 +191,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 17 | #325 | tag v0.204.0 | 0.204.0 | 2026-12-06T04:31:22Z |
 | 15 | #324 | tag v0.205.0 | 0.205.0 | 2026-12-06T05:01:50Z |
 | 18 | #326 | tag v0.206.0 | 0.206.0 | 2026-12-06T05:17:42Z |
+| 7 | #327 | tag v0.207.0 | 0.207.0 | 2026-12-06T06:36:11Z |
