@@ -129,7 +129,7 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
@@ -146,8 +146,8 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:45:58Z` |
-| End | `{filled when the phase completes}` |
-| Wall clock | `{filled when the phase completes}` |
+| End | `2026-12-06T04:46:25Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -155,18 +155,20 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Complete: P4 (2026-12-06T04:46:25Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{count}` |
-| Total wall clock | `{minutes}` |
-| Total agents spawned | `{count}` |
-| Total MCP calls | `{count}` |
-| Phases using parallelism | `{count}` |
-| Primary tier agent calls | `{count}` |
-| Cheaper tier agent calls | `{count}` |
-| Self-corrections | `{count}` |
-| Phases skipped | `{list}` |
+| Total phases completed | `5` |
+| Total wall clock | `123` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |

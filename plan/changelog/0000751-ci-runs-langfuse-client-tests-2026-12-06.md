@@ -8,6 +8,7 @@ version: "0.1.0"
 
 **Feature:** CI runs the real Langfuse client tests
 **Version:** set by the merge queue at merge
+**PR:** pending
 
 ## What changed
 
@@ -24,7 +25,16 @@ CI installed no package, so the real client tests skipped there. A package upgra
 
 ## Deviations
 
-The first plan joined the switch and the job in one unit. The step split it, so that each unit changes one file.
+- The first plan joined the switch and the job in one unit. The step split it, so that each unit changes one file.
+- The job first set `EVAL_RUN` to the runner path. `test-0000642-req-001-002-runner.sh` bans that text in any workflow. The client suite now reads `EVAL_SCRIPTS`, and the workflow names no runner.
+
+## Validation results
+
+- A clean-clone run of the final tree passed 605 feature suites and 19 regression suites.
+- The baseline held 0 failures, so the run inherits none.
+- The security review found no critical or high finding.
+- The job itself runs on GitHub only. The first CI run of the pull request checks it.
+- The step filed backlog entries 0000802 and 0000811.
 
 ## Skipped phases
 

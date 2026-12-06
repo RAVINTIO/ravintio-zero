@@ -1,7 +1,7 @@
 ---
 title: "ADR 389: CI installs the Langfuse packages in one job"
 summary: "One CI job installs the locked Langfuse packages with install scripts off and runs the real client tests."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
