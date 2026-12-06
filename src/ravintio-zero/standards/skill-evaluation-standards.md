@@ -157,6 +157,8 @@ The command runs as your user, so it could still read the runner process or the 
 
 The runner loads the Langfuse and OpenTelemetry packages from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks one, the runner exits 2 and asks you to run `npm ci`.
 
+In the pack repo, the `eval-langfuse-client` CI job installs these packages and tests them against a local stub server. It uses no key and calls no model.
+
 ## Trusted input
 
 - The option `--langfuse-module {path}` imports and runs that file as code, with both keys in its environment. Name only a file you trust. The tests use it.
