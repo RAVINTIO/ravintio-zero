@@ -17,8 +17,8 @@ The design of the uncounted resume rule needed a rework before P0 closed. A real
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-05T04:23:45Z | The design changed the resume rule to read added lines | `plan/current/build-log.md`, `Rework: design` line |
-| 2026-12-05T05:22:01Z | Review found that the summary table still hid a final resolve line | `plan/current/build-log.md`, `Rework: REQ-002` line |
+| 2026-12-05T04:23:45Z | The design changed the resume rule to read added lines | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Rework: design` line |
+| 2026-12-05T05:22:01Z | Review found that the summary table still hid a final resolve line | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Rework: REQ-002` line |
 
 First missed chance to catch it: the backlog entry pickup, which can compare a proposed rule with the build log template.
 
@@ -35,6 +35,6 @@ First missed chance to catch it: the backlog entry pickup, which can compare a p
 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
-| corrective | Read the lines that a session added, and not the end of the file | done | step 4 | `plan/current/design.md` | the design confirmation | 354299b4 |
+| corrective | Read the lines that a session added, and not the end of the file | done | step 4 | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/design.md` | the design confirmation | 354299b4 |
 | preventive | Ask for fixtures made from the real record template | filed | backlog | `plan/backlog/` | review at pickup | 0000797 |
 | detective | none, because the P0 review found the fault before any code | none | none | none | none | none |

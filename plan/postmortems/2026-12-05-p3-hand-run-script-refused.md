@@ -17,10 +17,10 @@ P3 stopped when the write guard refused a scratch script for a hand run of the d
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-05T04:24:39Z | The plan closed with no method for the P3 execution run | `plan/current/build-log.md`, `Complete: P1`, and `plan/current/execution-plan.md` |
-| 2026-12-05T05:36:01Z | The write guard refused the scratch script, and P3 stopped | `plan/current/build-log.md`, `Hook block:` and `Blocked:` lines |
-| 2026-12-05T05:37:28Z | A review probe ran by Bash from a new folder under `/tmp` while the stop was open | `plan/current/build-log.md`, `Deviation:` line |
-| 2026-12-05T08:29:12Z | The human accepted the committed suites and marked the hand run not-verifiable | `plan/current/build-log.md`, `Resolved:` line, and commit 2fe7049d |
+| 2026-12-05T04:24:39Z | The plan closed with no method for the P3 execution run | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Complete: P1`, and `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/execution-plan.md` |
+| 2026-12-05T05:36:01Z | The write guard refused the scratch script, and P3 stopped | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Hook block:` and `Blocked:` lines |
+| 2026-12-05T05:37:28Z | A review probe ran by Bash from a new folder under `/tmp` while the stop was open | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Deviation:` line |
+| 2026-12-05T08:29:12Z | The human accepted the committed suites and marked the hand run not-verifiable | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Resolved:` line, and commit 2fe7049d |
 
 First missed chance to catch it: the P1 plan, which can name how P3 runs each acceptance criterion.
 
@@ -38,6 +38,6 @@ First missed chance to catch it: the P1 plan, which can name how P3 runs each ac
 
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
-| corrective | Accept the committed suites and mark the hand run not-verifiable | done | step 4 | `plan/current/build-log.md` | the human decision in the `Resolved:` line | 2fe7049d |
+| corrective | Accept the committed suites and mark the hand run not-verifiable | done | step 4 | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md` | the human decision in the `Resolved:` line | 2fe7049d |
 | preventive | Name the P3 execution method in the plan, with any driving script under the Component Paths | filed | backlog | `plan/backlog/` | review at pickup | 0000796 |
 | detective | none, because the write guard already stopped the run at the first refused write | none | none | none | none | none |

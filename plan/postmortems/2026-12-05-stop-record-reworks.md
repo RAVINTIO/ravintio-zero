@@ -17,10 +17,10 @@ Review found faults in both requirements after their suites passed. A living doc
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-05T04:54:29Z | The first requirement reached green | `plan/current/build-log.md`, `GREEN: req-001` |
-| 2026-12-05T04:56:45Z | Review found that a restart queues a ready step with a live record | `plan/current/build-log.md`, `Rework: REQ-001` line |
-| 2026-12-05T05:07:32Z | The second requirement reached green | `plan/current/build-log.md`, `GREEN: req-002` |
-| 2026-12-05T05:22:01Z | Review found that the summary table hid a final resolve line, and suite 0000646 failed on a step line | `plan/current/build-log.md`, `Rework: REQ-002` and `Rework: living-docs` lines |
+| 2026-12-05T04:54:29Z | The first requirement reached green | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `GREEN: req-001` |
+| 2026-12-05T04:56:45Z | Review found that a restart queues a ready step with a live record | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Rework: REQ-001` line |
+| 2026-12-05T05:07:32Z | The second requirement reached green | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `GREEN: req-002` |
+| 2026-12-05T05:22:01Z | Review found that the summary table hid a final resolve line, and suite 0000646 failed on a step line | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Rework: REQ-002` and `Rework: living-docs` lines |
 
 First missed chance to catch it: the first failing suites, which can hold a restart case and a real build log.
 

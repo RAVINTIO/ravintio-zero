@@ -18,8 +18,8 @@ P4 stopped because PR #319 conflicted with the initiative branch. The conflicts 
 | Time | Event | Evidence |
 |------|-------|----------|
 | 2026-12-05T05:43:26Z | The first of several other steps merged an edit to the flow doc or the manifest | commit 34ce4878 |
-| 2026-12-05T10:12:53Z | The step stopped on the PR conflict | `plan/current/build-log.md`, `Blocked:` line |
-| 2026-12-06T02:19:45Z | The human approved a merge that keeps the lines of both sides | `plan/current/build-log.md`, `Resolved:` line, and commit d3596b93 |
+| 2026-12-05T10:12:53Z | The step stopped on the PR conflict | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Blocked:` line |
+| 2026-12-06T02:19:45Z | The human approved a merge that keeps the lines of both sides | `plan/_archive/0000737-driver-live-stops-and-resumes-2026-12-06/build-log.md`, `Resolved:` line, and commit d3596b93 |
 | 2026-12-06T02:20:53Z | The step merged the initiative branch | commit 8a61d94d |
 
 First missed chance to catch it: the chart, which set the lanes of steps that edit the same lists.
