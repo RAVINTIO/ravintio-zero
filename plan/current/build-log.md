@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T07:05:24Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T13:06:53Z` |
+| Wall clock | `6h 1m` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -54,6 +54,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Prepare run (2026-12-06T07:06:19Z): `codex-setup-e2e.sh --prepare` built `/tmp/ravintio-codex-e2e` with 3 passes, 0 failures, and no model call
 - Question: waiting for the trust record path (2026-12-06T07:06:19Z)
 - Resolved: the human passes step 19 on trial evidence and defers the real-run check to a later build. Make no model call. Delete `/tmp/ravintio-codex-e2e`, which holds a sign-in copy. Record AC-1 to AC-3 as not verified, with this evidence. The human ran Codex in a nested trial repo, trusted the project hooks with `/hooks`, and took a feature from P0 to P4. The run ended at the 5-hour usage limit before the planned merge attempt, so no hook refusal is on record. (2026-12-06T13:05:00Z)
+- Resolved: the agent deleted the sign-in copy `/tmp/ravintio-codex-e2e` (2026-12-06T13:06:47Z)
+- Run mode: autonomous (2026-12-06T13:06:47Z)
+- Scope Lock (happy path): the record lists each criterion as not verified, with the trial evidence beside it [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): not applicable, because the step writes records only [source: draft-accepted (initiative)]
+- Scope Lock (error path): a reader mistakes the trial for a refusal, so the record says none is on file [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the records live in `plan/`, so a session change loses nothing [source: draft-accepted (initiative)]
+- Scope Lock Complete. All four scenario paths captured.
+- Brief pulled in entry 0000699 and deleted its folder
+- Complete: P0 (2026-12-06T13:06:53Z)
 
 ---
 
