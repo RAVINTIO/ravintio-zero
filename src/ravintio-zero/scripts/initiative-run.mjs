@@ -133,7 +133,8 @@
 //     rewrites the file, and carries on. With no single PR it stops (0000442, ADR-0304).
 //     A running file without ready restarts the session in the existing worktree, after a
 //     fast-forward onto the initiative ref if the step has no commit of its own ("Refreshed:",
-//     0000599). If a session ends with no ready file, the driver writes ready and prints "Queued:"
+//     0000599). A step with a commit of its own gets the ref merged in, with the shared files
+//     resolved and ids renumbered ("Merged:", 0000740). A conflict elsewhere stops the run. If a session ends with no ready file, the driver writes ready and prints "Queued:"
 //     for an open PR with a green, archived head into the initiative branch (0000674, ADR-0362).
 //   - Each concurrent step also keeps a stop record. See "Stop records" below.
 //   - Before the queue removes a step worktree, the driver lists the untracked files under
@@ -1079,20 +1080,50 @@ function copySetup(root, wt, n) {
   }
 }
 
-// Moves a reused step worktree onto the initiative ref when the step holds no commits of its own,
-// so a restarted step sees chart edits that landed while it was stopped (0000622). A head that
-// already equals the ref, or that holds a commit the ref lacks, stays as it is. A fast-forward that
-// git refuses stops the run.
-function refreshWorktree(wt, n, ref) {
+// Brings a reused step worktree up to the initiative ref, so a restarted step sees chart edits and
+// scripts that landed while it was stopped (0000622, 0000740). A head that already holds the ref
+// stays as it is. A head behind the ref with no commit of its own fast-forwards. A fast-forward that
+// git refuses stops the run. A head with a commit of its own merges the ref (see mergeTip).
+function refreshWorktree(wt, n, ref, featureId) {
   const head = refHead(wt, 'HEAD');
   const tip = refHead(wt, ref);
   if (!head || !tip || head === tip) return;
-  if (!ran0(gitIn(wt, ['merge-base', '--is-ancestor', head, tip]))) return;
+  if (ran0(gitIn(wt, ['merge-base', '--is-ancestor', tip, head]))) return;
+  if (!ran0(gitIn(wt, ['merge-base', '--is-ancestor', head, tip]))) {
+    mergeTip(wt, n, tip, featureId);
+    return;
+  }
   const r = gitIn(wt, ['merge', '--ff-only', '--quiet', tip]);
   if (!ran0(r)) {
     throw new Stop(`I-C Run: Blocked: step ${n} worktree could not move to the initiative branch. ${lastLine(r.stderr || r.stdout).slice(0, MAX_LINE)}`);
   }
   out(`I-C Run: Refreshed: step ${n} worktree moved to the initiative branch`);
+}
+
+// Merges the initiative tip into a step worktree that holds commits of its own (0000740). The merge
+// runs coordinator-merge.mjs, which resolves conflicts on the shared files and rebuilds the index and
+// counters. id-collisions.mjs then renumbers an id that the step and the tip both took, and the driver
+// commits that change. A conflict outside the shared files, or a script that cannot run, stops the
+// run, and the worktree holds no merge in progress. COORDINATOR_MERGE_BIN replaces the script path.
+function mergeTip(wt, n, tip, featureId) {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const bin = process.env.COORDINATOR_MERGE_BIN || join(here, 'coordinator-merge.mjs');
+  const stop = (why) => new Stop(`I-C Run: Blocked: step ${n} worktree could not merge the initiative branch. ${why}`.slice(0, MAX_LINE));
+  if (!existsSync(bin)) throw stop('The merge script is missing.');
+  const merged = spawnSync(process.execPath, [bin, '--base', tip, '--id', featureId], { cwd: wt, encoding: 'utf8' });
+  if (merged.error || merged.status !== 0) {
+    const text = `${merged.stderr || ''}\n${merged.stdout || ''}`;
+    const line = text.split(/\r?\n/).find((l) => l.startsWith('coordinator-merge:')) || lastLine(text) || String(merged.error || 'The merge failed.');
+    throw stop(line);
+  }
+  const merge = gitIn(wt, ['rev-list', '--merges', '--max-count=1', 'HEAD']).stdout.trim();
+  const ids = spawnSync(process.execPath, [join(here, 'id-collisions.mjs'), '--root', wt, '--ours', `${merge}^1`, '--theirs', `${merge}^2`], { cwd: wt, encoding: 'utf8' });
+  if (ids.error || ids.status !== 0) throw stop(lastLine(ids.stderr || ids.stdout) || 'The id check failed.');
+  if (gitIn(wt, ['status', '--porcelain', '--untracked-files=no']).stdout.trim() !== '') {
+    const commit = gitIn(wt, ['commit', '-q', '-m', `${featureId}: Renumber colliding ids`]);
+    if (!ran0(commit)) throw stop(lastLine(commit.stderr || commit.stdout));
+  }
+  out(`I-C Run: Merged: step ${n} worktree merged the initiative branch`);
 }
 
 // Cuts or reuses the step worktree on branch feat/{featureId}. Returns its absolute path.
@@ -1101,7 +1132,7 @@ function prepareWorktree(root, n, featureId, ref) {
   const wt = areaPath(root, WORKTREES, `step-${n}`, worktreeRefusal);
   if (present(wt)) {
     checkWorktree(wt, rel);
-    refreshWorktree(wt, n, ref);
+    refreshWorktree(wt, n, ref, featureId);
   } else {
     const branch = `feat/${featureId}`;
     const exists = ran0(gitIn(root, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`]));

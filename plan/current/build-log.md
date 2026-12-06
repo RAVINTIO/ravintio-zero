@@ -78,3 +78,24 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 | Notes | three requirements, planned inline |
 
 - Complete: P1 (2026-12-06T05:30:06Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T05:31:22Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | U1 inline, the agent wrote the suite first |
+- RED: U1 (code, 2026-12-06T05:31:23Z)
+- GREEN: U1 (code, 2026-12-06T05:34:02Z)
+- Pin update: test-0000622-req-001-refresh-stale-worktree.sh: AC-2 pinned that a worktree with an own commit stays, and it now merges the tip (2026-12-06T05:34:02Z)
+- Lint: U1: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-06T05:34:02Z)
+- Tests run: REQ-001 to REQ-003: test-0000740-req-001-restart-merge.sh, test-0000622-req-001-refresh-stale-worktree.sh, test-0000622-req-002-queue-green-archived-pr.sh, test-0000493-req-004-handoff-text.sh (2026-12-06T05:34:02Z)
+- Improve: REQ-001: cycle 1: no change worth making (2026-12-06T05:34:02Z)
+- Done: U1 (code, inline, none, 2026-12-06T05:34:02Z)
