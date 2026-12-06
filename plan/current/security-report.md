@@ -15,8 +15,8 @@ summary: "Security review of the trace helper, suite, and anchors."
 ## Review areas
 
 - **Injection points:** the helper builds no command and no query. It reads text files and prints failure lines.
-- **Credential handling:** no token, key, or environment value is read or written.
-- **Path traversal:** the `--doc`, `--trace`, and `--pack` flags take paths from the caller. The caller is a maintainer or the suite. The helper reads only `.md` files under three pack folders.
+- **Credential handling:** the helper touches no token, key, or environment value.
+- **Path traversal:** the `--doc`, `--trace`, and `--pack` flags take paths from the caller, a maintainer or the suite. The helper opens only `.md` files under three pack folders.
 - **Dependency risk:** no dependency changed. The helper imports Node built-ins only.
 - **Data exposure:** the helper prints step numbers and anchor ids only.
 
