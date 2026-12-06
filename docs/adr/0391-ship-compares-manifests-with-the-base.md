@@ -1,16 +1,16 @@
 ---
-title: "ADR 0389: Ship compares doc manifests with the base"
+title: "ADR 0391: Ship compares doc manifests with the base"
 summary: "Ship fails starter mode on a base manifest and reports removed globs and raised limits."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0389 - Ship compares doc manifests with the base
+# ADR-0391 - Ship compares doc manifests with the base
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000750-ship-fails-weakened-manifest
 **Component:** ravintio-zero
-**File:** `docs/adr/0389-ship-compares-manifests-with-the-base.md`
+**File:** `docs/adr/0391-ship-compares-manifests-with-the-base.md`
 **Date:** 2026-12-06
 
 ## Context

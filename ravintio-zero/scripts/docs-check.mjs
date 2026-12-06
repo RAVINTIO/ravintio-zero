@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks governed living docs against their manifests (0000644, 0000750, ADR-0378,
-// ADR-0380, ADR-0389).
+// ADR-0380, ADR-0391).
 //
 // Usage:
 //   node docs-check.mjs check [--files f...] [--staged]

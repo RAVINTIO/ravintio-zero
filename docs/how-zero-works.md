@@ -29,7 +29,7 @@ summary: "The steps of a feature run and of an initiative."
 21. The docs edit subagent fixes each edited user-facing doc until the prose check passes.
 22. The human accepts the P3 evidence in a gated run, or the validation skill records it.
 23. The ship skill writes the changelog in `plan/changelog/` in P4.
-24. The ship skill marks the run's ADRs accepted between the build log and docs checks, which stop a weakened manifest.
+24. The ship skill marks the run's ADRs accepted between the build log and docs checks, which stop weakened manifests.
 25. The ship skill moves `plan/current/` to `plan/_archive/` and updates the links.
 26. The ship skill writes a build report and a retrospective for the run.
 27. The ship skill writes the version to the version files and clears the run markers.
@@ -59,7 +59,7 @@ summary: "The steps of a feature run and of an initiative."
 18. The merge queue sets the version and squash-merges the step pull request.
 19. The merge queue tags the merge commit.
 20. The driver starts more steps as lanes free up, and exits when every step has merged.
-21. The driver starts no further steps after a step stops, and reports the stop line.
+21. The driver reports a stop and starts no further steps, even if the step removes its stop line.
 22. The initiative skill renumbers clashing uncommitted backlog entries.
 23. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
 24. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
