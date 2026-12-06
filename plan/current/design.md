@@ -44,9 +44,9 @@ Hook change in `check-reply-writing.mjs`:
 - The ready check runs first, before the output style check and the writing rules.
 - It runs only when `RAVINTIO_INITIATIVE_STEP` is `1`.
 - It reads the whole reply, with no 20000-character cap.
-- It matches a `Ready:` line of stage I-D at the start of any line. The line may lead with markdown marks, `hh:mm`, or `P4 Ship:`. A `>` quote line does not match.
+- It finds a Ready claim in two forms. The first is the `Ready:` status of stage I-D at the start of a line, after any marks, time, or `P4 Ship:`. The second is that status with a PR number, anywhere in the reply.
 - It runs `ravintio-zero/scripts/initiative-ready.mjs --check` under the project root, with Node and an argument array.
-- Exit 0 lets the reply pass, and the writing rules then run as before.
+- Exit 0 with the line `initiative-ready: ready holds PR #{n}` lets the reply pass, and the writing rules then run as before.
 - Any other result blocks the stop. That includes a missing script, a signal, and a timeout. The hook prints `{"decision":"block","reason":...}` and exits 0.
 - It blocks every such reply, also when `stop_hook_active` is true. A `Blocked:` reply holds no `Ready:` line, so the session always has a way out.
 - Setup wiring does not change.
@@ -69,7 +69,7 @@ Hook change in `check-reply-writing.mjs`:
 
 ## Risks
 
-- A step quotes a `Ready:` line at the start of a line while no ready file exists. Likelihood low, impact low. The session rewords its own reply, not a command.
+- A step quotes a full `Ready:` line while no ready file exists. Likelihood low, impact low. The session rewords its own reply, not a command.
 - A session repeats the rejected reply. Likelihood low, impact low. The reason names the `Blocked:` way out.
 
 ## Dependencies
