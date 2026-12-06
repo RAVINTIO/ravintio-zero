@@ -155,3 +155,4 @@ Decision not applicable (initiative chart): A pinned dependency: the step adds n
 
 - Queue: both step 16 items hold a committed destination
 - Merged the initiative tip 2c6ceb21. id-collisions.mjs renumbered ADR-0389 to 0390 and backlog 0000794, 0000795, and 0000797 to 0000802, 0000803, and 0000804. The agent fixed one line that the script left half renumbered (2026-12-06T03:15:22Z)
+- Postmortem: plan/postmortems/2026-12-06-ready-claim-text-forms.md REQ-004 (2026-12-06T03:16:40Z)
