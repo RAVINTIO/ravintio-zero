@@ -206,12 +206,20 @@ Complete: P3 (2026-12-06T03:38:17Z)
 - Queue: no item named step 15. `initiative-queue.mjs check --step 15` exit 0.
 - Base merge before the PR, because step 0000737 merged. The conflicts were in `plan/backlog/.next-id`, `plan/backlog/index.md`, and both `component.yml` copies. The agent kept the higher counter and kept both script names in the manifest line. It took the base index with `git checkout --theirs` and rebuilt it with `backlog-index.mjs`.
 - Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
-- Id collisions: the new `id-collisions.mjs` command ran on the merge in progress. ADR 0389 became 0390, backlog 0000794 became 0000812, and backlog 0000795 became 0000804.
+- Id collisions: the new `id-collisions.mjs` command ran on the merge in progress. ADR 0389 became 0390, backlog 0000794 became 0000803, and backlog 0000795 became 0000804.
 - The merge commit then failed the docs check by one word in `docs/how-zero-works.md`. The agent cut one word from its own line and committed.
 - Tests run: 11 suites after the base merge, 0 failed (2026-12-06T03:49:22Z)
-- ADR 0390 entered `docs/decisions-index.md` before the docs check. `docs-check.mjs ship` passed.
+- ADR 0390 entered `docs/decisions-index.md` before the docs check. `docs-check.mjs ship` passed. The second base merge renumbered it to 0392.
 - PR 324: every check passed on head `ee7f0a92`. `pipeline-wait.mjs` exit 0 for the same head.
 - CI duration: 432s (run 47604538106, 2026-12-06T03:49:22Z)
+- Hook block (before 2026-12-06T04:50:00Z): `block-forced-add` blocked a call whose `git add` path held a shell variable. The agent read `hook-enforcement.md` and reran the call with literal paths.
+- Closing push: head `82b770ef` started no workflow. The wait of `pipeline-wait.mjs` ended at its 60 minute limit, and `gh pr view` read `CONFLICTING`, because steps 16 and 17 had merged into the initiative branch.
+- Rework: the step PR conflicted after ship archived the run, so the agent restored `design.md` and `build-log.md`, merged the initiative branch, and archived again (2026-12-06T04:53:42Z)
+- Hook block (2026-12-06T04:53:00Z): `gate-write` blocked an edit of `plan/current/build-log.md`, because the sentinel was gone. The agent wrote the sentinel again as part of the restore and edited the log with the Edit tool. Step 8 clears the sentinel again.
+- Second base merge: the conflicts were in both `.next-id` counters, `plan/backlog/index.md`, and `docs/decisions-index.md`. The agent kept the higher counters, took the base index and rebuilt it, and added its own ADR row after the renumber.
+- Id collisions: the `id-collisions.mjs` command renumbered ADR 0390 to 0392, backlog 0000802 to 0000811, 0000803 to 0000812, 0000804 to 0000813, and 0000806 to 0000814.
+- Backlog entry 0000810, filed by step 17, asks for the command line that this step added. The agent left it for its author.
+- Postmortem: plan/postmortems/2026-12-06-closing-push-ran-no-ci-on-a-conflict.md (2026-12-06T04:53:42Z)
 
 Complete: P4 (2026-12-06T03:49:22Z)
 
