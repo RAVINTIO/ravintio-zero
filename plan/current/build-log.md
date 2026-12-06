@@ -153,3 +153,9 @@ Complete: P2 (2026-12-06T03:29:59Z)
 - Suite reuse: reuse: 8954419114ce0a530783ba4ce8bf312530a76fca (2026-12-06T03:34:14Z). P3 uses the P2 suite run, so the full suite does not run twice.
 - Cycle 1: check `security review`. Error: a schema that the branch replaces with a dangling link has status T, so `ship` ignores it and `check` turns the rules off. Root cause: `runShip` fails only a schema with status D (finding S-001).
 - In progress: P3 cycle 1 (2026-12-06T03:34:14Z)
+- Cycle 1 fix: `runShip` now fails a schema with status T as well as D. A new world in the suite commits a dangling link in place of the schema. Result: the suite passes with 52 world checks and four related suites pass.
+- Rework: REQ-003: ship ignored a schema that the branch replaced with a link (2026-12-06T03:35:50Z)
+- Tests run: REQ-003: test-0000750-req-001-003-weakened-manifest.sh and four ship suites (2026-12-06T03:35:50Z)
+- Done: P3 cycle 1 (code, primary, high, 2026-12-06T03:35:50Z)
+- Lint: P3 cycle 1: prose-check.mjs check, docs-check.mjs check, sync-installed.mjs --check: clean (2026-12-06T03:35:50Z)
+- P3 full suite: started in a clean clone (2026-12-06T03:35:50Z). The fix moved the tree, so the P2 run no longer applies.

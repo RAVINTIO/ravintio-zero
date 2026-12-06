@@ -261,6 +261,15 @@ rmSync(join(root, "docs/manifest/manifest.schema.json"));
 r = ship(root);
 ok(fails(r, M, "starter-added"), "REQ-003 AC-1 an uncommitted delete of the schema still fails", show(r));
 
+// A dangling link in place of the schema reads as absent, so it turns the rules off.
+root = world();
+rmSync(join(root, "docs/manifest/manifest.schema.json"));
+symlinkSync("missing.json", join(root, "docs/manifest/manifest.schema.json"));
+commit(root);
+r = ship(root);
+ok(fails(r, "docs/manifest/manifest.schema.json", "schema-removed"),
+  "REQ-003 AC-2 a schema that becomes a link fails", show(r));
+
 // Commits what `act` writes at a manifest path, then leaves a valid regular file on disk.
 function hidden(act, path = M, valid = aManifest()) {
   const w = world();

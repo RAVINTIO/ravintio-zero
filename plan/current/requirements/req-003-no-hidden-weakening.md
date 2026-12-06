@@ -28,7 +28,7 @@ As a reviewer, I see each weakening that the branch commits, so that nothing hid
   - When the working tree drops the key, or the schema, without a commit
   - Then ship exits 1 with `starter-added`
 - [ ] AC-2: unreadable manifest at `HEAD`
-  - Given a committed manifest that is a link or holds a duplicate key
+  - Given a committed manifest or schema that is a link, or a manifest with a duplicate key
   - When the working tree copy is valid
   - Then ship exits 1 with `invalid-manifest`
 - [ ] AC-3: PR body
@@ -46,7 +46,7 @@ As a reviewer, I see each weakening that the branch commits, so that nothing hid
 | Brace group | AC-2 |
 | An uncommitted edit that hides a commit | AC-1 |
 | An uncommitted delete of the schema | AC-1 |
-| A link in place of a manifest | AC-2 |
+| A link in place of a manifest or the schema | AC-2 |
 | A duplicate key | AC-2 |
 
 ## Dependencies

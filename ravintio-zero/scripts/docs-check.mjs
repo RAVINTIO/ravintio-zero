@@ -239,7 +239,7 @@ function runShip(root, opts) {
   } catch {
     fail(`could not diff against ${opts.base}`);
   }
-  if (changes.some((c) => c.file === SCHEMA_REL && c.status === "D")) {
+  if (changes.some((c) => c.file === SCHEMA_REL && (c.status === "D" || c.status === "T"))) {
     console.log(`${SCHEMA_REL} schema-removed: the branch turns the doc rules off`);
     return 1;
   }
