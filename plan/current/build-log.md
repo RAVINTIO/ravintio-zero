@@ -84,8 +84,8 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:31:22Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-06T05:36:38Z` |
+| Wall clock | `6` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -99,3 +99,10 @@ Decision applied (initiative chart): A restart merge conflicts outside the share
 - Tests run: REQ-001 to REQ-003: test-0000740-req-001-restart-merge.sh, test-0000622-req-001-refresh-stale-worktree.sh, test-0000622-req-002-queue-green-archived-pr.sh, test-0000493-req-004-handoff-text.sh (2026-12-06T05:34:02Z)
 - Improve: REQ-001: cycle 1: no change worth making (2026-12-06T05:34:02Z)
 - Done: U1 (code, inline, none, 2026-12-06T05:34:02Z)
+- RED: U2 (docs, 2026-12-06T05:36:33Z)
+- GREEN: U2 (docs, 2026-12-06T05:36:33Z)
+- Lint: U2: prose-check check, pack-facts --check, sync-installed --check, docs-check check: clean (2026-12-06T05:36:33Z)
+- Tests run: affected suites: 51 passed, 0 failed (2026-12-06T05:36:33Z)
+- Done: U2 (docs, inline, none, 2026-12-06T05:36:33Z)
+- Decision applied (initiative chart): A full local suite run passes the tool time limit: the full run stays with CI and the baseline run
+- Complete: P2 (2026-12-06T05:36:38Z)
