@@ -64,3 +64,5 @@ Breaches: 0. The gate reports and does not block. Counts come from marker lines 
 | content | inline | 2 | 0 |
 | docs | inline | 1 | 0 |
 | unclassified | unclassified | 0 | 1 |
+
+Retrospective: plan/retrospectives/0000751-ci-runs-langfuse-client-tests-2026-12-06.md
