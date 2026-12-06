@@ -125,10 +125,31 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:43:58Z` |
+| End | `2026-12-06T04:45:58Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Suite reuse: the P2 output matches HEAD, so P3 ran no second suite (2026-12-06T04:45:58Z)
+- Baseline check: 0 new, 0 inherited failures (2026-12-06T04:45:58Z)
+- Archetype gates: none installed (2026-12-06T04:45:58Z)
+- Docs edit pass: 1 cycle, no change, prose-check exits 0 (2026-12-06T04:45:58Z)
+- Postmortem: plan/postmortems/2026-12-06-workflow-edit-missed-a-text-ban.md REQ-001 (2026-12-06T04:45:58Z)
+- Complete: P3 (2026-12-06T04:45:58Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:45:58Z` |
 | End | `{filled when the phase completes}` |
 | Wall clock | `{filled when the phase completes}` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
