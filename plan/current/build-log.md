@@ -98,6 +98,11 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- RED: unit-1 (content, 2026-12-06T02:47:47Z)
+- GREEN: unit-1 (content, 2026-12-06T02:48:47Z)
+- Done: unit-1 (content, inline, none, 2026-12-06T02:48:47Z)
+- Lint: unit-1: prose-check, pack-facts, sync-installed: clean (2026-12-06T02:49:04Z)
+- Tests run: REQ-002: test-0000751-req-002-require-switch.sh, test-0000643-req-007-rejected-upload.sh, test-0000493-req-004-handoff-text.sh, test-0000164-req-008-no-process-substitution-loops.sh (2026-12-06T02:49:04Z)
 
 ---
 
