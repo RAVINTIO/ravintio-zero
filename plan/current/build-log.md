@@ -72,3 +72,19 @@ Scope Lock (cross-session continuity): ship reads commits only, so a rerun gives
 Design confirmation: draft-accepted (initiative) (2026-12-06T02:22:23Z)
 
 Complete: P0 (2026-12-06T02:22:23Z)
+
+---
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:23:22Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | No subagents, because the artifacts are short and depend on one another. The stack is unchanged, so no stack ADR. |
