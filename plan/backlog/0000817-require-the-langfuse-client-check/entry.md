@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000812 - Require the Langfuse client check"
+title: "Backlog Entry: 0000817 - Require the Langfuse client check"
 summary: "The eval-langfuse-client job is not a required check, so a red run does not block a merge on GitHub."
 status: "open"
 priority: "low"
 theme: "eval"
 ---
-# Backlog Entry: 0000812 - Require the Langfuse client check
+# Backlog Entry: 0000817 - Require the Langfuse client check
 
 **Source feature:** 0000751-ci-runs-langfuse-client-tests
 

@@ -1,15 +1,15 @@
 ---
-title: "ADR 392: CI installs the Langfuse packages in one job"
+title: "ADR 393: CI installs the Langfuse packages in one job"
 summary: "One CI job installs the locked Langfuse packages with install scripts off and runs the real client tests."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0392 - CI installs the Langfuse packages in one job
+# ADR-0393 - CI installs the Langfuse packages in one job
 
 **Feature:** 0000751-ci-runs-langfuse-client-tests
 **Component:** ravintio-zero
-**File:** `docs/adr/0392-ci-installs-langfuse-packages-in-one-job.md`
+**File:** `docs/adr/0393-ci-installs-langfuse-packages-in-one-job.md`
 **Date:** 2026-12-06
 
 ## Context

@@ -229,7 +229,7 @@ jobs:
 
   # Runs the client suite against the real Langfuse packages, which no other job
   # installs, so a package upgrade that breaks sdk.mjs fails here (0000751,
-  # ADR-0392). The lockfile fixes each version, install scripts stay off, and the
+  # ADR-0393). The lockfile fixes each version, install scripts stay off, and the
   # job needs no key. The packages install beside the installed copy, which
   # validate-branch holds equal to the source, so EVAL_SCRIPTS points there. With
   # RAVINTIO_REQUIRE_LANGFUSE a missing package folder fails the suite. Like

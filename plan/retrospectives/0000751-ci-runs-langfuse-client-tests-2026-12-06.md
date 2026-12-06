@@ -39,4 +39,4 @@ The step added a CI job that installs the locked Langfuse packages and runs the 
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| Extend the workflow cause of the plan scan | pack maintainer | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a plan skill text suite | 0000811, from this retrospective |
+| Extend the workflow cause of the plan scan | pack maintainer | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a plan skill text suite | 0000816, from this retrospective |

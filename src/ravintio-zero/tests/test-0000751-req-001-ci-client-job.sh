@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests for feature 0000751 REQ-001: the eval-langfuse-client CI job installs the locked Langfuse
 # packages and runs the real client tests. AC-1: install, then tests. AC-2: no extra rights.
-# AC-3 is checked on the pull request itself (ADR-0392).
+# AC-3 is checked on the pull request itself (ADR-0393).
 
 set -uo pipefail
 

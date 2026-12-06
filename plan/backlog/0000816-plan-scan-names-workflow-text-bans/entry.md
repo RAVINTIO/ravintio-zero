@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000811 - Plan scan names workflow text bans"
+title: "Backlog Entry: 0000816 - Plan scan names workflow text bans"
 summary: "The plan scan for a workflow edit finds suites that name the workflow file, and misses suites that ban text in it."
 status: "open"
 priority: "medium"
 theme: "plan"
 ---
-# Backlog Entry: 0000811 - Plan scan names workflow text bans
+# Backlog Entry: 0000816 - Plan scan names workflow text bans
 
 **Source feature:** 0000751-ci-runs-langfuse-client-tests
 

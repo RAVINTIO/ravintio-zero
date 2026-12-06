@@ -28,12 +28,12 @@ One. REQ-001 needed one rework. The new job named `eval-run`, and `test-0000642-
 
 ## Suggestions
 
-- P1: the Test impact scan for a workflow edit should grep the tests for each name the edit adds. Backlog entry 0000811 files this.
+- P1: the Test impact scan for a workflow edit should grep the tests for each name the edit adds. Backlog entry 0000816 files this.
 - P2: the step waited about 40 minutes for the baseline run to end before it started the first full run. A start of the full run during the baseline window would save that time.
 
 ## Other events
 
-- The PR conflicted with the initiative branch after steps 4, 16, and 17 merged. The step merged the initiative branch, renumbered ADR 0389 to 0392 and backlog entry 0000802 to 0000812, and rebuilt the backlog index.
+- The PR conflicted with the initiative branch after steps 4, 16, and 17 merged. The step merged the initiative branch, renumbered ADR 0389 to 0392 and backlog entry 0000802 to 0000817, and rebuilt the backlog index.
 - The strict-mode hook asked for an ack file after the first background task event. The step wrote `plan/.orchestrator-ack`.
 - The longest CI run took 417 seconds, 3 seconds below the 420 second threshold.
 

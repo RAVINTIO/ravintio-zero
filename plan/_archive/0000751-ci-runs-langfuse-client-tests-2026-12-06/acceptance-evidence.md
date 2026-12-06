@@ -29,6 +29,6 @@ summary: "Results of the checks, the security review, and the execution evidence
 
 ## For the reviewer
 
-- A repository admin must add `eval-langfuse-client` to the required checks. Backlog entry 0000812 files it.
+- A repository admin must add `eval-langfuse-client` to the required checks. Backlog entry 0000817 files it.
 - The job assumed Node.js 22 or later on `ubuntu-latest`, and the first CI run held that assumption.
 - `test-0000642-req-001-002-runner.sh` bans the text `eval-run` in any workflow. The job meets that rule with a suite variable. The ban suite keeps its text.

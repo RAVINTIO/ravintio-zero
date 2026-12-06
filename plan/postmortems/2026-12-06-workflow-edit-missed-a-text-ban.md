@@ -42,5 +42,5 @@ First missed chance to catch it: the Test impact scan of P1. It greps for the wo
 | Type | Action | Status | Owner | Lives in | Verified by | Ref |
 |------|--------|--------|-------|----------|-------------|-----|
 | corrective | Read the runner folder from `EVAL_SCRIPTS`, so no workflow text names the runner | done | step 18 | `.github/workflows/ravintio.yml` | `test-0000642-req-001-002-runner.sh` | a1e36c1d |
-| preventive | Extend the workflow cause of the plan scan to grep the tests for each added name | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a plan skill text suite | 0000811 |
+| preventive | Extend the workflow cause of the plan scan to grep the tests for each added name | filed | pack maintainer | `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | a plan skill text suite | 0000816 |
 | detective | none, because the full suite run before P2 closes found the failure | none | step 18 | none | none | none |

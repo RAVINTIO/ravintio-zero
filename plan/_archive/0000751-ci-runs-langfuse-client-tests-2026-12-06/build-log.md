@@ -114,7 +114,7 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 - unit-3 has no executable check, so its RED and GREEN lines record no failing test
 - Lint: unit-3: prose-check, pack-facts, sync-installed, docs-check: clean (2026-12-06T02:52:13Z)
 - Tests run: full suite: 604 passed, 1 failed, test-0000642-req-001-002-runner.sh (2026-12-06T04:10:31Z)
-- Rework: REQ-001: the job named eval-run, which test-0000642-req-001-002-runner.sh bans in any workflow. The suite now reads EVAL_SCRIPTS and the workflow names no runner. design.md, ADR-0392, and REQ-001 name EVAL_SCRIPTS (2026-12-06T04:10:31Z)
+- Rework: REQ-001: the job named eval-run, which test-0000642-req-001-002-runner.sh bans in any workflow. The suite now reads EVAL_SCRIPTS and the workflow names no runner. design.md, ADR-0393, and REQ-001 name EVAL_SCRIPTS (2026-12-06T04:10:31Z)
 
 - Suite output: the step temp folder, suite-final.out
 - Tests run: full suite: 605 passed, 0 failed (2026-12-06T04:43:58Z)
@@ -155,7 +155,7 @@ Decision applied (initiative chart): Confirmation: a CI job that installs npm pa
 | Parallel task batches | `0` |
 | Notes | none |
 
-- Base merge: merged the initiative branch after steps 4, 16, and 17 merged. ADR 0389 became 0392, backlog entry 0000802 became 0000812, and the agent rebuilt the backlog index (2026-12-06T04:56:19Z)
+- Base merge: merged the initiative branch after steps 4, 16, and 17 merged. ADR 0389 became 0392, backlog entry 0000802 became 0000817, and the agent rebuilt the backlog index (2026-12-06T04:56:19Z)
 - CI: all checks passed on PR 326, and the job eval-langfuse-client ran 25 client tests with no SKIP line (2026-12-06T04:56:19Z)
 - CI duration: 417s (run 47610005079, 2026-12-06T04:56:19Z)
 - Complete: P4 (2026-12-06T04:46:25Z)
