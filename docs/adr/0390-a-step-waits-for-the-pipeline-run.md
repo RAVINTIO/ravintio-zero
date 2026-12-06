@@ -1,7 +1,7 @@
 ---
 title: "ADR 0390: A step waits for the pipeline run of the PR head"
 summary: "A script reads the workflow runs of the head commit, so ready and activation never follow a partial check list."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
