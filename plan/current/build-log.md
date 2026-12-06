@@ -99,3 +99,6 @@ Run mode: autonomous (2026-12-06T13:35:19Z, initiative step)
 | Notes | none |
 
 ---
+- RED: trace-suite (2026-12-06T13:42:35Z)
+- RED: anchors-run (2026-12-06T13:42:36Z)
+- RED: anchors-initiative (2026-12-06T13:42:36Z)
