@@ -192,3 +192,4 @@ Decision applied (initiative chart): A step rewrites or removes its own `Blocked
 | Cheaper tier agent calls | `not recorded` |
 | Self-corrections | `4` |
 | Phases skipped | `none` |
+- Resolved: the human approves option 1. Merge the initiative branch, keep the lines of both sides in `docs/how-zero-works.md` and both `component.yml` copies, renumber the list, and run the affected suites. (2026-12-06T02:19:45Z)
