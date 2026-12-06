@@ -91,7 +91,7 @@ graph TD
 
 **Setup wires ten hooks into `.claude/settings.json`.** `gate-write`, `ratchet-check`, and `em-dash-guard` run on `PreToolUse` for Write and Edit. `merge-guard` runs on `PreToolUse` for Bash. `auto-trigger-orchestrator`, `check-orchestrator-presence`, and `check-design` run on `UserPromptSubmit`, in that order. `check-reply-prefix` and `check-reply-writing` run on `Stop`. `clock-context` runs on `PostToolUse`. Setup finds its own entries by module name on any matcher, and replaces a non-array event value with a warning.
 
-**`check-reply-writing.mjs` runs `initiative-ready.mjs`.** In a step session, a `Ready:` reply starts the check as a Node child process under the project root.
+**`check-reply-writing.mjs` runs `initiative-ready.mjs`.** In a step session, a reply can claim `I-D Advance: Ready:`. The hook then starts the project root's copy of the script as a Node child process.
 
 **Two components make network calls, both on request.** `merge-guard` runs `gh pr view` to read a PR base before a merge. `initiative-run.mjs` starts `claude`, `gh`, and `git` child processes, and runs `merge-queue.mjs`, which calls `gh` and runs `git ls-tree` on the PR head. The queue stops before the merge when the head holds `plan/current/` or no archived build report. No other hook or script makes an outbound network call. `node` is the only dependency of the pack itself.
 
