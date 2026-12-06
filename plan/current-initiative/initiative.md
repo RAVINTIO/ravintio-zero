@@ -15,7 +15,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 4
+**Position:** 7
 
 **Step CI fixes:** allowed
 
@@ -135,7 +135,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 1 | 0000734-eval-scores-own-run | The eval runner scores only the brief's own run | 0000722, 0000724 | minor | 0.193.0 | merged | eval | |
 | 2 | 0000735-watcher-relays-every-event | The watcher relays every phase event | 0000687 | minor | 0.190.0 | merged | driver | |
 | 3 | 0000736-never-reword-past-a-guard | A step never rewords a command past a guard | 0000719 | minor | 0.192.0 | merged | implement | |
-| 4 | 0000737-driver-live-stops-and-resumes | The driver keeps live stops and spares resumes | 0000692, 0000706 | minor | | pending | driver | |
+| 4 | 0000737-driver-live-stops-and-resumes | The driver keeps live stops and spares resumes | 0000692, 0000706 | minor | 0.202.0 | merged | driver | |
 | 5 | 0000738-reserve-ids-against-base | Steps reserve ids against the base counter | 0000677, 0000697, 0000710 | minor | 0.191.0 | merged | ids | |
 | 6 | 0000739-status-warns-uncommitted-entries | The status script warns about uncommitted entries | 0000732 | minor | 0.195.0 | merged | ids | |
 | 7 | 0000740-restart-merges-initiative-tip | A restart merges the initiative tip | 0000688 | minor | | pending | driver | |
@@ -171,3 +171,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 13 | #320 | tag v0.199.0 | 0.199.0 | 2026-12-05T10:31:57Z |
 | 11 | #321 | tag v0.200.0 | 0.200.0 | 2026-12-05T10:58:26Z |
 | 12 | #322 | tag v0.201.0 | 0.201.0 | 2026-12-05T11:14:05Z |
+| 4 | #319 | tag v0.202.0 | 0.202.0 | 2026-12-06T02:43:25Z |
