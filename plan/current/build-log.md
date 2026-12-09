@@ -77,11 +77,11 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T06:21:52Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-09T07:29:52Z` |
+| Wall clock | `68` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `6` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
@@ -129,3 +129,4 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - Fixed: test-0000635-req-003 read two lines under the Resume findings heading, and the paragraph split moved the finding down. The suite now reads six lines.
 - Fixed: test-0000753-req-001 trace hash for step 25. The docs-check rule now sits in its own anchor, rm-ini-delivery-docs-check. The doc step still holds, so process-trace.mjs record rewrote the hashes.
 - Inherited: test-0000151-req-014 fails on installed skill copies. The ignored .claude/skills copy is stale for ravintio-orchestrator and ravintio-refresh-setup, which this step did not edit. A clean clone has no such folder.
+- Complete: P2 (2026-12-09T07:29:56Z)
