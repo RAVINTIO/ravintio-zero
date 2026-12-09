@@ -60,10 +60,11 @@ summary: "The steps of a feature run and of an initiative."
 19. The merge queue tags the merge commit.
 20. The driver starts more steps as lanes free up, and exits when every step has merged.
 21. The driver starts no further steps after a step stops, and reports the stop line.
-22. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
-23. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
-24. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
-25. The initiative skill runs the history check and the full suite on the reshaped branch.
-26. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
-27. The human merges the initiative pull request with a merge commit.
-28. The initiative skill deletes the old branch and cleans up the driver folders.
+22. The initiative skill renumbers clashing uncommitted backlog entries.
+23. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
+24. The retrospective skill writes the initiative retrospective in `plan/retrospectives/`.
+25. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
+26. The initiative skill runs the history check and the full suite on the reshaped branch.
+27. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
+28. The human merges the initiative pull request with a merge commit.
+29. The initiative skill deletes the old branch and cleans up the driver folders.

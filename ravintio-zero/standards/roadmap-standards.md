@@ -512,12 +512,13 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 
 #### Status view and events
 
-<!-- rule: rm-status-view --> `ravintio-zero/scripts/initiative-status.mjs` prints the run state in one view (0000450, ADR-0314). It reads the chart, `plan/.initiative-control/`, the lock, and the step logs. It writes no file.
+<!-- rule: rm-status-view --> `ravintio-zero/scripts/initiative-status.mjs` prints the run state in one view (0000450, ADR-0314). It reads the chart, `plan/.initiative-control/`, the lock, and the step logs. It also runs read-only git commands to find uncommitted backlog entries (0000739, ADR-0385). It writes no file and uses no network.
 
 - The `Status` column of the chart decides which steps have merged. A merged step never shows as ready or running, whatever its control files hold.
 - The script prints the driver state, the counts of merged, ready, running, and pending steps, each ready PR, and each running step.
 - A live stop is an open `Blocked:` or `Question:` line in the build log of an unmerged step. A `queue stopped on step {n}` line in its step log also counts. A later `Resolved:` line or a merge clears it.
 - <!-- rule: rm-status-events --> The watcher reads the same chart status. It prints `I-C Run: event: step {n} ready PR #{k}` once for a new `ready` file. It prints a queue stop line from a step log once. When the lock disappears and the initiative file remains, it prints `I-C Run: event: driver exited`.
+- <!-- rule: rm-status-uncommitted --> The script prints one `I-C Run: status: warning:` line for each folder under `plan/backlog/` that git tracks no file in. If its id is at or below `.next-id` on the initiative branch, the line says so. It also names another folder on that branch with the same id.
 - <!-- rule: rm-status-queue-stop --> The driver prints `I-D Advance: Blocked: queue stopped on step {n}` and the reason when the queue fails. It also appends the line to the step log.
 - <!-- rule: rm-status-report --> The coordinator ends each report with `Decisions for the human` and `Routine fixes made`, as the initiative skill describes.
 
@@ -729,6 +730,8 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
 ### I-E Delivery
 
 <!-- rule: rm-delivery-intro --> The initiative skill runs this stage after the last step merges. Every message begins with `I-E Delivery:` after the `P4 Ship:` prefix. Concurrent steps merge in the order they become ready, not in chart order. Each delivery script reads merge order from the ascending `Version` column. Nothing commits directly on the initiative branch. Land steps 1 and 2 as coordinator PRs into it, as in `## Coordinator PRs`.
+
+<!-- rule: rm-delivery-renumber --> Before step 1, while the initiative is still active, run `node ravintio-zero/scripts/backlog-uncommitted.mjs` from the main working tree. It prints a plan to renumber each uncommitted backlog entry that clashes, and writes nothing. Check the plan, then run it again with `--apply`. The helper gives each clashing entry an unused id above the base counter. It rewrites old ids in uncommitted entries only (0000739, ADR-0385). Then run `node ravintio-zero/scripts/backlog-index.mjs`, and land the entries and `plan/backlog/.next-id` as a coordinator PR.
 
 1. <!-- rule: rm-delivery-steps --> Move `plan/current-initiative/` to `plan/_archive/{id}-{slug}-initiative-{date}/` and set the initiative `status: delivered`. Update links that point at the old path. Land the move as a coordinator PR.
 2. Run `ravintio-retrospective` in initiative mode. It writes `plan/retrospectives/{id}-{slug}-initiative-{date}.md`. Land the record as a coordinator PR, so the initiative PR carries it. Run `node ravintio-zero/scripts/initiative-retro-check.mjs` and report each step it lists, because every step should hold a record. A missing retrospective never blocks delivery.
