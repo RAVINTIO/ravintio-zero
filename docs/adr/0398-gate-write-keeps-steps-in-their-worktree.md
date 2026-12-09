@@ -1,7 +1,7 @@
 ---
 title: "ADR 398: gate-write keeps a step inside its worktree"
 summary: "In a step session, gate-write refuses a write whose real path lies outside the worktree and outside a short allowed list."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

@@ -52,7 +52,7 @@ initiative	21	driver-stop-stays-live	71748e3ae506c1e1	e630d3630ae415b6
 initiative	22	rm-delivery-renumber	b42fa4a85ab8382c	385d9ff87d42b1d8
 initiative	23	rm-delivery-steps	3ca69df6d1c0e906	42a042217bf0b417
 initiative	24	rm-delivery-steps	260b42c9b7d0242d	42a042217bf0b417
-initiative	25	rm-ini-delivery	55a01c212718b5b2	0c833181bac54c39
+initiative	25	rm-ini-delivery	52db558e0fc95349	0c833181bac54c39
 initiative	26	rm-delivery-history-check	06e23e91e9d7ed45	e7293b9b3d8d632e
 initiative	27	rm-delivery-pr-title	71013546174555b5	8ff57edf0bb12ff0
 initiative	28	rm-delivery-pr-body	ee3a25ed2b090014	bf759b1fd8a06550

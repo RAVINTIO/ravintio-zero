@@ -1,7 +1,7 @@
 ---
 title: "ADR 399: The docs check reads paragraph length, history words, and trigger reasons"
 summary: "The manifest gains an optional paragraph limit and a no-trigger reason, and the check flags more history words."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
