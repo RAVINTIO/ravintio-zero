@@ -128,10 +128,10 @@ The reads come from `origin/initiative/0000733-high-and-medium-backlog` after `g
 | `src/ravintio-zero/scripts/build-log-check.mjs` | 35317d3e | u-docs-red |
 | `src/ravintio-zero/standards/roadmap-standards.md` | a3002bb8 | u-delivery |
 | `src/ravintio-zero/skills/ravintio-initiative/SKILL.md` | a3002bb8 | u-delivery |
-| `docs/manifest/about.md.yml` | 85db5455 | u-manifests |
-| `docs/manifest/adr.yml` | 85db5455 | u-manifests |
-| `docs/manifest/component-registry.md.yml` | 85db5455 | u-manifests |
-| `docs/manifest/dependency-graph.md.yml` | 85db5455 | u-manifests |
+| `docs/manifest/about.md.yml` | 85db5455 | u-doc-rules |
+| `docs/manifest/adr.yml` | 85db5455 | u-doc-rules |
+| `docs/manifest/component-registry.md.yml` | 85db5455 | u-doc-rules |
+| `docs/manifest/dependency-graph.md.yml` | 85db5455 | u-doc-rules |
 | `docs/dependency-graph.md` | e200633a | u-manifests |
 | `docs/manifest/architecture-overview.md.yml` | 85db5455 | u-living-docs |
 | `docs/architecture-overview.md` | a3002bb8 | u-living-docs |
@@ -144,12 +144,12 @@ Units in one batch run at the same time. Each unit mirrors its pack edits from `
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | u-gate-write | none | `src/ravintio-zero/hooks/enforcement/gate-write.mjs`, `src/ravintio-zero/standards/hook-enforcement.md`, `ravintio-zero/hooks/enforcement/gate-write.mjs`, `ravintio-zero/standards/hook-enforcement.md`, and `ravintio-zero/tests/test-0000842-req-011-016-gate-write-worktree.sh` and `src/ravintio-zero/tests/test-0000842-req-011-016-gate-write-worktree.sh` | 1 | none | none |
-| u-doc-rules | none | `src/ravintio-zero/hooks/enforcement/docs-rules.mjs`, `src/ravintio-zero/scripts/docs-check.mjs`, `docs/manifest/manifest.schema.json`, `docs/manifest/README.md`, `ravintio-zero/hooks/enforcement/docs-rules.mjs`, `ravintio-zero/scripts/docs-check.mjs`, and `ravintio-zero/tests/test-0000842-req-002-004-005-docs-rules.sh` and `src/ravintio-zero/tests/test-0000842-req-002-004-005-docs-rules.sh` | 1 | none | none |
+| u-doc-rules | none | `src/ravintio-zero/hooks/enforcement/docs-rules.mjs`, `src/ravintio-zero/scripts/docs-check.mjs`, `docs/manifest/manifest.schema.json`, `docs/manifest/README.md`, `docs/manifest/about.md.yml`, `docs/manifest/adr.yml`, `docs/manifest/component-registry.md.yml`, `docs/manifest/dependency-graph.md.yml`, `ravintio-zero/hooks/enforcement/docs-rules.mjs`, `ravintio-zero/scripts/docs-check.mjs`, and `ravintio-zero/tests/test-0000842-req-002-004-005-docs-rules.sh` and `src/ravintio-zero/tests/test-0000842-req-002-004-005-docs-rules.sh` | 1 | none | none |
 | u-about-fields | none | `src/ravintio-zero/scripts/version-files.mjs`, `src/ravintio-zero/scripts/merge-queue.mjs`, `ravintio-zero/scripts/version-files.mjs`, `ravintio-zero/scripts/merge-queue.mjs`, and `ravintio-zero/tests/test-0000842-req-001-about-fields.sh` and `src/ravintio-zero/tests/test-0000842-req-001-about-fields.sh` | 1 | none | none |
 | u-ship-guards | none | `src/ravintio-zero/scripts/archive-check.mjs`, `src/ravintio-zero/skills/ravintio-ship/SKILL.md`, `src/ravintio-zero/standards/commit-standards.md`, `src/ravintio-zero/hooks/enforcement/block-forced-add.mjs`, `ravintio-zero/scripts/archive-check.mjs`, `ravintio-zero/skills/ravintio-ship/SKILL.md`, `ravintio-zero/standards/commit-standards.md`, `ravintio-zero/hooks/enforcement/block-forced-add.mjs`, and `ravintio-zero/tests/test-0000842-req-008-009-ship-guards.sh` and `src/ravintio-zero/tests/test-0000842-req-008-009-ship-guards.sh` | 1 | none | none |
 | u-docs-red | none | `src/ravintio-zero/skills/ravintio-implement/SKILL.md`, `src/ravintio-zero/scripts/build-log-check.mjs`, `ravintio-zero/skills/ravintio-implement/SKILL.md`, `ravintio-zero/scripts/build-log-check.mjs`, and `ravintio-zero/tests/test-0000842-req-010-docs-unit-red.sh` and `src/ravintio-zero/tests/test-0000842-req-010-docs-unit-red.sh` | 1 | none | none |
 | u-delivery | none | `src/ravintio-zero/standards/roadmap-standards.md`, `src/ravintio-zero/skills/ravintio-initiative/SKILL.md`, `ravintio-zero/standards/roadmap-standards.md`, `ravintio-zero/skills/ravintio-initiative/SKILL.md`, and `ravintio-zero/tests/test-0000842-req-007-delivery-docs-check.sh` and `src/ravintio-zero/tests/test-0000842-req-007-delivery-docs-check.sh` | 1 | none | none |
-| u-manifests | u-doc-rules | `docs/manifest/about.md.yml`, `docs/manifest/adr.yml`, `docs/manifest/component-registry.md.yml`, `docs/manifest/dependency-graph.md.yml`, `docs/dependency-graph.md`, and `ravintio-zero/tests/test-0000842-req-002-003-manifests.sh` and `src/ravintio-zero/tests/test-0000842-req-002-003-manifests.sh` | 2 | The manifests need the `no_trigger_reason` parser from u-doc-rules. | none |
+| u-manifests | u-doc-rules | `docs/dependency-graph.md` and `ravintio-zero/tests/test-0000842-req-002-003-manifests.sh` and `src/ravintio-zero/tests/test-0000842-req-002-003-manifests.sh` | 2 | The graph pass reads the new graph trigger from u-doc-rules. | none |
 | u-living-docs | u-gate-write, u-doc-rules, u-about-fields, u-ship-guards, u-docs-red, u-delivery, u-manifests | `docs/architecture-overview.md`, `docs/manifest/architecture-overview.md.yml`, `docs/about.md`, `docs/component-registry.md` if the pass finds a difference, and `ravintio-zero/tests/test-0000842-req-006-overview.sh` and `src/ravintio-zero/tests/test-0000842-req-006-overview.sh` | 3 | The overview describes each rule that the earlier units add. | none |
 
 ## Assumptions
