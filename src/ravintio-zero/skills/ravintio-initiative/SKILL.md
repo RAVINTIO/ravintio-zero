@@ -99,14 +99,14 @@ End each report with two parts:
 ## Repo instructions during a run
 
 <!-- rule: rm-ini-route --> If the human asks for a repo instruction while a step runs, add it to a step's scope in `plan/current-initiative/initiative.md`. Pick the current or next pending step. The skill never writes the override from the initiative session, because `gate-write` blocks that write. The step writes the file.
-
 - <!-- rule: rm-ini-route-queue --> If the driver holds the lock, queue the instruction in `plan/.initiative-queue/{slug}/instruction.md`. The step that runs has already read its scope, so the instruction goes to the next pending step.
 - When the driver is between steps or has exited, add the instruction to that step's scope in `initiative.md`. Land the edit as a coordinator PR.
 - Tell the human which step took the instruction.
 
 ## I-E Delivery
 
-<!-- rule: rm-ini-delivery --> After the driver exits, follow the I-E Delivery section of the roadmap standards. It reshapes the branch with `reshape-initiative.mjs` in merge order and names each admin fold in the PR body. It also moves the step tags, runs the history check, and sets the merge commit title. Raise the PR from `initiative/{id}-{slug}-reshaped`. After the human merges it, delete the old branch. Then run `initiative-cleanup.mjs` as the roadmap standards describe. Give the final report:
+<!-- rule: rm-ini-delivery --> After the driver exits, follow the I-E Delivery section of the roadmap standards. It reshapes the branch with `reshape-initiative.mjs` in merge order and names each admin fold in the PR body. It also moves the step tags, runs the history check, and sets the merge commit title. Raise the PR from `initiative/{id}-{slug}-reshaped`. After the human merges it, delete the old branch. Then run `initiative-cleanup.mjs` as the roadmap standards describe.
+<!-- rule: rm-ini-delivery-docs-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/main` on the reshaped branch before the PR step. Exit 1 stops delivery with an `I-E Delivery: Blocked:` line. Update each doc that the check lists as `NOT updated`, then rerun. Copy each `weakened:` line into the PR body. Give the final report:
 
 1. The initiative PR URL.
 2. Each step with its version and tag.
