@@ -259,6 +259,7 @@ The rules are on in a repo that holds `docs/manifest/manifest.schema.json`.
   - a long sentence
   - passive voice
 - **Ship.** `docs-check.mjs ship --base {ref}` fails a doc that an `update_when` glob triggers and the branch leaves alone. It also fails a rewrite of an ADR. An ADR grows only through a `## Revision` section.
+- **Manifest guard.** The ship command compares each manifest that the branch edits with the merge base. It fails a base manifest that gains `mode: starter`. It also fails an edited manifest that is invalid. It prints a `weakened:` line for each removed `update_when` glob and each raised limit. The ship skill copies those lines into the PR body.
 - **Setup.** `docs-check.mjs init` writes the schema, a README, and a `mode: starter` manifest for each existing doc. A starter manifest only warns.
 
 The rules live in `hooks/enforcement/docs-rules.mjs`, which the hook and the script share.

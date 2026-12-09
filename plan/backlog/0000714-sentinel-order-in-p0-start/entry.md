@@ -2,7 +2,7 @@
 title: "Backlog Entry: 0000714 - P0 start writes the sentinel before any other plan file"
 summary: "The gate-write hook blocks a plan write until the sentinel exists. P0 start lists the sentinel after the build log."
 status: "open"
-priority: "low"
+priority: "medium"
 theme: "pipeline"
 ---
 # Backlog Entry: 0000714 - P0 start writes the sentinel before any other plan file
@@ -27,6 +27,10 @@ Discovery Start Actions in `.claude/skills/ravintio-orchestrator/references/orch
 
 1. Say in step 4 that the sentinel, `plan/.feature-id`, `plan/.run-mode`, and `plan/.run-speed` each need their own write, before any file under `plan/current/`.
 2. Say that a step uses the Write tool for them, because a compound shell command fails as a whole.
+
+## New evidence
+
+On 2026-12-05, step 11 of initiative 0000733 logged a correction at 08:56. P0 had logged the run mode and run speed but wrote neither `plan/.run-mode` nor `plan/.run-speed`. Resume detection found the gap, and the step wrote both files. The order rule in this entry would close that gap too.
 
 ## Why Deferred
 
