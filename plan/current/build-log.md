@@ -116,3 +116,7 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - Lint: u-ship-guards: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-09T06:33:02Z)
 - Lint: u-docs-red: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-09T06:33:02Z)
 - Lint: u-delivery: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-09T06:33:02Z)
+- RED: u-manifests (docs, 2026-12-09T06:34:36Z)
+- GREEN: u-manifests (docs, 2026-12-09T06:55:08Z)
+- Graph pass: found block-forced-add, guard-run, and prose-rules missing from the graph. Added all three.
+- Done: u-manifests (docs, sonnet, high, 2026-12-09T06:55:08Z)
