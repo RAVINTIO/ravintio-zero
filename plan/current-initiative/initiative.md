@@ -146,7 +146,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 12 | 0000745-late-reply-test-marker | The late-reply test waits on a marker | 0000718 | minor | 0.201.0 | merged | flaky | |
 | 13 | 0000746-build-log-check-fixes | Build log check fixes | 0000680, 0000711, 0000731 | minor | 0.199.0 | merged | build-log | 10 |
 | 14 | 0000747-ship-order-and-suite-reuse | Ship order and one full suite run | 0000723, 0000729, 0000730 | minor | 0.196.0 | merged | ship | |
-| 15 | 0000748-advance-waits-for-pipeline | I-D Advance waits for the pipeline and fixes ids | 0000670, 0000690, 0000693, 0000715 | minor | | pending | ship | |
+| 15 | 0000748-advance-waits-for-pipeline | I-D Advance waits for the pipeline and fixes ids | 0000670, 0000690, 0000693, 0000715 | minor | 0.205.0 | merged | ship | |
 | 16 | 0000749-hook-rejects-ready-without-file | A hook rejects a Ready reply with no ready file | 0000691 | minor | 0.203.0 | merged | hooks | |
 | 17 | 0000750-ship-fails-weakened-manifest | Ship fails a weakened doc manifest | 0000725 | minor | 0.204.0 | merged | docs | |
 | 18 | 0000751-ci-runs-langfuse-client-tests | CI runs the real Langfuse client tests | 0000720 | minor | | pending | eval | |
@@ -174,3 +174,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 4 | #319 | tag v0.202.0 | 0.202.0 | 2026-12-06T02:43:25Z |
 | 16 | #323 | tag v0.203.0 | 0.203.0 | 2026-12-06T03:36:47Z |
 | 17 | #325 | tag v0.204.0 | 0.204.0 | 2026-12-06T04:31:22Z |
+| 15 | #324 | tag v0.205.0 | 0.205.0 | 2026-12-06T05:01:50Z |
