@@ -7,13 +7,18 @@
 //   It polls `gh run list` and judges the newest run of each workflow for the commit. If the repo holds
 //   .github/workflows/ravintio.yml, the workflow that the file names must be one of them. A full list
 //   of 100 runs whose oldest run is of the commit never passes, because it may omit some.
-//   The last line starts `pipeline-wait: passed`, `pipeline-wait: failed`, or `pipeline-wait: timed out`.
+//   While a run is open, each poll also reads `mergeable` of the branch's open PR with `gh pr view`.
+//   A PR that reads CONFLICTING ends the wait, because GitHub runs no checks on a conflicting PR.
+//   A failed read, a branch with no PR, and any other value leave the wait as it is.
+//   The last line starts `pipeline-wait: passed`, `pipeline-wait: failed`, `pipeline-wait: timed out`,
+//   or `pipeline-wait: conflict`.
 //
 // Env: PIPELINE_WAIT_SECONDS (default 3600) sets the limit. PIPELINE_WAIT_POLL (seconds, default 15)
 //   sets the interval. GH_BIN overrides the gh binary.
 //
 // Exit codes: 0 every judged run finished as success, skipped, or neutral. 1 a run failed, the limit
-//   passed, or the workflow file gives no name. 2 bad usage, or git cannot read the repo.
+//   passed, or the workflow file gives no name. 2 bad usage, git cannot read the repo, or the PR
+//   conflicts with its base.
 //
 // Every git and gh call takes an argument array. The script treats run names as data. It retries a
 // failed or unreadable gh read until the limit.
@@ -95,6 +100,19 @@ function readRuns(branch, timeout) {
   }
 }
 
+// The number of the open PR of the branch when it reads CONFLICTING, else null. Any failed read gives null.
+function conflictingPr(branch, timeout) {
+  const result = spawnSync(GH, ['pr', 'view', branch, '--json', 'number,mergeable'],
+    { encoding: 'utf8', timeout, killSignal: 'SIGKILL', maxBuffer: 1024 * 1024 });
+  if (result.error || result.status !== 0) return null;
+  try {
+    const pr = JSON.parse(result.stdout);
+    return pr?.mergeable === 'CONFLICTING' && Number.isSafeInteger(pr.number) ? pr.number : null;
+  } catch {
+    return null;
+  }
+}
+
 // gh leaves the name empty for a workflow it cannot look up, so each unnamed run counts on its own.
 function newestPerWorkflow(runs, sha) {
   const newest = new Map();
@@ -147,6 +165,8 @@ for (;;) {
   const { state, reason } = judge(readRuns(branch, timeout), sha, required);
   if (state === 'passed') finish(0, `passed: ${reason}`);
   if (state === 'failed') finish(1, `failed: ${reason}`);
+  const conflict = conflictingPr(branch, timeout);
+  if (conflict !== null) finish(2, `conflict: PR #${conflict} conflicts with its base`);
   const left = deadline - Date.now();
   if (left <= 0) finish(1, `timed out: ${reason}`);
   await sleep(Math.min(poll, left));

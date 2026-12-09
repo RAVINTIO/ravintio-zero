@@ -83,7 +83,7 @@ assert_contains "action for the human: run the setup command in the stop line, t
 
 echo ""
 echo "=== REQ-003: the driver header, the standards, and the ADR state the summary ==="
-assert_contains "I-C Run: Summary:" "$(sed -n 1,200p "$DRIVER")" "REQ-003 AC-1: the driver header names the Summary lines"
+assert_contains "I-C Run: Summary:" "$(sed -n 1,260p "$DRIVER")" "REQ-003 AC-1: the driver header names the Summary lines"
 assert_rule driver-stop-summary "I-C Run: Summary:"
 assert_contains "I-C Run: Summary:" "$(cat "$ADR")" "REQ-003 AC-3: the ADR names the Summary lines"
 

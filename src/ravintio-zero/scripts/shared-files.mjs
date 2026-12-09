@@ -22,6 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { resolveSharedDocs } from './shared-doc-resolver.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -37,6 +38,15 @@ export const LIVING_DOCS = [
 const COMPONENT_DOC = /^src\/[^/]+\/docs\/[^/]+\.md$/;
 export const FEATURE_ID = 'plan/.feature-id';
 export const ALLOWLIST = [...COUNTERS, BACKLOG_INDEX, ...LIVING_DOCS, FEATURE_ID];
+
+// Docs the resolver in shared-doc-resolver.mjs may merge (0000840, ADR-0397).
+// A file joins this list only after the human approves it. The list never widens ALLOWLIST or isShared.
+// The human approved these three files on 2026-12-09 (entry 0000823).
+export const SHARED_DOCS = [
+  'docs/how-zero-works.md',
+  'src/ravintio-zero/component.yml',
+  'ravintio-zero/component.yml',
+];
 
 /** True when the queue resolves this repo-relative path itself. */
 export function isShared(file) {
@@ -143,10 +153,13 @@ function resolveLivingDoc(root, file) {
  */
 export function resolveSharedConflicts({ root = process.cwd() } = {}) {
   const conflicted = conflictedPaths(root);
-  const outside = conflicted.filter((file) => !isShared(file));
+  const docs = conflicted.filter((file) => SHARED_DOCS.includes(file));
+  const outside = conflicted.filter((file) => !isShared(file) && !docs.includes(file));
   if (outside.length > 0) throw new Error(`conflict in ${outside.join(', ')}, which the queue does not resolve`);
   const resolved = [];
+  if (docs.length > 0) resolved.push(...resolveSharedDocs({ root, files: SHARED_DOCS, paths: docs }));
   for (const file of conflicted) {
+    if (docs.includes(file)) continue;
     if (file === BACKLOG_INDEX) continue;
     if (file === FEATURE_ID) {
       if (resolveFeatureId(root, file)) gitOut(root, ['add', '--', file]);

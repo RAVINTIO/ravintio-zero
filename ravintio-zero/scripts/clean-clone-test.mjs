@@ -18,11 +18,24 @@
 // command, stdout gets "clean-clone-test: head {sha} command {JSON array}".
 // After the command ends, stderr gets "clean-clone-test: exit {code}", or
 // "clean-clone-test: exit signal {name}" if a signal ends the command.
+//
+// Suite slots (0000840 REQ-009, ADR-0396). If RAVINTIO_INITIATIVE_ROOT names the main root,
+// the script takes a slot before it runs the command. A slot is the lock file
+// $RAVINTIO_INITIATIVE_ROOT/plan/.initiative-logs/suite-slots/slot-{pid}, created with the
+// flag wx and holding the process id. RAVINTIO_SUITE_SLOTS sets the count (a positive
+// integer, default 2). When live holders reach the count, the script prints
+// "clean-clone-test: waiting for a suite slot" once, polls every second, and prints
+// "clean-clone-test: waited {seconds}s for a suite slot" when it starts. A holder that
+// no longer runs counts as free and the script removes its file. The script frees its
+// slot on every exit, including a failing command and a signal. With no initiative root
+// it takes no slot. It refuses a suite-slots folder that is a symbolic link. Tests set
+// RAVINTIO_SUITE_SLOT_POLL_MS to poll faster. The head line prints before the wait, so it
+// stays the first line that suite-reuse.mjs reads, and the exit line stays last on stderr.
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync, execFileSync } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 
 function fail(message) {
   process.stderr.write(`clean-clone-test: ${message}\n`);
@@ -55,7 +68,67 @@ function parseArgs(argv) {
 
 const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
-function main() {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function alive(pid) {
+  try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; }
+}
+
+// Counts live holders and removes the files of dead ones.
+function liveHolders(dir) {
+  let live = 0;
+  for (const name of fs.readdirSync(dir)) {
+    const m = /^slot-(\d+)$/.exec(name);
+    if (!m) continue;
+    if (alive(Number(m[1]))) live++;
+    else { try { fs.unlinkSync(path.join(dir, name)); } catch { /* another run removed it */ } }
+  }
+  return live;
+}
+
+function slotCount() {
+  const raw = process.env.RAVINTIO_SUITE_SLOTS;
+  if (raw === undefined || raw === '') return 2;
+  if (!/^[1-9][0-9]*$/.test(raw)) fail(`RAVINTIO_SUITE_SLOTS must be a positive integer, got: ${raw}`);
+  return Number(raw);
+}
+
+// Takes a slot and returns a function that frees it, or null when no initiative root exists.
+async function takeSlot() {
+  const root = process.env.RAVINTIO_INITIATIVE_ROOT;
+  if (!root) return null;
+  const count = slotCount();
+  const dir = path.join(root, 'plan', '.initiative-logs', 'suite-slots');
+  fs.mkdirSync(path.dirname(dir), { recursive: true });
+  try { fs.mkdirSync(dir); } catch (err) { if (err.code !== 'EEXIST') throw err; }
+  if (!fs.lstatSync(dir).isDirectory()) fail(`${dir} is not a folder, so no suite slot can be taken`);
+  const file = path.join(dir, `slot-${process.pid}`);
+  const poll = Number(process.env.RAVINTIO_SUITE_SLOT_POLL_MS) || 1000;
+  const free = () => { try { fs.unlinkSync(file); } catch { /* already gone */ } };
+  slotFree = free;
+  const began = Date.now();
+  let waited = false;
+  for (;;) {
+    if (liveHolders(dir) < count) {
+      try { fs.writeFileSync(file, `${process.pid}\n`, { flag: 'wx' }); } catch (err) {
+        if (err.code !== 'EEXIST') throw err;
+        fs.writeFileSync(file, `${process.pid}\n`);
+      }
+      if (liveHolders(dir) <= count) break;
+      free();
+      await sleep(Math.floor(Math.random() * poll) + 1);
+      continue;
+    }
+    if (!waited) { process.stderr.write('clean-clone-test: waiting for a suite slot\n'); waited = true; }
+    await sleep(poll);
+  }
+  if (waited) process.stderr.write(`clean-clone-test: waited ${Math.round((Date.now() - began) / 1000)}s for a suite slot\n`);
+  return free;
+}
+
+let slotFree = () => {};
+
+async function main() {
   const opts = parseArgs(process.argv.slice(2));
   let top;
   try {
@@ -78,8 +151,9 @@ function main() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ravintio-clean-clone-'));
   const clone = path.join(tmp, 'clone');
   let code = 2;
-  const cleanup = () => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* best effort */ } };
-  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { cleanup(); process.exit(130); });
+  let child = null;
+  const cleanup = () => { slotFree(); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* best effort */ } };
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { if (child) child.kill('SIGTERM'); cleanup(); process.exit(130); });
   try {
     try {
       git(['clone', '--quiet', '--no-hardlinks', '--no-checkout', top, clone], process.cwd());
@@ -92,7 +166,13 @@ function main() {
     let cmd = opts.command;
     if (!cmd.length) { cmd = ['bash', 'ravintio-zero/tests/run-tests.sh']; env.RAVINTIO_TEST_QUIET = '1'; }
     process.stdout.write(`clean-clone-test: head ${sha} command ${JSON.stringify(cmd)}\n`);
-    const res = spawnSync(cmd[0], cmd.slice(1), { cwd: clone, env, stdio: 'inherit' });
+    await takeSlot();
+    const res = await new Promise((resolve) => {
+      child = spawn(cmd[0], cmd.slice(1), { cwd: clone, env, stdio: 'inherit' });
+      child.on('error', () => resolve({ status: 1, signal: null }));
+      child.on('close', (status, signal) => resolve({ status, signal }));
+    });
+    slotFree();
     code = res.status === null ? 1 : res.status;
     process.stderr.write(`clean-clone-test: exit ${res.status === null ? `signal ${res.signal}` : code}\n`);
   } finally {
@@ -102,4 +182,8 @@ function main() {
 }
 
 // Set the code and let Node end, so a piped exit line is not cut off.
-process.exitCode = main();
+main().then((code) => { process.exitCode = code; }, (err) => {
+  slotFree();
+  process.stderr.write(`clean-clone-test: ${err.message}\n`);
+  process.exitCode = 2;
+});
