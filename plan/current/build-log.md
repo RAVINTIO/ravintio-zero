@@ -210,7 +210,7 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `3827` |
+| Total wall clock | `3688` |
 | Total agents spawned | `6` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `1` |
