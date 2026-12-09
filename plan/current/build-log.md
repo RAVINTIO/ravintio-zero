@@ -85,3 +85,10 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- In progress: u-gate-write (2026-12-09T06:22:10Z)
+- In progress: u-doc-rules (2026-12-09T06:22:10Z)
+- In progress: u-about-fields (2026-12-09T06:22:10Z)
+- In progress: u-ship-guards (2026-12-09T06:22:10Z)
+- In progress: u-docs-red (2026-12-09T06:22:10Z)
+- In progress: u-delivery (2026-12-09T06:22:10Z)
+- Batch 1: six units dispatched in parallel, one subagent each, primary tier (sonnet, high). Units share no file.
