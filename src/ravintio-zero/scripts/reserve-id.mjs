@@ -9,6 +9,11 @@
 //   --commit  after the reservation, commit the counter file alone (0000247).
 //             It refuses on a branch that starts with initiative/ (0000352).
 //
+// In an active initiative, the block starts at the higher of the local counter
+// and the same counter on the initiative branch on origin (0000738, ADR-0383).
+// The read writes no ref and no FETCH_HEAD. If origin can't be read, the script
+// warns on stderr and uses the local counter.
+//
 // Prints one id per line and exits 0. On any failure it prints one line to
 // stderr and exits 1. A failure before the counter write leaves the counter as
 // it was. A failed --commit keeps the new counter value, so no id is reused.
@@ -20,6 +25,15 @@ import { execFileSync } from 'node:child_process';
 const MAX_QTY = 1000;
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 20;
+const REMOTE_TIMEOUT_MS = 30000;
+const CHART = path.join('plan', 'current-initiative', 'initiative.md');
+const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
+const COUNTER_VALUE = /^\d{1,15}$/;
+const MAX_CHART_BYTES = 1024 * 1024;
+// A tracked folder can pose as a bare repository and bring its own git config.
+const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never'];
+// An inherited value would point git away from the repo of the counter file.
+const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
 
 function fail(message) {
   process.stderr.write(`reserve-id: ${message}\n`);
@@ -85,6 +99,77 @@ function highestId(planDir) {
   return highest;
 }
 
+function warn(message) {
+  process.stderr.write(`reserve-id: warning: ${message}. Using the local counter\n`);
+}
+
+function git(dir, args) {
+  const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+  for (const name of GIT_REPO_VARS) delete env[name];
+  return execFileSync('git', [...GIT_GUARDS, ...args], { cwd: dir, stdio: 'pipe', timeout: REMOTE_TIMEOUT_MS, env }).toString();
+}
+
+// The branch that the chart of an active initiative names. null means no active initiative.
+function initiativeBranch(root) {
+  const chart = path.join(root, CHART);
+  let text;
+  try {
+    // A link or a pipe could feed the read without end.
+    const stat = fs.lstatSync(chart);
+    if (!stat.isFile() || stat.size > MAX_CHART_BYTES) {
+      warn('the initiative chart is not a regular file of a normal size');
+      return null;
+    }
+    text = fs.readFileSync(chart, 'utf8');
+  } catch {
+    return null;
+  }
+  const front = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!front || !/^status:[ \t]*["']?active["']?[ \t]*(#.*)?\r?$/m.test(front[1])) return null;
+  const line = /^\*\*Branch:\*\*[ \t]*(.*?)[ \t\r]*$/m.exec(text);
+  return line ? line[1] : '';
+}
+
+// The text of this counter on the initiative branch on origin, or null when
+// there is nothing to compare with (0000738).
+function baseCounter(file) {
+  let root;
+  let inRepo;
+  try {
+    const dir = path.dirname(file);
+    root = git(dir, ['rev-parse', '--show-toplevel']).trim();
+    inRepo = `${git(dir, ['rev-parse', '--show-prefix']).trim()}${path.basename(file)}`;
+  } catch {
+    return null;
+  }
+  // Git runs from the root below, so the root must carry its own .git entry.
+  if (!fs.existsSync(path.join(root, '.git'))) return null;
+  const branch = initiativeBranch(root);
+  if (branch === null) return null;
+  if (!INITIATIVE_BRANCH.test(branch)) {
+    warn('the initiative chart names no valid branch');
+    return null;
+  }
+  let text;
+  try {
+    const ref = `refs/heads/${branch}`;
+    const tip = /^([0-9a-f]{40,64})\t/.exec(git(root, ['ls-remote', '--exit-code', 'origin', ref]));
+    if (!tip) throw new Error('no tip');
+    // The empty --refmap and --no-write-fetch-head download objects and move nothing.
+    git(root, ['fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=', 'origin', ref]);
+    if (git(root, ['ls-tree', tip[1], '--', inRepo]) === '') return null;
+    text = git(root, ['cat-file', 'blob', `${tip[1]}:${inRepo}`]).trim();
+  } catch {
+    warn(`could not read ${branch} on origin`);
+    return null;
+  }
+  if (!COUNTER_VALUE.test(text)) {
+    warn(`the counter on ${branch} does not hold a number`);
+    return null;
+  }
+  return text;
+}
+
 function writeCounter(file, value, width) {
   const tmp = `${file}.tmp-${process.pid}`;
   fs.writeFileSync(tmp, `${String(value).padStart(width, '0')}\n`, { flag: 'wx' });
@@ -115,7 +200,7 @@ if (isSymlink(file)) fail(`${file} is a symlink`);
 if (isSymlink(lockPath)) fail(`${lockPath} is a symlink`);
 
 // Runs under the lock. It throws instead of exiting, so the caller releases the lock first.
-function reserve() {
+function reserve(base) {
   let width = 7;
   let next;
   if (fs.existsSync(file)) {
@@ -127,6 +212,11 @@ function reserve() {
     next = highestId(path.dirname(path.dirname(file))) + 1;
   } else {
     throw new Error(`${file} does not exist. Run with --init to create it`);
+  }
+  if (base !== null) {
+    // A base value that can't fit the local width would block or widen the counter.
+    if (String(Number(base) + opts.qty).length > width) warn('the base counter is too large for the local counter');
+    else next = Math.max(next, Number(base));
   }
   const after = next + opts.qty;
   if (String(after).length > width) throw new Error(`reserving ${opts.qty} ids overflows ${width} digits`);
@@ -152,11 +242,13 @@ function commitCounter(reserved) {
 }
 
 if (opts.init) fs.mkdirSync(path.dirname(file), { recursive: true });
+// The network read runs before the lock, so a slow origin never holds it.
+const base = baseCounter(file);
 const lockFd = takeLock(lockPath);
 let ids;
 let failure;
 try {
-  ids = reserve();
+  ids = reserve(base);
 } catch (err) {
   failure = err.message;
 } finally {
