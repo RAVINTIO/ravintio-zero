@@ -1,7 +1,7 @@
 ---
 title: "Initiative: 0000733 - High and medium backlog"
 summary: "Builds every open and parked high and medium backlog entry in 20 steps, led by the eval runner, driver, and guard fixes."
-status: "active"  # proposed | charted | active | delivered | blocked
+status: "delivered"  # proposed | charted | active | delivered | blocked
 ---
 # Initiative: 0000733 - High and medium backlog
 
