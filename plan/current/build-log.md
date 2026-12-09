@@ -51,3 +51,18 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - Scope Lock (cross-session continuity): Manifests, docs, and the hook rule are files that a new session reads again. [source: draft-accepted (initiative)]
 - Design confirmed: draft-accepted (initiative)
 - Complete: P0 (2026-12-09T06:15:49Z)
+
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T06:16:14Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
