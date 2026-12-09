@@ -166,8 +166,8 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T16:51:51Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-09T05:14:30Z` |
+| Wall clock | `n/a (stopped for the human approval from 2026-12-06 to 2026-12-09)` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -181,3 +181,6 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 - Decision applied (initiative chart): criteria row for step 21 is `The watcher quotes the last event and names a running suite. The status script prints each open stop, including one asked before the build log.`, checked in CI
 - Question: P3 Validate: Question: Approve each file to join `SHARED_DOCS` in `shared-files.mjs`? The agent built the resolver and its suites, and the list is empty. The candidates from entry 0000823 are `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`. Answer approve or decline for each file.
 - Resolved: the human approves all three files. Add `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml` to `SHARED_DOCS`, then run the affected suites. (2026-12-09T03:41:09Z)
+- Rework: SHARED_DOCS: added the three approved files and widened test-0000840-req-013 to match. Updated ADR 0397, the roadmap standards, the architecture overview, and the step artifacts (2026-12-09T05:14:30Z)
+- Tests run: full suite: 630 feature suites and 19 regression suites passed, 0 failed. prose-check, pack-facts, and sync-installed exit 0 (2026-12-09T05:14:30Z)
+- Complete: P3 (2026-12-09T05:14:30Z)
