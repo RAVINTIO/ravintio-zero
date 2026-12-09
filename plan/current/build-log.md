@@ -187,3 +187,34 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 - Postmortem: plan/postmortems/2026-12-09-driver-header-pin-failed-in-full-suite.md (2026-12-09T05:15:37Z)
 - Postmortem: plan/postmortems/2026-12-09-shared-docs-list-stop-needed-approval.md (2026-12-09T05:15:37Z)
 - Postmortem: plan/postmortems/2026-12-09-shared-docs-approval-needed-test-and-doc-rework.md (2026-12-09T05:15:37Z)
+
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T05:16:17Z` |
+| End | `2026-12-09T05:16:17Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Complete: P4 (2026-12-09T05:16:17Z)
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `3827` |
+| Total agents spawned | `6` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `6` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | none |
