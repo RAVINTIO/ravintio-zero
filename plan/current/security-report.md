@@ -12,7 +12,7 @@ summary: "Security review of the status, watcher, driver, wait, slot, and resolv
 |---------|----------|----------|------------|
 | A suite slot lock file stays if a run ends on `SIGKILL` | `ravintio-zero/scripts/clean-clone-test.mjs` | Low | The next run counts a holder with a dead process id as free and removes its file. |
 | The watcher reads `ps` output as data and could print a long command | `ravintio-zero/scripts/initiative-watch.mjs` | Low | It prints only a suite file name that matches `test-*.sh`, or `full suite`. |
-| The resolver could widen the shared file list | `ravintio-zero/scripts/shared-doc-resolver.mjs`, `ravintio-zero/scripts/shared-files.mjs` | Low | `SHARED_DOCS` is empty, matching is exact, and a suite asserts both. Risk R-001. |
+| The resolver could widen the shared file list | `ravintio-zero/scripts/shared-doc-resolver.mjs`, `ravintio-zero/scripts/shared-files.mjs` | Low | `SHARED_DOCS` holds only the three files the human approved on 2026-12-09, matching is exact, and a suite asserts both. Risk R-001. |
 
 ## Review areas
 
@@ -25,7 +25,7 @@ summary: "Security review of the status, watcher, driver, wait, slot, and resolv
 
 ## Risk register
 
-- R-001 (the resolver widens the list): mitigated. The list ships empty.
+- R-001 (the resolver widens the list): mitigated. The list holds only the three human-approved files.
 - R-002 (the driver change breaks the live stop suites): mitigated. The full run passes.
 - R-003 (the step edits the driver that runs it): open and accepted. The driver restarts after the merge.
 - R-004 (the slot default has no measurement): open and accepted. ADR 0396 records it.

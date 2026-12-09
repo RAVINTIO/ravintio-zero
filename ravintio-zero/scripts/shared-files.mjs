@@ -39,9 +39,14 @@ const COMPONENT_DOC = /^src\/[^/]+\/docs\/[^/]+\.md$/;
 export const FEATURE_ID = 'plan/.feature-id';
 export const ALLOWLIST = [...COUNTERS, BACKLOG_INDEX, ...LIVING_DOCS, FEATURE_ID];
 
-// Docs the resolver in shared-doc-resolver.mjs may merge (0000840, ADR-0397). It ships empty.
+// Docs the resolver in shared-doc-resolver.mjs may merge (0000840, ADR-0397).
 // A file joins this list only after the human approves it. The list never widens ALLOWLIST or isShared.
-export const SHARED_DOCS = [];
+// The human approved these three files on 2026-12-09 (entry 0000823).
+export const SHARED_DOCS = [
+  'docs/how-zero-works.md',
+  'src/ravintio-zero/component.yml',
+  'ravintio-zero/component.yml',
+];
 
 /** True when the queue resolves this repo-relative path itself. */
 export function isShared(file) {

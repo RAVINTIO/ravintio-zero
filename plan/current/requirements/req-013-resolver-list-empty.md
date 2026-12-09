@@ -16,16 +16,16 @@ version: "0.1.0"
 As a coordinator, I approve each file before it joins the list, so that no guard widens without me. (0000823)
 
 ## Functional Requirements
-- `shared-files.mjs` imports the resolver and a list `SHARED_DOCS` that holds no entry. `isShared` and `ALLOWLIST` stay as they are.
+- `shared-files.mjs` imports the resolver and a list `SHARED_DOCS` that holds only the three files the human approved on 2026-12-09. `isShared` and `ALLOWLIST` stay as they are.
 - A symlink at a conflicted path stops the resolver.
 - A hunk that holds a conflict marker line inside the content stops the resolver.
-- P3 stops with a `Question:` line that names each candidate file and asks the human to approve it.
+- P3 stopped with a `Question:` line that named each candidate file. The human approved all three.
 
 ## Acceptance Criteria
-- [ ] AC-1: The list is empty
+- [ ] AC-1: The list holds only approved files
   - Given the shipped `shared-files.mjs`
   - When a suite reads `SHARED_DOCS`
-  - Then it holds no entry and a conflict in `docs/how-zero-works.md` still throws as before
+  - Then it holds `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`, a conflict in an unlisted doc still throws, and a both-side conflict in a listed doc resolves
 - [ ] AC-2: A symlink stops
   - Given a listed path that is a symlink in the PR side
   - When the resolver runs

@@ -611,7 +611,7 @@ Every merged step edits a few files that other open step PRs also edit. `ravinti
 
 - The queue prints `resolved: {path}` for each file, then commits the merge with its usual subject.
 - After every base merge, clean or resolved, the queue rebuilds `plan/backlog/index.md`. It also raises each counter to the higher value of the two merge parents (0000481, ADR-0313). If a file changes, the queue commits it before the push. The subject is `{first 7 digits of Feature id}: Regenerate shared files`. The queue prints `regenerated: {path}`. If nothing changes, it adds no commit.
-- <!-- rule: rm-shared-docs-resolver --> `shared-doc-resolver.mjs` keeps the lines that both sides added to a listed doc, and stops on any other hunk. The list `SHARED_DOCS` in `shared-files.mjs` is empty. The human approves each file before it joins the list.
+- <!-- rule: rm-shared-docs-resolver --> `shared-doc-resolver.mjs` keeps the lines that both sides added to a listed doc, and stops on any other hunk. The list `SHARED_DOCS` in `shared-files.mjs` holds `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`. The human approves each file before it joins the list.
 - A conflict in any other file stops the queue. So does a row that both sides changed, or a hunk the module cannot read. The queue aborts the merge first.
 
 #### Colliding ids

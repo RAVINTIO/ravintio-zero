@@ -21,7 +21,7 @@ The agent ran each changed script against the real repo where it could, and ran 
 | REQ-007 AC-1 to AC-3: record hardening | `test-0000840-req-007-stop-record-hardening.sh` | verified | Suite passes, including 20,000 unclosed comment lines and a 5 MB log. |
 | REQ-008 AC-1 to AC-3: resume and binding | `test-0000840-req-008-resume-and-binding.sh` | verified | Suite passes. A session with no record counts. |
 | REQ-009 AC-1 to AC-3: suite slots | `test-0000840-req-009-suite-slots.sh` | verified | Suite passes. The driver passes `RAVINTIO_SUITE_SLOTS` to each step. |
-| REQ-010 to REQ-013: resolver | Four suites, and a real import of `shared-files.mjs` | verified | `SHARED_DOCS []` and `isShared('docs/how-zero-works.md')` is false. |
+| REQ-010 to REQ-013: resolver | Four suites, and a real import of `shared-files.mjs` | verified | `SHARED_DOCS` holds the three approved files and `isShared('docs/how-zero-works.md')` is false. |
 
 ## Notes
 

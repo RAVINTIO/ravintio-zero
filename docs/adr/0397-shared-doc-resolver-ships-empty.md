@@ -18,24 +18,24 @@ Step 4's PR conflicted in docs/how-zero-works.md and both component.yml copies, 
 
 ## Decision
 
-A new module resolves a listed doc when both sides add lines and stops on every other hunk. The list SHARED_DOCS ships empty. The human approves each file before it joins the list, so the step stops at P3 with a Question: line. The list matches a path by exact equality.
+A new module resolves a listed doc when both sides add lines and stops on every other hunk. The list SHARED_DOCS shipped empty. The human approves each file before it joins the list, so the step stopped at P3 with a Question: line. On 2026-12-09 the human approved `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`, and the list now holds them. The list matches a path by exact equality.
 
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| Add the three files now | Fixes the repeat conflict | It widens a guard with no approval | The chart decision requires a human stop |
+| Add the three files now | Fixes the repeat conflict | It widens a guard with no approval | The chart decision requires a human stop. The human then approved them. |
 
 ## Affected Components
 
 | Component | Impact |
 |-----------|--------|
-| ravintio-zero | One new module, one empty list, and suites in shared-files.mjs. |
+| ravintio-zero | One new module, a three-file list, and suites in shared-files.mjs. |
 
 ## Consequences
 
 **Positive:**
-- No guard widens in this step.
+- No guard widens without the approval of the human.
 
 **Negative:**
 - A repeat conflict still stops a step until the human approves a file.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for feature 0000840-driver-watcher-report-stops, REQ-013: the shared doc list ships empty.
+# Tests for feature 0000840-driver-watcher-report-stops, REQ-013: the shared doc list holds only the files the human approved.
 # The first world uses the shipped shared-files.mjs. The others pass a fixture list to the resolver.
 
 set -uo pipefail
@@ -55,13 +55,13 @@ BASE=$'# Doc\n\nline one\n'
 OURS=$'# Doc\n\nline one\npr line\n'
 THEIRS=$'# Doc\n\nline one\nbase line\n'
 
-# ---------------------------------------------------------------- AC-1: the shipped list is empty
+# ---------------------------------------------------------------- AC-1: the shipped list holds the approved files
 OUT="$(node --input-type=module -e "
 import { pathToFileURL } from 'node:url';
 const m = await import(pathToFileURL(process.env.SF_MODULE).href);
 console.log(JSON.stringify(m.SHARED_DOCS));
 ")"
-assert_equals "[]" "$OUT" "AC-1: SHARED_DOCS holds no entry"
+assert_equals '["docs/how-zero-works.md","src/ravintio-zero/component.yml","ravintio-zero/component.yml"]' "$OUT" "AC-1: SHARED_DOCS holds the three approved files"
 
 make_world shipped "$DOC" "$BASE" "$OURS" "$THEIRS"
 OUT="$(cd "$R" && node --input-type=module -e "
@@ -70,9 +70,19 @@ const m = await import(pathToFileURL(process.env.SF_MODULE).href);
 try { console.log(JSON.stringify(m.resolveSharedConflicts({ root: process.cwd() }))); }
 catch (e) { console.log('ERROR: ' + e.message); process.exit(1); }
 " 2>&1)"
-assert_equals "1" "$?" "AC-1: a conflict in $DOC still throws as before"
-assert_contains "$DOC" "$OUT" "AC-1: the error names the file"
-assert_equals "$DOC " "$(unmerged)" "AC-1: the merge stays unresolved"
+assert_equals "0" "$?" "AC-1: a both-side conflict in $DOC now resolves"
+assert_contains "$DOC" "$OUT" "AC-1: the result names the file"
+assert_equals "" "$(unmerged)" "AC-1: the merge leaves no unmerged path"
+
+make_world unlisted "docs/other.md" "$BASE" "$OURS" "$THEIRS"
+OUT="$(cd "$R" && node --input-type=module -e "
+import { pathToFileURL } from 'node:url';
+const m = await import(pathToFileURL(process.env.SF_MODULE).href);
+try { console.log(JSON.stringify(m.resolveSharedConflicts({ root: process.cwd() }))); }
+catch (e) { console.log('ERROR: ' + e.message); process.exit(1); }
+" 2>&1)"
+assert_equals "1" "$?" "AC-1: a conflict in an unlisted doc still throws"
+assert_equals "docs/other.md " "$(unmerged)" "AC-1: the unlisted doc stays unresolved"
 
 make_world default "$DOC" "$BASE" "$OURS" "$THEIRS"
 OUT="$(cd "$R" && node --input-type=module -e "
@@ -81,7 +91,7 @@ const m = await import(pathToFileURL(process.env.SDR_MODULE).href);
 try { console.log(JSON.stringify(m.resolveSharedDocs({ root: process.cwd() }))); }
 catch (e) { console.log('ERROR: ' + e.message); process.exit(1); }
 " 2>&1)"
-assert_equals "1" "$?" "AC-1: the resolver with the default list throws on a conflict"
+assert_equals "0" "$?" "AC-1: the resolver with the default list resolves a listed doc"
 
 # ---------------------------------------------------------------- AC-2: a symlink stops
 R="$WORK/symlink"

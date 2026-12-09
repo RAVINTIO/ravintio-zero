@@ -18,7 +18,7 @@ summary: "Results of the checks and the execution evidence for step 21."
 
 - REQ-001 to REQ-013: verified. See `plan/current/verification-report.md`.
 - A real `pipeline-wait.mjs` run with a stub `gh` that reads `CONFLICTING` prints `pipeline-wait: conflict: PR #7 conflicts with its base` and exits 2.
-- A real import of `shared-files.mjs` shows `SHARED_DOCS []`, and `isShared('docs/how-zero-works.md')` is false.
+- A real import of `shared-files.mjs` shows the three approved files in `SHARED_DOCS`, and `isShared('docs/how-zero-works.md')` is false.
 
 ## Docs edit pass
 
@@ -29,4 +29,4 @@ summary: "Results of the checks and the execution evidence for step 21."
 
 - The `Suite concurrency` default of 2 comes from the backlog entry. The step took no wall-clock measurement (ADR 0396).
 - The counts line keeps `running` as the total and appends `stopped {s}`, because three suites pin `running {u}`.
-- The planned human stop for entry 0000823 applies. No file has joined `SHARED_DOCS`.
+- The human approved all three candidate files of entry 0000823 on 2026-12-09. They joined `SHARED_DOCS`.
