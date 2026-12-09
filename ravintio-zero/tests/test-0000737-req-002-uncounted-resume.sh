@@ -5,6 +5,8 @@
 # build log, and ends its turn without merging. The build log ends with a "---" divider and a
 # "## Summary" table, as a real one does, so the stub inserts its lines above the divider. The
 # suite covers the serial driver and the concurrent driver. Nothing reaches the network.
+# 0000840 (ADR 0395): an uncounted resume needs a stop record that held a stop at the session start.
+# The cases that expect one seed a record. One record earns one uncounted resume.
 # REGRESSION-CANDIDATE: covers the resume cap after a resolved block, tagged for human review
 
 set -uo pipefail
@@ -173,6 +175,16 @@ run_serial() {
 # run_concurrent <root> <mode>. Sets OUT and CODE.
 run_concurrent() { STUB_FEATURE=0000051-s1 STUB_MODE="$2" run_sched "$1"; }
 
+# seed_record <root>. Writes a stop record that held a stop before the first session.
+seed_record() {
+  local feature=0000051-a
+  [ "$path" = concurrent ] && feature=0000051-s1
+  mkdir -p "$1/plan/.initiative-logs"
+  chmod 700 "$1/plan/.initiative-logs"
+  printf '{"featureId":"%s","line":"- Blocked: an earlier question","resolved":0}\n' "$feature" > "$1/plan/.initiative-logs/step-1.stop.json"
+  chmod 600 "$1/plan/.initiative-logs/step-1.stop.json"
+}
+
 sessions() { wc -l < "$(dirname "$1")/stub/claude.log" | tr -d ' '; }
 resumed() { grep -c -- '--resume sess-abc12345 ' "$(dirname "$1")/stub/claude.log"; }
 uncounted_lines() { printf '%s\n' "$OUT" | grep -c 'this resume is not counted'; }
@@ -199,12 +211,13 @@ for path in serial concurrent; do
   fi
 
   echo ""
-  echo "=== req-002 AC-1: two resolved blocks leave both resumes ($path) ==="
+  echo "=== req-002 AC-1: a record earns the first resume after a resolved block ($path) ==="
   R="$("make_$path" "$path-1")"
+  seed_record "$R"
   "run_$path" "$R" twice
-  check "AC-1 ($path)" "$R" 5 2 2
-  assert_contains "$(free_line 1)" "$OUT" "AC-1 ($path): prints the first uncounted line"
-  assert_contains "$(free_line 2)" "$OUT" "AC-1 ($path): prints the second uncounted line"
+  check "AC-1 ($path)" "$R" 4 1 2
+  assert_contains "$(free_line 1)" "$OUT" "AC-1 ($path): prints the uncounted line"
+  assert_not_contains "$(free_line 2)" "$OUT" "AC-1 ($path): the second resolved block has no record, so it counts"
   assert_contains "I-C Run: Resuming: step 1 ended its turn $TAIL, resume 1 of 2" "$OUT" "AC-1 ($path): gives resume 1 of 2"
   assert_contains "I-C Run: Resuming: step 1 ended its turn $TAIL, resume 2 of 2" "$OUT" "AC-1 ($path): gives resume 2 of 2"
   assert_contains "$STOP" "$OUT" "AC-1 ($path): stops after the second counted resume"
@@ -217,11 +230,12 @@ for path in serial concurrent; do
   assert_contains "$STOP" "$OUT" "AC-2 ($path): stops after 2 resumes"
 
   echo ""
-  echo "=== req-002 AC-3: the uncounted resumes have a limit ($path) ==="
+  echo "=== req-002 AC-3: one record earns one uncounted resume ($path) ==="
   R="$("make_$path" "$path-3")"
+  seed_record "$R"
   "run_$path" "$R" always
-  check "AC-3 ($path)" "$R" 8 5 2
-  assert_contains "$(free_line 5)" "$OUT" "AC-3 ($path): prints the fifth uncounted line"
+  check "AC-3 ($path)" "$R" 4 1 2
+  assert_not_contains "$(free_line 2)" "$OUT" "AC-3 ($path): a second uncounted line needs a second record"
   assert_contains "I-C Run: Resuming: step 1 ended its turn $TAIL, resume 2 of 2" "$OUT" "AC-3 ($path): counts the later resumes"
   assert_contains "$STOP" "$OUT" "AC-3 ($path): stops after 2 counted resumes"
 
@@ -239,12 +253,14 @@ for path in serial concurrent; do
   echo ""
   echo "=== req-002: a Resolved: line in the archived log is uncounted ($path) ==="
   R="$("make_$path" "$path-5")"
+  seed_record "$R"
   "run_$path" "$R" archive
   check "archive ($path)" "$R" 4 1 2
 
   echo ""
   echo "=== req-002: a session that creates the build log is uncounted ($path) ==="
   R="$("make_$path" "$path-6")"
+  seed_record "$R"
   rm "$R/plan/current/build-log.md"
   if [ "$path" = concurrent ]; then
     git -C "$R" commit -q -am "no build log"

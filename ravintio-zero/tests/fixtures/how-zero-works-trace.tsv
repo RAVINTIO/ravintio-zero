@@ -48,7 +48,7 @@ initiative	17	rm-advance-ready	da19149ab052d0d0	77db3ee2d019f5c6
 initiative	18	rm-advance-queue-merge	82b7f9a3029b257e	99d543b27f240256
 initiative	19	rm-advance-queue-merge	9cd3f69f436a5377	99d543b27f240256
 initiative	20	rm-run-sequence	c5fe46c952394333	bef9c9b9cb8d0f6b
-initiative	21	driver-stop-stays-live	9ba4754a9819f03a	e630d3630ae415b6
+initiative	21	driver-stop-stays-live	71748e3ae506c1e1	e630d3630ae415b6
 initiative	22	rm-delivery-renumber	b42fa4a85ab8382c	385d9ff87d42b1d8
 initiative	23	rm-delivery-steps	3ca69df6d1c0e906	42a042217bf0b417
 initiative	24	rm-delivery-steps	260b42c9b7d0242d	42a042217bf0b417

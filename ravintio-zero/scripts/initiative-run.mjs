@@ -125,7 +125,8 @@
 //   - Each step gets the worktree plan/.initiative-worktrees/step-{n} on branch feat/{feature-id},
 //     cut from the initiative ref. The driver copies .claude, CLAUDE.md, AGENTS.md, and .codex from
 //     the root into it, skipping symlinks. The session runs with its cwd in the worktree and gets
-//     RAVINTIO_INITIATIVE_QUEUE=1, RAVINTIO_INITIATIVE_ROOT, and RAVINTIO_INITIATIVE_CONTROL.
+//     RAVINTIO_INITIATIVE_QUEUE=1, RAVINTIO_INITIATIVE_ROOT, RAVINTIO_INITIATIVE_CONTROL, and
+//     RAVINTIO_SUITE_SLOTS from the chart's **Suite concurrency:** field (default 2).
 //   - The control folder plan/.initiative-control/step-{n}/ holds "running", the driver pid, and
 //     "ready", the PR number the step writes. A step succeeds when ready exists. The resume rule
 //     applies when it does not. On a driver restart, ready queues the step with no new session.
@@ -235,6 +236,14 @@
 // "Resolved:" lines, also under a new driver. The driver stops the step when the session ends and
 // not before. It removes the record when the stop clears and when the step merges. It ignores a
 // record for another feature. It refuses a symlinked record path.
+// A failed save never throws and never drops the stop. The stop stays in memory, and the driver
+// prints one "I-C Run: warning: could not save the stop record for step {n}" line for each step
+// (0000840). The driver reads at most 2 MB of a build log, from its tail. The record may also hold
+// logTime, the creation time of the build log that the stop came from. An archived log made before
+// that time belongs to an older attempt and never clears the record.
+// A session that ends with no build log, live or archived, is read from the last line of its result.
+// If that line holds a Blocked: or Question: line, the driver records it and stops the step. The
+// orchestrator tells a step that stops at P0 to write the build log first.
 // A live record also holds back a step that wrote ready. Before a new driver queues that step, it
 // reads the log in the step worktree. While the stop stays live, it runs a session in the worktree
 // and queues nothing unless a "Resolved:" line follows. A handoff driver does not queue an adopted
@@ -246,7 +255,9 @@
 // The driver compares the step build log at the start and at the end of each session. It reads the
 // live log, or the archived log of the step. The added lines are the non-blank end lines that the
 // start text does not hold, counted by copies and kept in file order. If the last added line is a
-// "Resolved:" line, the next resume does not count against the cap of 2. The driver prints this line:
+// "Resolved:" line, and a stop record held a stop at the start of that session, the next resume does
+// not count against the cap of 2. Without a record at the start, the session counts, so a step with
+// no record runs 3 sessions at most (0000840, ADR 0395). The driver prints this line:
 // "I-C Run: Resuming: step {n} ended its turn on a Resolved: line, this resume is not counted ({k} of 5)".
 // A step gets at most 5 uncounted resumes in one driver run, and later resumes count. A session
 // with no readable log at either end adds nothing. A missing log at the start reads as empty text
@@ -261,7 +272,7 @@ import { withInitiativeLabels } from './initiative-labels.mjs';
 import { namedItems } from './initiative-queue.mjs';
 import { findSetupCommand } from './setup-command.mjs';
 import { sandboxEnabled, sandboxSettings, withSandboxPrompt } from './step-sandbox-settings.mjs';
-import { MAX_LINE, archivedLog, blockIn, endsOnResolve, openStopRecord, removeStopRecord, sessionLog } from './step-stops.mjs';
+import { MAX_LINE, archivedLog, blockIn, endsOnResolve, noLog, openStopRecord, readLog, removeStopRecord, sessionLog } from './step-stops.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -567,14 +578,19 @@ function openLog(root, position) {
 function openBlock(root) {
   const file = join(root, BUILD_LOG);
   if (!existsSync(file)) return null;
-  return blockIn(readFileSync(file, 'utf8'));
+  try {
+    return blockIn(readLog(file));
+  } catch {
+    // An unreadable log means no open block.
+    return null;
+  }
 }
 
 // Checks the archived build log of the feature, as archivedLog in step-stops.mjs finds it.
 function archivedBlock(root, featureId, since) {
   const file = archivedLog(root, featureId, since);
   try {
-    return file ? blockIn(readFileSync(file, 'utf8')) : null;
+    return file ? blockIn(readLog(file)) : null;
   } catch {
     // An unreadable log means no archived block.
     return null;
@@ -583,7 +599,7 @@ function archivedBlock(root, featureId, since) {
 
 // Opens the stop record of a step under the root (0000737, ADR 0389).
 function stopRecord(root, position, featureId) {
-  const stops = openStopRecord(root, position, featureId);
+  const stops = openStopRecord(root, position, featureId, out);
   if (!stops) throw new Stop('I-C Run: Blocked: refused a symlinked step stop record path');
   return stops;
 }
@@ -892,6 +908,7 @@ async function main() {
     try {
     for (;;) {
       const logBefore = sessionLog(root, featureId);
+      const held = stops.line() !== null;
       const res = await runStep(root, position, cfg, log.fd, { id, slug }, resumes + uncounted > 0 ? session : '', { featureId, watch });
       activeChild = null;
       if (res.error) throw new Stop(`I-C Run: Blocked: could not start claude (${res.error})`);
@@ -909,6 +926,7 @@ async function main() {
         out(`I-E Delivery: Complete: initiative ${id}-${slug} archived, driver done`);
         return;
       }
+      if (noLog(root, featureId)) stops.noteReply(res.reply);
       const block = openBlock(root) || archivedBlock(root, featureId, started - 1000) || stops.line() || blockIn(res.reply);
       if (block) throw new Stop(`I-C Run: Blocked: step ${position} stopped. ${block}`);
       rm = readInitiativeFromBranch(root, rm.branch);
@@ -916,7 +934,7 @@ async function main() {
       if (!SESSION.test(session)) {
         throw new Stop(`I-C Run: Blocked: step ${position} is not merged into the initiative branch, position stayed at ${position}`);
       }
-      if (uncounted < MAX_UNCOUNTED && endsOnResolve(logBefore, sessionLog(root, featureId))) {
+      if (uncounted < MAX_UNCOUNTED && held && endsOnResolve(logBefore, sessionLog(root, featureId))) {
         out(UNCOUNTED_LINE(position, ++uncounted));
         continue;
       }
@@ -1665,7 +1683,7 @@ async function runScheduledStep(root, rec, cfg, rm) {
       queueRoot: root,
       featureId: rec.featureId,
       writeDirs: [ctl],
-      env: { RAVINTIO_INITIATIVE_QUEUE: '1', RAVINTIO_INITIATIVE_ROOT: root, RAVINTIO_INITIATIVE_CONTROL: ctl },
+      env: { RAVINTIO_INITIATIVE_QUEUE: '1', RAVINTIO_INITIATIVE_ROOT: root, RAVINTIO_INITIATIVE_CONTROL: ctl, RAVINTIO_SUITE_SLOTS: String(rec.suiteSlots ?? 2) },
       onChild: (c) => {
         rec.child = c;
       },
@@ -1676,6 +1694,7 @@ async function runScheduledStep(root, rec, cfg, rm) {
     let uncounted = 0;
     for (;;) {
       const logBefore = sessionLog(wt, rec.featureId);
+      const held = stops.line() !== null;
       const res = await runStep(wt, position, cfg, log.fd, { id: rm.id, slug: rm.slug }, resumes + uncounted > 0 ? session : '', opts);
       rec.child = null;
       // A pause stopped the session at a phase end. The step keeps its worktree and running file.
@@ -1686,6 +1705,7 @@ async function runScheduledStep(root, rec, cfg, rm) {
         throw new Stop(`I-C Run: Blocked: claude exited ${res.code ?? res.signal} on step ${position}${cap}`);
       }
       if (res.session) session = res.session;
+      if (noLog(wt, rec.featureId)) stops.noteReply(res.reply);
       const block = openBlock(wt) || archivedBlock(wt, rec.featureId, started - 1000) || stops.line() || blockIn(res.reply);
       if (block) throw new Stop(`I-C Run: Blocked: step ${position} stopped. ${block}`);
       const pr = readControl(root, n, rec.featureId).ready;
@@ -1697,7 +1717,7 @@ async function runScheduledStep(root, rec, cfg, rm) {
         return green;
       }
       if (!SESSION.test(session)) throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready`);
-      if (uncounted < MAX_UNCOUNTED && endsOnResolve(logBefore, sessionLog(wt, rec.featureId))) {
+      if (uncounted < MAX_UNCOUNTED && held && endsOnResolve(logBefore, sessionLog(wt, rec.featureId))) {
         out(UNCOUNTED_LINE(position, ++uncounted));
         continue;
       }
@@ -1891,6 +1911,7 @@ async function schedule(root, cfg, rm, handoff = 0) {
   const stepTask = async (rec) => {
     rec.state = 'running';
     rec.resume = false;
+    rec.suiteSlots = chart.suiteConcurrency;
     try {
       const pr = await runScheduledStep(root, rec, cfg, rm);
       if (pr === null) {

@@ -27,15 +27,17 @@ OTHER_SHA="0123456789012345678901234567890123456789"
 PIPE="RAVINTIO Strict Pipeline"
 
 # Fake gh. Call n prints resp.n, or resp when resp.n is absent. rc.n or rc sets the exit code.
-# Each call adds one line to calls.log. args.last holds the last call, one argument per line.
+# Each call adds one line to calls.log. args.last holds the last run call, one argument per line.
 FAKE_BIN="$TMP_ROOT/fake bin"
 mkdir -p "$FAKE_BIN"
 FAKE_GH="$FAKE_BIN/fake-gh"
 cat > "$FAKE_GH" <<'GH'
 #!/usr/bin/env bash
 echo "$*" >> "$FAKE_DIR/calls.log"
+# A `pr view` read (0000840) fails here, so it changes no run read.
+[ "$1" = pr ] && exit 1
 printf '%s\n' "$@" > "$FAKE_DIR/args.last"
-n=$(grep -c '' "$FAKE_DIR/calls.log")
+n=$(grep -c '^run ' "$FAKE_DIR/calls.log")
 f="$FAKE_DIR/resp.$n"; [ -f "$f" ] || f="$FAKE_DIR/resp"
 [ -f "$f" ] && cat "$f"
 r="$FAKE_DIR/rc.$n"; [ -f "$r" ] || r="$FAKE_DIR/rc"
@@ -96,7 +98,7 @@ code() { cat "$1/code"; }
 out() { cat "$1/out"; }
 last_line() { tail -n 1 "$1/out"; }
 verdicts() { grep -cE '^pipeline-wait: (passed|failed|timed out)' "$1/out" 2>/dev/null || true; }
-calls() { grep -c '' "$1/fake/calls.log" 2>/dev/null || echo 0; }
+calls() { grep -c '^run ' "$1/fake/calls.log" 2>/dev/null || echo 0; }
 
 # assert_verdict case code verdict label : the exit code, the final line, and one verdict line only.
 assert_verdict() {

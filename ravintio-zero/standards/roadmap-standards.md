@@ -521,6 +521,10 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 - The `Status` column of the chart decides which steps have merged. A merged step never shows as ready or running, whatever its control files hold.
 - The script prints the driver state, the counts of merged, ready, running, and pending steps, each ready PR, and each running step.
 - A live stop is an open `Blocked:` or `Question:` line in the build log of an unmerged step. A `queue stopped on step {n}` line in its step log also counts. A later `Resolved:` line or a merge clears it.
+- <!-- rule: rm-status-stopped --> A running step with a live stop prints `stopped step {n}` and no `running step {n}` line. The counts line ends with `, stopped {s}`, and `running` still includes stopped steps. A stop that the driver holds in `plan/.initiative-logs/step-{n}.stop.json` also counts, until the build log holds more `Resolved:` lines than the record.
+- <!-- rule: rm-status-heartbeat --> The heartbeat quotes the last event line of the build log, which is the last line that starts with `- ` above the summary. It adds `suite running {name}, {age}` while a process runs under the step's clean-clone folder. A quiet log during a suite run is not stale. The watcher prints `I-C Run: stop: step {n}: {line}` once for each new stop record.
+- <!-- rule: rm-status-stop-no-log --> If a session ends with no build log, the driver reads the last line of the session result. A `Question:` or `Blocked:` line there becomes a stop record. A step that stops at P0 writes the build log first.
+- <!-- rule: rm-status-suite-slots --> The optional `**Suite concurrency:** {n}` field of the chart caps the clean-clone suite runs at once. The default is 2. The driver passes the value to each step as `RAVINTIO_SUITE_SLOTS`. A run that finds no free slot waits and prints the wait.
 - <!-- rule: rm-status-events --> The watcher reads the same chart status. It prints `I-C Run: event: step {n} ready PR #{k}` once for a new `ready` file. It prints a queue stop line from a step log once. When the lock disappears and the initiative file remains, it prints `I-C Run: event: driver exited`.
 - <!-- rule: rm-status-uncommitted --> The script prints one `I-C Run: status: warning:` line for each folder under `plan/backlog/` that git tracks no file in. If its id is at or below `.next-id` on the initiative branch, the line says so. It also names another folder on that branch with the same id.
 - <!-- rule: rm-status-queue-stop --> The driver prints `I-D Advance: Blocked: queue stopped on step {n}` and the reason when the queue fails. It also appends the line to the step log.
@@ -607,6 +611,7 @@ Every merged step edits a few files that other open step PRs also edit. `ravinti
 
 - The queue prints `resolved: {path}` for each file, then commits the merge with its usual subject.
 - After every base merge, clean or resolved, the queue rebuilds `plan/backlog/index.md`. It also raises each counter to the higher value of the two merge parents (0000481, ADR-0313). If a file changes, the queue commits it before the push. The subject is `{first 7 digits of Feature id}: Regenerate shared files`. The queue prints `regenerated: {path}`. If nothing changes, it adds no commit.
+- <!-- rule: rm-shared-docs-resolver --> `shared-doc-resolver.mjs` keeps the lines that both sides added to a listed doc, and stops on any other hunk. The list `SHARED_DOCS` in `shared-files.mjs` holds `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`. The human approves each file before it joins the list.
 - A conflict in any other file stops the queue. So does a row that both sides changed, or a hunk the module cannot read. The queue aborts the merge first.
 
 #### Colliding ids

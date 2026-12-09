@@ -29,6 +29,7 @@ Perform in order, before coaching begins:
    - Write each path from the repo root, never a bare name after `cd`. The hook resolves a bare name against the call's folder, so it reads the name as a path outside the design.
 
 7. <!-- rule: p0-start-build-log --> **Create the build log** from `ravintio-zero/templates/build-log.template.md`. Fill the header. On resume, append rather than overwrite. Append a `### P0: Discovery` block before any discovery work (Hard Limit 9). At ship, complete the summary table.
+   - <!-- rule: p0-start-stop-build-log-first --> If a step stops at P0, write the build log first, with the stop line in it. The driver reads the stop from the log. It also records a stop line that ends the session result, but the log is the source.
 
 8. <!-- rule: p0-start-repo-instructions --> **Load repo instructions**: read all `.md` files in `ravintio-overrides/instructions/` (if present). Write their contents into `design.md` under `## Repo Instructions` once it exists, or `## Repo Instructions: None`.
 
