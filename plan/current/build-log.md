@@ -17,7 +17,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper model | `claude-haiku-5-5` |
 | Run speed | `standard` |
 
-Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
+Run mode: autonomous (2026-12-09T06:15:13Z, initiative step)
 
 ---
 
@@ -39,7 +39,7 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 
 - Baseline run started in a clean clone at 2026-12-09T06:14:30Z, output at `/tmp/claude-501/step22/baseline.out`.
 - Decision applied (initiative chart): A change to `gate-write` (0000839)
-- Run speed: standard (2026-12-09T06:15:30Z)
+- Run speed: standard (2026-12-09T06:15:13Z)
 - Adoption mode: standard-iterative, assumed from its only signal (`plan/_archive/` beside `src/`)
 - Version: 0.211.0, a minor bump from 0.210.0 (initiative row)
 - Migrations: none run. Each migration outside `_done/` has a ledger row in `plan/state/migrations.md` or an unmet `Applies when:` condition.
@@ -138,7 +138,7 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 |-------|-------|
 | Start | `2026-12-09T07:30:02Z` |
 | End | `2026-12-09T08:02:06Z` |
-| Wall clock | `` |
+| Wall clock | `32` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -148,3 +148,36 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - Tests run: clean clone of HEAD, 638 feature suites passed, 0 failed (2026-12-09T08:02:11Z)
 - Docs edit pass: prose-check.mjs on four changed docs, exit 0. The agent ran it inline. The edits were small and mechanical.
 - Complete: P3 (2026-12-09T08:02:11Z)
+
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T08:02:33Z` |
+| End | `2026-12-09T08:02:33Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The end time marks the PR step. The closing push follows CI. |
+
+- Complete: P4 (2026-12-09T08:02:48Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `108` |
+| Total agents spawned | `6` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `6` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | none |
