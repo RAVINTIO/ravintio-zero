@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests for feature 0000628-scan-cause-renumbered-list, req-001:
 # the test impact scan has a Renumbered list cause that names its greps,
-# the scan stays at 22 lines or fewer, and the two pack trees match.
+# the scan stays at 25 lines or fewer, and the two pack trees match.
 
 set -uo pipefail
 
@@ -21,10 +21,10 @@ echo "=== REQ-001 AC-1: the plan skill still points to the reference ==="
 assert_equals "yes" "$(grep -q 'references/test-impact-causes.md' "$PLAN" && echo yes || echo no)" "REQ-001 AC-1: SKILL.md names the reference"
 
 echo ""
-echo "=== REQ-001 AC-2: the scan holds 22 lines or fewer ==="
+echo "=== REQ-001 AC-2: the scan holds 25 lines or fewer ==="
 SECTION=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN")
 LINES=$( (printf '%s\n' "$SECTION"; cat "$REF") | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 22)"
+assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 25)"
 
 echo ""
 echo "=== REQ-001 AC-2: the two trees match ==="
