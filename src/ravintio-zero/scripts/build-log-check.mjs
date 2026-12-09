@@ -25,6 +25,7 @@
  *
  *   7. Every "GREEN: {unit}" line has an earlier "RED: {unit}" line, and every
  *      "Done: {unit} (..., inline, ...)" line has both markers (0000386). A "Done:" line of class docs needs both markers too (0000580).
+ *      A "Skipped: RED {unit} (...)" line counts as the RED line of that unit (0000842).
  *      A unit name is the text between the marker and " (".
  *
  *   8. Each "Resolved:" line, and each "Rework:" line, has a "Postmortem:" line
@@ -57,6 +58,13 @@
  *      phase's artefacts. P4 uses plan/changelog (0000617). As in check 10, a
  *      commit that arrives through a merge never counts, and neither does a
  *      merge commit (0000746).
+ *
+ *  14. A "RED: {unit}" line is not followed by a no-failure note (0000842). The
+ *      note is a later line in the same phase block that says "no executable
+ *      check" or "no check failed", in any case. The scan ends at the next
+ *      marker line (RED, GREEN, Done, In progress, Skipped, Complete) or heading.
+ *      The finding names the unit. A unit with no check that can fail logs
+ *      "Skipped: RED {unit} ({reason})" and no RED line.
  *
  * Every finding names the phase, the unit, or the line. Exit codes: 0 = clean,
  * 1 = findings or an unreadable log, 2 = unit mode with no unit name.
@@ -219,7 +227,7 @@ function checkUnits(log) {
     const f = /^\s*(```|~~~)/.exec(row);
     if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; continue; }
     if (fence !== null) continue;
-    const r = marker(row, "RED");
+    const r = marker(row, "RED") ?? /^\s*(?:[-*]\s*)?Skipped: RED\s+(.+?)\s+\(/.exec(row)?.[1] ?? null;
     if (r !== null) { red.add(r); continue; }
     const g = marker(row, "GREEN");
     if (g !== null) {
@@ -245,6 +253,31 @@ function checkUnits(log) {
   return { found, done };
 }
 findings.push(...checkUnits(text).found.keys());
+
+// Check 14: a RED line has no no-failure note after it (0000842).
+// The scan covers the lines after a RED line, up to the next marker line or heading.
+// Lines inside a code fence are examples and never count.
+{
+  const NOTE = /no executable check|no check failed/i;
+  const MARKER = /^\s*(?:[-*]\s*)?(?:RED|GREEN|Done|In progress|Skipped|Complete):/;
+  const rows = text.split("\n");
+  let fence = null;
+  let open = null; // unit of the RED line the scan follows
+  const flagged = new Set();
+  rows.forEach((row, i) => {
+    const f = /^\s*(```|~~~)/.exec(row);
+    if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+    if (fence !== null) return;
+    if (/^(###? |---\s*$)/.test(row)) { open = null; return; }
+    const m = /^\s*(?:[-*]\s*)?RED:\s*(.+?)\s+\(/.exec(row);
+    if (m) { open = m[1]; return; }
+    if (MARKER.test(row)) { open = null; return; }
+    if (open !== null && NOTE.test(row) && !flagged.has(open)) {
+      flagged.add(open);
+      findings.push(`Unit ${open}: "RED: ${open}" is followed by a no-failure note on line ${i + 1}. Log "Skipped: RED ${open} ({reason})" instead`);
+    }
+  });
+}
 
 // Check 11: three or more units must not share one RED or GREEN time (0000617).
 // Lines inside a code fence are examples and never count.
