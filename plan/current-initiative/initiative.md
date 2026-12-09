@@ -15,7 +15,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 22
+**Position:** 23
 
 **Step CI fixes:** allowed
 
@@ -166,7 +166,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 19 | 0000752-codex-real-run | Verify the Codex setup with a real run | 0000699 | minor | 0.208.0 | merged | codex | |
 | 20 | 0000753-trace-process-reference | Trace each process reference step to a rule | 0000728 | minor | 0.209.0 | merged | docs | 1-19 |
 | 21 | 0000840-driver-watcher-report-stops | Driver and watcher report every stop and suite | 0000841, 0000794, 0000798, 0000818, 0000823, 0000824, 0000825, 0000826, 0000837, 0000838 | minor | 0.210.0 | merged | driver | 20 |
-| 22 | 0000842-docs-current-guards-cover-writes | Docs stay current and guards cover step writes | 0000843, 0000806, 0000829, 0000830, 0000831, 0000832, 0000833, 0000834, 0000839 | minor |  | pending | docs | 20-21 |
+| 22 | 0000842-docs-current-guards-cover-writes | Docs stay current and guards cover step writes | 0000843, 0000806, 0000829, 0000830, 0000831, 0000832, 0000833, 0000834, 0000839 | minor | 0.211.0 | merged | docs | 20-21 |
 
 ## Merges
 
@@ -195,3 +195,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 19 | #330 | tag v0.208.0 | 0.208.0 | 2026-12-06T13:28:06Z |
 | 20 | #331 | tag v0.209.0 | 0.209.0 | 2026-12-06T15:41:48Z |
 | 21 | #333 | tag v0.210.0 | 0.210.0 | 2026-12-09T06:03:00Z |
+| 22 | #335 | tag v0.211.0 | 0.211.0 | 2026-12-09T08:22:48Z |

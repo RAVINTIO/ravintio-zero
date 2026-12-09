@@ -25,7 +25,7 @@ assert_rule resume-open "explicit path" "### P3: Validate and Accept"
 echo ""
 echo "=== req-003 AC-3: the docs ==="
 if [ -f "$OVERVIEW" ]; then
-  assert_contains "$FINDING" "$(grep -F 'Resume findings' -A2 "$OVERVIEW")" "AC-3: the overview names the finding"
+  assert_contains "$FINDING" "$(grep -F 'Resume findings' -A6 "$OVERVIEW")" "AC-3: the overview names the finding"
 else
   echo "  SKIP: no docs/architecture-overview.md in this tree"
 fi

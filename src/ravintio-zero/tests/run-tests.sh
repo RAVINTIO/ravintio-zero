@@ -207,6 +207,7 @@ KNOWN_NON_SUITES=(
   "test-0000393-req-001-gate-write-shell.mjs"            # called by the 0000393 req-001 .sh suite
   "test-0000661-req-001-gate-write-bare-root-file.mjs"   # called by the 0000661 req-001 .sh suite
   "test-0000661-req-002-gate-write-path-after-cd.mjs"    # called by the 0000661 req-002 .sh suite
+  "test-0000842-req-011-016-gate-write-worktree.mjs"     # called by the 0000842 req-011 to req-016 .sh suite
   "helpers/docs-fixture.mjs"                              # shared fixture for the 0000644 docs suites
   "helpers/process-trace.mjs"                             # trace helper that the 0000753 suite calls
   "fixtures/how-zero-works-trace.tsv"       # the step trace that test-0000753 checks

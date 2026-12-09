@@ -2,12 +2,13 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GATE_WRITE, check, makeProject, finish } from "./helpers/gate-write-harness.mjs";
+import { GATE_WRITE, HOOK_ENV, check, makeProject, finish } from "./helpers/gate-write-harness.mjs";
 
 function bash(cwd, command) {
   const r = spawnSync("node", [GATE_WRITE], {
     input: JSON.stringify({ cwd, tool_name: "Bash", tool_input: { command } }),
     encoding: "utf8",
+    env: HOOK_ENV,
   });
   return { status: r.status ?? 1, out: `${r.stdout ?? ""}${r.stderr ?? ""}` };
 }

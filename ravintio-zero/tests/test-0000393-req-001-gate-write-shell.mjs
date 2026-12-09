@@ -1,11 +1,12 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { GATE_WRITE, check, makeProject, finish } from "./helpers/gate-write-harness.mjs";
+import { GATE_WRITE, HOOK_ENV, check, makeProject, finish } from "./helpers/gate-write-harness.mjs";
 
 function bash(cwd, command) {
   const r = spawnSync("node", [GATE_WRITE], {
     input: JSON.stringify({ cwd, tool_name: "Bash", tool_input: { command } }),
     encoding: "utf8",
+    env: HOOK_ENV,
   });
   return r.status ?? 1;
 }
@@ -46,6 +47,7 @@ function write(cwd, target) {
   return spawnSync("node", [GATE_WRITE], {
     input: JSON.stringify({ cwd, tool_name: "Write", tool_input: { file_path: target } }),
     encoding: "utf8",
+    env: HOOK_ENV,
   }).status ?? 1;
 }
 check(2, write(none, join(none, "src", "comp", "a.js")), "req-001 Write with no design still exits 2");

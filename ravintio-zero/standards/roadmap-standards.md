@@ -772,6 +772,8 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
    - A step tag then points at a tree that lacks the unassigned admin. The final tree is identical and CI runs on it.
 
 4. <!-- rule: rm-delivery-history-check --> Run `node ravintio-zero/scripts/check-initiative-history.mjs --head initiative/{id}-{slug}-reshaped` and the full suite on the reshaped branch. If the check reports a failing commit, list each failing commit in the PR body and stop. Do not merge or force-push to fix the history.
+
+   <!-- rule: rm-delivery-docs-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/main` on the reshaped branch before the PR. A repo with no manifests skips both. Exit 1 stops delivery with an `I-E Delivery: Blocked:` line. The coordinator updates each doc that the check lists as `NOT updated`, then reruns. Copy each `weakened:` line into the PR body, as the ship skill does.
 5. <!-- rule: rm-delivery-pr-title --> Raise one PR from the reshaped branch to `main`. Close any PR from the old branch with a link to the new one. The PR title says to merge with a merge commit, as in `{id}-{slug}: deliver initiative (merge with a merge commit)`.
 
    <!-- rule: rm-delivery-pr-command -->

@@ -11,4 +11,6 @@ limits:
   words: 2500
   list_items: 20
 owner: ravintio-implement
-update_when: []
+update_when:
+  - "src/*/component.yml"
+  - "src/ravintio-zero/hooks/enforcement/*"

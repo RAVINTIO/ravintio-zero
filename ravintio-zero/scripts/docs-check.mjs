@@ -129,6 +129,14 @@ function runCheck(root, opts) {
   };
   for (const m of manifests) {
     for (const e of m.errors) report(m, `${m.rel} invalid-manifest: ${e}`);
+    if (!m.errors.length) {
+      const empty = m.value.update_when.length === 0;
+      if (empty && !m.value.no_trigger_reason) {
+        report(m, `${m.rel} trigger-missing: add an update_when glob, or state why none applies in no_trigger_reason`);
+      } else if (!empty && m.value.no_trigger_reason) {
+        report(m, `${m.rel} trigger-contradiction: remove no_trigger_reason, because update_when holds a glob`);
+      }
+    }
     // The ADR folder may not exist until the first decision.
     if (m.doc !== ADR_DIR && !fs.existsSync(path.join(root, m.doc))) report(null, `${m.rel} manifest-without-doc: ${m.doc} is absent`);
     else if (fs.existsSync(path.join(root, m.doc)) && !readme.includes(`\`${m.doc}\``)) {
@@ -310,10 +318,15 @@ const SCHEMA = {
       type: "object",
       additionalProperties: false,
       required: ["words", "list_items"],
-      properties: { words: { type: "integer", minimum: 1 }, list_items: { type: "integer", minimum: 1 } },
+      properties: {
+        words: { type: "integer", minimum: 1 },
+        list_items: { type: "integer", minimum: 1 },
+        paragraph_words: { type: "integer", minimum: 1, description: "The most words in one paragraph or list item. No key means no limit." },
+      },
     },
     owner: { type: "string", description: "The step or skill that keeps the doc current" },
     update_when: { type: "array", items: { type: "string" }, description: "Path globs. A matching change requires a doc update." },
+    no_trigger_reason: { type: "string", description: "Why no change triggers a doc update. Set it only when update_when is empty." },
     mode: { enum: ["starter"], description: "Breaches are warnings until you remove this key" },
   },
 };
@@ -323,6 +336,8 @@ const README_HEAD = `# Doc manifests
 Each file under \`docs/\` has one manifest in this folder. The manifest fixes the scope and rules of the doc.
 Read the manifest before you edit a doc. \`manifest.schema.json\` describes each field.
 A manifest with \`mode: starter\` reports breaches as warnings. Rewrite the doc, then remove that key.
+Set \`limits.paragraph_words\` to fail a paragraph or list item over that many words. No key means no limit.
+A manifest with an empty \`update_when\` states why in \`no_trigger_reason\`. A manifest with a glob holds no reason.
 
 ## Docs
 
@@ -343,6 +358,7 @@ function starter(doc, text) {
     `  list_items: ${Math.max(10, markdown ? longestList(text) : 0)}\n`,
     "owner: ravintio-ship\n",
     "update_when: []\n",
+    adr ? 'no_trigger_reason: "Each decision record is append-only, and ship checks the decisions index."\n' : "",
     adr ? "" : "mode: starter\n",
   ].join("");
 }
