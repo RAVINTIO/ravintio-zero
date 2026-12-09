@@ -9,8 +9,10 @@ graph TD
         STANDARDS["standards/, templates/, schemas/"]
         SETUP["setup.sh / setup.ps1"]
         GITHOOKS["git hooks\n(commit-msg, pre-commit, pre-push)"]
-        ENFORCE["hooks/enforcement/\n(gate-write, check-design, ratchet-check,\nem-dash-guard, merge-guard,\nauto-trigger-orchestrator, check-orchestrator-presence,\ncheck-reply-prefix,\ncheck-reply-writing, clock-context)"]
+        ENFORCE["hooks/enforcement/\n(gate-write, check-design, ratchet-check,\nem-dash-guard, merge-guard, block-forced-add,\nauto-trigger-orchestrator, check-orchestrator-presence,\ncheck-reply-prefix,\ncheck-reply-writing, clock-context)"]
         ENFSHARED["hooks/enforcement/read-stdin.mjs\nshared module, always installed"]
+        GUARDRUN["hooks/enforcement/guard-run.mjs\nlauncher, fails closed for a guard"]
+        PROSERULES["hooks/enforcement/prose-rules.mjs\nwriting rules"]
         DOCSRULES["hooks/enforcement/docs-rules.mjs\nliving doc rules"]
         DOCSCHECK["scripts/docs-check.mjs"]
         VERSION["scripts/product-version.mjs"]
@@ -55,6 +57,9 @@ graph TD
     ENFORCE -->|"stdout block or additionalContext"| HookRunner
 
     ENFORCE --> ENFSHARED
+    HookRunner -->|"runs each hook through"| GUARDRUN
+    GUARDRUN -->|"starts"| ENFORCE
+    ENFORCE -->|"check-reply-writing reads the writing rules"| PROSERULES
     ENFORCE -->|"gate-write reads the doc rules"| DOCSRULES
     DOCSCHECK --> DOCSRULES
     SETUP -->|"runs init"| DOCSCHECK

@@ -62,6 +62,10 @@ The other rules in this file apply to every commit that is not an initiative squ
 
 A blank line after the subject may be followed by a body explaining *why*, not *what*.
 
+### 7. Literal paths for git add
+
+<!-- rule: shp-commit-literal-add-paths --> Every `git add` path is a literal path, with no variable, glob, or brace group. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call. Write each path out.
+
 ---
 
 ## Enforcement hook

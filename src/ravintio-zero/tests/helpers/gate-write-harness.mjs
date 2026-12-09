@@ -11,6 +11,11 @@ import os from "node:os";
 const here = dirname(fileURLToPath(import.meta.url));
 export const GATE_WRITE = resolve(here, "../../hooks/enforcement/gate-write.mjs");
 
+// A step session sets RAVINTIO_INITIATIVE_STEP=1, and the hook then refuses a target outside the
+// worktree (0000842 ADR-0398). These suites test the human-session rule, so the hook runs without it.
+export const HOOK_ENV = { ...process.env };
+delete HOOK_ENV.RAVINTIO_INITIATIVE_STEP;
+
 export const ROOT = mkdtempSync(join(os.tmpdir(), "ravintio-gw164-"));
 process.on("exit", () => {
   try { rmSync(ROOT, { recursive: true, force: true }); } catch {}
@@ -52,6 +57,7 @@ export function run(cwd, target) {
   const r = spawnSync("node", [GATE_WRITE], {
     input: JSON.stringify({ cwd, tool_input: { file_path: target } }),
     encoding: "utf8",
+    env: HOOK_ENV,
   });
   return r.status ?? 1;
 }

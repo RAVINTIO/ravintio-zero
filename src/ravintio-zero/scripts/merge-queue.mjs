@@ -600,13 +600,14 @@ function mergeAndRelease({ root, list, chartAbs, chartRel, step, pr, base, head,
     // Stage only the listed files that exist, so an optional file a repo lacks is left out (0000420).
     const paths = [chartRel, ...presentPaths(root, list)];
     try {
+      // The merge date is today in UTC. The about page takes it with the step's feature id (0000842).
+      const mergedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
       try {
-        setVersions(next, { root, list });
+        setVersions(next, { root, list, feature: featureId, date: mergedAt.slice(0, 10) });
       } catch (e) {
         throw new Stop(`set version failed: ${e.message}`);
       }
       cmdVersions({ root, list });
-      const mergedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
       writeFileSync(chartAbs, updateChart(readChartText(chartAbs), { step, pr, version: next, mergedAt }));
       git(root, ["add", "--", ...paths]);
       git(root, ["commit", "-m", `chore(${featureId.slice(0, 7)}): set version ${next} for step ${step}`, "--", ...paths]);

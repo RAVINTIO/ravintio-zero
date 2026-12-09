@@ -31,7 +31,8 @@ export function manifest(doc, { sections = ["Alpha", "Beta"], words = 500, items
   return `doc: ${doc}\ntype: ${type}\nscope: This doc covers the fixture.\n` +
     list("out_of_scope", ["History belongs in plan/."]) + list("sections", sections) +
     `limits:\n  words: ${words}\n  list_items: ${items}\nowner: ravintio-ship\n` +
-    list("update_when", updateWhen) + (mode ? `mode: ${mode}\n` : "");
+    list("update_when", updateWhen) + (updateWhen.length ? "" : 'no_trigger_reason: "The fixture has no trigger."\n') +
+    (mode ? `mode: ${mode}\n` : "");
 }
 
 function scratch(prefix) {

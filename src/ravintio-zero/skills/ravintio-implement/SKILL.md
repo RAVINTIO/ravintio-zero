@@ -91,7 +91,7 @@ Every requirement must have a mapped test whose name includes the requirement ID
 
 <!-- rule: implement-inline-unit -->
 - **An inline unit runs the TDD loop in your own context.** It is a unit of class `content` that applies agreed text or changes one file. Write its failing test, then run `node ravintio-zero/scripts/build-log-mark.mjs RED {unit}`. Make the change, run the test, then run the script with `GREEN {unit}`. Then run it with `Done {unit} --class content --tier inline --effort none`. The script reads the clock and appends the `RED:`, `GREEN:`, and `Done:` lines, so never type a time. It dispatches no subagent and skips the refactor step and the improvement loop.
-
+- <!-- rule: implement-docs-red --> **A docs unit logs RED only after a check fails.** Run a real check first, such as a `grep` for the new text or the prose check. The check must fail before the `RED:` line. If no check can fail, log `Skipped: RED {unit} ({reason})` and no `RED:` line. Then log `GREEN:` and `Done:` as usual. `build-log-check.mjs` flags a `RED:` line that a no-failure note follows.
 - <!-- rule: implement-non-inline-subagents --> **A unit that is not inline still runs the test-writer, implementer, and refactor subagents.** The loop above applies to it unchanged.
 - <!-- rule: implement-unit-check --> **Check each unit at its `Done:` line.** After each `Done:` line, run `node ravintio-zero/scripts/build-log-check.mjs --unit {unit}`. Fix each finding before the next unit starts.
 

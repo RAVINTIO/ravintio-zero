@@ -60,6 +60,11 @@
         "list_items": {
           "type": "integer",
           "minimum": 1
+        },
+        "paragraph_words": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The most words in one paragraph or list item. No key means no limit."
         }
       }
     },
@@ -73,6 +78,10 @@
         "type": "string"
       },
       "description": "Path globs. A matching change requires a doc update."
+    },
+    "no_trigger_reason": {
+      "type": "string",
+      "description": "Why no change triggers a doc update. Set it only when update_when is empty."
     },
     "mode": {
       "enum": [

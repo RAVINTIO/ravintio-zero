@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { check, makeProject, run, finish, GATE_WRITE } from "./helpers/gate-write-harness.mjs";
+import { check, makeProject, run, finish, GATE_WRITE, HOOK_ENV } from "./helpers/gate-write-harness.mjs";
 
 console.log("\n=== REQ-003: the docs write rule ===");
 
@@ -11,7 +11,7 @@ function put(root, rel) {
   writeFileSync(join(root, rel), "x\n");
 }
 function call(cwd, tool_input, tool_name = "Write") {
-  const r = spawnSync("node", [GATE_WRITE], { input: JSON.stringify({ cwd, tool_name, tool_input }), encoding: "utf8" });
+  const r = spawnSync("node", [GATE_WRITE], { input: JSON.stringify({ cwd, tool_name, tool_input }), encoding: "utf8", env: HOOK_ENV });
   return { code: r.status, err: r.stderr };
 }
 

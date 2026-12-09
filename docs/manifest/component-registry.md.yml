@@ -10,4 +10,5 @@ limits:
   words: 400
   list_items: 10
 owner: ravintio-implement
-update_when: []
+update_when:
+  - "src/*/component.yml"

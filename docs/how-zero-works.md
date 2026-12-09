@@ -63,7 +63,7 @@ summary: "The steps of a feature run and of an initiative."
 22. The initiative skill renumbers clashing uncommitted backlog entries.
 23. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
 24. The initiative skill runs the retrospective skill, which writes its record in `plan/retrospectives/`.
-25. The initiative skill builds a reshaped branch with one commit for each step and one admin commit.
+25. The initiative skill reshapes the branch to one commit for each step, then runs the docs check.
 26. The initiative skill runs the history check and the full suite on the reshaped branch.
 27. The initiative skill raises the initiative pull request from the reshaped branch to `main`.
 28. The human merges the initiative pull request with a merge commit.
