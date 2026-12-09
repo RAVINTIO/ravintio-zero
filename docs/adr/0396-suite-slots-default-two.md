@@ -1,7 +1,7 @@
 ---
 title: "ADR 396: Suite slots default to two"
 summary: "A clean-clone suite run takes one of 2 slots, and the chart can set another count."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

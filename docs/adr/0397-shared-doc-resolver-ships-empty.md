@@ -1,11 +1,11 @@
 ---
-title: "ADR 397: The shared doc resolver ships with an empty list"
+title: "ADR 397: The shared doc resolver lists only approved docs"
 summary: "The resolver for shared docs exists, and no file joins the shared list until the human approves it."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0397 - The shared doc resolver ships with an empty list
+# ADR-0397 - The shared doc resolver lists only approved docs
 
 **Feature:** 0000840-driver-watcher-report-stops
 **Component:** ravintio-zero

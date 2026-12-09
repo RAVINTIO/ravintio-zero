@@ -33,7 +33,7 @@ None.
 | [req-010-resolver-both-sides.md](requirements/req-010-resolver-both-sides.md) | The resolver keeps both sides of a doc section |
 | [req-011-resolver-component-yml.md](requirements/req-011-resolver-component-yml.md) | The resolver handles version and list fields |
 | [req-012-resolver-exact-paths.md](requirements/req-012-resolver-exact-paths.md) | The resolver matches exact paths |
-| [req-013-resolver-list-empty.md](requirements/req-013-resolver-list-empty.md) | The shared doc list ships empty |
+| [req-013-resolver-list-empty.md](requirements/req-013-resolver-list-empty.md) | The shared doc list holds only approved files |
 
 ## Non-Functional Requirements
 

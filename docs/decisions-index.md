@@ -407,7 +407,7 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0391](adr/0391-ship-compares-manifests-with-the-base.md) | Ship compares doc manifests with the base | accepted |
 | [ADR-0393](adr/0393-ci-installs-langfuse-packages-in-one-job.md) | CI installs the Langfuse packages in one job | accepted |
 | [ADR-0394](adr/0394-trace-each-process-step-to-a-rule.md) | Trace each process step to a rule | accepted |
-| [ADR-0395](adr/0395-free-resume-needs-a-stop-record.md) | A free resume needs a recorded stop | proposed |
-| [ADR-0396](adr/0396-suite-slots-default-two.md) | Suite slots default to two | proposed |
-| [ADR-0397](adr/0397-shared-doc-resolver-ships-empty.md) | The shared doc resolver ships with an empty list | proposed |
+| [ADR-0395](adr/0395-free-resume-needs-a-stop-record.md) | A free resume needs a recorded stop | accepted |
+| [ADR-0396](adr/0396-suite-slots-default-two.md) | Suite slots default to two | accepted |
+| [ADR-0397](adr/0397-shared-doc-resolver-ships-empty.md) | The shared doc resolver lists only approved docs | accepted |
 | [ADR-0392](adr/0392-a-step-waits-for-the-pipeline-run.md) | A step waits for the pipeline run of the PR head | accepted |

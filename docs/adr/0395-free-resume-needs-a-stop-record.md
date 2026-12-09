@@ -1,7 +1,7 @@
 ---
 title: "ADR 395: A free resume needs a recorded stop"
 summary: "An uncounted resume needs a stop record at session start, and a record binds to its own build log."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
