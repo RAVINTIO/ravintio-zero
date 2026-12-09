@@ -113,7 +113,7 @@ try {
   for (const outer of command.split(/&&|\|\||[;&|\n]/)) {
     // A variable glued to git, as in git${IFS}add, hides the subcommand.
     if (/\bgit\$/.test(outer.replace(/["'\\]/g, ""))) {
-      block("A git command built from a variable is blocked, because the guard can't read it. Write the command out. ");
+      block("A git command built from a variable is blocked, because the guard can't read it. Write the command out. The literal-path rule applies: every git add path is a literal path, with no variable, glob, or brace group. ");
     }
     // A brace expansion, as in git add {-f,x}, hides a flag from the segment
     // split below. A shell group such as `{ git add x; }` has a space after the
@@ -129,7 +129,7 @@ try {
     }
     for (const segment of outer.split(/[(){}`]/)) {
       if (expandsVariable(segment)) {
-        block("A git add or git stage with a variable is blocked, because the guard can't read the flags. Write literal paths. ");
+        block("A git add or git stage with a variable is blocked, because the guard can't read the flags. The literal-path rule applies: every git add path is a literal path, with no variable, glob, or brace group. ");
       }
       if (forcesAdd(segment)) block();
     }

@@ -65,13 +65,13 @@ node ravintio-zero/scripts/build-log-check.mjs plan/current/build-log.md
 
 ### Step 4: Archive
 
-1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on.
-2. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
-3. <!-- rule: shp-archive-copy --> Copy all of `plan/current/` to the archive path, then delete it with `git rm -r -q plan/current` from the repo root. Use that literal path, with no `cd` and no glob, because the Claude Code safety check refuses a plain recursive delete. Never use an atomic move.
-4. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
-   - Write each `git add` path as a literal. Never pass a path as a shell variable. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.
+1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on. Then search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
+2. <!-- rule: shp-archive-copy --> Copy all of `plan/current/` to the archive path, then stage the archive with `git add` of its literal path. Then delete `plan/current/` with `git rm -r -q plan/current` from the repo root. Stage before the removal, so a failed stage command leaves the files in place. Use that literal path, with no `cd` and no glob, because the Claude Code safety check refuses a plain recursive delete. Never use an atomic move.
+3. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing. Use literal paths only, because a shell variable trips `block-forced-add`.
+   - <!-- rule: shp-literal-add-paths --> Every `git add` path is a literal path, with no variable, glob, or brace group. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.
    - <!-- rule: orc-ship-stage-by-path --> In an active initiative, stage by explicit path: `plan/current/`, `plan/changelog/`, `plan/_archive/`, and each link update. Never stage a `plan/backlog/` entry the step did not write. The initiative skill queues those, and they stay untracked.
    - <!-- rule: rm-ship-untracked-backlog --> Run `git status --porcelain plan/backlog` in the step's worktree. In a step worktree, every untracked entry there is one the step filed. Stage each one by explicit path and commit it, so the squash carries it. The driver keeps a worktree that holds untracked backlog entries and stops the queue (ADR-0325).
+4. <!-- rule: shp-archive-check --> Before the commit, run `node ravintio-zero/scripts/archive-check.mjs`. It exits 1 if the index deletes `plan/current/` and adds nothing under `plan/_archive/`. A non-zero exit stops the commit in both run modes. Stage the archive, then rerun.
 
 ### Step 5: Build assessment
 
