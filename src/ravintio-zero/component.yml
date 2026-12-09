@@ -2,7 +2,7 @@
 id: "ravintio-zero"
 name: "RAVINTIO Zero"
 feature: "0000397-pack-source-in-src"
-version: "0.199.0"
+version: "0.200.0"
 status: "active"
 type: "component-pack"
 domain: "developer-tooling"
@@ -36,6 +36,7 @@ responsibilities:
   - "Wire the same six enforcement hooks from setup.sh and setup.ps1, and check the match with a parity suite"
   - "Check shell writes (redirects, tee, and sed -i) in gate-write on the Bash matcher, close option-value and brace-group bypasses in block-forced-add, compare the pack version with plan/state/pack-version.md in resume detection, and run the wording check at backlog filing"
   - "Run every test suite, Bash and PowerShell, and fail the run on any test file it would otherwise skip without a word"
+  - "Run the suites named as arguments of run-tests.sh with the environment of a full run, and fail and name a suite that passes its time limit"
   - "Fail a Bash suite that calls an undefined assert function, and skip the installed-copies check while an initiative is active and the install lags the pack"
   - "Repair the hook entries setup owns: remove RAVINTIO PreToolUse entries on any matcher, and replace a non-array hook event value with a warning"
   - "Detect and recommend adoption mode at discovery, and state standard-iterative mode without asking when it is the only signal"
@@ -190,6 +191,7 @@ quality:
   techDebt:
     - "The test suite mixes per-feature suites with regression copies. Consolidation is future work."
   quirks:
+    - "The run-tests.sh time limit stops only processes still in the process tree of the suite. A process that left the tree survives."
     - "REQ-011 wrote its split test after the move, so it has no RED run. A line-preservation check proves no rule was lost."
     - "gate-write, em-dash-guard, and ratchet-check write the block reason to stderr and stdout. The text is identical on both."
     - "With RAVINTIO_INITIATIVE_MAX_TURNS unset, an initiative step has no turn cap. The driver never raises the cap or retries a capped step."
@@ -215,7 +217,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-05-02"
-  updatedAt: "2026-12-04"
+  updatedAt: "2026-12-05"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"
