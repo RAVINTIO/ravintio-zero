@@ -22,7 +22,7 @@ run	21	p3-docs-edit-pass	6cef611ce168361b	855c62d130d93809
 run	22	orc-p3-gate-gated	99d4229178d4fdb7	748fa38ec390052d
 run	23	shp-changelog	70517544af00fb69	53a44a384f9b8a9d
 run	24	shp-archive-adrs	1f8b2e71dce674c1	c33b674eb00f1c56
-run	25	shp-archive-copy	6e4e26912b5cc24d	b750ec76c1804170
+run	25	shp-archive-copy	6e4e26912b5cc24d	7d6fa41bc654d3c9
 run	26	rm-ship-retro	1d8987adfb875c29	5367a3b57d305e4e
 run	27	oa-ship-product-version	89dde4c1a05f8613	47b4f0bee4abf036
 run	28	orc-ship-pr-gated	80948fe78f89b9e9	b33b5c5b295a022c
@@ -52,7 +52,7 @@ initiative	21	driver-stop-stays-live	71748e3ae506c1e1	e630d3630ae415b6
 initiative	22	rm-delivery-renumber	b42fa4a85ab8382c	385d9ff87d42b1d8
 initiative	23	rm-delivery-steps	3ca69df6d1c0e906	42a042217bf0b417
 initiative	24	rm-delivery-steps	260b42c9b7d0242d	42a042217bf0b417
-initiative	25	rm-ini-delivery	55a01c212718b5b2	b348e334e080aa4b
+initiative	25	rm-ini-delivery	55a01c212718b5b2	0c833181bac54c39
 initiative	26	rm-delivery-history-check	06e23e91e9d7ed45	e7293b9b3d8d632e
 initiative	27	rm-delivery-pr-title	71013546174555b5	8ff57edf0bb12ff0
 initiative	28	rm-delivery-pr-body	ee3a25ed2b090014	bf759b1fd8a06550

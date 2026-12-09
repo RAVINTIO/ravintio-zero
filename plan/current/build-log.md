@@ -125,3 +125,7 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - Deviation: test-0000842-req-006-overview.sh checks the history uses of "once" ("that once", "once failed", "once described"). Current-state prose keeps "once" for one time, and docs-check.mjs passes it.
 - Graph pass: none found beyond the three hook files logged under u-manifests. Registry pass: summary now names Codex.
 - Done: u-living-docs (docs, sonnet, high, 2026-12-09T06:56:39Z)
+- Tests run: full suite, 635 passed and 3 failed (2026-12-09T07:29:42Z)
+- Fixed: test-0000635-req-003 read two lines under the Resume findings heading, and the paragraph split moved the finding down. The suite now reads six lines.
+- Fixed: test-0000753-req-001 trace hash for step 25. The docs-check rule now sits in its own anchor, rm-ini-delivery-docs-check. The doc step still holds, so process-trace.mjs record rewrote the hashes.
+- Inherited: test-0000151-req-014 fails on installed skill copies. The ignored .claude/skills copy is stale for ravintio-orchestrator and ravintio-refresh-setup, which this step did not edit. A clean clone has no such folder.
