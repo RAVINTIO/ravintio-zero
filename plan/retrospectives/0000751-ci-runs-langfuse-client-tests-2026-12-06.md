@@ -17,7 +17,7 @@ The step added a CI job that installs the locked Langfuse packages and runs the 
 
 ## What helped
 
-- The chart approved the exact install command, so the step never stopped to ask (`plan/current-initiative/initiative.md`, `## Decisions`, row for step 18).
+- The chart approved the exact install command, so the step never stopped to ask (`plan/_archive/0000733-high-and-medium-backlog-initiative-2026-12-09/initiative.md`, `## Decisions`, row for step 18).
 - The `RAVINTIO_REQUIRE_LANGFUSE` switch makes a skipped real test a failure, so a pass in CI means the real client ran (CI run 47610005079, `Results: 25 passed, 0 failed`).
 - The full suite in a clean clone found the text ban before ship (build-log line `Tests run: full suite: 604 passed, 1 failed`).
 
