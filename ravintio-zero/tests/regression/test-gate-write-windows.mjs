@@ -53,12 +53,18 @@ function makeWorkDir(key, { sentinel = false, designPaths = null } = {}) {
   return dir;
 }
 
+// A step session sets RAVINTIO_INITIATIVE_STEP=1. The hook then refuses a target outside the
+// worktree (0000842 ADR-0398), so this suite runs the hook without it.
+const HOOK_ENV = { ...process.env };
+delete HOOK_ENV.RAVINTIO_INITIATIVE_STEP;
+
 function runGateWrite(cwd, target) {
   const payload = JSON.stringify({ cwd, tool_input: { file_path: target } });
 
   const result = spawnSync("node", [GATE_WRITE], {
     input: payload,
     encoding: "utf8",
+    env: HOOK_ENV,
   });
 
   return result.status ?? 1;

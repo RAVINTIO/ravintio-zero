@@ -9,3 +9,4 @@ limits:
   list_items: 50
 owner: ravintio-plan
 update_when: []
+no_trigger_reason: "Each decision record is append-only, and ship checks the decisions index."
