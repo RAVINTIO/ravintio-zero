@@ -28,8 +28,8 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T06:14:47Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-09T06:15:49Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -43,3 +43,11 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - Adoption mode: standard-iterative, assumed from its only signal (`plan/_archive/` beside `src/`)
 - Version: 0.211.0, a minor bump from 0.210.0 (initiative row)
 - Migrations: none run. Each migration outside `_done/` has a ledger row in `plan/state/migrations.md` or an unmet `Applies when:` condition.
+- Backlog: pulled in entries 0000843, 0000806, 0000829, 0000830, 0000831, 0000832, 0000833, 0000834, and 0000839 and deleted their folders
+- Queue: `plan/.initiative-queue/` is absent, so no item names step 22
+- Scope Lock (happy path): The merge queue writes the version, feature id, and date. Delivery runs both docs checks. A worktree write passes `gate-write`. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): A manifest with no trigger states why. A repo with no `component.yml` change flags no doc. [source: draft-accepted (initiative)]
+- Scope Lock (error path): `gate-write` refuses a main-tree write and names the worktree and path. A docs check breach stops delivery. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Manifests, docs, and the hook rule are files that a new session reads again. [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+- Complete: P0 (2026-12-09T06:15:49Z)
