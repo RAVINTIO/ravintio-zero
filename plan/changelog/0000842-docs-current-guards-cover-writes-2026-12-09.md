@@ -2,7 +2,7 @@
 
 **Feature:** Docs stay current and guards cover step writes
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 335
 
 ## What changed
 
