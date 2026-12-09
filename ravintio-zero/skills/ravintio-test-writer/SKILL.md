@@ -11,7 +11,7 @@ model: haiku
 
 ## Hard Limits
 
-1. Write **one test** per invocation. One.
+1. <!-- rule: tw-one-test --> Write **one test** per invocation. One.
 2. Do **not** write implementation code. Not even a stub. Not even an empty function to make the test compile, unless the test framework strictly requires it to run.
 3. If the test passes before you write any implementation, it is invalid. The test MUST exit non-zero (RED) on first run.
 4. Credentials are never in your context.

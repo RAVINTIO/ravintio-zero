@@ -15,7 +15,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 20
+**Position:** 21
 
 **Step CI fixes:** allowed
 
@@ -164,7 +164,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 17 | 0000750-ship-fails-weakened-manifest | Ship fails a weakened doc manifest | 0000725 | minor | 0.204.0 | merged | docs | |
 | 18 | 0000751-ci-runs-langfuse-client-tests | CI runs the real Langfuse client tests | 0000720 | minor | 0.206.0 | merged | eval | |
 | 19 | 0000752-codex-real-run | Verify the Codex setup with a real run | 0000699 | minor | 0.208.0 | merged | codex | |
-| 20 | 0000753-trace-process-reference | Trace each process reference step to a rule | 0000728 | minor | | pending | docs | 1-19 |
+| 20 | 0000753-trace-process-reference | Trace each process reference step to a rule | 0000728 | minor | 0.209.0 | merged | docs | 1-19 |
 | 21 | 0000840-driver-watcher-report-stops | Driver and watcher report every stop and suite | 0000841, 0000794, 0000798, 0000818, 0000823, 0000824, 0000825, 0000826, 0000837, 0000838 | minor |  | pending | driver | 20 |
 | 22 | 0000842-docs-current-guards-cover-writes | Docs stay current and guards cover step writes | 0000843, 0000806, 0000829, 0000830, 0000831, 0000832, 0000833, 0000834, 0000839 | minor |  | pending | docs | 20-21 |
 
@@ -193,3 +193,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 18 | #326 | tag v0.206.0 | 0.206.0 | 2026-12-06T05:17:42Z |
 | 7 | #327 | tag v0.207.0 | 0.207.0 | 2026-12-06T06:36:11Z |
 | 19 | #330 | tag v0.208.0 | 0.208.0 | 2026-12-06T13:28:06Z |
+| 20 | #331 | tag v0.209.0 | 0.209.0 | 2026-12-06T15:41:48Z |
