@@ -120,3 +120,8 @@ Run mode: autonomous (2026-12-09T06:15:30Z, initiative step)
 - GREEN: u-manifests (docs, 2026-12-09T06:55:08Z)
 - Graph pass: found block-forced-add, guard-run, and prose-rules missing from the graph. Added all three.
 - Done: u-manifests (docs, sonnet, high, 2026-12-09T06:55:08Z)
+- RED: u-living-docs (docs, 2026-12-09T06:56:39Z)
+- GREEN: u-living-docs (docs, 2026-12-09T06:56:39Z)
+- Deviation: test-0000842-req-006-overview.sh checks the history uses of "once" ("that once", "once failed", "once described"). Current-state prose keeps "once" for one time, and docs-check.mjs passes it.
+- Graph pass: none found beyond the three hook files logged under u-manifests. Registry pass: summary now names Codex.
+- Done: u-living-docs (docs, sonnet, high, 2026-12-09T06:56:39Z)
