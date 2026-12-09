@@ -149,7 +149,7 @@ The human asked on 2026-12-05 for "All highs and mediums". The human confirmed t
 | 15 | 0000748-advance-waits-for-pipeline | I-D Advance waits for the pipeline and fixes ids | 0000670, 0000690, 0000693, 0000715 | minor | 0.205.0 | merged | ship | |
 | 16 | 0000749-hook-rejects-ready-without-file | A hook rejects a Ready reply with no ready file | 0000691 | minor | 0.203.0 | merged | hooks | |
 | 17 | 0000750-ship-fails-weakened-manifest | Ship fails a weakened doc manifest | 0000725 | minor | 0.204.0 | merged | docs | |
-| 18 | 0000751-ci-runs-langfuse-client-tests | CI runs the real Langfuse client tests | 0000720 | minor | | pending | eval | |
+| 18 | 0000751-ci-runs-langfuse-client-tests | CI runs the real Langfuse client tests | 0000720 | minor | 0.206.0 | merged | eval | |
 | 19 | 0000752-codex-real-run | Verify the Codex setup with a real run | 0000699 | minor | | pending | codex | |
 | 20 | 0000753-trace-process-reference | Trace each process reference step to a rule | 0000728 | minor | | pending | docs | 1-19 |
 
@@ -175,3 +175,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 16 | #323 | tag v0.203.0 | 0.203.0 | 2026-12-06T03:36:47Z |
 | 17 | #325 | tag v0.204.0 | 0.204.0 | 2026-12-06T04:31:22Z |
 | 15 | #324 | tag v0.205.0 | 0.205.0 | 2026-12-06T05:01:50Z |
+| 18 | #326 | tag v0.206.0 | 0.206.0 | 2026-12-06T05:17:42Z |

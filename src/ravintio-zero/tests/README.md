@@ -173,6 +173,12 @@ missing. It also runs the `.ps1` suites under `pwsh` on Linux.
 The `bash-suites` and `windows-powershell (powershell)` jobs carry the
 required check names. Each one passes only when every shard passed.
 
+The `eval-langfuse-client` job installs the locked packages of
+`scripts/eval-langfuse` with `npm ci --ignore-scripts`. It then runs
+`test-0000643-req-007-rejected-upload.sh` against a local stub server. It sets
+`RAVINTIO_REQUIRE_LANGFUSE=1`, so the suite fails if the packages are absent.
+Without that variable, the suite skips its real client tests.
+
 ## The regression pack
 
 `regression/` holds suites promoted from completed feature runs, so behaviour
