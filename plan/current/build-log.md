@@ -167,13 +167,13 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 |-------|-------|
 | Start | `2026-12-06T16:51:51Z` |
 | End | `2026-12-09T05:14:30Z` |
-| Wall clock | `n/a (stopped for the human approval from 2026-12-06 to 2026-12-09)` |
+| Wall clock | `3622` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
-| Notes | none |
+| Notes | The step waited for a human approval from 2026-12-06 to 2026-12-09 |
 
 - Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-21/f2c65677-8fd0-43f7-9efb-6e2cad3b7b65/tasks/brqw6rybn.output
 - Tests run: full suite: 630 passed, 0 failed (2026-12-06T17:28:12Z)
@@ -184,3 +184,6 @@ Run mode: autonomous (2026-12-06T15:49:30Z, initiative step)
 - Rework: SHARED_DOCS: added the three approved files and widened test-0000840-req-013 to match. Updated ADR 0397, the roadmap standards, the architecture overview, and the step artifacts (2026-12-09T05:14:30Z)
 - Tests run: full suite: 630 feature suites and 19 regression suites passed, 0 failed. prose-check, pack-facts, and sync-installed exit 0 (2026-12-09T05:14:30Z)
 - Complete: P3 (2026-12-09T05:14:30Z)
+- Postmortem: plan/postmortems/2026-12-09-driver-header-pin-failed-in-full-suite.md (2026-12-09T05:15:37Z)
+- Postmortem: plan/postmortems/2026-12-09-shared-docs-list-stop-needed-approval.md (2026-12-09T05:15:37Z)
+- Postmortem: plan/postmortems/2026-12-09-shared-docs-approval-needed-test-and-doc-rework.md (2026-12-09T05:15:37Z)

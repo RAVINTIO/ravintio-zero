@@ -92,6 +92,7 @@ Each unit mirrors its `src/ravintio-zero/` edits to `ravintio-zero/`. A unit dis
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | every code unit |
 | Anchor edit | `wc -c` cap suites, setup render, and ratchets: read from `test-0000245-req-003-004-repo-skills-and-size-cap.sh`, `test-0000243-req-005-short-rule.sh`, `test-0000042-req-008-pack-prose.sh` | driver, watcher, wait |
 | New test file | `test-0000164-req-008`, and each copy under `src/ravintio-zero/tests/` | every code unit |
+| Driver header edit | `test-0000511-req-001-003-stop-summary.sh` reads a fixed line window of `initiative-run.mjs` | driver |
 | Rule edit | none found yet. Each unit greps `assert_rule {id}` for an anchor it edits and logs a `Pin update:` line. | every unit that edits a rule |
 | Backlog entry id | none found for the ten entries | living-docs |
 
