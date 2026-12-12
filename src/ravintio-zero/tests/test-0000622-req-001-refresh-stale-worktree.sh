@@ -48,14 +48,16 @@ assert_contains "I-C Run: Refreshed: step 1 worktree moved to the initiative bra
 assert_equals "1" "$(printf '%s\n' "$OUT" | grep -c 'Refreshed:')" "AC-1: prints the line once"
 
 echo ""
-echo "=== REQ-001 AC-2: a worktree with commits of its own stays ==="
+echo "=== REQ-001 AC-2: a worktree with commits of its own keeps them and merges the ref (0000740) ==="
 restart_case own
 printf 'own work\n' > "$WT/own.txt"
 git -C "$WT" add own.txt
 git -C "$WT" commit -q -m "own work"
 OWN="$(git -C "$WT" rev-parse HEAD)"
 run_sched "$R"
-assert_equals "$OWN" "$(stub_env "$R" 1 head)" "AC-2: the head stays on the step commit"
+SESSION_HEAD="$(stub_env "$R" 1 head)"
+assert_equals "yes" "$(git -C "$R" merge-base --is-ancestor "$OWN" "$SESSION_HEAD" && echo yes || echo no)" "AC-2: the step commit stays in the history"
+assert_equals "yes" "$(git -C "$R" merge-base --is-ancestor "$NEW" "$SESSION_HEAD" && echo yes || echo no)" "AC-2: the ref joins the history"
 assert_not_contains "Refreshed:" "$OUT" "AC-2: prints no Refreshed line"
 
 echo ""

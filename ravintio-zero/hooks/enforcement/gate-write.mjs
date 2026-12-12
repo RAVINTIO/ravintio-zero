@@ -6,6 +6,14 @@
  * the project's real root passes with exit 0 before any check. Symlinks resolve first,
  * so a link inside the project that points outside counts as outside.
  *
+ * Step sessions (0000842 ADR-0398): with RAVINTIO_INITIATIVE_STEP=1, the real path of the
+ * call's cwd is the worktree. A target outside it exits 2, whether it comes from Write,
+ * Edit, a redirect, tee, or sed -i. These folders stay allowed: RAVINTIO_STEP_TMP,
+ * RAVINTIO_INITIATIVE_CONTROL, os.tmpdir(), /tmp, /private/tmp, /var/folders, and /dev.
+ * The match uses real paths and a separator boundary, so /tmpx is not /tmp. The rule only
+ * adds refusals. A target inside the worktree gets the checks below, and a session with no
+ * step variable keeps the behaviour above.
+ *
  * Enforces these checks on in-project targets before allowing a Write or Edit (ADR-004):
  *   0. plan/current/** needs the plan/.orchestrator-active sentinel (REQ-007, ADR-003)
  *   0b. A file under docs/ needs its manifest, in a repo that holds
@@ -40,6 +48,7 @@
  */
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
 import { manifestRelFor, SCHEMA_REL } from "./docs-rules.mjs";
@@ -79,6 +88,32 @@ function realPathOrParent(p) {
       cur = parent;
     }
   }
+}
+
+// Folders that a step session may write outside its worktree (0000842 ADR-0398).
+// The list names the step temp folder, the control folder, and the system temp folders.
+const STEP_ALLOWED_FIXED = ["/tmp", "/private/tmp", "/var/folders", "/dev"];
+
+// Compare folded paths. A case-insensitive host folds case, and any other host keeps it.
+function foldPath(p) {
+  const s = normalize(p).normalize("NFC").replace(/\\/g, "/").replace(/\/+$/, "");
+  return process.platform === "win32" || process.platform === "darwin" ? s.toLowerCase() : s;
+}
+
+// True when a real target path sits at or below an allowed folder for a step session.
+// The boundary is a separator, so /tmpx does not match /tmp. Both the given and the real
+// path of each folder count, so /tmp and /private/tmp match on macOS.
+function isStepAllowed(absTarget) {
+  const folders = [process.env.RAVINTIO_STEP_TMP, process.env.RAVINTIO_INITIATIVE_CONTROL, tmpdir(), ...STEP_ALLOWED_FIXED];
+  const target = foldPath(absTarget);
+  for (const folder of folders) {
+    if (!folder) continue;
+    for (const f of new Set([resolve(folder), realPathOrParent(folder)])) {
+      const allowed = foldPath(f);
+      if (allowed && (target === allowed || target.startsWith(allowed + "/"))) return true;
+    }
+  }
+  return false;
 }
 
 function isAlwaysPermitted(relPath) {
@@ -417,8 +452,19 @@ function checkTarget(cwd, rawTarget) {
   const normAbs = norm(absTarget);
   const cwdPrefix = normCwd.endsWith("/") ? normCwd : normCwd + "/";
 
-  // Outside the project's real root → not this hook's business (ADR-002).
-  if (normAbs !== normCwd && !normAbs.startsWith(cwdPrefix)) return;
+  // Outside the project's real root → not this hook's business (ADR-002), with one
+  // exception. In a step session the project root is the worktree, and a write outside it
+  // exits 2 unless the target sits in an allowed folder (0000842 ADR-0398).
+  if (normAbs !== normCwd && !normAbs.startsWith(cwdPrefix)) {
+    if (process.env.RAVINTIO_INITIATIVE_STEP === "1" && !isStepAllowed(absTarget)) {
+      block(
+        `[RAVINTIO] A step session writes only inside its worktree '${realPathOrParent(cwd)}'. ` +
+        `The target resolves to '${absTarget}', which lies outside it. ` +
+        "Write inside the worktree or in the step temp folder.\n"
+      );
+    }
+    return;
+  }
 
   const relTarget = normAbs === normCwd ? "" : normAbs.slice(cwdPrefix.length);
 

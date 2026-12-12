@@ -31,6 +31,7 @@ The driver still requires status `active` before it runs a step.
 - Filing a draft has no prefix. It works on any branch and in any phase, as filing a backlog entry does.
 - You may suggest a draft and help the human structure it. Write the draft only after the human confirms.
 - The draft reaches `main` with the PR of the branch that holds it.
+- <!-- rule: rm-reserve-base --> In an active initiative, `reserve-id.mjs` compares its counter with the same counter on the initiative branch on `origin`. The block starts at the higher value. This covers `plan/backlog/.next-id` and `docs/adr/.next-id`. If the script can't read `origin`, it warns and uses the local counter (0000738, ADR-0383).
 
 ### Stages
 
@@ -172,7 +173,7 @@ Chart asks no fallback question. A dependency that no row lists stops the step. 
 
 ### Chart-time decisions
 
-A step stops when it meets a fork that no one approved. The human is present at Chart and absent during the steps, so Chart takes these decisions up front. Chart writes three tables in `initiative.md`: `## Decisions`, `## Baselines`, and `## Criteria`. The human's confirmation of the chart approves every row left in them.
+<!-- rule: rm-decisions-approval --> A step stops when it meets a fork that no one approved. The human is present at Chart and absent during the steps, so Chart takes these decisions up front. Chart writes three tables in `initiative.md`: `## Decisions`, `## Baselines`, and `## Criteria`. The human's confirmation of the chart approves every row left in them.
 
 At Chart, for each step:
 
@@ -321,7 +322,7 @@ When the checks pass:
 - <!-- rule: icrun-schema-row --> A schema change that matches a chart-approved row does not stop the step. See Chart-time schema approval.
 - <!-- rule: icrun-decision-row --> A fork that matches a `## Decisions` row does not stop the step. Apply the row's answer and its bump effect, and log `Decision applied (initiative chart): {fork}` in the build log. At P0, `node ravintio-zero/scripts/decision-rows.mjs list --step {n}` lists every row that names the step, ranges included, and the step logs one line for each row. A row that does not fit the step gets `Decision not applicable (initiative chart): {fork}: {reason}`. Check 9 of `build-log-check.mjs` fails a build log that has neither line for an applicable row. The downgrade block still applies. The step stops only for a fork no row covers. A missing table counts as an empty one.
 - <!-- rule: icrun-ci-criterion --> A criterion marked `CI` in `## Criteria` counts as validated only after the step's first CI run.
-- <!-- rule: icrun-queue --> The step reads the queue at P0 and again before P4 raises the PR. Under the concurrent driver the queue is `$RAVINTIO_INITIATIVE_ROOT/plan/.initiative-queue/`. Otherwise it is `plan/.initiative-queue/`. The start prompt lists the folder names of the items that name the step. The step also runs `node ravintio-zero/scripts/initiative-queue.mjs list --step {n}` and reads each `item.md` itself. It acts only on an item whose `**Step:**` line names its number. If the destination or the content holds `{id}`, it reserves one id on its feature branch with `node ravintio-zero/scripts/reserve-id.mjs`. It then replaces each `{id}`. It writes the item's content to the item's `**Destination:**` path. It commits that path by explicit path on its feature branch, so the squash carries it. The step never moves, renames, or deletes the queue or an item. The coordinator clears the items after the step merges.
+- <!-- rule: icrun-queue --> The step reads the queue at P0 and again before P4 raises the PR. Under the concurrent driver the queue is `$RAVINTIO_INITIATIVE_ROOT/plan/.initiative-queue/`. Otherwise it is `plan/.initiative-queue/`. The start prompt lists the folder names of the items that name the step. The step also runs `node ravintio-zero/scripts/initiative-queue.mjs list --step {n}` and reads each `item.md` itself. It acts only on an item whose `**Step:**` line names its number. If the destination or the content holds `{id}`, it reserves one id on its feature branch with `node ravintio-zero/scripts/reserve-id.mjs`. It then replaces each `{id}`. It writes the item's content to the item's `**Destination:**` path. It commits that path by explicit path on its feature branch, so the squash carries it. The step never moves, renames, or deletes the queue or an item. The coordinator clears the items after the step merges. An item that renames the step also holds a `**Chart title:**` line (rule `rm-advance-rename-title`).
 - <!-- rule: icrun-confirmation --> A confirmation that a skill asks for counts as a fork. If a `Confirmation:` row in `## Decisions` names the skill, its step, and the exact command, run that command with no stop and log `Decision applied (initiative chart): {fork}`. If the command differs in any way, the step stops.
 - <!-- rule: icrun-migration --> A pending migration never stops the step. If a `Migration:` row in `## Decisions` names the migration, run `ravintio-migrator` and apply only the findings the row lists. Write `Migration pending: {id}` for any finding the row does not list. Log `Decision applied (initiative chart): {fork}`. Otherwise write `Migration pending: {id}` in the build log under the P0 block and carry on. Never ask the human.
 - <!-- rule: icrun-p1-skip --> P1 runs unless the step's row in `## P1 skips` says `yes`. A step with no `yes` row that would skip P1 prints `I-C Run: Blocked: step {n} has no P1 skip row marked yes.` and stops. A missing table counts as an empty one.
@@ -405,6 +406,9 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - The line may carry an `hh:mm` time and a short prefix, as in `13:41 I-D Advance: Blocked:`.
 - A later `Resolved:` line clears the block.
 - The driver treats reply text as data. It never passes it to a shell or builds a path from it. A line that fails to parse adds no block.
+- <!-- rule: driver-stop-stays-live --> A step can't clear a stop by changing the line. While a session runs, the driver reads the step build log on each stream event and once a second. It records an open line with the count of `Resolved:` lines (0000737, ADR-0389).
+- The recorded stop stays live until the log holds more `Resolved:` lines. The driver stops the step when the session ends.
+- The record is `plan/.initiative-logs/step-{n}.stop.json`. A new driver reads it before it runs the step or queues a ready PR.
 - If `plan/current/build-log.md` is missing on a resume, the continue prompt names the archived build log, or says none exists.
 
 #### Resume
@@ -415,11 +419,12 @@ The driver looks for an open `Blocked:` or `Question:` line after each session. 
 - The resume runs `claude -p` with the same flags, `--resume {session}`, and a prompt that tells the session to read the build log and continue. It writes to the same step log.
 - The driver prints `I-C Run: Resuming: step {n} ended its turn unmerged, resume {k} of 2` before each resume.
 - The cap is two resumes. If the step is still unmerged after the second, the driver prints `I-C Run: Blocked: step {n} exited without merging after 2 resumes` and exits 1.
+- If the last line that a session adds to the build log is a `Resolved:` line, the next resume does not count. The driver prints `I-C Run: Resuming: step {n} ended its turn on a Resolved: line, this resume is not counted ({k} of 5)`. A step gets at most 5 such resumes in one driver run (0000737).
 - A non-zero exit, an open `Blocked:` or `Question:` line, or a missing session id never resumes. A `Question:` line with no later `Resolved:` line stops the driver at once, and the stop line repeats it. The continue prompt names `Question:` as a valid place to end a turn.
 - A step session never ends its turn before `I-D Advance: Complete:`, a `Blocked:` line, or a `Question:` line. The orchestrator skill states the rule.
 - Under the concurrent driver, the step ends at `I-D Advance: Ready:` instead. The driver resumes a step that exits 0 with no `ready` file and no block.
 - <!-- rule: driver-queue-green-archived --> Before a resume, the driver checks the step PR. It looks up the open PR of `feat/{feature-id}` with `gh pr list --json`. The driver queues the step if the PR base is the initiative branch and the PR lists a check. Every check must pass, and no PR file may sit under `plan/current/`. The driver then writes `ready` and prints `I-C Run: Queued: step {n} PR #{k} is open, green, and archived, so the driver wrote ready`. Any other case keeps the resume rule above. The merge queue still checks the archive before the merge (0000674 ADR-0362).
-- <!-- rule: driver-refresh-worktree --> The driver restarts a step in its existing worktree. It first fast-forwards that worktree onto the initiative ref if the step holds no commit of its own. It prints `I-C Run: Refreshed: step {n} worktree moved to the initiative branch`. A worktree with a commit of its own stays as it is. If git refuses the fast-forward, the driver stops. The stop line starts `I-C Run: Blocked: step {n} worktree could not move to the initiative branch` and ends with the git error (0000599).
+- <!-- rule: driver-refresh-worktree --> The driver restarts a step in its existing worktree. It first fast-forwards that worktree onto the initiative ref if the step holds no commit of its own. It prints `I-C Run: Refreshed: step {n} worktree moved to the initiative branch`. A worktree with a commit of its own gets the initiative ref merged in instead (0000740). The driver runs `node ravintio-zero/scripts/coordinator-merge.mjs --base {ref} --id {feature-id}` in the worktree. The script resolves conflicts on the shared files and rebuilds the backlog index and counters. The driver then runs `id-collisions.mjs` on the merge commit and commits any renumber. It prints `I-C Run: Merged: step {n} worktree merged the initiative branch`. A conflict outside the shared files, or a script that cannot run, stops the driver with `I-C Run: Blocked: step {n} worktree could not merge the initiative branch` and the reason. The worktree then holds no merge in progress. `COORDINATOR_MERGE_BIN` replaces the script path. A worktree that already holds the ref stays as it is. If git refuses the fast-forward, the driver stops. The stop line starts `I-C Run: Blocked: step {n} worktree could not move to the initiative branch` and ends with the git error (0000599).
 
 #### Approval to a stopped step
 
@@ -441,7 +446,7 @@ A pause stops an initiative at phase ends and keeps each step's state (0000555).
 
 #### Restart stop
 
-The driver loads its code once. After a merged step, it compares the initiative branch ref before and after the step. If the step changed `ravintio-zero/scripts/initiative-run.mjs`, `ravintio-zero/scripts/initiative-watch.mjs`, or `ravintio-zero/skills/ravintio-initiative/SKILL.md`, the driver stops.
+The driver loads its code once. After a merged step, it compares the initiative branch ref before and after the step. If the step changed `ravintio-zero/scripts/initiative-run.mjs`, `ravintio-zero/scripts/step-stops.mjs`, `ravintio-zero/scripts/initiative-watch.mjs`, or `ravintio-zero/skills/ravintio-initiative/SKILL.md`, the driver stops.
 
 - <!-- rule: rm-restart-stop-line --> The stop line is `I-D Advance: Restart: step {n} changed {files}. Start a new driver so step {next} runs the new code.` The driver releases the lock and exits 75, the code for a planned stop (0000503, ADR-0327). Every other stop exits 1.
 - The check runs after the delivery, block, and not-merged checks, so a delivered initiative never restarts.
@@ -492,7 +497,9 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 
 - <!-- rule: step-clock-check --> `node ravintio-zero/scripts/step-clock-check.mjs plan/.initiative-logs/step-{n}.log` shows whether a step received the clock. It exits 1 and prints `Blocked:` if the log holds tool calls and no `PostToolUse` output with `Local time: hh:mm`. It exits 0 if the log holds clock output or no tool calls, and 2 for a usage error. It reads one file and prints counts only (0000534 ADR-0342).
 - <!-- rule: rm-steplog-watch --> `initiative-watch.mjs` reads new bytes of the current step's log every 10 seconds. It prints one `I-C Run: activity:` line per tool call, subagent start, and assistant text, in the order received. Each line is 200 characters or fewer. It never prints tool results.
-- <!-- rule: watch-own-build-log --> The watcher reads only the running step's own build log. A concurrent step reads `plan/.initiative-worktrees/step-{n}/plan/current/build-log.md`. If the file does not exist, the heartbeat reads `I-C Run: heartbeat: step {n}: no build log yet` and names no phase. The serial path reads an archived build log only if its folder name starts with the running step's feature id (0000675).
+- <!-- rule: watch-own-build-log --> The watcher reads only the running step's own build log. A concurrent step reads `plan/.initiative-worktrees/step-{n}/plan/current/build-log.md`. After ship moves that file, the watcher reads the archived build log of the step feature in the same worktree. If neither file exists, the heartbeat reads `I-C Run: heartbeat: step {n}: no build log yet` and names no phase. The serial path reads an archived build log only if its folder name starts with the running step's feature id (0000675).
+<!-- rule: watch-new-events -->
+- The watcher prints one `event:` line for each new `Complete:`, `Blocked:`, `Question:`, or `Resolved:` line, wherever the step writes it. It counts each line text it has seen, so a moved or restored log repeats nothing (0000735 ADR-0382).
 - The watcher prints a stale line only when a commit is at least 15 minutes newer than the last build log write. It prints each stale state once. If the last-seen commit is not an ancestor of `HEAD`, it prints one `branch changed` line instead of a line for each commit. Each heartbeat reads the lock file again.
 - The initiative skill does not relay activity lines. It relays watcher lines only at phase events, blocks, and stops, and it reads step test output only after a stop.
 
@@ -509,12 +516,17 @@ If a concurrent driver hits a `Restart:` line with no setup file, it hands over 
 
 #### Status view and events
 
-<!-- rule: rm-status-view --> `ravintio-zero/scripts/initiative-status.mjs` prints the run state in one view (0000450, ADR-0314). It reads the chart, `plan/.initiative-control/`, the lock, and the step logs. It writes no file.
+<!-- rule: rm-status-view --> `ravintio-zero/scripts/initiative-status.mjs` prints the run state in one view (0000450, ADR-0314). It reads the chart, `plan/.initiative-control/`, the lock, and the step logs. It also runs read-only git commands to find uncommitted backlog entries (0000739, ADR-0385). It writes no file and uses no network.
 
 - The `Status` column of the chart decides which steps have merged. A merged step never shows as ready or running, whatever its control files hold.
 - The script prints the driver state, the counts of merged, ready, running, and pending steps, each ready PR, and each running step.
 - A live stop is an open `Blocked:` or `Question:` line in the build log of an unmerged step. A `queue stopped on step {n}` line in its step log also counts. A later `Resolved:` line or a merge clears it.
+- <!-- rule: rm-status-stopped --> A running step with a live stop prints `stopped step {n}` and no `running step {n}` line. The counts line ends with `, stopped {s}`, and `running` still includes stopped steps. A stop that the driver holds in `plan/.initiative-logs/step-{n}.stop.json` also counts, until the build log holds more `Resolved:` lines than the record.
+- <!-- rule: rm-status-heartbeat --> The heartbeat quotes the last event line of the build log, which is the last line that starts with `- ` above the summary. It adds `suite running {name}, {age}` while a process runs under the step's clean-clone folder. A quiet log during a suite run is not stale. The watcher prints `I-C Run: stop: step {n}: {line}` once for each new stop record.
+- <!-- rule: rm-status-stop-no-log --> If a session ends with no build log, the driver reads the last line of the session result. A `Question:` or `Blocked:` line there becomes a stop record. A step that stops at P0 writes the build log first.
+- <!-- rule: rm-status-suite-slots --> The optional `**Suite concurrency:** {n}` field of the chart caps the clean-clone suite runs at once. The default is 2. The driver passes the value to each step as `RAVINTIO_SUITE_SLOTS`. A run that finds no free slot waits and prints the wait.
 - <!-- rule: rm-status-events --> The watcher reads the same chart status. It prints `I-C Run: event: step {n} ready PR #{k}` once for a new `ready` file. It prints a queue stop line from a step log once. When the lock disappears and the initiative file remains, it prints `I-C Run: event: driver exited`.
+- <!-- rule: rm-status-uncommitted --> The script prints one `I-C Run: status: warning:` line for each folder under `plan/backlog/` that git tracks no file in. If its id is at or below `.next-id` on the initiative branch, the line says so. It also names another folder on that branch with the same id.
 - <!-- rule: rm-status-queue-stop --> The driver prints `I-D Advance: Blocked: queue stopped on step {n}` and the reason when the queue fails. It also appends the line to the step log.
 - <!-- rule: rm-status-report --> The coordinator ends each report with `Decisions for the human` and `Routine fixes made`, as the initiative skill describes.
 
@@ -599,6 +611,7 @@ Every merged step edits a few files that other open step PRs also edit. `ravinti
 
 - The queue prints `resolved: {path}` for each file, then commits the merge with its usual subject.
 - After every base merge, clean or resolved, the queue rebuilds `plan/backlog/index.md`. It also raises each counter to the higher value of the two merge parents (0000481, ADR-0313). If a file changes, the queue commits it before the push. The subject is `{first 7 digits of Feature id}: Regenerate shared files`. The queue prints `regenerated: {path}`. If nothing changes, it adds no commit.
+- <!-- rule: rm-shared-docs-resolver --> `shared-doc-resolver.mjs` keeps the lines that both sides added to a listed doc, and stops on any other hunk. The list `SHARED_DOCS` in `shared-files.mjs` holds `docs/how-zero-works.md`, `src/ravintio-zero/component.yml`, and `ravintio-zero/component.yml`. The human approves each file before it joins the list.
 - A conflict in any other file stops the queue. So does a row that both sides changed, or a hunk the module cannot read. The queue aborts the merge first.
 
 #### Colliding ids
@@ -651,6 +664,8 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
 1. <!-- rule: rm-advance-initiative-file --> Leave `plan/current-initiative/initiative.md` alone. The step never sets its Status to `merged`, fills its Version, or moves `position`. The merge queue writes them in the same PR, before the squash. Step 6 bumps no version.
 2. <!-- rule: rm-advance-queue-items --> Commit the queue items that name the step and push the branch. Run `node ravintio-zero/scripts/initiative-queue.mjs check --step {step}`. It exits 1 and names each item that has no committed destination and no build log line `Queue item {name}: {reason}`. Fix each one before the PR. Raise the PR against the initiative branch while `plan/current/` and the sentinels are still in place.
 
+   <!-- rule: rm-advance-rename-title --> A queue item that renames the step holds a line `**Chart title:** {title}`. Fetch, then run `initiative-queue.mjs check`. It compares that title with the step row on `origin/initiative/{id}-{slug}`. If they differ, it prints an `I-D Advance: Blocked:` line and the step stops. The coordinator then writes the title into the chart row through a coordinator PR and starts a new driver. The step merges the initiative branch, raises the PR under the new title, and runs the check again. The coordinator clears the item only after that chart write (0000715).
+
    <!-- rule: rm-advance-pr-command -->
    ```bash
    gh pr create --base initiative/{id}-{slug} --title "{feature-id}: {Feature title}"
@@ -660,7 +675,7 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
 
 3. <!-- rule: rm-advance-pr-number --> Set the changelog `**PR:**` field to the PR number from the `gh pr create` output. Commit the change and push the branch. Never commit after the squash, because the squash carries the number onto the initiative branch.
 4. Wait for CI in two parts. The run is still open, so the step can edit code.
-   <!-- rule: rm-advance-mergeable --> Before part 1, run `gh pr view {n} --json mergeable`. GitHub starts no workflow for a conflicting PR, so no check would ever appear (0000483, ADR-0311). If the value is `CONFLICTING`, merge `origin/initiative/{id}-{slug}` into the branch, resolve shared files with `shared-files.mjs`, push, and read again. `UNKNOWN` is transient, so read again after a few seconds. A conflict in any other file stops the step:
+   <!-- rule: rm-advance-mergeable --> Before part 1, run `gh pr view {n} --json mergeable`. GitHub starts no workflow for a conflicting PR, so no check would ever appear (0000483, ADR-0311). If the value is `CONFLICTING`, merge `origin/initiative/{id}-{slug}` into the branch, resolve shared files with `shared-files.mjs`, and commit the merge. Run `node ravintio-zero/scripts/id-collisions.mjs` before any other commit, and commit what it stages. Then push and read again. `UNKNOWN` is transient, so read again after a few seconds. A conflict in any other file stops the step:
 
    <!-- rule: rm-advance-conflict-line -->
    ```
@@ -668,7 +683,9 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
    ```
 
    <!-- rule: advance-index-rebuild -->
-   After every manual merge of the base branch, run `node ravintio-zero/scripts/backlog-index.mjs` and commit the result before the push. The queue does this after its own base merges, but a manual merge gets no such help. If the index is stale, the `Check the backlog index` step of the `validate-branch` job fails.
+   After every manual merge of the base branch, run `node ravintio-zero/scripts/id-collisions.mjs` while `HEAD` is the merge commit, and commit what it stages. Then run `node ravintio-zero/scripts/backlog-index.mjs` and commit the result before the push. The queue does this after its own base merges, but a manual merge gets no such help. If the index is stale, the `Check the backlog index` step of the `validate-branch` job fails.
+
+   <!-- rule: advance-index-conflict --> If `plan/backlog/index.md` conflicts in a merge, take either side with `git checkout --theirs -- plan/backlog/index.md`. Then run `node ravintio-zero/scripts/backlog-index.mjs` and add the file. Never edit the file by hand, because the script generates it (0000670).
 
    1. <!-- rule: rm-advance-poll --> Poll `gh pr checks {n}` until it lists at least one check, for up to 2 minutes. Checks are always pending straight after `gh pr create`, so pending is not a stop. If none appears, push the branch, print the line below, and exit:
 
@@ -684,10 +701,17 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
       I-D Advance: Blocked: CI failed on PR #{n}. Fix the failing check, then tell me to retry.
       ```
 
+   <!-- rule: rm-advance-pipeline-wait --> After each check watch passes, run `node ravintio-zero/scripts/pipeline-wait.mjs --branch {branch}`. A watch judges only the checks that GitHub lists so far (0000690, ADR-0392). The script waits until the pipeline run for the PR head has finished, read from `gh run list --branch {branch}`. A Claude session runs it as a background task if CI takes over 10 minutes. A `pipeline-wait: failed` line counts as a failed check in part 2. On a `pipeline-wait: timed out` line, push the branch, print the line below, and exit:
+
+   <!-- rule: rm-advance-pipeline-timeout -->
+   ```
+   I-D Advance: Blocked: the pipeline run for PR #{n} did not finish.
+   ```
+
 5. If every check is green, check the PR title. Run `node ravintio-zero/scripts/merge-queue.mjs title --step {step} --title "{PR title}"`. If it exits 1, fix the PR title with `gh pr edit` and run it again.
 6. <!-- rule: rm-advance-archive --> Archive only now. Run ship Step 4, Step 5, and Step 8 in order, and commit each. Then add the `## Workflow governance` section from `build-report.md` to the PR body with `gh pr edit`. Push once. This is the closing push, the last push before `ready`. After it the step cannot edit code, because `gate-write` rejects a write without `plan/current/design.md`.
-7. Wait for CI on the closing push. Run `gh pr checks {n} --watch --fail-fast` again, after the poll in item 4.1 lists the checks of the new head. If a check fails, push nothing, print the `I-D Advance: Blocked: CI failed on PR #{n}` line from item 4.2, and exit.
-8. <!-- rule: rm-advance-ready --> Write `ready` only when `gh pr checks {n}` exits 0 for the closing push. Exit code 8 means a check is pending and exit code 1 means a check failed. Never write `ready` on either. Writing `ready` is the last action of the step. The helper reads the file back, so a failed read-back means `I-D Advance: Blocked: ready file not written for PR #{k}`, never `Ready:`. Then hand the PR to the merge queue. Write `{n}` and `{k}` as the literal PR number from the `gh pr create` output.
+7. Wait for CI on the closing push. Run `gh pr checks {n} --watch --fail-fast` again, after the poll in item 4.1 lists the checks of the new head. Then run the pipeline wait of rule `rm-advance-pipeline-wait`. If a check or the wait fails, push nothing, print the matching `I-D Advance: Blocked:` line from item 4, and exit.
+8. <!-- rule: rm-advance-ready --> Write `ready` only when `gh pr checks {n}` exits 0 for the closing push and `pipeline-wait.mjs` has exited 0 for that head. Exit code 8 means a check is pending and exit code 1 means a check failed. Never write `ready` on either. Writing `ready` is the last action of the step. The helper reads the file back, so a failed read-back means `I-D Advance: Blocked: ready file not written for PR #{k}`, never `Ready:`. Then hand the PR to the merge queue. Write `{n}` and `{k}` as the literal PR number from the `gh pr create` output.
    - **Concurrent driver.** If `RAVINTIO_INITIATIVE_QUEUE` is `1`, run `node ravintio-zero/scripts/initiative-ready.mjs --pr {k}`. It checks the number, writes it to `$RAVINTIO_INITIATIVE_CONTROL/ready`, and prints the line below. `--check` reports whether the file holds a valid number. Then end the session. The driver removes the worktree and runs the queue.
    - **A bad ready file.** If `ready` is empty or holds anything but a PR number, the driver asks `gh pr list --head feat/{feature-id} --state open` for the PR. If exactly one PR matches, the driver rewrites the file and queues the step. Otherwise it stops with `I-C Run: Blocked: step {n} wrote an invalid ready file`.
 
@@ -727,6 +751,8 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
 
 <!-- rule: rm-delivery-intro --> The initiative skill runs this stage after the last step merges. Every message begins with `I-E Delivery:` after the `P4 Ship:` prefix. Concurrent steps merge in the order they become ready, not in chart order. Each delivery script reads merge order from the ascending `Version` column. Nothing commits directly on the initiative branch. Land steps 1 and 2 as coordinator PRs into it, as in `## Coordinator PRs`.
 
+<!-- rule: rm-delivery-renumber --> Before step 1, while the initiative is still active, run `node ravintio-zero/scripts/backlog-uncommitted.mjs` from the main working tree. It prints a plan to renumber each uncommitted backlog entry that clashes, and writes nothing. Check the plan, then run it again with `--apply`. The helper gives each clashing entry an unused id above the base counter. It rewrites old ids in uncommitted entries only (0000739, ADR-0385). Then run `node ravintio-zero/scripts/backlog-index.mjs`, and land the entries and `plan/backlog/.next-id` as a coordinator PR.
+
 1. <!-- rule: rm-delivery-steps --> Move `plan/current-initiative/` to `plan/_archive/{id}-{slug}-initiative-{date}/` and set the initiative `status: delivered`. Update links that point at the old path. Land the move as a coordinator PR.
 2. Run `ravintio-retrospective` in initiative mode. It writes `plan/retrospectives/{id}-{slug}-initiative-{date}.md`. Land the record as a coordinator PR, so the initiative PR carries it. Run `node ravintio-zero/scripts/initiative-retro-check.mjs` and report each step it lists, because every step should hold a record. A missing retrospective never blocks delivery.
 3. <!-- rule: rm-delivery-reshape --> Reshape the branch with the driver stopped. Run the script from the initiative branch.
@@ -746,6 +772,8 @@ The `merge-guard` hook stays as it was. It already allows a squash into `initiat
    - A step tag then points at a tree that lacks the unassigned admin. The final tree is identical and CI runs on it.
 
 4. <!-- rule: rm-delivery-history-check --> Run `node ravintio-zero/scripts/check-initiative-history.mjs --head initiative/{id}-{slug}-reshaped` and the full suite on the reshaped branch. If the check reports a failing commit, list each failing commit in the PR body and stop. Do not merge or force-push to fix the history.
+
+   <!-- rule: rm-delivery-docs-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/main` on the reshaped branch before the PR. A repo with no manifests skips both. Exit 1 stops delivery with an `I-E Delivery: Blocked:` line. The coordinator updates each doc that the check lists as `NOT updated`, then reruns. Copy each `weakened:` line into the PR body, as the ship skill does.
 5. <!-- rule: rm-delivery-pr-title --> Raise one PR from the reshaped branch to `main`. Close any PR from the old branch with a link to the new one. The PR title says to merge with a merge commit, as in `{id}-{slug}: deliver initiative (merge with a merge commit)`.
 
    <!-- rule: rm-delivery-pr-command -->

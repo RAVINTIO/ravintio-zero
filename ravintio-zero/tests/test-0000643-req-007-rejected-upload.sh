@@ -3,13 +3,15 @@
 # AC-1: a 207 with a rejected score. AC-2: a 400 on the OTLP route. AC-3: an accepted upload exits 0.
 # The first part uses a fake client over real HTTP and always runs. The second part uses the real
 # packages and runs only when npm ci has filled scripts/eval-langfuse/node_modules.
+# With RAVINTIO_REQUIRE_LANGFUSE=1 a missing package folder fails the suite instead (0000751).
+# EVAL_SCRIPTS names the scripts folder that holds the runner and its packages. EVAL_RUN names the runner itself.
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
-SCRIPT="${EVAL_RUN:-$SCRIPT_DIR/../scripts/eval-run.mjs}"
+SCRIPT="${EVAL_RUN:-${EVAL_SCRIPTS:-$SCRIPT_DIR/../scripts}/eval-run.mjs}"
 PACKAGES="$(dirname "$SCRIPT")/eval-langfuse/node_modules/@langfuse/client/package.json"
 
 TMP_ROOT="$(mktemp -d)"
@@ -145,7 +147,11 @@ run fake-ok ok --langfuse-module "$FAKE"
 assert_equals "0" "$(code)" "AC-3: an accepted score batch exits 0"
 
 if [ ! -f "$PACKAGES" ]; then
-  echo "  SKIP: the real client tests need npm ci in scripts/eval-langfuse"
+  if [ "${RAVINTIO_REQUIRE_LANGFUSE:-}" = "1" ]; then
+    assert_equals "installed" "missing" "RAVINTIO_REQUIRE_LANGFUSE=1: the real client tests need npm ci in scripts/eval-langfuse"
+  else
+    echo "  SKIP: the real client tests need npm ci in scripts/eval-langfuse"
+  fi
   print_summary
   exit $?
 fi

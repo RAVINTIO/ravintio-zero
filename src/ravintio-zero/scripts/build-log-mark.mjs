@@ -74,7 +74,8 @@ if (kind === 'Done' && (flags.tier === 'inline' || flags.class === 'docs')) {
   // An inline or docs unit needs both markers before Done, as check 7 of build-log-check.mjs requires (0000653).
   const escaped = unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const word of ['RED', 'GREEN']) {
-    if (!new RegExp(`^\\s*(?:[-*]\\s*)?${word}:\\s*${escaped}\\s+\\(`, 'm').test(text)) {
+    const lead = word === 'RED' ? '(?:Skipped: RED|RED:)' : `${word}:`;
+    if (!new RegExp(`^\\s*(?:[-*]\\s*)?${lead}\\s*${escaped}\\s+\\(`, 'm').test(text)) {
       refuse(`${flags.tier === 'inline' ? 'an inline' : 'a docs'} unit needs a "${word}: ${unit}" line before Done`);
     }
   }

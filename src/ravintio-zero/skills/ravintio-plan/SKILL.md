@@ -39,7 +39,7 @@ If the adoption mode is retrofit, work from the retrofit scan recorded in `plan/
 
 Write each artifact to disk as you complete it. Do not accumulate artifacts in memory. Each artifact follows its template in `ravintio-zero/templates/` where one exists.
 
-**Minimal default set - always produced, regardless of feature size:**
+<!-- rule: piv-artifacts-default --> **Minimal default set - always produced, regardless of feature size:**
 
 | Artifact | Path |
 |---|---|
@@ -84,6 +84,7 @@ Read this file before you act on its topic.
 | Before you act on… | Read first |
 |--------------------|------------|
 | The Test impact scan | `references/test-impact-causes.md` |
+| The concurrency plan, a guard or hook change, or a dependency pin | `references/plan-rules.md` |
 
 ## Test impact scan
 

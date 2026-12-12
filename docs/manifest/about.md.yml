@@ -11,3 +11,4 @@ limits:
   list_items: 10
 owner: ravintio-ship
 update_when: []
+no_trigger_reason: "The merge queue writes the version, the feature id, and the date at merge."

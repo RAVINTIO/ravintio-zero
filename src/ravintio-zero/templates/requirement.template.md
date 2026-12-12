@@ -35,6 +35,21 @@ As a [role], I [action], so that [outcome].
   - When {action}
   - Then {observable outcome}
 
+## Bypass forms
+
+<!-- conditional: only include when this requirement changes a guard or a hook. Delete if not applicable. -->
+
+<!-- rule: piv-template-bypass-forms -->
+Include this section only when the requirement changes a guard or a hook. Delete it otherwise. List each input that could get past the changed check, and write one acceptance criterion for each form. Keep the rows Parentheses, `case` pattern, Redirect, and Brace group, then add a row for each other form.
+
+| Form | Acceptance criterion |
+|------|----------------------|
+| Parentheses, such as a subshell | AC-{n} |
+| `case` pattern | AC-{n} |
+| Redirect | AC-{n} |
+| Brace group | AC-{n} |
+| {{other form that the changed check reads}} | AC-{n} |
+
 ## Dependencies
 - {{Any other components or requirements this depends on}}
 

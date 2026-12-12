@@ -9,8 +9,8 @@
 //   --root <dir>   The working tree that holds plan/. Defaults to the current directory.
 //   --once         Run one pass, print the heartbeat, and exit 0.
 //   --since-lines <n>
-//                  Test aid, with --once. Treat the first n lines of the watched build log
-//                  as already seen, to simulate an earlier pass.
+//                  Test aid, with --once. On the first sight of a build log, treat its first n
+//                  lines as already seen, to simulate an earlier pass.
 //   --since-commit <sha>
 //                  Test aid, with --once. Treat commits up to and including sha as already
 //                  seen, to simulate an earlier pass.
@@ -18,6 +18,8 @@
 //                  Test aid, with --once. Treat the first n bytes of the step log as already
 //                  seen. Without it the first pass starts at the end of the log.
 //   --passes <n>   Test aid, with --once. Run n passes in one process, then exit 0.
+//   --poll-ms <n>  Test aid. Wait n milliseconds between passes instead of POLL_MS. n is a
+//                  positive integer of 1 to 6 digits.
 //   --now <iso>    Test aid. Use this time as the clock instead of the system clock.
 //   There is no --state flag. The script keeps its state in memory and writes no file.
 //
@@ -30,8 +32,14 @@
 //     - a new "Question:" line
 //     - a new "Resolved:" line
 //     - a new commit, with its subject only
-//   When the watched build log is a different file from the last pass, it also prints the
-//   "Complete:" lines already in the new file.
+//
+//   New events (0000735): the event text is a build log line without its bullet or heading marks.
+//   The watcher counts how often it has seen each event text. Each pass prints each copy above
+//   that count, so a new line prints wherever the step writes it. A count never falls. A missing,
+//   shorter, or restored log therefore repeats nothing. The serial path keeps one record for each
+//   build log heading, so a log that moves to its archive keeps its record. Each concurrent step
+//   keeps its own record. Lines present on the first sight of the first serial log, or of a
+//   concurrent step, count as seen.
 //
 //   Activity: the driver starts each step with --output-format stream-json, so the step log
 //   (plan/.initiative-logs/step-{position}.log) holds one JSON event per line. The watcher
@@ -52,13 +60,31 @@
 //   Waiting: with no plan/current/build-log.md, it prints "I-C Run: waiting for the build log" once
 //   per absence and skips the stale check, because a step has not written its log yet (0000354).
 //   With no build log to read, a heartbeat reads "step {n}: no build log yet" and names no phase
-//   (0000675). A concurrent step reads only plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
+//   (0000675). A concurrent step reads plan/.initiative-worktrees/step-{n}/plan/current/build-log.md.
+//   With no such file, it reads the newest archived build log of its own feature in that worktree.
+//   The chart gives the feature id (0000735).
 //   The heartbeat and the activity lines name the running step from the newest
 //   plan/.initiative-logs/step-{n}.log by modification time, not from the chart position.
 //   Heartbeat: every HEARTBEAT_MS it prints "I-C Run: heartbeat: ..." with the step (the
 //   position in plan/current-initiative/initiative.md), the phase (the last "### P<n>:"
 //   heading), the last build log line cut to 200 characters, the time since the last change,
 //   and whether plan/.initiative-runner.lock is held. With --once it always prints one.
+//
+//   Heartbeat parts (0000840): the quoted last line is the last line that starts with "- " above
+//   the "## Summary" heading, or the last such line when no heading exists. With no such line it is
+//   the last non-empty line. The change age counts from the later of the file time and the time in
+//   that line, a trailing "(hh:mm)" or a leading "hh:mm". When a process runs under the step's
+//   .t/ravintio-clean-clone-* folder, the heartbeat adds "suite running {name}, {age}" after the
+//   change age. The name is the test-*.sh file in the command line, else "full suite". The age
+//   counts from the creation of the clean-clone folder. The watcher reads the process list with
+//   one `ps -axo pid=,command=` call through spawnSync with an argument array. RAVINTIO_WATCH_PS
+//   names another executable for tests. The stale check prints nothing while a suite runs.
+//
+//   Stop events (0000840): the driver writes plan/.initiative-logs/step-{n}.stop.json, JSON with
+//   featureId, line, and resolved. The watcher reads it as data. It prints one
+//   "I-C Run: stop: step {n}: {line}" line for each new or changed line, and prints a line again
+//   only when it changes. A record on the first pass counts as seen. A malformed, oversized, or
+//   symlinked record prints nothing.
 //
 //   Concurrent run (0000379 REQ-006): when one or more plan/.initiative-control/step-{n}/running
 //   files exist, the watcher reports every step with a running or ready file, in step order, and
@@ -101,7 +127,7 @@
 // It has no dependencies beyond Node.
 
 import { spawnSync } from 'node:child_process';
-import { closeSync, existsSync, lstatSync, openSync, readFileSync, readSync, readdirSync, statSync, writeSync } from 'node:fs';
+import { closeSync, existsSync, lstatSync, openSync, readFileSync, readSync, readdirSync, realpathSync, statSync, writeSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseChart } from './initiative-chart.mjs';
 
@@ -113,6 +139,7 @@ const MAX_TAIL = 200;
 const MAX_ACTIVITY = 200;
 const LOGS = 'plan/.initiative-logs';
 const MAX_COMMITS = 100;
+const MAX_STOP_RECORD = 65536;
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -142,7 +169,7 @@ const out = (line) => {
 };
 
 function parseArgs(argv) {
-  const opts = { root: process.cwd(), once: false, sinceLines: null, sinceCommit: null, sinceBytes: null, now: null, passes: 1 };
+  const opts = { root: process.cwd(), once: false, sinceLines: null, sinceCommit: null, sinceBytes: null, now: null, passes: 1, pollMs: POLL_MS };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--once') opts.once = true;
@@ -151,6 +178,7 @@ function parseArgs(argv) {
     else if (a === '--since-commit' && /^[0-9a-f]{4,64}$/i.test(argv[i + 1] || '')) opts.sinceCommit = argv[++i];
     else if (a === '--since-bytes' && /^[0-9]{1,12}$/.test(argv[i + 1] || '')) opts.sinceBytes = Number(argv[++i]);
     else if (a === '--passes' && /^[1-9][0-9]{0,2}$/.test(argv[i + 1] || '')) opts.passes = Number(argv[++i]);
+    else if (a === '--poll-ms' && /^[1-9][0-9]{0,5}$/.test(argv[i + 1] || '')) opts.pollMs = Number(argv[++i]);
     else if (a === '--now' && argv[i + 1] && !Number.isNaN(Date.parse(argv[i + 1]))) opts.now = Date.parse(argv[++i]);
     else throw new Stop(`I-C Run: Blocked: unknown argument "${a.slice(0, 40)}"`);
   }
@@ -220,6 +248,20 @@ function newestArchived(root, featureId) {
     }
   }
   return best;
+}
+
+// The build log of a concurrent step: { rel, text }, with a null text when it has none. With no
+// current log, the newest archived log of the step's own feature in its worktree stands in
+// (0000735). Each read checks every path part from the main root for a symlink.
+function stepBuildLog(root, n, featureId) {
+  const tree = `${WORKTREES}/step-${n}`;
+  const current = `${tree}/${BUILD_LOG}`;
+  const text = readText(root, current);
+  if (text !== null) return { rel: current, text };
+  const archived = newestArchived(join(root, tree), featureId);
+  if (!archived) return { rel: current, text };
+  const rel = `${tree}/${archived}`;
+  return { rel, text: readText(root, rel) };
 }
 
 // The number of the step that runs now: the newest plan/.initiative-logs/step-{n}.log by
@@ -315,14 +357,129 @@ function eventLine(line) {
   return '';
 }
 
+// Returns, in file order, each event text copy in lines above its count in seen, and raises that
+// count. A count never falls (0000735).
+function newEvents(seen, lines) {
+  const found = new Map();
+  const added = [];
+  for (const l of lines) {
+    const e = eventLine(l);
+    if (!e) continue;
+    const n = (found.get(e) ?? 0) + 1;
+    found.set(e, n);
+    if (n <= (seen.get(e) ?? 0)) continue;
+    seen.set(e, n);
+    added.push(e);
+  }
+  return added;
+}
+
+// A record for a log on first sight. The first n lines count as seen: --since-lines, else all.
+function seenRecord(opts, lines) {
+  const seen = new Map();
+  newEvents(seen, lines.slice(0, opts.sinceLines ?? lines.length));
+  return seen;
+}
+
 function ago(ms) {
   const m = Math.max(0, Math.floor(ms / 60000));
   return m < 1 ? 'under 1 minute' : `${m} minute${m === 1 ? '' : 's'}`;
 }
 
+// The line a heartbeat quotes (0000840 REQ-003): the last line that starts with "- " above the
+// "## Summary" heading, or the last such line when no heading exists. With no such line, the last
+// non-empty line.
+function lastEvent(lines) {
+  const end = lines.findIndex((l) => /^##\s+Summary\b/.test(l));
+  const body = end === -1 ? lines : lines.slice(0, end);
+  const event = [...body].reverse().find((l) => l.startsWith('- '));
+  return cut(event ?? ([...lines].reverse().find((l) => l.trim() !== '') ?? ''), MAX_TAIL);
+}
+
+// The time of an event line in ms, from a trailing "(hh:mm)" or a leading "hh:mm", read as local
+// time on the day of now. A time after now yields null.
+function eventTime(line, now) {
+  const m = /\(([0-2][0-9]):([0-5][0-9])\)\s*$/.exec(line) ?? /^-?\s*([0-2][0-9]):([0-5][0-9])\s/.exec(line);
+  if (!m || Number(m[1]) > 23) return null;
+  const d = new Date(now);
+  d.setHours(Number(m[1]), Number(m[2]), 0, 0);
+  return d.getTime() > now ? null : d.getTime();
+}
+
+// The change age of a heartbeat: the later of the quoted event time and the file time.
+function changeAge(lines, mtime, now) {
+  if (mtime === null) return 'unknown';
+  const t = eventTime(lastEvent(lines), now);
+  return ago(now - Math.max(mtime, t ?? 0));
+}
+
+// The process list as lines, from one ps call with an argument array (0000840 REQ-004).
+// RAVINTIO_WATCH_PS names the executable, for tests. It defaults to ps. A failed call yields [].
+function processLines() {
+  const r = spawnSync(process.env.RAVINTIO_WATCH_PS || 'ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
+  return r.status === 0 && typeof r.stdout === 'string' ? r.stdout.split('\n') : [];
+}
+
+// "suite running {name}, {age}" when a process runs under {dir}/.t/ravintio-clean-clone-*, or ''.
+// The name is the suite file of the command line, else "full suite". The age is the time since
+// the clean-clone folder came into being. The clean-clone script makes that folder in the
+// step's private temp folder, which the driver sets to {worktree}/.t.
+function suiteRunning(dir, procs, now) {
+  let real = dir;
+  try {
+    real = realpathSync(dir);
+  } catch {
+    // A missing folder keeps the given path.
+  }
+  for (const base of new Set([dir, real])) {
+    const prefix = `${base}/.t/ravintio-clean-clone-`;
+    for (const line of procs) {
+      const at = line.indexOf(prefix);
+      if (at === -1) continue;
+      const folder = /^[^/\s"']+/.exec(line.slice(at + prefix.length));
+      const name = /\btest-[A-Za-z0-9._-]+\.sh\b/.exec(line)?.[0] ?? 'full suite';
+      let since = 'unknown';
+      try {
+        const st = statSync(`${prefix}${folder ? folder[0] : ''}`);
+        since = ago(now - (st.birthtimeMs > 0 ? st.birthtimeMs : st.mtimeMs));
+      } catch {
+        // The folder is gone, so the age is unknown.
+      }
+      return `suite running ${name}, ${since}`;
+    }
+  }
+  return '';
+}
+
+const suiteBeat = (text) => (text ? `, ${text}` : '');
+
+// The stop records of the driver (0000840 REQ-005): [{ n, line }] in step order. The record is
+// plan/.initiative-logs/step-{n}.stop.json, JSON with a string line. The watcher reads it as
+// data only. It skips a malformed, oversized, or symlinked record and a merged step.
+function stopRecords(root, merged) {
+  refuseLinks(root, LOGS);
+  const dir = join(root, LOGS);
+  if (!existsSync(dir)) return [];
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    const m = name.match(/^step-([0-9]{1,4})\.stop\.json$/);
+    if (!m || merged.has(Number(m[1]))) continue;
+    const file = join(dir, name);
+    try {
+      if (isLink(file) || statSync(file).size > MAX_STOP_RECORD) continue;
+      const rec = JSON.parse(readFileSync(file, 'utf8'));
+      const line = rec && typeof rec === 'object' && typeof rec.line === 'string' ? oneLine(rec.line) : '';
+      if (line) found.push({ n: Number(m[1]), line });
+    } catch {
+      // A malformed or vanished record prints nothing.
+    }
+  }
+  return found.sort((a, b) => a.n - b.n);
+}
+
 const stepStates = new Map();
 const newLogState = () => ({ logPath: null, logOffset: 0, logRest: '' });
-const state = { readySeen: null, lockPrev: null, path: null, seen: 0, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
+const state = { stopSeen: null, readySeen: null, lockPrev: null, serial: null, head: null, lastBeat: null, staleKey: null, logPath: null, logOffset: 0, logRest: '', waiting: false };
 
 // Collapses control characters and whitespace runs to one space.
 const oneLine = (text) => String(text).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -427,6 +584,17 @@ function pass(opts) {
     state.readySeen = new Set(readyNow.map((s) => s.n));
   }
 
+  // Stop events: one line for each new or changed stop record. Records on the first pass count as seen.
+  const stopsNow = stopRecords(root, merged);
+  if (state.stopSeen === null) state.stopSeen = new Map(stopsNow.map((r) => [r.n, r.line]));
+  else {
+    for (const r of stopsNow) {
+      if (state.stopSeen.get(r.n) === r.line) continue;
+      state.stopSeen.set(r.n, r.line);
+      out(cut(`I-C Run: stop: step ${r.n}: ${r.line}`, MAX_ACTIVITY));
+    }
+  }
+
   // Driver exit: the lock was present on an earlier pass and is gone while the initiative remains.
   if (state.lockPrev === true && !lockHeld && initText !== null) out('I-C Run: event: driver exited');
   state.lockPrev = lockHeld;
@@ -447,40 +615,27 @@ function pass(opts) {
 
   // Build log events.
   if (rel) {
-    if (state.path !== null && state.path !== rel) {
-      for (const l of lines) if (/\bComplete:/.test(l)) out(`I-C Run: event: ${eventLine(l)}`);
-    } else {
-      // First pass: --since-lines if given, else treat the existing lines as seen.
-      const first = opts.sinceLines ?? lines.length;
-      const from = state.path === null ? first : state.seen;
-      const start = from > lines.length ? lines.length : from;
-      for (const l of lines.slice(start)) {
-        const e = eventLine(l);
-        if (e) out(`I-C Run: event: ${e}`);
-      }
-    }
-    state.path = rel;
-    state.seen = lines.length;
+    // The log heading names its feature, so each step's serial log has its own record.
+    const title = lines.find((l) => l.startsWith('# ')) ?? '';
+    if (state.serial === null) state.serial = new Map([[title, seenRecord(opts, lines)]]);
+    else if (!state.serial.has(title)) state.serial.set(title, new Map());
+    for (const e of newEvents(state.serial.get(title), lines)) out(`I-C Run: event: ${e}`);
   }
 
   // Concurrent steps: events and activity per step, each tagged with the step number.
   const stepLines = new Map();
   for (const s of steps) {
-    const brel = `${WORKTREES}/step-${s.n}/${BUILD_LOG}`;
-    const text = readText(root, brel);
+    const featureId = chart.find((c) => c.step === s.n)?.featureId ?? '';
+    const { rel: brel, text } = stepBuildLog(root, s.n, featureId);
     const sl = text === null ? [] : text.split(/\r?\n/);
     while (sl.length && sl[sl.length - 1] === '') sl.pop();
     stepLines.set(s.n, { lines: sl, mtime: text === null ? null : statSync(join(root, brel)).mtimeMs });
     let st = stepStates.get(s.n);
     if (!st) {
-      st = { ...newLogState(), seen: opts.sinceLines ?? sl.length, init: true };
+      st = { ...newLogState(), seen: seenRecord(opts, sl) };
       stepStates.set(s.n, st);
     }
-    for (const l of sl.slice(Math.min(st.seen, sl.length))) {
-      const e = eventLine(l);
-      if (e) out(`I-C Run: event: step ${s.n}: ${e}`);
-    }
-    st.seen = sl.length;
+    for (const e of newEvents(st.seen, sl)) out(`I-C Run: event: step ${s.n}: ${e}`);
     activity(opts, `${LOGS}/step-${s.n}.log`, st, `step ${s.n}: `, merged);
   }
 
@@ -502,9 +657,13 @@ function pass(opts) {
     state.head = head;
   }
 
-  // Stale log: report each stale state once.
+  // The process list, read once and only when a heartbeat or the stale check needs it.
+  let procs = null;
+  const suiteOf = (dir) => suiteRunning(dir, (procs ??= processLines()), now);
+
+  // Stale log: report each stale state once. A quiet log during a suite run is not stale (0000840).
   const [latest] = readCommits(root, null, 1);
-  if (!conc && hasCurrentLog && mtime !== null && latest && latest.time - mtime >= STALE_MS && now - mtime > STALE_MS) {
+  if (!conc && hasCurrentLog && mtime !== null && latest && latest.time - mtime >= STALE_MS && now - mtime > STALE_MS && !suiteOf(root)) {
     const key = `${mtime}:${latest.sha}`;
     if (key !== state.staleKey) {
       state.staleKey = key;
@@ -531,8 +690,8 @@ function pass(opts) {
           const m = l.match(/^###\s+(P[0-9]+):/);
           if (m) ph = m[1];
         }
-        const lastLine = cut([...sl].reverse().find((l) => l.trim() !== '') ?? '', MAX_TAIL);
-        out(`I-C Run: heartbeat: step ${s.n}, phase ${ph}, last "${lastLine}", last change ${sm === null ? 'unknown' : ago(now - sm)} ago, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
+        const lastLine = lastEvent(sl);
+        out(`I-C Run: heartbeat: step ${s.n}, phase ${ph}, last "${lastLine}", last change ${changeAge(sl, sm, now)} ago${suiteBeat(suiteOf(join(root, WORKTREES, `step-${s.n}`)))}, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
       }
       return false;
     }
@@ -546,9 +705,9 @@ function pass(opts) {
       const m = l.match(/^###\s+(P[0-9]+):/);
       if (m) phase = m[1];
     }
-    const last = cut([...lines].reverse().find((l) => l.trim() !== '') ?? '', MAX_TAIL);
-    const since = mtime === null ? 'unknown' : ago(now - mtime);
-    out(`I-C Run: heartbeat: step ${step}, phase ${phase}, last "${last}", last change ${since} ago, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
+    const last = lastEvent(lines);
+    const since = changeAge(lines, mtime, now);
+    out(`I-C Run: heartbeat: step ${step}, phase ${phase}, last "${last}", last change ${since} ago${suiteBeat(suiteOf(root))}, lock ${lockHeld ? 'held' : 'free'}${mergedBeat}`);
   }
   return false;
 }
@@ -585,7 +744,7 @@ function main() {
       clearInterval(timer);
       process.exit(0);
     }
-  }, POLL_MS);
+  }, opts.pollMs);
 }
 
 main();

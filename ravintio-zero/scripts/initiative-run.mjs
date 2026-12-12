@@ -73,7 +73,7 @@
 //      name starts with the step's feature id and that changed after the step started.
 //      Ship archives plan/current/ before CI, so a block can sit only in the archive. The
 //      driver skips a symlinked archive folder or build log. The stop line is
-//      "I-C Run: Blocked: step {n} stopped." plus the message.
+//      "I-C Run: Blocked: step {n} stopped." plus the message. A live stop record also counts.
 //   5. It reads position and status after each step from the initiative branch ref, with
 //      `git show {branch}:plan/current-initiative/initiative.md` (0000205 ADR-002). A step
 //      that did not merge leaves the branch file unchanged, so the driver stops with
@@ -82,8 +82,8 @@
 //      reads the working-tree file. The driver passes git its arguments as an array, with
 //      no shell.
 //   6. After a merged step it compares the initiative branch ref before and after the step.
-//      If the step changed initiative-run.mjs, initiative-watch.mjs, or the initiative skill,
-//      the running driver and its watcher hold old code. The driver prints
+//      If the step changed initiative-run.mjs, step-stops.mjs, initiative-watch.mjs, or the
+//      initiative skill, the running driver and its watcher hold old code. The driver prints
 //      "I-D Advance: Restart: step {n} changed {files}. Start a new driver so step {next}
 //      runs the new code.", releases the lock, and exits 75, the code for a planned stop
 //      (0000503, ADR-0327). The initiative skill starts a new driver and watcher at once. If
@@ -125,7 +125,8 @@
 //   - Each step gets the worktree plan/.initiative-worktrees/step-{n} on branch feat/{feature-id},
 //     cut from the initiative ref. The driver copies .claude, CLAUDE.md, AGENTS.md, and .codex from
 //     the root into it, skipping symlinks. The session runs with its cwd in the worktree and gets
-//     RAVINTIO_INITIATIVE_QUEUE=1, RAVINTIO_INITIATIVE_ROOT, and RAVINTIO_INITIATIVE_CONTROL.
+//     RAVINTIO_INITIATIVE_QUEUE=1, RAVINTIO_INITIATIVE_ROOT, RAVINTIO_INITIATIVE_CONTROL, and
+//     RAVINTIO_SUITE_SLOTS from the chart's **Suite concurrency:** field (default 2).
 //   - The control folder plan/.initiative-control/step-{n}/ holds "running", the driver pid, and
 //     "ready", the PR number the step writes. A step succeeds when ready exists. The resume rule
 //     applies when it does not. On a driver restart, ready queues the step with no new session.
@@ -133,8 +134,9 @@
 //     rewrites the file, and carries on. With no single PR it stops (0000442, ADR-0304).
 //     A running file without ready restarts the session in the existing worktree, after a
 //     fast-forward onto the initiative ref if the step has no commit of its own ("Refreshed:",
-//     0000599). If a session ends with no ready file, the driver writes ready and prints "Queued:"
+//     0000599). A step with commits gets the ref merged in ("Merged:", 0000740). If a session ends with no ready file, the driver writes ready and prints "Queued:"
 //     for an open PR with a green, archived head into the initiative branch (0000674, ADR-0362).
+//   - Each concurrent step also keeps a stop record. See "Stop records" below.
 //   - Before the queue removes a step worktree, the driver lists the untracked files under
 //     plan/backlog/ in it. If it finds any, or git cannot list them, it keeps the worktree and stops
 //     the queue for the step with a line that names up to five files. The ready file stays, so a new
@@ -224,6 +226,42 @@
 // initiative record prints "I-C Run: Resuming: initiative pause record read", removes the record
 // and the request, and restarts each step in its worktree. A block or a failure during a pause
 // reports the stop and writes no record. An adopted step reaches ready or a stop first.
+//
+// Stop records (0000737, ADR 0389):
+// A step can rewrite its own stop line. So the driver also reads the step build log on each stream
+// event and once a second. In concurrent mode it reads the log in the step worktree. If the live
+// log is gone, it reads the archived log of the step. It records an open Blocked: or Question: line
+// with the count of "Resolved:" lines. The record is plan/.initiative-logs/step-{position}.stop.json
+// under the root, with mode 600 and the feature id. The stop stays live until the log holds more
+// "Resolved:" lines, also under a new driver. The driver stops the step when the session ends and
+// not before. It removes the record when the stop clears and when the step merges. It ignores a
+// record for another feature. It refuses a symlinked record path.
+// A failed save never throws and never drops the stop. The stop stays in memory, and the driver
+// prints one "I-C Run: warning: could not save the stop record for step {n}" line for each step
+// (0000840). The driver reads at most 2 MB of a build log, from its tail. The record may also hold
+// logTime, the creation time of the build log that the stop came from. An archived log made before
+// that time belongs to an older attempt and never clears the record.
+// A session that ends with no build log, live or archived, is read from the last line of its result.
+// If that line holds a Blocked: or Question: line, the driver records it and stops the step. The
+// orchestrator tells a step that stops at P0 to write the build log first.
+// A live record also holds back a step that wrote ready. Before a new driver queues that step, it
+// reads the log in the step worktree. While the stop stays live, it runs a session in the worktree
+// and queues nothing unless a "Resolved:" line follows. A handoff driver does not queue an adopted
+// step with a live record. It stops new starts. While the old driver still runs that session, the
+// handoff driver adopts the step and starts no second session.
+//
+// Uncounted resumes (0000737, ADR 0389):
+// A session that ends on a Resolved: line does not use up a resume, in serial and concurrent mode.
+// The driver compares the step build log at the start and at the end of each session. It reads the
+// live log, or the archived log of the step. The added lines are the non-blank end lines that the
+// start text does not hold, counted by copies and kept in file order. If the last added line is a
+// "Resolved:" line, and a stop record held a stop at the start of that session, the next resume does
+// not count against the cap of 2. Without a record at the start, the session counts, so a step with
+// no record runs 3 sessions at most (0000840, ADR 0395). The driver prints this line:
+// "I-C Run: Resuming: step {n} ended its turn on a Resolved: line, this resume is not counted ({k} of 5)".
+// A step gets at most 5 uncounted resumes in one driver run, and later resumes count. A session
+// with no readable log at either end adds nothing. A missing log at the start reads as empty text
+// only when no log exists. The block, ready, delivery, and session id checks run first.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, chmodSync, closeSync, constants as fsConstants, cpSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
@@ -234,6 +272,7 @@ import { withInitiativeLabels } from './initiative-labels.mjs';
 import { namedItems } from './initiative-queue.mjs';
 import { findSetupCommand } from './setup-command.mjs';
 import { sandboxEnabled, sandboxSettings, withSandboxPrompt } from './step-sandbox-settings.mjs';
+import { MAX_LINE, archivedLog, blockIn, endsOnResolve, noLog, openStopRecord, readLog, removeStopRecord, sessionLog } from './step-stops.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -247,6 +286,8 @@ const ARCHIVE = 'plan/_archive';
 const WATCHED = [
   'ravintio-zero/scripts/initiative-run.mjs',
   'src/ravintio-zero/scripts/initiative-run.mjs',
+  'ravintio-zero/scripts/step-stops.mjs',
+  'src/ravintio-zero/scripts/step-stops.mjs',
   'ravintio-zero/scripts/initiative-watch.mjs',
   'src/ravintio-zero/scripts/initiative-watch.mjs',
   'ravintio-zero/skills/ravintio-initiative/SKILL.md',
@@ -267,13 +308,14 @@ const MAX_NAMES = 5;
 const STATUS = /^(proposed|charted|draft|active|blocked|delivered|done)$/;
 const POSITION = /^[1-9][0-9]{0,2}$/;
 const BRANCH = /^initiative\/([0-9]{7})-([a-z0-9]+(-[a-z0-9]+)*)$/;
-const MAX_LINE = 500;
 const MODEL = /^[A-Za-z0-9][A-Za-z0-9._:[\]-]{0,63}$/;
 const TURNS = /^[1-9][0-9]{0,3}$/;
 const DEFAULT_MODEL = 'sonnet';
 const SESSION = /^[A-Za-z0-9_-]{8,128}$/;
 const SESSION_FIELD = /"session_id"\s*:\s*"([^"]*)"/g;
 const MAX_RESUMES = 2;
+const MAX_UNCOUNTED = 5;
+const UNCOUNTED_LINE = (n, k) => `I-C Run: Resuming: step ${n} ended its turn on a Resolved: line, this resume is not counted (${k} of ${MAX_UNCOUNTED})`;
 const REPLY_MAX = 4 * 1024 * 1024;
 const CONTINUE_PROMPT = (n, log, queue = '') => `Continue initiative step ${n}. ${log}. Do not end your turn before I-D Advance: Complete:, a Blocked: line, or a Question: line.${queue}`;
 const LOG_LINE = 'Read plan/current/build-log.md first';
@@ -536,47 +578,39 @@ function openLog(root, position) {
 function openBlock(root) {
   const file = join(root, BUILD_LOG);
   if (!existsSync(file)) return null;
-  return blockIn(readFileSync(file, 'utf8'));
-}
-
-// A Blocked: or Question: line. It may carry a list marker, an hh:mm time, and a short prefix,
-// such as "13:41 I-D Advance: " (0000440).
-const BLOCK_LINE = /^\s*(?:[-*+]\s+)?(?:\d{1,2}:\d{2}\s+)?(?:[^:\n]{1,30}:\s+)?(?:Blocked:|Question:)/;
-
-function blockIn(text) {
-  let last = null;
-  for (const line of text.split(/\r?\n/)) {
-    if (BLOCK_LINE.test(line)) last = line.trim();
-    else if (/^\s*(?:[-*+]\s+)?Resolved:/.test(line)) last = null;
-  }
-  return last === null ? null : last.slice(0, MAX_LINE);
-}
-
-// Checks the build log in the newest folder under plan/_archive/ whose name starts with the
-// feature id and that changed after the step started. Skips symlinks and paths that leave
-// the archive folder.
-function archivedBlock(root, featureId, since) {
-  if (!featureId) return null;
   try {
-    const dir = join(root, ARCHIVE);
-    if (isLink(join(root, 'plan')) || isLink(dir) || !existsSync(dir)) return null;
-    const names = readdirSync(dir).filter((n) => n.startsWith(featureId)).sort();
-    for (let i = names.length - 1; i >= 0; i--) {
-      const folder = join(dir, names[i]);
-      const st = lstatSync(folder);
-      if (st.isSymbolicLink() || !st.isDirectory()) continue;
-      if (st.mtimeMs < since) return null;
-      const file = join(folder, 'build-log.md');
-      const fst = lstatSync(file);
-      if (fst.isSymbolicLink() || !fst.isFile()) return null;
-      const within = relative(realpathSync(dir), realpathSync(file));
-      if (within.startsWith('..') || isAbsolute(within)) return null;
-      return blockIn(readFileSync(file, 'utf8'));
-    }
+    return blockIn(readLog(file));
   } catch {
-    // A missing folder or log means no archived block.
+    // An unreadable log means no open block.
+    return null;
   }
-  return null;
+}
+
+// Checks the archived build log of the feature, as archivedLog in step-stops.mjs finds it.
+function archivedBlock(root, featureId, since) {
+  const file = archivedLog(root, featureId, since);
+  try {
+    return file ? blockIn(readLog(file)) : null;
+  } catch {
+    // An unreadable log means no archived block.
+    return null;
+  }
+}
+
+// Opens the stop record of a step under the root (0000737, ADR 0389).
+function stopRecord(root, position, featureId) {
+  const stops = openStopRecord(root, position, featureId, out);
+  if (!stops) throw new Stop('I-C Run: Blocked: refused a symlinked step stop record path');
+  return stops;
+}
+
+// Returns the live stop line of a concurrent step that wrote ready, or '' (0000737, ADR 0389). It
+// reads the log in the step worktree first, so a Resolved: line there clears the record. A missing
+// worktree keeps the record.
+function readyStop(root, n, featureId) {
+  const stops = stopRecord(root, n, featureId);
+  stops.observe(areaPath(root, WORKTREES, `step-${n}`, worktreeRefusal), 0);
+  return stops.line() ?? '';
 }
 
 // Returns the commit that the branch ref points to, or '' if git or the ref is unreadable.
@@ -680,6 +714,7 @@ function sandboxDirs(cwd, tempDir, extra = []) {
 // Runs one claude -p session for the step. With a session id it adds --resume and the continue
 // prompt. Returns the exit status and the last session_id the child printed, or '' if none.
 // The concurrent driver passes opts.cwd, the step worktree, and opts.env, the extra variables.
+// opts.watch runs on each stdout chunk, once a second, and once after the child ends.
 function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
   return new Promise((resolveStep) => {
     const bin = process.env.CLAUDE_BIN || 'claude';
@@ -699,6 +734,8 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
     activeChild = child;
     track(child);
     if (opts.onChild) opts.onChild(child);
+    const watch = opts.watch ?? (() => {});
+    const timer = setInterval(watch, 1000);
     let session = '';
     let rest = '';
     let reply = '';
@@ -716,6 +753,7 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
     };
     child.stdout.on('data', (chunk) => {
       writeSync(fd, chunk);
+      watch();
       pending += chunk.toString('utf8');
       const nl = pending.lastIndexOf('\n');
       if (nl >= 0) {
@@ -734,8 +772,13 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
       writeSync(fd, chunk);
       writeSync(2, chunk);
     });
-    child.on('error', (e) => resolveStep({ error: e.code || 'spawn error', session: '' }));
+    child.on('error', (e) => {
+      clearInterval(timer);
+      resolveStep({ error: e.code || 'spawn error', session: '' });
+    });
     child.on('close', (code, signal) => {
+      clearInterval(timer);
+      watch();
       for (const m of rest.matchAll(SESSION_FIELD)) session = m[1];
       readReply(pending);
       resolveStep({ code, signal, session, reply });
@@ -854,14 +897,19 @@ async function main() {
     const log = openLog(root, position);
     currentLog = log.rel;
     earlierLogs = log.earlier;
+    const stops = stopRecord(root, position, featureId);
+    const watch = () => stops.observe(root, started - 1000);
     out(`I-C Run: Starting: initiative step ${position} in a fresh session`);
     // Runs the step, then once more per resume. A step that exits 0 without merging and without a
     // block may have ended its turn early (0000334), so the driver resumes its session.
     let session = '';
     let resumes = 0;
+    let uncounted = 0;
     try {
     for (;;) {
-      const res = await runStep(root, position, cfg, log.fd, { id, slug }, resumes > 0 ? session : '', { featureId });
+      const logBefore = sessionLog(root, featureId);
+      const held = stops.line() !== null;
+      const res = await runStep(root, position, cfg, log.fd, { id, slug }, resumes + uncounted > 0 ? session : '', { featureId, watch });
       activeChild = null;
       if (res.error) throw new Stop(`I-C Run: Blocked: could not start claude (${res.error})`);
       if (res.code !== 0) {
@@ -870,6 +918,7 @@ async function main() {
       }
       if (res.session) session = res.session;
       if (delivered(root, id, slug)) {
+        removeStopRecord(root, position);
         ran.push(position);
         record.merged.push(String(position));
         printSummary('');
@@ -877,12 +926,17 @@ async function main() {
         out(`I-E Delivery: Complete: initiative ${id}-${slug} archived, driver done`);
         return;
       }
-      const block = openBlock(root) || archivedBlock(root, featureId, started - 1000) || blockIn(res.reply);
+      if (noLog(root, featureId)) stops.noteReply(res.reply);
+      const block = openBlock(root) || archivedBlock(root, featureId, started - 1000) || stops.line() || blockIn(res.reply);
       if (block) throw new Stop(`I-C Run: Blocked: step ${position} stopped. ${block}`);
       rm = readInitiativeFromBranch(root, rm.branch);
       if (rm.position !== position) break;
       if (!SESSION.test(session)) {
         throw new Stop(`I-C Run: Blocked: step ${position} is not merged into the initiative branch, position stayed at ${position}`);
+      }
+      if (uncounted < MAX_UNCOUNTED && held && endsOnResolve(logBefore, sessionLog(root, featureId))) {
+        out(UNCOUNTED_LINE(position, ++uncounted));
+        continue;
       }
       if (resumes >= MAX_RESUMES) {
         throw new Stop(`I-C Run: Blocked: step ${position} exited without merging after ${MAX_RESUMES} resumes, position stayed at ${position}`);
@@ -893,6 +947,7 @@ async function main() {
     } finally {
       closeSync(log.fd);
     }
+    removeStopRecord(root, position);
     ran.push(position);
     record.merged.push(String(position));
     if (rm.status !== 'active') throw new Stop(`I-C Run: Blocked: initiative status is ${rm.status}, not active`);
@@ -1042,20 +1097,50 @@ function copySetup(root, wt, n) {
   }
 }
 
-// Moves a reused step worktree onto the initiative ref when the step holds no commits of its own,
-// so a restarted step sees chart edits that landed while it was stopped (0000622). A head that
-// already equals the ref, or that holds a commit the ref lacks, stays as it is. A fast-forward that
-// git refuses stops the run.
-function refreshWorktree(wt, n, ref) {
+// Brings a reused step worktree up to the initiative ref, so a restarted step sees chart edits and
+// scripts that landed while it was stopped (0000622, 0000740). A head that already holds the ref
+// stays as it is. A head behind the ref with no commit of its own fast-forwards. A fast-forward that
+// git refuses stops the run. A head with a commit of its own merges the ref (see mergeTip).
+function refreshWorktree(wt, n, ref, featureId) {
   const head = refHead(wt, 'HEAD');
   const tip = refHead(wt, ref);
   if (!head || !tip || head === tip) return;
-  if (!ran0(gitIn(wt, ['merge-base', '--is-ancestor', head, tip]))) return;
+  if (ran0(gitIn(wt, ['merge-base', '--is-ancestor', tip, head]))) return;
+  if (!ran0(gitIn(wt, ['merge-base', '--is-ancestor', head, tip]))) {
+    mergeTip(wt, n, tip, featureId);
+    return;
+  }
   const r = gitIn(wt, ['merge', '--ff-only', '--quiet', tip]);
   if (!ran0(r)) {
     throw new Stop(`I-C Run: Blocked: step ${n} worktree could not move to the initiative branch. ${lastLine(r.stderr || r.stdout).slice(0, MAX_LINE)}`);
   }
   out(`I-C Run: Refreshed: step ${n} worktree moved to the initiative branch`);
+}
+
+// Merges the initiative tip into a step worktree that holds commits of its own (0000740). The merge
+// runs coordinator-merge.mjs, which resolves conflicts on the shared files and rebuilds the index and
+// counters. id-collisions.mjs then renumbers an id that the step and the tip both took, and the driver
+// commits that change. A conflict outside the shared files, or a script that cannot run, stops the
+// run, and the worktree holds no merge in progress. COORDINATOR_MERGE_BIN replaces the script path.
+function mergeTip(wt, n, tip, featureId) {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const bin = process.env.COORDINATOR_MERGE_BIN || join(here, 'coordinator-merge.mjs');
+  const stop = (why) => new Stop(`I-C Run: Blocked: step ${n} worktree could not merge the initiative branch. ${why}`.slice(0, MAX_LINE));
+  if (!existsSync(bin)) throw stop('The merge script is missing.');
+  const merged = spawnSync(process.execPath, [bin, '--base', tip, '--id', featureId], { cwd: wt, encoding: 'utf8' });
+  if (merged.error || merged.status !== 0) {
+    const text = `${merged.stderr || ''}\n${merged.stdout || ''}`;
+    const line = text.split(/\r?\n/).find((l) => l.startsWith('coordinator-merge:')) || lastLine(text) || String(merged.error || 'The merge failed.');
+    throw stop(line);
+  }
+  const merge = gitIn(wt, ['rev-list', '--merges', '--max-count=1', 'HEAD']).stdout.trim();
+  const ids = spawnSync(process.execPath, [join(here, 'id-collisions.mjs'), '--root', wt, '--ours', `${merge}^1`, '--theirs', `${merge}^2`], { cwd: wt, encoding: 'utf8' });
+  if (ids.error || ids.status !== 0) throw stop(lastLine(ids.stderr || ids.stdout) || 'The id check failed.');
+  if (gitIn(wt, ['status', '--porcelain', '--untracked-files=no']).stdout.trim() !== '') {
+    const commit = gitIn(wt, ['commit', '-q', '-m', `${featureId}: Renumber colliding ids`]);
+    if (!ran0(commit)) throw stop(lastLine(commit.stderr || commit.stdout));
+  }
+  out(`I-C Run: Merged: step ${n} worktree merged the initiative branch`);
 }
 
 // Cuts or reuses the step worktree on branch feat/{featureId}. Returns its absolute path.
@@ -1064,7 +1149,7 @@ function prepareWorktree(root, n, featureId, ref) {
   const wt = areaPath(root, WORKTREES, `step-${n}`, worktreeRefusal);
   if (present(wt)) {
     checkWorktree(wt, rel);
-    refreshWorktree(wt, n, ref);
+    refreshWorktree(wt, n, ref, featureId);
   } else {
     const branch = `feat/${featureId}`;
     const exists = ran0(gitIn(root, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`]));
@@ -1590,22 +1675,27 @@ async function runScheduledStep(root, rec, cfg, rm) {
     const runningFile = join(ctl, 'running');
     if (isLink(runningFile)) throw controlRefusal();
     writeFileSync(runningFile, `${process.pid}\n`, { mode: 0o600 });
+    const stops = stopRecord(root, position, rec.featureId);
+    const started = Date.now();
     out(`I-C Run: Starting: initiative step ${position} in a fresh session`);
     const opts = {
       cwd: wt,
       queueRoot: root,
       featureId: rec.featureId,
       writeDirs: [ctl],
-      env: { RAVINTIO_INITIATIVE_QUEUE: '1', RAVINTIO_INITIATIVE_ROOT: root, RAVINTIO_INITIATIVE_CONTROL: ctl },
+      env: { RAVINTIO_INITIATIVE_QUEUE: '1', RAVINTIO_INITIATIVE_ROOT: root, RAVINTIO_INITIATIVE_CONTROL: ctl, RAVINTIO_SUITE_SLOTS: String(rec.suiteSlots ?? 2) },
       onChild: (c) => {
         rec.child = c;
       },
+      watch: () => stops.observe(wt, started - 1000),
     };
-    const started = Date.now();
     let session = '';
     let resumes = 0;
+    let uncounted = 0;
     for (;;) {
-      const res = await runStep(wt, position, cfg, log.fd, { id: rm.id, slug: rm.slug }, resumes > 0 ? session : '', opts);
+      const logBefore = sessionLog(wt, rec.featureId);
+      const held = stops.line() !== null;
+      const res = await runStep(wt, position, cfg, log.fd, { id: rm.id, slug: rm.slug }, resumes + uncounted > 0 ? session : '', opts);
       rec.child = null;
       // A pause stopped the session at a phase end. The step keeps its worktree and running file.
       if (rec.paused) return null;
@@ -1615,7 +1705,8 @@ async function runScheduledStep(root, rec, cfg, rm) {
         throw new Stop(`I-C Run: Blocked: claude exited ${res.code ?? res.signal} on step ${position}${cap}`);
       }
       if (res.session) session = res.session;
-      const block = openBlock(wt) || archivedBlock(wt, rec.featureId, started - 1000) || blockIn(res.reply);
+      if (noLog(wt, rec.featureId)) stops.noteReply(res.reply);
+      const block = openBlock(wt) || archivedBlock(wt, rec.featureId, started - 1000) || stops.line() || blockIn(res.reply);
       if (block) throw new Stop(`I-C Run: Blocked: step ${position} stopped. ${block}`);
       const pr = readControl(root, n, rec.featureId).ready;
       if (pr) return pr;
@@ -1626,6 +1717,10 @@ async function runScheduledStep(root, rec, cfg, rm) {
         return green;
       }
       if (!SESSION.test(session)) throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready`);
+      if (uncounted < MAX_UNCOUNTED && held && endsOnResolve(logBefore, sessionLog(wt, rec.featureId))) {
+        out(UNCOUNTED_LINE(position, ++uncounted));
+        continue;
+      }
       if (resumes >= MAX_RESUMES) {
         throw new Stop(`I-C Run: Blocked: step ${position} exited without reaching ready after ${MAX_RESUMES} resumes`);
       }
@@ -1659,7 +1754,8 @@ async function schedule(root, cfg, rm, handoff = 0) {
   if (!handoff) resumeFromPause(root);
 
   // One record per chart step. Driver restart: a ready file queues the step, and a running file
-  // without ready restarts its session in the existing worktree.
+  // without ready restarts its session in the existing worktree. A ready step with a live stop
+  // record restarts its session too (0000737).
   const recs = new Map();
   const recFor = (s) => {
     if (!POSITION.test(String(s.step))) throw new Stop(`I-C Run: Blocked: step ${String(s.step).slice(0, 40)} is not a valid step number`);
@@ -1674,20 +1770,19 @@ async function schedule(root, cfg, rm, handoff = 0) {
       continue;
     }
     const c = readControl(root, s.step, s.featureId);
-    if (c.ready) {
+    const held = c.ready ? readyStop(root, s.step, s.featureId) : '';
+    if (c.ready && !held) {
       rec.state = 'ready';
       rec.pr = c.ready;
       readyOrder.push(s.step);
       out(`I-D Advance: Ready: step ${s.step} has PR #${c.ready} waiting for the queue`);
-    } else if (c.running) {
-      if (handoff && runningPid(root, s.step) === handoff && alive(handoff)) {
-        // The old driver still supervises this session. Track it and start no second one.
-        rec.state = 'running';
-        rec.adopted = true;
-        out(`I-C Run: Adopted: step ${s.step} runs under the old driver`);
-      } else {
-        rec.resume = true;
-      }
+    } else if (c.running && handoff && runningPid(root, s.step) === handoff && alive(handoff)) {
+      // The old driver still supervises this session. Track it and start no second one.
+      rec.state = 'running';
+      rec.adopted = true;
+      out(`I-C Run: Adopted: step ${s.step} runs under the old driver`);
+    } else if (c.running || held) {
+      rec.resume = true;
     }
     if (!handoff) clearStopped(root, s.step);
   }
@@ -1740,14 +1835,20 @@ async function schedule(root, cfg, rm, handoff = 0) {
     woken = false;
   };
 
-  // Tracks the steps that the old driver still runs. A ready file queues the step. A stopped file
-  // stops new starts. A dead supervisor turns the step into a session restart.
+  // Tracks the steps that the old driver still runs. A ready file queues the step, unless a stop
+  // record is live, which stops new starts. A stopped file stops new starts. A dead supervisor turns
+  // the step into a session restart.
   const pollAdopted = () => {
     for (const rec of recs.values()) {
       if (!rec.adopted || rec.state !== 'running') continue;
       const c = readControl(root, rec.n, rec.featureId);
       const stopped = readStopped(root, rec.n);
-      if (c.ready) {
+      const held = c.ready ? readyStop(root, rec.n, rec.featureId) : '';
+      if (held) {
+        rec.adopted = false;
+        rec.state = 'stopped';
+        setStop(`I-C Run: Blocked: step ${rec.n} stopped. ${held}`, rec);
+      } else if (c.ready) {
         rec.adopted = false;
         rec.state = 'ready';
         rec.pr = c.ready;
@@ -1810,6 +1911,7 @@ async function schedule(root, cfg, rm, handoff = 0) {
   const stepTask = async (rec) => {
     rec.state = 'running';
     rec.resume = false;
+    rec.suiteSlots = chart.suiteConcurrency;
     try {
       const pr = await runScheduledStep(root, rec, cfg, rm);
       if (pr === null) {
@@ -1888,6 +1990,7 @@ async function schedule(root, cfg, rm, handoff = 0) {
       mergeOrder.push(n);
       out(`I-D Advance: Complete: step ${n} merged`);
       removeControl(root, n);
+      removeStopRecord(root, n);
       removeMergedWorktree(root, n);
       refresh();
       const after = refHead(root, initiativeRef(root, branch));

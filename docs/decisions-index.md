@@ -395,3 +395,21 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0379](adr/0379-docs-write-rule-inside-gate-write.md) | The docs write rule lives in gate-write | accepted |
 | [ADR-0380](adr/0380-ship-checks-doc-updates-and-append-only-adrs.md) | Ship checks doc updates and append-only ADRs | accepted |
 | [ADR-0381](adr/0381-process-reference-triggered-by-flow-sources.md) | A process reference that the flow sources trigger | accepted |
+| [ADR-0384](adr/0384-eval-brief-isolation.md) | Eval brief isolation and permissions | accepted |
+| [ADR-0382](adr/0382-watcher-counts-seen-events.md) | The watcher counts seen event lines | accepted |
+| [ADR-0383](adr/0383-reserve-ids-above-the-base-counter.md) | Reserve ids above the base counter | accepted |
+| [ADR-0389](adr/0389-driver-records-live-stops.md) | The driver records live stops | accepted |
+| [ADR-0385](adr/0385-status-view-reads-git-for-uncommitted-entries.md) | The status view reads git for uncommitted entries | accepted |
+| [ADR-0386](adr/0386-reuse-a-suite-run-for-an-unmoved-tree.md) | Reuse a suite run for an unmoved tree | accepted |
+| [ADR-0387](adr/0387-build-log-check-unit-mode-and-time-skew.md) | Build log check unit mode and time skew | accepted |
+| [ADR-0388](adr/0388-suite-time-limit-in-the-runner.md) | The runner limits each suite with an inline Perl program | accepted |
+| [ADR-0390](adr/0390-stop-hook-rejects-a-false-ready-reply.md) | The reply writing Stop hook rejects a false Ready reply | accepted |
+| [ADR-0391](adr/0391-ship-compares-manifests-with-the-base.md) | Ship compares doc manifests with the base | accepted |
+| [ADR-0393](adr/0393-ci-installs-langfuse-packages-in-one-job.md) | CI installs the Langfuse packages in one job | accepted |
+| [ADR-0394](adr/0394-trace-each-process-step-to-a-rule.md) | Trace each process step to a rule | accepted |
+| [ADR-0395](adr/0395-free-resume-needs-a-stop-record.md) | A free resume needs a recorded stop | accepted |
+| [ADR-0396](adr/0396-suite-slots-default-two.md) | Suite slots default to two | accepted |
+| [ADR-0397](adr/0397-shared-doc-resolver-ships-empty.md) | The shared doc resolver lists only approved docs | accepted |
+| [ADR-0392](adr/0392-a-step-waits-for-the-pipeline-run.md) | A step waits for the pipeline run of the PR head | accepted |
+| [ADR-0398](adr/0398-gate-write-keeps-steps-in-their-worktree.md) | gate-write keeps a step inside its worktree | accepted |
+| [ADR-0399](adr/0399-docs-check-reads-paragraphs-and-triggers.md) | The docs check reads paragraph length, history words, and trigger reasons | accepted |

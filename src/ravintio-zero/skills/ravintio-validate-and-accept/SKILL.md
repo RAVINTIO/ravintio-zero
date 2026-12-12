@@ -42,10 +42,11 @@ Run the stack's declared checks in this order:
 2. **Lint**
 3. **Typecheck**
 4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-zero/scripts/baseline-command.mjs` prints. For this pack it prints `RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh`, which shows only failures and the summary. If a suite fails, read the `Failed suites:` list under the totals for each file name.
-   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-zero/scripts/clean-clone-test.mjs -- {suite command}`. Start it as a background run with a `timeout` of 7200000. The suite needs about 25 minutes, and the host stops a background command at 10. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
+   - <!-- rule: p3-suite-reuse --> **Reuse.** Before a full run, run `node ravintio-zero/scripts/suite-reuse.mjs check {output}`. Take `{output}` from the `Suite output:` line of the build log. If the check exits 0, do not run the suite again. Use that file for the baseline check and log the verdict line. After any other exit, run the suite.
+   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "{suite command}"`. Start it as a background run with a `timeout` of 7200000. The suite needs about 25 minutes, and the host stops a background command at 10. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
    - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-zero/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
-   - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
+   - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance. A reused P2 run counts.
 5. **Build**
 6. <!-- rule: ob-validate-archetype-gates --> **Archetype gates**: run `node ravintio-zero/scripts/archetype-gates.mjs`. Exit 1 fails the check. Self-correct it like any other.
 
@@ -83,6 +84,7 @@ Per-criterion outcomes:
 - `failed`: behaviour contradicts the criterion. This feeds the self-correct loop even with green tests.
 - <!-- rule: oa-validate-not-verifiable --> `not-verifiable`: recorded with the reason and surfaced at the gate
 - <!-- rule: piv-p3-unverified-status --> `unverified (docs only)`: the claim rests on documentation alone and no run observed it. It never counts as `verified`.
+- <!-- rule: p3-live-run-output --> **Live-run stop.** Each live-run stop names one output of the work under test that proves that work ran, such as a built file. An exit code is not that output. Read the output before you log the stop as passed, and name it in the `Resolved:` line. If the output is absent or empty, the stop has not passed.
 
 <!-- rule: piv-p3-missing-programs --> **Missing programs.** Run `command -v {program}` before a report says a program is missing. Then look in the common install folders, such as `/opt/homebrew/bin`, `/usr/local/bin`, and `~/.local/bin`. If a search finds the program, run it. A report that names a program as missing lists each command it ran.
 
@@ -100,7 +102,7 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 
 ## Security review
 
-Produce `plan/current/security-report.md`. Every finding names a specific file, endpoint, or configuration. Generic advice is not acceptable. Cover:
+<!-- rule: p3-security-report --> Produce `plan/current/security-report.md`. Every finding names a specific file, endpoint, or configuration. Generic advice is not acceptable. Cover:
 
 - <!-- rule: piv-p3-injection-points --> **Injection points**: unvalidated input, query construction, template rendering, and incomplete escaping or sanitising. This includes an escape that misses a character, such as a backslash before an escaped pipe, quote, or delimiter
 - **Credential handling**: hardcoded secrets, environment exposure, token handling

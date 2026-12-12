@@ -11,9 +11,10 @@ export const ADR_DIR = "docs/adr/";
 export const ADR_MANIFEST_REL = "docs/manifest/adr.yml";
 export const TYPES = ["tutorial", "how-to", "reference", "explanation", "decision record"];
 
-const SCALARS = ["doc", "type", "scope", "owner", "mode"];
+const SCALARS = ["doc", "type", "scope", "owner", "mode", "no_trigger_reason"];
 const LISTS = ["out_of_scope", "sections", "update_when"];
 const LIMITS = ["words", "list_items"];
+const OPTIONAL_LIMITS = ["paragraph_words"];
 const MAX_WILDCARDS = 4;
 const REQUIRED = ["doc", "type", "scope", "out_of_scope", "sections", "limits", "owner", "update_when"];
 
@@ -55,7 +56,7 @@ export function parseManifest(text) {
       if ((m = line.match(/^ {2}- +(.*)$/)) && LISTS.includes(open)) {
         value[open].push(scalar(m[1]));
       } else if ((m = line.match(/^ {2}([a-z_]+): +(\d{1,7})\s*$/)) && open === "limits") {
-        if (!LIMITS.includes(m[1])) throw new Error(`unknown limit ${m[1]}`);
+        if (![...LIMITS, ...OPTIONAL_LIMITS].includes(m[1])) throw new Error(`unknown limit ${m[1]}`);
         value.limits[m[1]] = Number(m[2]);
       } else if ((m = line.match(/^([a-z_]+):(?: +(.*))?$/))) {
         const [, key, rest = ""] = m;
@@ -84,6 +85,9 @@ export function parseManifest(text) {
   for (const key of REQUIRED) if (!(key in value)) errors.push(`missing ${key}`);
   if (value.type && !TYPES.includes(value.type)) errors.push(`type must be one of: ${TYPES.join(", ")}`);
   if (value.limits) for (const key of LIMITS) if (!(value.limits[key] > 0)) errors.push(`missing limits.${key}`);
+  if (value.limits && "paragraph_words" in value.limits && !(value.limits.paragraph_words > 0)) {
+    errors.push("limits.paragraph_words must be a positive integer");
+  }
   if (value.mode && value.mode !== "starter") errors.push("mode must be starter");
   // Each wildcard multiplies the work of a failed match.
   if (value.update_when?.some((g) => (g.match(/\*+/g)?.length ?? 0) > MAX_WILDCARDS)) {
@@ -206,7 +210,15 @@ const HISTORY = [
   /(?<![\d.])v?\d+\.\d+\.\d+(?![\d]|\.\d)/,
   /\b000\d{4}\b/,
 ];
-const CHANGE_WORD = /\b(previously|no longer|new|changed|since|will)\b/i;
+// A past-time word. `once` passes at a sentence start, after `at`, at the end of a
+// clause, and before a determiner, a pronoun, or a joining word. "Once the file exists"
+// is a condition and "run it once" counts occasions. "A suite that once failed" is history.
+// Code spans are already CODE.
+const ONCE_BEFORE = "the|a|an|it|they|you|we|that|all|every|each|this|these|those|your|its|there|per|" +
+  "for|and|or|before|after|because|if|when|while|more|again|in|on";
+const ONCE = "(?<!^\\s*)(?<![.!?][\"')\\]]*\\s+)(?<!\\bat\\s+)once\\b" +
+  `(?!\\s*(?:[.,;:!?)(]|$)|\\s+(?:${ONCE_BEFORE})\\b)`;
+const CHANGE_WORD = new RegExp(`\\b(previously|no longer|new|changed|since|will|used to|formerly|anymore)\\b|\\b${ONCE}`, "i");
 
 const IRREGULAR = "written|rewritten|set|run|read|held|kept|sent|built|rebuilt|made|done|given|taken|found|shown|" +
   "known|chosen|broken|put|cut|split|left|lost|met|paid|said|sold|told|thrown|drawn|driven|hidden|bound|" +
@@ -270,6 +282,11 @@ export function checkDocument(text, manifest) {
     const change = cleaned.match(CHANGE_WORD);
     if (change) add(lineAt(CHANGE_WORD), "change-word", `"${change[0]}"`);
     if (block.kind === "heading") continue;
+    const paragraphLimit = manifest.limits.paragraph_words;
+    if (paragraphLimit && (block.kind === "para" || block.kind === "item")) {
+      const n = wordsIn(cleaned);
+      if (n > paragraphLimit) add(block.line, "paragraph-too-long", `${n} words, limit ${paragraphLimit}`);
+    }
     const limit = block.kind === "item" && block.ordered ? 20 : 25;
     for (const sentence of sentencesOf(cleaned.replace(/\s+/g, " "))) {
       const n = wordsIn(sentence);

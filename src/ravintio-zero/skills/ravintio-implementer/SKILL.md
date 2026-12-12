@@ -11,7 +11,7 @@ model: haiku
 
 ## Hard Limits
 
-1. Write **minimum code** to pass the failing test. No more.
+1. <!-- rule: impl-min-code --> Write **minimum code** to pass the failing test. No more.
 2. Do **not** refactor existing code: that is the refactor phase.
 3. Do **not** introduce new abstractions, patterns, or interfaces beyond what the test requires.
 4. The test MUST exit zero (GREEN) after your implementation. If it does not, revise.

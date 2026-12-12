@@ -31,6 +31,7 @@ sections:
 limits:
   words: 14000
   list_items: 40
+  paragraph_words: 120
 owner: ravintio-implement
 update_when:
   - "src/ravintio-zero/hooks/**"

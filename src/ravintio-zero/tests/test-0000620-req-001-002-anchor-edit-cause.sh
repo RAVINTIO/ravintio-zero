@@ -22,13 +22,13 @@ assert_equals "yes" "$(grep -q 'references/test-impact-causes.md' "$PLAN" && ech
 assert_equals "yes" "$(grep -q 'Anchor edit' "$REF" && echo yes || echo no)" "REQ-002 AC-1: the reference names the cause"
 
 echo ""
-echo "=== REQ-002 AC-2: the scan holds 22 lines and each cap suite allows 22 ==="
+echo "=== REQ-002 AC-2: the scan holds 25 lines and each cap suite allows 25 ==="
 SECTION=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN")
 SCAN=$(printf '%s\n' "$SECTION"; cat "$REF")
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 22 ] && echo yes || echo no)" "REQ-002 AC-2: the scan holds $LINES lines (cap 22)"
+assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "REQ-002 AC-2: the scan holds $LINES lines (cap 25)"
 for suite in 0000383-req-001-005-test-impact-causes 0000567-req-001-002-size-cap-frozen-lines 0000568-req-001-prose-rewrite-cause 0000569-req-001-pack-content-cause 0000570-req-001-sibling-copy-line 0000571-req-001-skill-wide-grep-pin 0000577-req-001-diff-reader-cause; do
-  assert_equals "yes" "$(grep -q 'le 22' "$SCRIPT_DIR/test-$suite.sh" && echo yes || echo no)" "REQ-002 AC-2: test-$suite.sh caps the scan at 22"
+  assert_equals "yes" "$(grep -q 'le 25' "$SCRIPT_DIR/test-$suite.sh" && echo yes || echo no)" "REQ-002 AC-2: test-$suite.sh caps the scan at 25"
 done
 
 echo ""

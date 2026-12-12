@@ -35,7 +35,7 @@ Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
 
 ## Phases and Response Prefixes
 
-Every request is a feature change. It runs one route: the five-phase pipeline. Every response begins with the phase prefix. Messages shorten P3 to "Validate". Skills and the build log keep "Validate and Accept".
+<!-- rule: orc-one-route --> Every request is a feature change. It runs one route: the five-phase pipeline. Every response begins with the phase prefix. Messages shorten P3 to "Validate". Skills and the build log keep "Validate and Accept".
 
 | N | Phase | Prefix | Owner |
 |---|-------|--------|-------|
@@ -101,7 +101,7 @@ Read these reference files before you act on their topic. Each holds rules moved
 | Starting a fresh P0, before anything else in it | `references/orchestrator-p0-start-actions.md` |
 | Presenting the design for confirmation | `references/orchestrator-p0-gate.md` |
 | Invoking P1, P2, P3, or P4, or stating context size at a gate | `references/orchestrator-phase-invocation.md` |
-| An exception stop, or writing a `Blocked:` line | `references/orchestrator-exception-stops.md` |
+| A hook block, an exception stop, or writing a `Blocked:` line | `references/orchestrator-exception-stops.md` |
 | Clearing context at discovery start or after ship | `references/orchestrator-context-hygiene.md` |
 
 ---

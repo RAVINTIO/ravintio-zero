@@ -14,7 +14,7 @@ Read this file when you change a skill and want a before-and-after score. The sc
 node ravintio-zero/scripts/eval-run.mjs --yes
 ```
 
-The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in name order. The folder holds three briefs. It clones the repo at `HEAD` once for each brief into the output folder. It then runs `claude -p` in the clone with the brief as the prompt.
+The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in name order. The folder holds three briefs. It clones the repo at `HEAD` once for each brief into the output folder. It prepares each clone, then runs `claude -p` there with the brief as the prompt.
 
 | Option | Effect |
 |--------|--------|
@@ -23,8 +23,44 @@ The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in n
 | `--out {dir}` | Keeps the clones and results in this folder. The default is a new folder in the system temp folder. |
 | `--repo {dir}` | Clones this repo. The default is the repo that holds the working folder. |
 | `--claude {command}` | Names the command to run. The default is `claude`. |
-| `--claude-args "{args}"` | Adds arguments after the prompt, such as a permission mode. |
+| `--claude-args "{args}"` | Adds arguments after the prompt and the runner's own flags. An argument here can widen what a brief may do. |
 | `--timeout {seconds}` | Fails a brief that runs longer. The default is 3600. |
+
+## The brief clone
+
+Before a brief starts, the runner prepares its clone (ADR-0384):
+
+1. It removes the run state of the source repo and commits the removal:
+   - `plan/current/`
+   - `plan/current-initiative/`
+   - the sentinels `.orchestrator-active`, `.orchestrator-ack`, `.run-mode`, `.run-speed`, and `.feature-id` in `plan/`
+2. After a removal, `main` is the only local branch and points at that commit.
+3. It removes the `origin` remote, so a brief has no remote to push to. It also clears the reflog, which names your repo path.
+4. It writes `.claude/settings.local.json` and tells git to ignore it.
+
+| Setting in the clone | Effect |
+|----------------------|--------|
+| `sandbox.enabled` and `sandbox.autoAllowBashIfSandboxed` | Shell commands run in the sandbox with no prompt. |
+| `sandbox.failIfUnavailable` | `claude` does not start on a machine with no sandbox, and the brief scores 0. |
+| `sandbox.allowUnsandboxedCommands: false` | No command leaves the sandbox. |
+| `sandbox.network.allowedDomains: []` and `strictAllowlist` | The settings list no network domain and ask for a refusal of every other one. |
+| `sandbox.filesystem.denyRead` | Shell commands cannot read `~/.ssh`, `~/.aws`, or `~/.config/gh`. |
+| `permissions.defaultMode: acceptEdits` | File edits need no prompt. |
+| `permissions.blockWritesOutsideWorkingDirectories` | File edits stay inside the clone. |
+| `permissions.allow` | The brief may use `Skill` and `Agent`. |
+| `permissions.deny` | The brief cannot use `WebFetch` or `WebSearch`, or read those credential folders. |
+
+The runner also passes these flags:
+
+- `--settings`, with the same settings as the file
+- `--strict-mcp-config`, so no MCP server of yours loads
+- `--setting-sources project,local`, so the runner does not load your user settings
+
+Managed settings on the machine still apply. A brief can still read other files outside its clone. Stub commands test these settings, and no test proves how a real `claude` applies them.
+
+The runner removes any link that a brief plants at a result file. It fails a brief whose output folder is a link. It counts a run folder only if it is a plain folder in the clone with a new build log.
+
+The clone holds only the files that git tracks. If git ignores your installed skills and hooks, a brief runs without them.
 
 ## Local only
 
@@ -43,10 +79,11 @@ The runner scores each run from `ravintio-zero/scripts/workflow-metrics.mjs`. Th
 
 - The score is 100 minus 20 for each breach, with a floor of 0.
 - A failed run scores 0. A run fails in any of these cases:
+  - The runner cannot prepare the clone.
   - The command exits non-zero.
   - The command times out.
-  - The run leaves no run folder with a `build-log.md`.
-- The run folder is a new folder in the clone's `plan/_archive/`, or `plan/current/` if the run did not ship.
+  - The brief creates no run folder with a `build-log.md`. The note reads `no run folder`.
+- The run folder is a new folder in the clone's `plan/_archive/`, or `plan/current/` if the run did not ship. Its `build-log.md` must differ from the inherited one.
 
 The score tracks workflow breaches. It does not grade the quality of the built feature.
 
@@ -109,9 +146,18 @@ The runner reads the keys from the environment only. It never prints or writes a
 
 If Langfuse rejects any event or an upload fails, the runner prints one line with the server message and exits 1. The score table and `results.json` stay in the output folder.
 
-The `claude` command gets a copy of the environment without any `LANGFUSE_` variable, and without an `OTEL_` variable that holds a key. It runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
+The runner gives the `claude` command a copy of the environment. The copy leaves out these variables:
+
+- each `LANGFUSE_`, `RAVINTIO_INITIATIVE_`, or `RAVINTIO_STEP_` variable
+- `GH_TOKEN`, `GITHUB_TOKEN`, `NPM_TOKEN`, and `SSH_AUTH_SOCK`
+- git location variables, such as `GIT_DIR`
+- an `OTEL_` variable that holds a key
+
+The command runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
 
 The runner loads the Langfuse and OpenTelemetry packages from `ravintio-zero/scripts/eval-langfuse/node_modules` only. If that folder lacks one, the runner exits 2 and asks you to run `npm ci`.
+
+In the pack repo, the `eval-langfuse-client` CI job installs these packages and tests them against a local stub server. It uses no key and calls no model.
 
 ## Trusted input
 

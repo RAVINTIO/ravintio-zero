@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Checks governed living docs against their manifests (0000644, ADR-0378, ADR-0380).
+// Checks governed living docs against their manifests (0000644, 0000750, ADR-0378,
+// ADR-0380, ADR-0391).
 //
 // Usage:
 //   node docs-check.mjs check [--files f...] [--staged]
@@ -11,9 +12,14 @@
 //        or --staged it checks the content of those docs only.
 // ship   Fails a doc that an update_when glob triggers and the branch leaves unchanged.
 //        Fails a rewrite, a deletion, or a rename of an ADR of the base.
+//        Compares each changed manifest at the merge base and at HEAD. Fails one that
+//        is invalid at HEAD, and a base manifest that gains mode: starter. Prints a
+//        weakened: line for each removed update_when glob and each raised limit.
+//        Those lines never change the exit code.
 // init   Writes the schema, the README, and a starter manifest for each doc that has
 //        none. It never overwrites a manifest.
-// Exit codes: 0 = ok, 1 = a breach, 2 = bad usage or input.
+// Exit codes: 0 = ok, 1 = a breach, 2 = bad usage or input, such as a changed
+// manifest that git cannot read.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -72,16 +78,19 @@ function read(root, rel) {
 
 const docOfManifest = (rel) => (rel === ADR_MANIFEST_REL ? ADR_DIR : `docs/${rel.slice("docs/manifest/".length, -".yml".length)}`);
 
+const isManifest = (rel) => rel.startsWith("docs/manifest/") && rel.endsWith(".yml");
+
+function manifestOf(rel, text) {
+  const doc = docOfManifest(rel);
+  const { value, errors } = parseManifest(text);
+  if (value.doc && value.doc !== doc) errors.push(`doc must be ${doc}`);
+  return { rel, doc, value, errors };
+}
+
 function loadManifests(root, textOf = read) {
   return walk(root, "docs/manifest")
-    .filter((f) => f.endsWith(".yml"))
-    .map((rel) => {
-      const doc = docOfManifest(rel);
-      const text = textOf(root, rel);
-      const { value, errors } = parseManifest(text ?? "");
-      if (value.doc && value.doc !== doc) errors.push(`doc must be ${doc}`);
-      return { rel, doc, value, errors };
-    });
+    .filter(isManifest)
+    .map((rel) => manifestOf(rel, textOf(root, rel) ?? ""));
 }
 
 function enabled(root) {
@@ -120,6 +129,14 @@ function runCheck(root, opts) {
   };
   for (const m of manifests) {
     for (const e of m.errors) report(m, `${m.rel} invalid-manifest: ${e}`);
+    if (!m.errors.length) {
+      const empty = m.value.update_when.length === 0;
+      if (empty && !m.value.no_trigger_reason) {
+        report(m, `${m.rel} trigger-missing: add an update_when glob, or state why none applies in no_trigger_reason`);
+      } else if (!empty && m.value.no_trigger_reason) {
+        report(m, `${m.rel} trigger-contradiction: remove no_trigger_reason, because update_when holds a glob`);
+      }
+    }
     // The ADR folder may not exist until the first decision.
     if (m.doc !== ADR_DIR && !fs.existsSync(path.join(root, m.doc))) report(null, `${m.rel} manifest-without-doc: ${m.doc} is absent`);
     else if (fs.existsSync(path.join(root, m.doc)) && !readme.includes(`\`${m.doc}\``)) {
@@ -164,6 +181,57 @@ function appendOnly(before, after) {
   return added === "" || /^\n\s*## Revision\b/.test(added);
 }
 
+// A committed manifest, read for ship. A link or another special entry is invalid.
+function committed(root, commit, rel) {
+  try {
+    if (!git(root, ["ls-tree", commit, "--", rel]).startsWith("100")) {
+      return { rel, value: {}, errors: ["a manifest must be a regular file"] };
+    }
+    return manifestOf(rel, git(root, ["show", `${commit}:${rel}`]));
+  } catch {
+    return fail(`could not read ${rel} at ${commit}`);
+  }
+}
+
+// Prints a weakened: line for each removed update_when glob and each raised limit. A
+// deleted manifest has no later value, so each of its globs counts as removed.
+function reportWeakenings(file, before, after = {}) {
+  const say = (what) => console.log(`docs-check: ${file} weakened: ${what}`);
+  const kept = new Set(after.update_when);
+  for (const glob of new Set(before.update_when)) {
+    if (!kept.has(glob)) say(`removed update_when glob ${JSON.stringify(glob.slice(0, 200))}`);
+  }
+  for (const [limit, to] of Object.entries(after.limits ?? {})) {
+    const from = before.limits?.[limit];
+    if (to > from) say(`raised limits.${limit} from ${from} to ${to}`);
+  }
+}
+
+// Compares each changed manifest at the merge base and at HEAD. Returns the number of
+// breaches. A weakened: line is a report for the reviewer and is no breach.
+function compareManifests(root, mergeBase, changes, reported) {
+  let bad = 0;
+  for (const { status, file } of changes.filter((c) => isManifest(c.file))) {
+    const base = status === "A" ? null : committed(root, mergeBase, file);
+    const head = status === "D" ? null : committed(root, "HEAD", file);
+    if (head?.errors.length) {
+      // The working tree read may have reported this manifest already.
+      if (!reported.has(file)) {
+        bad++;
+        console.log(`${file} invalid-manifest: ${head.errors[0]}`);
+      }
+      continue;
+    }
+    if (!base) continue;
+    if (head?.value.mode === "starter" && base.value.mode !== "starter") {
+      bad++;
+      console.log(`${file} starter-added: remove "mode: starter", which turns each breach into a warning`);
+    }
+    reportWeakenings(file, base.value, head?.value);
+  }
+  return bad;
+}
+
 function runShip(root, opts) {
   if (!opts.base) fail("ship needs --base <ref>");
   if (opts.base.startsWith("-")) fail("the base ref must not start with a dash");
@@ -179,17 +247,20 @@ function runShip(root, opts) {
   } catch {
     fail(`could not diff against ${opts.base}`);
   }
-  if (changes.some((c) => c.file === SCHEMA_REL && c.status === "D")) {
+  if (changes.some((c) => c.file === SCHEMA_REL && (c.status === "D" || c.status === "T"))) {
     console.log(`${SCHEMA_REL} schema-removed: the branch turns the doc rules off`);
     return 1;
   }
-  if (!enabled(root)) return 0;
+  // A committed schema keeps ship on, so an uncommitted delete turns nothing off.
+  if (!git(root, ["ls-tree", "HEAD", "--", SCHEMA_REL]) && !enabled(root)) return 0;
   let bad = 0;
   let triggered = 0;
   const manifests = loadManifests(root);
+  const reported = new Set();
   for (const m of manifests) {
     if (m.errors.length) {
       bad++;
+      reported.add(m.rel);
       console.log(`${m.rel} invalid-manifest: ${m.errors[0]}`);
       continue;
     }
@@ -204,6 +275,7 @@ function runShip(root, opts) {
     console.log(`docs-check: ${m.doc} ${updated ? "updated" : "NOT updated"}, triggered by ${causes[0]}${more}`);
   }
   if (!triggered) console.log("docs-check: no doc is triggered");
+  bad += compareManifests(root, mergeBase, changes, reported);
   for (const { status, file } of changes) {
     if (!file.startsWith(ADR_DIR) || !isMarkdown(file) || status === "A") continue;
     let before;
@@ -246,10 +318,15 @@ const SCHEMA = {
       type: "object",
       additionalProperties: false,
       required: ["words", "list_items"],
-      properties: { words: { type: "integer", minimum: 1 }, list_items: { type: "integer", minimum: 1 } },
+      properties: {
+        words: { type: "integer", minimum: 1 },
+        list_items: { type: "integer", minimum: 1 },
+        paragraph_words: { type: "integer", minimum: 1, description: "The most words in one paragraph or list item. No key means no limit." },
+      },
     },
     owner: { type: "string", description: "The step or skill that keeps the doc current" },
     update_when: { type: "array", items: { type: "string" }, description: "Path globs. A matching change requires a doc update." },
+    no_trigger_reason: { type: "string", description: "Why no change triggers a doc update. Set it only when update_when is empty." },
     mode: { enum: ["starter"], description: "Breaches are warnings until you remove this key" },
   },
 };
@@ -259,6 +336,8 @@ const README_HEAD = `# Doc manifests
 Each file under \`docs/\` has one manifest in this folder. The manifest fixes the scope and rules of the doc.
 Read the manifest before you edit a doc. \`manifest.schema.json\` describes each field.
 A manifest with \`mode: starter\` reports breaches as warnings. Rewrite the doc, then remove that key.
+Set \`limits.paragraph_words\` to fail a paragraph or list item over that many words. No key means no limit.
+A manifest with an empty \`update_when\` states why in \`no_trigger_reason\`. A manifest with a glob holds no reason.
 
 ## Docs
 
@@ -279,6 +358,7 @@ function starter(doc, text) {
     `  list_items: ${Math.max(10, markdown ? longestList(text) : 0)}\n`,
     "owner: ravintio-ship\n",
     "update_when: []\n",
+    adr ? 'no_trigger_reason: "Each decision record is append-only, and ship checks the decisions index."\n' : "",
     adr ? "" : "mode: starter\n",
   ].join("");
 }

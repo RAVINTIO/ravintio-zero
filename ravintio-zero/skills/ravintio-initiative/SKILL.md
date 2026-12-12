@@ -57,7 +57,7 @@ A host monitor expires after 30 minutes. Start a new one until the driver exits.
 
 <!-- rule: ini-relay-events -->While steps run, the monitor also prints `I-C Run: activity:` lines with the step number. Do not relay them. Relay watcher lines only at phase events, blocks, and stops. Read step test output only after a stop, because each step already checks its own tests.
 
-If nothing changed, say so and give the time since the last change. If the step keeps committing and its build log has not changed for 15 minutes, say the log is stale.
+If nothing changed, say so and give the time since the last change. If the step keeps committing and its build log has not changed for 15 minutes, say the log is stale. A quiet log during a suite run is not stale. The heartbeat then ends its change age with `suite running {name}, {age}`.
 
 A progress report, on request and at each phase end, has two parts:
 
@@ -88,7 +88,7 @@ End each report with two parts:
 
 ## Backlog queue
 
-<!-- rule: orc-init-queue-item --> While the driver holds the lock, queue admin work. Do not edit the working tree and do not reserve an id. Write each item as a folder in `plan/.initiative-queue/`. Its `item.md` holds `**Step:** {n}` and `**Destination:** {repo path}`, and the other files are the content. For a new backlog entry, set the destination to `plan/backlog/{id}-{slug}/entry.md` and write `{id}` where the id goes. The step reserves the id and fills it in.
+<!-- rule: orc-init-queue-item --> While the driver holds the lock, queue admin work. Do not edit the working tree and do not reserve an id. Write each item as a folder in `plan/.initiative-queue/`. Its `item.md` holds `**Step:** {n}` and `**Destination:** {repo path}`, and the other files are the content. For a new backlog entry, set the destination to `plan/backlog/{id}-{slug}/entry.md` and write `{id}` where the id goes. The step reserves the id and fills it in. An item that renames a step also holds `**Chart title:** {title}`. Write that title into the chart row before you clear the item.
 
 <!-- rule: orc-init-queue-route --> Name the step that the work aligns with, or the next pending step. After a step merges, run `node ravintio-zero/scripts/initiative-queue.mjs drain --step {n}`. For a repeated or compound shell task, follow rule `coord-shell-tasks` in the roadmap standards. Write a script with the Write tool and run it with `bash`. Never move or delete an item while a step runs. Admin that fits no step waits until the driver stops, then lands through a `chore/` PR.
 
@@ -99,14 +99,14 @@ End each report with two parts:
 ## Repo instructions during a run
 
 <!-- rule: rm-ini-route --> If the human asks for a repo instruction while a step runs, add it to a step's scope in `plan/current-initiative/initiative.md`. Pick the current or next pending step. The skill never writes the override from the initiative session, because `gate-write` blocks that write. The step writes the file.
-
 - <!-- rule: rm-ini-route-queue --> If the driver holds the lock, queue the instruction in `plan/.initiative-queue/{slug}/instruction.md`. The step that runs has already read its scope, so the instruction goes to the next pending step.
 - When the driver is between steps or has exited, add the instruction to that step's scope in `initiative.md`. Land the edit as a coordinator PR.
 - Tell the human which step took the instruction.
 
 ## I-E Delivery
 
-<!-- rule: rm-ini-delivery --> After the driver exits, follow the I-E Delivery section of the roadmap standards. It reshapes the branch with `reshape-initiative.mjs` in merge order and names each admin fold in the PR body. It also moves the step tags, runs the history check, and sets the merge commit title. Raise the PR from `initiative/{id}-{slug}-reshaped`. After the human merges it, delete the old branch. Then run `initiative-cleanup.mjs` as the roadmap standards describe. Give the final report:
+<!-- rule: rm-ini-delivery --> After the driver exits, follow the I-E Delivery section of the roadmap standards. It reshapes the branch with `reshape-initiative.mjs` in merge order and names each admin fold in the PR body. It also moves the step tags, runs the history check, and sets the merge commit title. Raise the PR from `initiative/{id}-{slug}-reshaped`. After the human merges it, delete the old branch. Then run `initiative-cleanup.mjs` as the roadmap standards describe.
+<!-- rule: rm-ini-delivery-docs-check --> If `docs/manifest/` exists, run `node ravintio-zero/scripts/docs-check.mjs check` and `node ravintio-zero/scripts/docs-check.mjs ship --base origin/main` on the reshaped branch before the PR step. Exit 1 stops delivery with an `I-E Delivery: Blocked:` line. Update each doc that the check lists as `NOT updated`, then rerun. Copy each `weakened:` line into the PR body. Give the final report:
 
 1. The initiative PR URL.
 2. Each step with its version and tag.
