@@ -68,7 +68,7 @@ function holdersIn(tree, slug) {
 const holds = (name, slug) => /^\d{7}-/.test(name) && name.slice(8) === slug;
 
 // A name is data. Control characters could move the cursor or add an output line.
-const plain = (text) => text.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+const plain = (text) => text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]|\p{Cf}/gu, ' ');
 
 function report(name, where) {
   process.stdout.write(`backlog-slug-check: ${plain(name)} is open in ${plain(where)}\n`);

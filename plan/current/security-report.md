@@ -17,7 +17,7 @@
 | ID | Severity | Category | Component | Description | Recommendation | Status |
 |----|----------|----------|-----------|-------------|----------------|--------|
 | S-001 | low | injection | ravintio-zero | `src/ravintio-zero/scripts/reserve-id.mjs` `siblingCounter` reads the counter of each other worktree. It checks `lstat`, the 64-byte cap, and that the real path stays under the worktree. A worktree path with a name that holds control characters reaches only the stderr warning. | Keep the warning text free of raw paths if a later change prints more. | accepted |
-| S-002 | low | injection | ravintio-zero | `backlog-slug-check.mjs` prints a folder name from a branch tree or a worktree. The script replaces control characters with spaces before it prints. It does not replace format characters such as U+202E. | Reuse the `\p{Cf}` filter of `backlog-uncommitted.mjs` in the next change to the script. | open |
+| S-002 | low | injection | ravintio-zero | `backlog-slug-check.mjs` prints a folder name from a branch tree or a worktree. The script replaces control characters with spaces before it prints. It also replaces format characters such as U+202E and the line separators. | None. The script uses the same `\p{Cf}` filter as `backlog-uncommitted.mjs`. | mitigated |
 | S-003 | low | config | ravintio-zero | `id-collisions.mjs` now passes `--literal-pathspecs` on every git call. A path with glob characters can no longer stage another file. | None. | mitigated |
 | S-004 | low | injection | ravintio-zero | `reserve-id.mjs`, `backlog-slug-check.mjs`, and `backlog-uncommitted.mjs` pass `--upload-pack=git-upload-pack` and require `remote.origin.url`. A config `uploadpack` value runs no command. | None. | mitigated |
 | S-005 | low | path-traversal | ravintio-zero | `pipeline-wait.mjs` and `initiative-activate.mjs` use `lstat` on `.github/workflows/ravintio.yml`. A link or a file of 64 KB or more fails the wait. | None. | mitigated |
@@ -38,4 +38,4 @@
 
 ## Recommendations
 
-1. Add the format-character filter to `backlog-slug-check.mjs` (S-002).
+None. The code mitigates every finding or the report accepts it.
