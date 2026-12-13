@@ -170,3 +170,4 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+- CI duration: 421s (run 49109520102, 2026-12-13T12:35:49Z)
