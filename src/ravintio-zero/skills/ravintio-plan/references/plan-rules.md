@@ -11,7 +11,7 @@
 A guard is a fail-closed check, such as a hook that blocks a command or a write.
 
 - <!-- rule: plan-guard-bypass-list --> If a requirement changes a guard or a hook, list its bypass forms under `## Bypass forms` in the requirement. A bypass form is an input that could get past the changed check. Write one acceptance criterion for each form. The rule also covers a change that aims to widen nothing.
-- <!-- rule: plan-guard-bypass-separators --> List at least the forms that a command tokenizer treats as separators: parentheses, `case` patterns, redirects, and brace groups. Then add each other form that the changed check reads.
+- <!-- rule: plan-guard-bypass-separators --> List at least the forms that a command tokenizer treats as separators: parentheses, `case` patterns, redirects, and brace groups. Then add each other form that the changed check reads. For a change to `gate-write`, also list a heredoc into a file, `tee`, and a redirect into a temp folder.
 - <!-- rule: plan-guard-bypass-split --> A requirement holds three acceptance criteria at most. If the list needs more, split the requirement. Never put two forms in one criterion.
 
 ## Dependency pins

@@ -92,6 +92,11 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- RED: u-text (2026-12-13T12:49:55Z)
+- GREEN: u-text (2026-12-13T12:50:43Z)
+- Done: u-text (content, inline, none, 2026-12-13T12:50:43Z)
+- Tests run: REQ-001, REQ-002, REQ-003: test-0000885-req-001-003-refusal-text.sh, test-0000742-req-001-003-plan-rules.sh, test-0000736-req-001-hook-block-rule.sh, test-0000245-req-001-hook-enforcement-reference.sh, test-0000151-req-007-dispatch-model-tiers.sh, test-0000493-req-004-handoff-text.sh (2026-12-13T12:50:49Z)
+- Lint: u-text: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-13T12:50:49Z)
 
 ---
 

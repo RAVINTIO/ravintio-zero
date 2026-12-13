@@ -14,6 +14,8 @@ Read this file when a hook blocks an action. Each block message names it.
 
 <!-- rule: ob-hook-write-route --> **File content.** If a guard matches words inside file content, write the file with the Write tool. On a host with no Write tool, use its file edit tool. The route covers file content only and never runs the blocked action. Never move the blocked action into a script. The file tools still pass through their own hooks, such as `gate-write`.
 
+<!-- rule: ob-hook-refusal-all-routes --> **A refusal covers every route.** A refusal on a write covers every route to that write: the Write tool, a heredoc, `tee`, and a redirect. A temp folder such as `/tmp` is no exception. A subagent that finds an open stop in the build log makes no write by another route. This rule changes no guard.
+
 ## Claude Code
 
 RAVINTIO installs these deterministic enforcement hooks via `setup.sh`:
