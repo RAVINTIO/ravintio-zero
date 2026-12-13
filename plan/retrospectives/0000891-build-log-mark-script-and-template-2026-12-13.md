@@ -34,10 +34,10 @@ The step shipped the `build-log-mark.mjs` kinds and the `Close` command. CI fail
 
 ## Change
 
-- Give each step a way to list the suites that read a changed path (`plan/backlog/0000907-suites-that-read-a-changed-file/entry.md`).
+- Give each step a way to list the suites that read a changed path (`plan/backlog/0000908-suites-that-read-a-changed-file/entry.md`).
 
 ## Actions
 
 | Change | Owner | Lives in | Verified by | Filed as |
 |--------|-------|----------|-------------|----------|
-| List suites that read a changed path | backlog | `ravintio-zero/scripts/` | a suite for the new script | 0000907, from this retrospective |
+| List suites that read a changed path | backlog | `ravintio-zero/scripts/` | a suite for the new script | 0000908, from this retrospective |

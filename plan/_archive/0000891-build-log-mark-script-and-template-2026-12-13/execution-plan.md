@@ -78,7 +78,7 @@ Free lines under the cap: 156 of 1720.
 | `ravintio-zero/templates/build-log.template.md` | f550e160 | u-template |
 | `ravintio-zero/skills/ravintio-implement/SKILL.md` | f550e160 | u-skill-form |
 | `docs/decisions-index.md` | f550e160 | u-living-docs |
-| `docs/adr/0401-mark-script-writes-every-marker-and-closes-phases.md` | new | u-living-docs |
+| `docs/adr/0402-mark-script-writes-every-marker-and-closes-phases.md` | new | u-living-docs |
 
 ## Concurrency plan
 
@@ -89,7 +89,7 @@ Free lines under the cap: 156 of 1720.
 | u-close | u-kinds | `ravintio-zero/scripts/build-log-mark.mjs`, `src/ravintio-zero/scripts/build-log-mark.mjs`, new suite in both test trees | 3 | It edits the script that u-kinds edits. | none |
 | u-template | u-close | `ravintio-zero/templates/build-log.template.md`, `src/ravintio-zero/templates/build-log.template.md`, new suite in both test trees | 4 | It names the Close command that u-close adds. | none |
 | u-skill-form | u-template | `ravintio-zero/skills/ravintio-implement/SKILL.md`, `src/ravintio-zero/skills/ravintio-implement/SKILL.md`, `.claude/skills/ravintio-implement/SKILL.md`, new suite in both test trees | 5 | One agent builds each unit inline. | none |
-| u-living-docs | u-skill-form | `docs/decisions-index.md`, `docs/adr/0401-mark-script-writes-every-marker-and-closes-phases.md`, `docs/architecture-overview.md` | 6 | It records what the earlier units built. | none |
+| u-living-docs | u-skill-form | `docs/decisions-index.md`, `docs/adr/0402-mark-script-writes-every-marker-and-closes-phases.md`, `docs/architecture-overview.md` | 6 | It records what the earlier units built. | none |
 
 ## Assumptions
 

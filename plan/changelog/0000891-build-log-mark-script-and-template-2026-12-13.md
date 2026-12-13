@@ -11,7 +11,7 @@
 - `Close P{n}` fills `End` and `Wall clock` and adds the `Complete: P{n}` line. It refuses a missing block, a closed block, or an unreadable `Start`.
 - The build log template names the close rules.
 - The implement skill states the marker form.
-- ADR-0401 records the decision. The living docs describe the new behaviour.
+- ADR-0402 records the decision. The living docs describe the new behaviour.
 
 ## Why
 

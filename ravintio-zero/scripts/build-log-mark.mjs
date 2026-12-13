@@ -14,7 +14,7 @@
 
 // The kind is not case sensitive. The default log is plan/current/build-log.md.
 // The line goes at the end of the open phase block, which is the last "### P<n>:" block with no
-// "Complete: P<n>" line (0000664 ADR-0401). With no open block it goes above the "---" divider that
+// "Complete: P<n>" line (0000664 ADR-0402). With no open block it goes above the "---" divider that
 // precedes a "## Summary" heading (0000630 ADR-0364), or before the heading with no divider.
 // With no heading it goes at the end.
 // A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind,

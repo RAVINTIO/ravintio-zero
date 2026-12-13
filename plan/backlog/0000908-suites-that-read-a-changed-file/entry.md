@@ -1,11 +1,11 @@
 ---
-title: "Backlog Entry: 0000907 - Suites that read a changed file"
+title: "Backlog Entry: 0000908 - Suites that read a changed file"
 summary: "A step edits a doc, fixture, or test and cannot see which suites read it, so CI finds the break."
 status: "open"
 priority: "medium"
 theme: "tooling"
 ---
-# Backlog Entry: 0000907 - Suites that read a changed file
+# Backlog Entry: 0000908 - Suites that read a changed file
 
 **Source feature:** 0000891-build-log-mark-script-and-template
 

@@ -42,8 +42,8 @@ initiative	11	rm-reserve-base	04af24c764427b8f	e62f43bcfd37d016
 initiative	12	ini-report-cadence	0341242724fb5831	13d9f9c08cee2e0c
 initiative	13	rm-ini-report-parts	36995d9b65015969	2d81e97a075764a0
 initiative	14	rm-advance-intro	829ef73d3150a039	d2419815fe4f00ee
-initiative	15	rm-advance-pipeline-wait	013ab9b7cd11310f	5095990b37122e8e
-initiative	16	rm-advance-archive	73ec37f0985cbf00	34080b9423da3ec8
+initiative	15	rm-advance-pipeline-wait	013ab9b7cd11310f	6ee70b8178dbb3bc
+initiative	16	rm-advance-archive	5a27734698691539	c3224d999bc8560d
 initiative	17	rm-advance-ready	da19149ab052d0d0	77db3ee2d019f5c6
 initiative	18	rm-advance-queue-merge	82b7f9a3029b257e	99d543b27f240256
 initiative	19	rm-advance-queue-merge	9cd3f69f436a5377	99d543b27f240256

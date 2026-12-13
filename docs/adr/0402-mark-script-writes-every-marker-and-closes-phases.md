@@ -1,16 +1,16 @@
 ---
-title: "ADR 0401: Mark script writes every marker and closes phases"
+title: "ADR 0402: Mark script writes every marker and closes phases"
 summary: "build-log-mark.mjs writes each marker in the open phase block and closes a block, so a step types no build log line by hand."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0401 - Mark script writes every marker and closes phases
+# ADR-0402 - Mark script writes every marker and closes phases
 
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** 0000891-build-log-mark-script-and-template
 **Component:** ravintio-zero
-**File:** `docs/adr/0401-mark-script-writes-every-marker-and-closes-phases.md`. The number is repo-wide, four digits, reserved with `node ravintio-zero/scripts/reserve-id.mjs --file docs/adr/.next-id`.
+**File:** `docs/adr/0402-mark-script-writes-every-marker-and-closes-phases.md`. The number is repo-wide, four digits, reserved with `node ravintio-zero/scripts/reserve-id.mjs --file docs/adr/.next-id`.
 **Date:** 2026-12-13
 
 ## Context

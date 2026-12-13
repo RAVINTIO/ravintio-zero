@@ -231,6 +231,7 @@ KNOWN_NON_SUITES=(
   "helpers/sandbox-serial.sh"           # serial-driver fixture for the 0000621 step sandbox suites
   "helpers/unguarded-jobs.sh"              # lists workflow jobs with no guard and no marker (0000355 REQ-003)
   "helpers/queue-archive.sh"             # queue archive helper for the merge queue suites
+  "helpers/pipeline-wait-stub.sh"          # stub pipeline wait for the queue suites (0000880)
   "helpers/assert.ps1"                     # PowerShell assert helpers (0000036 ADR-002)
   "helpers/setup-workspace.ps1"            # temporary projects for the setup.ps1 suites
   "fixtures/0000038-hook-filter/README.md"              # what the 0000038 fixtures hold
