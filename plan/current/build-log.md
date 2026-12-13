@@ -28,14 +28,15 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T03:49:50Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-13T03:51:44Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Complete: P0 (2026-12-13T03:51:44Z)
 
 - Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
 - Decision applied (initiative chart): The step PR conflicts after ship archived the run
@@ -55,6 +56,16 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - Decision applied (initiative chart): A step adds skill lines past the cap
 - Baseline: started 2026-12-13T03:49:50Z, output `.t/baseline.out` in the step worktree
 - Adoption mode: standard-iterative (signal: source in `src/` beside `plan/_archive/`)
+- Skills inbox: empty.
+- Pending migrations: none found.
+- Scope Lock Challenge, happy path: a marker lands in the open block and `Close P2` passes the check [source: draft-accepted (initiative)]
+- Scope Lock Challenge, first-run path: only P0 exists with no `Complete:` line, so the script writes into P0 [source: draft-accepted (initiative)]
+- Scope Lock Challenge, error path: a close of a closed or missing block refuses with exit 2 and changes no file [source: draft-accepted (initiative)]
+- Scope Lock Challenge, cross-session path: each command is one write, so a resume finds the open block by its missing `Complete:` line [source: draft-accepted (initiative)]
+- Entries 0000664 and 0000712 checked: the work remains open in both.
+- Version: last known 0.212.0, minor bump to plan with 0.213.0. P4 writes no version.
+- Backlog pickup: 0000664, 0000671, 0000673, 0000712, 0000759, and 0000780 pulled in and their folders deleted with the index rebuilt.
+- Design confirmed: draft-accepted (initiative)
 
 ---
 
