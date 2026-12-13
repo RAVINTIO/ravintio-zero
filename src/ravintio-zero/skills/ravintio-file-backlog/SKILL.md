@@ -25,7 +25,7 @@ If either input is missing, ask the human on the loop for it. Do not guess a pat
 
 ## Step 2 - Check for Collisions
 
-1. <!-- rule: orc-fb-collisions --> If a folder with the same slug already exists in `plan/backlog/`, report its path and write nothing. A rerun is safe. The same-slug check covers `plan/backlog/` only.
+1. <!-- rule: orc-fb-collisions --> Run `node {pack}/ravintio-zero/scripts/backlog-slug-check.mjs --target {target} --slug {slug}`. Use this pack's script. If it exits 1, report its line and write nothing. If it exits 2, stop and report its message. A rerun is safe.
 2. Never overwrite an existing folder. If the reserved id's folder exists, reserve the next id.
 
 Run this check before you create anything. A missing `plan/backlog/` has no same-slug folder.

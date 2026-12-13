@@ -449,8 +449,9 @@ BEFORE="$(snapshot "$R")"
 helper "$R"
 assert_exit_zero "$HCODE" "req-002 AC-2 preview: exits 0"
 assert_equals "$(would 0000070-below 0000070 0000100)
-$(would 0000100-equal 0000100 0000100)" "$(printf '%s\n' "$HOUT" | LC_ALL=C sort)" \
-  "req-002 AC-2 preview: one line for each clashing entry with a valid slug, and no other line"
+$(would 0000100-equal 0000100 0000100)
+$SAYS would rewrite plan/backlog/0000101-above/ref.md (1 match)" "$(printf '%s\n' "$HOUT" | LC_ALL=C sort)" \
+  "req-002 AC-2 preview: one line for each clashing entry with a valid slug, one for each rewrite, and no other line"
 assert_equals "$BEFORE" "$(snapshot "$R")" "req-002 AC-2 preview: writes nothing, .git included"
 HOUT="$(cd "$R" && node "$HELPER" 2>&1)"
 assert_contains "$(would 0000070-below 0000070 0000100)" "$HOUT" "req-002 AC-2 preview: the root defaults to the current folder"
