@@ -36,6 +36,9 @@
  * commit. If at least one run exists and every run is `completed` with conclusion `success`, it counts the
  * checks as passed and prints `run conclusion read`. The pipeline wait still runs (feature 0000881, ADR-0402).
  *
+ * A failed check stops the queue. If an annotation of a failed check reports a GitHub Actions billing failure, the
+ * stop line names it and quotes the message (feature 0000881, ADR-0402).
+ *
  * After every listed check passed, the wait runs `pipeline-wait.mjs --branch {head branch} --sha {head commit}`.
  * A partial check list then cannot pass (feature 0000880, ADR-0401). Only exit 0 lets the queue go on. Any other
  * exit stops the queue with the last line of the wait. MQ_PIPELINE_WAIT_BIN replaces the script, as GH_BIN
@@ -73,6 +76,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { billingNote } from "./billing-failure.mjs";
 import { renumberCollisions } from "./id-collisions.mjs";
 import { regenerateSharedFiles, resolveSharedConflicts } from "./shared-files.mjs";
 import { presentPaths, readEntries, readVersions, setVersions } from "./version-files.mjs";
@@ -130,7 +134,10 @@ function waitForChecks(root, pr) {
     }
     if (Array.isArray(list) && list.length > 0) {
       const bad = list.filter((c) => c.bucket === "fail" || c.bucket === "cancel");
-      if (bad.length) throw new Stop(`CI failed on PR #${pr}: ${bad.map((c) => c.name).join(", ")}`);
+      if (bad.length) {
+        const note = billingNote((args) => gh(root, args), String(prState(root, pr).headRefOid || ""));
+        throw new Stop(`CI failed on PR #${pr}: ${bad.map((c) => c.name).join(", ")}${note}`);
+      }
       if (list.every((c) => c.bucket === "pass" || c.bucket === "skipping")) {
         waitForPipeline(root, pr);
         return;

@@ -92,3 +92,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (code, primary, medium, 2026-12-13T13:10:05Z)
 - Lint: U3: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:10:05Z)
 - Tests run: REQ-004: test-0000881-req-004-restart-saves-changes.sh (2026-12-13T13:10:05Z)
+- RED: U2 (2026-12-13T13:10:58Z)
+- GREEN: U2 (2026-12-13T13:11:24Z)
+- Done: U2 (code, primary, medium, 2026-12-13T13:11:34Z)
+- Lint: U2: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:11:34Z)
+- Tests run: REQ-003: test-0000881-req-003-billing-failure.sh (2026-12-13T13:11:34Z)

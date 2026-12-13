@@ -9,6 +9,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { billingNote } from "./billing-failure.mjs";
 
 const PREFIX = "I-B Activate:";
 const args = process.argv.slice(2);
@@ -221,7 +222,16 @@ while (checkCount() < 1) {
   }
   sleep(Math.min(pollSeconds * 1000, left));
 }
-if (!gh("pr", "checks", prNumber, "--watch").ok) block(`checks failed on PR #${prNumber}`);
+if (!gh("pr", "checks", prNumber, "--watch").ok) {
+  // Name a GitHub Actions billing failure and quote its message (0000689, ADR-0402).
+  const head = git("rev-parse", "HEAD").out;
+  const note = billingNote((args) => {
+    const r = gh(...args);
+    if (!r.ok) throw new Error(r.err);
+    return r.out;
+  }, head);
+  block(`checks failed on PR #${prNumber}${note}`);
+}
 // The watch judges only the checks listed so far. A repo with the pipeline workflow also waits for
 // the whole run of the head (0000748, ADR-0392).
 if (fs.existsSync(path.join(root, ".github", "workflows", "ravintio.yml"))) {
