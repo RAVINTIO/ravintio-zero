@@ -19,7 +19,7 @@ As a pack maintainer, I move rule text into `references/` files, so that the ski
 - `ravintio-implement/references/implement-docs.md` holds the Documentation section.
 - `ravintio-implement/references/implement-dispatch.md` holds the Parallel dispatch section with its Fast batch and Shared tree parts.
 - The text of each moved block stays word for word, and each rule anchor stays.
-- `ravintio-implement/SKILL.md` holds a Pack Index table that names each file, and holds at most 140 lines.
+- `ravintio-implement/SKILL.md` holds a pointer line under each moved heading that names its file, and holds at most 140 lines.
 
 ## Acceptance Criteria
 - [ ] AC-1: Each moved anchor resolves once
@@ -28,7 +28,7 @@ As a pack maintainer, I move rule text into `references/` files, so that the ski
   - Then each anchor resolves in a file under `references/` and no anchor reports a duplicate
 - [ ] AC-2: The skill points to both files
   - Given `ravintio-implement/SKILL.md`
-  - When a test reads the Pack Index
+  - When a test reads the pointer lines
   - Then it names both reference files and holds at most 140 lines
 - [ ] AC-3: Every implement anchor survives
   - Given the anchor list of the implement skill at the base commit

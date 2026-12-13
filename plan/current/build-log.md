@@ -29,13 +29,14 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 |-------|-------|
 | Start | `2026-12-13T01:44:54Z` |
 | End | `2026-12-13T01:46:26Z` |
-| Wall clock | `3` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Complete: P0 (2026-12-13T01:46:26Z)
 
 - Baseline run started in a clean clone at 2026-12-13T01:45:00Z. The hook blocked a redirect into the repo before a design existed, so the output sits in the harness task file `bfxgr57qv.output` under `/private/tmp/claude-501/`.
 - Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
@@ -80,6 +81,7 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent wrote the artifacts inline, because the units are small and share files. |
+- Complete: P1 (2026-12-13T01:48:35Z)
 
 - Consistency check: clean.
 - Human settings check: exit 0.
@@ -90,14 +92,16 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T01:49:19Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-13T02:02:57Z` |
+| Wall clock | `14` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent builds the units inline, because they are small and share files. |
+- Deviation: the implement skill holds a pointer line under each moved heading and no Pack Index. REQ-001 and REQ-002 now say so.
+- Complete: P2 (2026-12-13T02:02:57Z)
 - RED: u-move-blocks (2026-12-13T01:49:26Z)
 - RED: u-plan-rule (2026-12-13T01:49:26Z)
 - GREEN: u-move-blocks (2026-12-13T01:50:23Z)
@@ -115,6 +119,14 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 - Pin update: test-0000318-req-003-pr-number-before-squash.sh: ship Initiative steps section moved to ship-steps.md (2026-12-13T02:01:29Z)
 - Pin update: test-0000388-req-003-explicit-agreement.sh: the agree-explicit pointer moved with ship Step 9 (2026-12-13T02:01:29Z)
 - Pin update: test-0000392-req-004-pr-title-form.sh: ship Step 9 text moved to ship-steps.md (2026-12-13T02:01:29Z)
+- RED: u-pins (test, 2026-12-13T02:02:39Z)
+- RED: u-living-docs (docs, 2026-12-13T02:02:39Z)
+- GREEN: u-pins (test, 2026-12-13T02:02:39Z)
+- GREEN: u-living-docs (docs, 2026-12-13T02:02:39Z)
+- Done: u-move-blocks (content, primary, medium, 2026-12-13T02:02:39Z)
+- Done: u-plan-rule (content, primary, medium, 2026-12-13T02:02:39Z)
+- Done: u-pins (test, primary, medium, 2026-12-13T02:02:39Z)
+- Done: u-living-docs (docs, primary, low, 2026-12-13T02:02:39Z)
 
 ---
 

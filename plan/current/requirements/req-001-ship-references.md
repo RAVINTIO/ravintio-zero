@@ -18,7 +18,7 @@ As a pack maintainer, I move rule text into `references/` files, so that the ski
 ## Functional Requirements
 - `ravintio-ship/references/ship-steps.md` holds the changelog template, the build assessment, the PR step, the PRs into main rules, and the initiative step rules.
 - The text of each moved block stays word for word, and each rule anchor stays.
-- `ravintio-ship/SKILL.md` holds a Pack Index table that names each moved topic, and one line under each step heading that points to it.
+- `ravintio-ship/SKILL.md` holds a Pack Index paragraph that names the file, and one pointer line under each moved heading.
 - `ravintio-ship/SKILL.md` holds at most 135 lines.
 
 ## Acceptance Criteria
