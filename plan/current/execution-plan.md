@@ -55,6 +55,7 @@ Free lines under the cap: not applicable, no unit edits a `SKILL.md`.
 |-------|------|------|
 | Pack file edit | `test-0000493-req-004-handoff-text.sh` | U1, U2, U3, U4 |
 | New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, `run-tests.sh`, `run-tests.ps1`, and the copy under `src/ravintio-zero/tests/` | U1, U2, U3 |
+| Import copy | `test-0000464-req-001-002-queue-branches.sh` copies the queue imports into a stub, so U2 adds `billing-failure.mjs` to that copy | U2 |
 | Output order | `test-0000740-req-001-restart-merge.sh` reads the restart lines | U3 |
 | Output order | `test-0000483-req-001-queue-stops-on-conflict.sh` reads the no-check stop line | U1 |
 | Anchor edit | `test-0000391-req-008-standard-text.sh` and the byte cap suites that read `roadmap-standards.md` | U4 |

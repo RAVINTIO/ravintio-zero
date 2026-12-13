@@ -34,6 +34,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Initiative 0000876 step 5. Baseline suite started in a clean clone, output at `/tmp/claude-501/step5-baseline.txt`. |
+- Complete: P0 (2026-12-13T13:04:30Z)
 
 - Decisions applied: the 16 rows that name step 5 (`Decision applied (initiative chart)` lines follow once P0 reviews each).
 - Planned version: 0.214.0 (minor bump from 0.213.0).
@@ -45,7 +46,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A test pins text that the step edits
 - Decision applied (initiative chart): Pack edits
 - Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
-- Decision not applicable (initiative chart): A docs unit has no failing test: step 5 logs its own docs lines if one arises
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
 - Decision applied (initiative chart): A build-log time
 - Decision applied (initiative chart): A full local suite run passes the tool time limit
 - Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
@@ -68,19 +69,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Subagents skipped: the artifacts are small and share one context. Plan gate self-confirmed by the initiative chart. |
+- Complete: P1 (2026-12-13T13:05:43Z)
 ### P2: Implement
 
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T13:06:30Z` |
-| End | `2026-12-13T13:21:07Z` |
-| Wall clock | 7 |
+| End | `2026-12-13T13:21:30Z` |
+| Wall clock | 15 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units run inline in one context. Batch 1 holds U1 and U3, which U1 and U3 build in turn. |
+- Complete: P2 (2026-12-13T13:21:30Z)
 
 - RED: U1 (2026-12-13T13:07:24Z)
 - GREEN: U1 (2026-12-13T13:07:51Z)
@@ -102,6 +105,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (docs, primary, low, 2026-12-13T13:13:38Z)
 - U4 note: the docs unit has no executable check before the edit. docs-check, prose-check, pack-facts, and sync-installed ran after it.
 - Lint: U4: docs-check check, prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:13:38Z)
-- Pin update: test-0000464-req-001-002-queue-branches.sh: the stub copies billing-failure.mjs with merge-queue.mjs (2026-12-13T13:21:07Z)
+- Pin update: test-0000464-req-001-002-queue-branches.sh: the stub copies billing-failure.mjs with merge-queue.mjs (2026-12-13T13:21:29Z)
 - Tests run: 168 of 170 suites that name the changed files passed. The other two: test-0000464 fixed above, and test-0000031-req-001-rename.sh, which counts live files that name the old folder and fails in a worktree path (2026-12-13T13:21:07Z)
 - Full suite: left to CI by the chart decision for a full local run past the tool time limit
