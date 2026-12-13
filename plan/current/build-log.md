@@ -88,8 +88,8 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T03:57:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-13T13:04:05Z` |
+| Wall clock | `547` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -147,3 +147,6 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 - GREEN: u-living-docs (docs, 2026-12-13T12:26:40Z)
 - Lint: u-living-docs: docs-check, prose-check, pack-facts --check, sync-installed --check: clean (2026-12-13T12:26:40Z)
 - Done: u-living-docs (docs, inline, none, 2026-12-13T12:26:45Z)
+- Suite output: .t/suite-0000883.out
+- Tests run: full suite: 667 passed, 0 failed (2026-12-13T13:04:05Z)
+- Complete: P2 (2026-12-13T13:04:05Z)
