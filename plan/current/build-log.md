@@ -130,18 +130,34 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 - Docs edit pass: 1 of 3 cycles. A subagent split one 24-word sentence in `docs/architecture-overview.md` and in ADR-0401. Final `prose-check.mjs check` exit 0 and `docs-check.mjs check` exit 0 (2026-12-13T12:53:12Z).
 - Ack: the strict banner fired at P3 on a subagent hand-back and asked for the session id. The agent wrote it to `plan/.orchestrator-ack`.
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:54:11Z` |
+| End | `2026-12-13T12:54:11Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The end time marks the PR step. The closing push follows CI. |
+
+- Complete: P4 (2026-12-13T12:54:11Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{{count}}` |
-| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
-| Total agents spawned | `{{count}}` |
-| Total MCP calls | `{{count}}` |
-| Phases using parallelism | `{{count}}` |
-| Primary tier agent calls | `{{count}}` |
-| Cheaper tier agent calls | `{{count}}` |
-| Self-corrections | `{{count}}` |
-| Phases skipped | `{{list or "none"}}` |
+| Total phases completed | `5` |
+| Total wall clock | `9` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | none |
