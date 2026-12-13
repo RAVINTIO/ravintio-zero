@@ -111,6 +111,10 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - GREEN: u-close (2026-12-13T03:56:36Z)
 - Tests run: REQ-003: test-0000891-req-001-003-mark-open-block.sh (2026-12-13T03:56:36Z)
 - Done: u-close (code, inline, none, 2026-12-13T03:56:36Z)
+- RED: u-template (2026-12-13T03:56:44Z)
+- GREEN: u-template (2026-12-13T03:57:07Z)
+- Tests run: REQ-004: test-0000891-req-004-005-template-and-skill-text.sh (2026-12-13T03:57:07Z)
+- Done: u-template (content, inline, none, 2026-12-13T03:57:07Z)
 
 ---
 
