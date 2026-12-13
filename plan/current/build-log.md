@@ -127,7 +127,7 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
@@ -143,8 +143,8 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:16:31Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-13T12:16:45Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -152,3 +152,18 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Complete: P4 steps 1 to 3 before the PR (initiative order)
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `508` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
