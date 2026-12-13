@@ -1,0 +1,63 @@
+---
+title: "Build Log - 0000880-closing-push-waits-for-the-pipeline-run"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000880-closing-push-waits-for-the-pipeline-run
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000880-closing-push-waits-for-the-pipeline-run` |
+| Pipeline start | `2026-12-13T03:49:39Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T03:49:39Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Baseline run started in a clean clone at 2026-12-13T03:49:50Z. The output sits in `$RAVINTIO_STEP_TMP/baseline.out` and ends with the line `done`.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check
+- Decision applied (initiative chart): An entry is already done
+- Decision applied (initiative chart): A step adds skill lines past the cap
+- Decision not applicable (initiative chart): How to free skill line headroom (0000787): the row names step 1 only
+- Decision applied (initiative chart): 0000822 asks to relax I-D Advance item 7
+- Adoption mode: standard-iterative (signal: `plan/_archive/` holds prior runs and `src/` holds source).
+- Skills inbox: empty.
+- Version: last known `0.212.0`. The row's bump is minor, so the planned version is `0.213.0`. The merge queue sets it.
+- Entry 0000815 has work in place already. Commit `34d70039` (0000840) made `pipeline-wait.mjs` exit 2 with `pipeline-wait: conflict:` on a conflicting PR, and `ship-steps.md` names the exit. This step adds the missing standards text and nothing else.
+- Entry 0000822: the fix keeps "push nothing" after a failed check. The closing push merges the initiative branch first, so the closing push carries a fresh index. No `Question:` line applies.
