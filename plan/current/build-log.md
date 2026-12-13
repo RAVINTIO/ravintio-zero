@@ -28,8 +28,8 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T03:49:39Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-13T03:54:30Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -37,6 +37,7 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Complete: P0 (2026-12-13T03:54:30Z)
 - Baseline run started in a clean clone at 2026-12-13T03:49:50Z. The output sits in `$RAVINTIO_STEP_TMP/baseline.out` and ends with the line `done`.
 - Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
 - Decision applied (initiative chart): The step PR conflicts after ship archived the run
@@ -61,3 +62,19 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 - Version: last known `0.212.0`. The row's bump is minor, so the planned version is `0.213.0`. The merge queue sets it.
 - Entry 0000815 has work in place already. Commit `34d70039` (0000840) made `pipeline-wait.mjs` exit 2 with `pipeline-wait: conflict:` on a conflicting PR, and `ship-steps.md` names the exit. This step adds the missing standards text and nothing else.
 - Entry 0000822: the fix keeps "push nothing" after a failed check. The closing push merges the initiative branch first, so the closing push carries a fresh index. No `Question:` line applies.
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T03:54:30Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Pin: none, no new or changed dependency. Both server values are none.
