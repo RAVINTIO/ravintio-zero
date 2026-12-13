@@ -137,6 +137,20 @@ Run mode: autonomous (2026-12-13T03:51:00Z, initiative step)
 - Skipped: docs edit pass subagent (prose-check.mjs check --files docs/architecture-overview.md exits 0, 3 short paragraphs added)
 - Acceptance evidence written to plan/current/acceptance-evidence.md.
 - Complete: P3 (2026-12-13T12:55:48Z)
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:56:46Z` |
+| End | `2026-12-13T12:56:46Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The step ran the closing archive after green CI. |
+- Complete: P4 (2026-12-13T12:56:46Z)
 
 ---
 
@@ -144,12 +158,12 @@ Run mode: autonomous (2026-12-13T03:51:00Z, initiative step)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `` |
-| Total wall clock | `` |
-| Total agents spawned | `` |
-| Total MCP calls | `` |
-| Phases using parallelism | `` |
-| Primary tier agent calls | `` |
-| Cheaper tier agent calls | `` |
-| Self-corrections | `` |
-| Phases skipped | `` |
+| Total phases completed | `5` |
+| Total wall clock | `547` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `0` |
