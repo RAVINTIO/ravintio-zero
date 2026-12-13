@@ -2,7 +2,7 @@
 
 **Feature:** Stop lines and the step lifecycle
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 347
 
 ## What changed
 
