@@ -37,19 +37,18 @@ import {
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import {
+  INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS as BASE_GUARDS, GIT_REPO_VARS, chartBranch,
+} from './initiative-branch.mjs';
 
 const BACKLOG = 'plan/backlog';
-const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
-const COUNTER_VALUE = /^\d{1,15}$/;
 const ENTRY_ID = /^(\d{7})(?:-|$)/;
 const MAX_NAME = 200;
 const GIT_TIMEOUT_MS = 10000;
 const MAX_GIT_OUTPUT = 64 * 1024 * 1024;
 // A tracked folder can pose as a bare repository and bring its own git config. That config
 // can also name a file system monitor, which git would run as a command.
-const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never', '-c', 'core.fsmonitor=false'];
-// An inherited value would point git away from the repo at the root.
-const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
+const GUARDS = [...BASE_GUARDS, '-c', 'core.fsmonitor=false'];
 
 const CHART = 'plan/current-initiative/initiative.md';
 const COUNTER = `${BACKLOG}/.next-id`;
@@ -68,7 +67,7 @@ function git(root, args, timeout = GIT_TIMEOUT_MS) {
   // No lock keeps the index as it is. No lazy fetch keeps a partial clone off the network.
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1' };
   for (const name of GIT_REPO_VARS) delete env[name];
-  return execFileSync('git', [...GIT_GUARDS, ...args], {
+  return execFileSync('git', [...GUARDS, ...args], {
     cwd: root, stdio: 'pipe', timeout, maxBuffer: MAX_GIT_OUTPUT, env,
   }).toString();
 }
@@ -104,11 +103,7 @@ function readRef(root, ref) {
 }
 
 // The initiative branch that the chart names, or null if the name is not valid.
-function initiativeBranch(chartText) {
-  const line = /^\*\*Branch:\*\*[ \t]*(.*?)[ \t\r]*$/m.exec(chartText);
-  const branch = line ? line[1] : '';
-  return INITIATIVE_BRANCH.test(branch) ? branch : null;
-}
+const initiativeBranch = chartBranch;
 
 // The higher counter of the initiative branch and its folders, or null if no claim is possible.
 function baseState(root, chartText) {

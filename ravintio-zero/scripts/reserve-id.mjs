@@ -21,19 +21,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS, GIT_REPO_VARS, branchLine } from './initiative-branch.mjs';
 
 const MAX_QTY = 1000;
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 20;
 const REMOTE_TIMEOUT_MS = 30000;
 const CHART = path.join('plan', 'current-initiative', 'initiative.md');
-const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
-const COUNTER_VALUE = /^\d{1,15}$/;
 const MAX_CHART_BYTES = 1024 * 1024;
-// A tracked folder can pose as a bare repository and bring its own git config.
-const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never'];
-// An inherited value would point git away from the repo of the counter file.
-const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
 
 function fail(message) {
   process.stderr.write(`reserve-id: ${message}\n`);
@@ -126,8 +121,7 @@ function initiativeBranch(root) {
   }
   const front = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(text);
   if (!front || !/^status:[ \t]*["']?active["']?[ \t]*(#.*)?\r?$/m.test(front[1])) return null;
-  const line = /^\*\*Branch:\*\*[ \t]*(.*?)[ \t\r]*$/m.exec(text);
-  return line ? line[1] : '';
+  return branchLine(text);
 }
 
 // The text of this counter on the initiative branch on origin, or null when
