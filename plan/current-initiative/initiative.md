@@ -117,7 +117,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 4 | 0000880-closing-push-waits-for-the-pipeline-run | Closing push waits for the pipeline run | 0000822, 0000815, 0000812 | minor | 0.213.0 | merged | merge | 1 |
 | 5 | 0000881-queue-check-reads-and-recovery | Queue check reads and recovery | 0000855, 0000678, 0000689, 0000827 | minor | | pending | merge | 1 |
 | 6 | 0000882-shared-files-cover-common-conflicts | Shared files cover common conflicts | 0000872, 0000813, 0000801 | minor | | pending | merge | 1 |
-| 7 | 0000883-ids-stay-unique-during-a-run | Ids stay unique during a run | 0000867, 0000811, 0000775, 0000777 | minor | | pending | ids | 1 |
+| 7 | 0000883-ids-stay-unique-during-a-run | Ids stay unique during a run | 0000867, 0000811, 0000775, 0000777 | minor | 0.214.0 | merged | ids | 1 |
 | 8 | 0000884-adr-renumber-covers-every-reference | ADR renumber covers every reference | 0000836, 0000800, 0000810 | minor | | pending | ids | 1 |
 | 9 | 0000885-refused-writes-and-strict-mode | Refused writes and strict mode | 0000803, 0000789, 0000802, 0000769 | minor | | pending | guards | 1 |
 | 10 | 0000886-guard-advice-and-hook-false-positives | Guard advice and hook false positives | 0000766, 0000779, 0000682, 0000683 | minor | | pending | guards | 1 |
@@ -149,3 +149,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 |------|----|--------------|---------|-----------|
 | 1 | #343 | tag v0.212.0 | 0.212.0 | 2026-12-13T03:42:07Z |
 | 4 | #345 | tag v0.213.0 | 0.213.0 | 2026-12-13T12:44:03Z |
+| 7 | #348 | tag v0.214.0 | 0.214.0 | 2026-12-13T13:22:13Z |

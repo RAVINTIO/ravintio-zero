@@ -17,7 +17,10 @@
 // For each such PR file, the module gives it the next free id, renames it, and fixes the lines that the
 // PR wrote. It raises the counter and rebuilds the backlog index. It stages every change and never
 // commits. The caller commits. With no collision it changes nothing and returns [].
-// Every git call takes an argument array. The module treats file text as data.
+// Every git call takes an argument array and reads each path as a literal, so a file name such as
+// docs/[ab].md matches itself only (0000883). The PR lines are rewritten in Markdown files only.
+// The command requires --ours to be HEAD or an ancestor of HEAD.
+// The module treats file text as data.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,7 +36,7 @@ const BACKLOG_INDEX = 'plan/backlog/index.md';
 const MAX_TEXT_BYTES = 1024 * 1024;
 
 function git(root, args, allowFail = false) {
-  const result = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const result = spawnSync('git', ['-C', root, '--literal-pathspecs', ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw new Error(`git ${args[0]} failed: ${result.error.message}`);
   if (result.status !== 0 && !allowFail) throw new Error(`git ${args[0]} failed: ${result.stderr.trim()}`);
   return result;
@@ -123,7 +126,9 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
   if (git(root, ['rev-parse', '-q', '--verify', theirsRef], true).status !== 0) return [];
   const base = git(root, ['merge-base', oursRef, theirsRef]).stdout.trim();
   const added = lines(git(root, ['diff', '-z', '--no-renames', '--name-only', '--diff-filter=A', base, oursRef]).stdout);
-  const changed = lines(git(root, ['diff', '-z', '--no-renames', '--name-only', '--diff-filter=AM', base, oursRef]).stdout);
+  // A source file can hold an id that means something else, so only Markdown gets the line rewrite.
+  const changed = lines(git(root, ['diff', '-z', '--no-renames', '--name-only', '--diff-filter=AM', base, oursRef]).stdout)
+    .filter((file) => file.endsWith('.md'));
   const tree = lines(git(root, ['ls-files', '-z']).stdout);
   const changes = [];
   const touched = new Set();
@@ -231,6 +236,9 @@ function mergeSides(root, opts) {
   const sides = { ours: commitOf(root, ours), theirs: commitOf(root, theirs) };
   if (!sides.ours) refuse('the --ours ref does not resolve to a commit');
   if (!sides.theirs) refuse('the --theirs ref does not resolve to a commit');
+  if (git(root, ['merge-base', '--is-ancestor', sides.ours, 'HEAD'], true).status !== 0) {
+    refuse('the --ours ref must be HEAD or an ancestor of HEAD');
+  }
   return sides;
 }
 

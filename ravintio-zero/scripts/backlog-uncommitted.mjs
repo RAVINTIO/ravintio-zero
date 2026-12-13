@@ -9,6 +9,10 @@
 //   --root   the repository folder. Default is the current folder.
 //   --apply  renumber the clashing entries. Without it, the script prints the plan.
 //
+// The preview lists each file that --apply would rewrite, with its match count (0000883).
+// Before --apply writes a file, it reads the file again. If the text changed since the plan,
+// the run stops and names the file. A failed run names the old and new id of each folder.
+//
 // With --apply, each clashing folder gets a fresh id from reserve-id.mjs, above the counter
 // on the initiative branch. The script then rewrites the old ids in the files of all
 // uncommitted entries. If two clashing folders share one id, a reference to that id is
@@ -37,19 +41,18 @@ import {
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import {
+  INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS as BASE_GUARDS, GIT_REPO_VARS, UPLOAD_PACK, chartBranch,
+} from './initiative-branch.mjs';
 
 const BACKLOG = 'plan/backlog';
-const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
-const COUNTER_VALUE = /^\d{1,15}$/;
 const ENTRY_ID = /^(\d{7})(?:-|$)/;
 const MAX_NAME = 200;
 const GIT_TIMEOUT_MS = 10000;
 const MAX_GIT_OUTPUT = 64 * 1024 * 1024;
 // A tracked folder can pose as a bare repository and bring its own git config. That config
 // can also name a file system monitor, which git would run as a command.
-const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never', '-c', 'core.fsmonitor=false'];
-// An inherited value would point git away from the repo at the root.
-const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
+const GUARDS = [...BASE_GUARDS, '-c', 'core.fsmonitor=false'];
 
 const CHART = 'plan/current-initiative/initiative.md';
 const COUNTER = `${BACKLOG}/.next-id`;
@@ -68,7 +71,7 @@ function git(root, args, timeout = GIT_TIMEOUT_MS) {
   // No lock keeps the index as it is. No lazy fetch keeps a partial clone off the network.
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1' };
   for (const name of GIT_REPO_VARS) delete env[name];
-  return execFileSync('git', [...GIT_GUARDS, ...args], {
+  return execFileSync('git', [...GUARDS, ...args], {
     cwd: root, stdio: 'pipe', timeout, maxBuffer: MAX_GIT_OUTPUT, env,
   }).toString();
 }
@@ -76,7 +79,8 @@ function git(root, args, timeout = GIT_TIMEOUT_MS) {
 const items = (text) => text.split('\0').filter(Boolean);
 
 // A folder name is data. Control characters in it could move the cursor or add an output line.
-const oneLine = (text) => text.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+// Format characters such as U+202E, and the line and paragraph separators, can also reorder or split a line (0000883).
+const oneLine = (text) => text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]|\p{Cf}/gu, ' ');
 const printable = (name) => oneLine(name).slice(0, MAX_NAME);
 const shown = (path) => path.split('/').map(printable).join('/');
 
@@ -104,11 +108,7 @@ function readRef(root, ref) {
 }
 
 // The initiative branch that the chart names, or null if the name is not valid.
-function initiativeBranch(chartText) {
-  const line = /^\*\*Branch:\*\*[ \t]*(.*?)[ \t\r]*$/m.exec(chartText);
-  const branch = line ? line[1] : '';
-  return INITIATIVE_BRANCH.test(branch) ? branch : null;
-}
+const initiativeBranch = chartBranch;
 
 // The higher counter of the initiative branch and its folders, or null if no claim is possible.
 function baseState(root, chartText) {
@@ -211,9 +211,11 @@ function targetFiles(root, names) {
 // Updates the origin ref of the initiative branch. The empty --refmap leaves every other ref.
 function fetchBranch(root, branch) {
   try {
+    // Without a URL, git reads a folder named origin as the remote. --upload-pack keeps a config command from running.
+    if (git(root, ['config', '--get', 'remote.origin.url']).trim() === '') throw new Error('no url');
     git(root, [
       'fetch', '--quiet', '--no-tags', '--no-prune', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=',
-      'origin', `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
+      UPLOAD_PACK, 'origin', `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
     ], FETCH_TIMEOUT_MS);
   } catch {
     say(`warning: could not fetch ${branch}. Using the local refs`);
@@ -232,11 +234,12 @@ function warnShared(entries) {
   }
 }
 
-function printPlan(renames, unfit) {
+function printPlan(renames, unfit, rewrites) {
   for (const { name, clash } of renames) {
     say(`would renumber ${BACKLOG}/${name} (id ${clash.id} is at or below ${clash.branch} .next-id ${clash.counter})`);
   }
   warnShared(renames);
+  for (const { rel, count } of rewrites) say(`would rewrite ${shown(rel)} (${count} ${count === 1 ? 'match' : 'matches'})`);
   if (renames.length > 0) return;
   for (const { name } of unfit) say(`warning: --apply refuses the folder name ${BACKLOG}/${printable(name)}`);
 }
@@ -265,6 +268,20 @@ function plannedRewrites(root, files, pattern) {
     accessSync(dirname(join(root, rel)), constants.W_OK);
     return [{ rel, text }];
   });
+}
+
+// The files that the plan would rewrite, as { rel, count }. The preview only reads.
+function previewRewrites(root, names, pattern) {
+  if (!pattern) return [];
+  try {
+    return targetFiles(root, names).flatMap((rel) => {
+      const text = textToRewrite(join(root, rel), pattern);
+      return text === null ? [] : [{ rel, count: text.match(pattern).length }];
+    });
+  } catch (e) {
+    say(`warning: could not list the files to rewrite: ${printable(String(e.message))}`);
+    return [];
+  }
 }
 
 // What the counter and the folders allow for the fresh ids. It throws before any write.
@@ -321,6 +338,7 @@ function replaceFile(path, text) {
 // Renames the folders, then rewrites the files. A failure names what changed and what did not.
 function renumber(root, renames, rewrites, pattern, range) {
   const renamed = [];
+  const idPairs = [];
   const pending = new Set(rewrites.map((r) => r.rel));
   try {
     const fresh = freshIds(root, renames.length, range);
@@ -332,6 +350,7 @@ function renumber(root, renames, rewrites, pattern, range) {
     for (const { name, to } of moves) {
       renameSync(join(root, BACKLOG, name), join(root, BACKLOG, to));
       renamed.push(`${BACKLOG}/${name} to ${BACKLOG}/${to}`);
+      idPairs.push(`${moves.find((m) => m.name === name).id} to ${moves.find((m) => m.name === name).fresh}`);
       say(`renumbered ${renamed.at(-1)}`);
     }
     const newId = new Map(moves.map((m) => [m.id, m.fresh]));
@@ -340,6 +359,8 @@ function renumber(root, renames, rewrites, pattern, range) {
       const parts = rel.split('/');
       parts[2] = newName.get(parts[2]) ?? parts[2];
       const path = parts.join('/');
+      // Another session can edit the file after the plan. A stale rewrite would erase that edit.
+      if (readFileSync(join(root, path), 'latin1') !== text) throw new Error(`${shown(path)} changed since the plan`);
       replaceFile(join(root, path), text.replace(pattern, (id) => newId.get(id)));
       pending.delete(rel);
       say(`rewrote ${shown(path)}`);
@@ -348,6 +369,7 @@ function renumber(root, renames, rewrites, pattern, range) {
     const left = [...pending].map(shown);
     throw new Error(`the run failed after its checks: ${e.message}. `
       + `Renamed folders: ${renamed.join(', ') || 'none'}. `
+      + `Ids renumbered: ${idPairs.join(', ') || 'none'}. `
       + `Files not rewritten, by their old path: ${left.join(', ') || 'none'}. The counter can have moved`);
   }
 }
@@ -396,7 +418,7 @@ function runMode({ root, apply }) {
   if (clashing.length === 0) return sayNoClash();
   const renames = clashing.filter((e) => RENAMABLE.test(e.name));
   const unfit = clashing.filter((e) => !RENAMABLE.test(e.name));
-  if (!apply) return printPlan(renames, unfit);
+  if (!apply) return printPlan(renames, unfit, renames.length > 0 ? previewRewrites(root, names, oldIdPattern(renames)) : []);
   if (unfit.length > 0) {
     const list = unfit.map((e) => `${BACKLOG}/${printable(e.name)}`).join(', ');
     throw new Error(`refused the folder name ${list}. A folder to renumber needs the form {id}-{slug}, with a lower case slug`);

@@ -12,6 +12,7 @@
 //   check  exits 1 and names each named item that has no committed destination in
 //          `git diff {base}...HEAD` and no "Queue item {folder}: {reason}" line in
 //          plan/current/build-log.md. The default base is origin/{branch} from the chart.
+//          A --base value that starts with a dash exits 1 (0000883).
 //          A named item with a **Chart title:** line renames the step. check compares the title with
 //          the step row of the chart on the base ref. A different, empty, or repeated title prints an
 //          `I-D Advance: Blocked:` line and exits 1. A chart row it cannot read exits 2 (0000748).
@@ -193,8 +194,13 @@ function main() {
   if (items.length === 0 && renames.length === 0) return;
   const base = opts.base || defaultBase(root);
   if (!base) fail('no base ref. Pass --base {ref}');
+  // A base that starts with a dash would reach git as an option (0000883).
+  if (base.startsWith('-')) {
+    process.stderr.write(`initiative-queue: the base ref ${base.replace(/[^\x20-\x7e]/g, '?').slice(0, 80)} starts with a dash\n`);
+    process.exit(1);
+  }
   const blocked = blockedRenames(root, base, opts.step, renames);
-  const diff = git(root, ['diff', '--name-only', `${base}...HEAD`]);
+  const diff = git(root, ['diff', '--name-only', '--end-of-options', `${base}...HEAD`]);
   if (diff.status !== 0) fail(`git diff against ${base} failed`);
   const changed = diff.stdout.split('\n').filter(Boolean);
   let log = '';
