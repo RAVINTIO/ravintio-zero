@@ -19,7 +19,7 @@ assert_rule agree-ask-again "no numbered permission" "ask again" "Never assume"
 echo "=== Pointers ==="
 for s in initiative plan validate-and-accept ship implement; do
   f="$_ASSERT_PACK_ROOT/skills/ravintio-$s/SKILL.md"
-  if grep -q "agree-explicit" "$f"; then _pass_line "ravintio-$s points to the rule"; ((PASS++)) || true
+  if grep -rq "agree-explicit" "$(dirname "$f")"; then _pass_line "ravintio-$s points to the rule"; ((PASS++)) || true
   else _fail_line "ravintio-$s lacks a pointer"; ((FAIL++)) || true; fi
 done
 

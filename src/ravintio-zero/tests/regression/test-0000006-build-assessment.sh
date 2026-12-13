@@ -43,7 +43,7 @@ echo "(0000030: ravintio-build-assessment-agent retired, build assessment folded
 SHIP_FILE="$SKILLS/ravintio-ship/SKILL.md"
 assert_file_exists "$SHIP_FILE"                                 "req-002: ship skill file exists"
 
-SHIP=$(cat "$SHIP_FILE")
+SHIP=$(cat "$SHIP_FILE" "$SKILLS/ravintio-ship/references/ship-steps.md")
 assert_contains "### Step 5: Build assessment" "$SHIP" "req-002: Step 5 Build assessment present"
 assert_contains "model tiers"                "$SHIP" "req-002: covers agent counts and model tiers per phase"
 assert_contains "Parallelism used"           "$SHIP" "req-002: covers parallelism"
@@ -108,7 +108,7 @@ PLAN=$(cat "$SKILLS/ravintio-plan/SKILL.md")
 assert_contains "## Parallelism"             "$PLAN" "req-006: plan skill has Parallelism section"
 assert_contains "MUST parallelise"           "$PLAN" "req-006: plan skill has MUST parallelise table"
 
-IMPLEMENT=$(cat "$SKILLS/ravintio-implement/SKILL.md")
+IMPLEMENT=$(cat "$SKILLS/ravintio-implement/SKILL.md" "$SKILLS/ravintio-implement/references/implement-dispatch.md")
 assert_contains "## Parallel dispatch"       "$IMPLEMENT" "req-006: implement skill has Parallel dispatch section"
 assert_contains "MUST"                       "$IMPLEMENT" "req-006: implement skill uses MUST"
 

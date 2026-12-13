@@ -30,6 +30,7 @@ check "req-002 AC-1: dispatch standard defines fast batches" "$ok"
 # AC-2: each phase skill has a Fast batch section naming the run speed file
 for skill in plan implement validate-and-accept ship; do
   f="$ZERO_DIR/skills/ravintio-$skill/SKILL.md"
+  [ "$skill" = "implement" ] && f="$ZERO_DIR/skills/ravintio-implement/references/implement-dispatch.md"
   fsec="$(awk '/^### Fast batch/{f=1;next} /^##/{f=0} f' "$f")"
   ok=1
   if [ -n "$fsec" ] && printf '%s\n' "$fsec" | grep -F 'plan/.run-speed' >/dev/null; then ok=0; fi

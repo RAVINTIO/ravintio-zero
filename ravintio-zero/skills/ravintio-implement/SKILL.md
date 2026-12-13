@@ -126,69 +126,11 @@ Every requirement must have a mapped test whose name includes the requirement ID
 
 ## Documentation
 
-This phase produces the docs, alongside the code they describe.
-
-Per-component artifacts at `src/{component-id}/docs/`:
-
-| Artifact | File |
-|---|---|
-| Component purpose | `purpose.md` |
-| Interface contract | `interface-contract.md` |
-| Dependencies | `dependencies.md` |
-| Data contract (if it owns data) | `data-contract.md` |
-| Risk and scope | `risk.md`, `scope.md` |
-| Quirks and tech debt (if any) | `quirks.md`, `tech-debt.md` |
-| Test coverage summary | `test-coverage.md` |
-
-Living docs at `docs/` describe the current system state. Update them, do not recreate them, and keep them present-tense. History goes to change records only.
-
-| Living doc | Path | Condition |
-|---|---|---|
-| Component registry | `docs/component-registry.md` | Always |
-| Dependency graph | `docs/dependency-graph.md` | Always |
-| Architecture overview | `docs/architecture-overview.md` | Always |
-| Decisions index | `docs/decisions-index.md` | Always |
-| API index | `docs/api-index.md` | When a component exposes an API |
-
-<!-- rule: docs-impl-manifest --> Before each edit under `docs/`, read the doc's manifest in `docs/manifest/`. Refuse an edit outside its `scope`, and put that content where `out_of_scope` says. State only what is true now, in Simplified Technical English. For a new doc, write the manifest first. Read the matching template before you write a living doc for the first time. If `docs/` is absent, fail with a clear message and do not proceed.
-
-Docs rules:
-
-- Account for every artifact. Produce what is missing, or note a legitimate absence explicitly (for example no data contract when `ownsData: false`).
-- Keep cross-references consistent: registry links to each purpose doc, and the dependency graph matches the per-component dependency files.
-- Check for drift between spec and implementation: endpoints, glossary terms, component boundaries, data ownership, ADR compliance, and dependency direction. Flag drift, do not silently fix it.
-- <!-- rule: oa-impl-iteration-log --> Write the change record at `plan/changelog/{feature-id}-{date}.md` from `ravintio-zero/templates/iteration-log.template.md`.
-- File each deferred item and tech debt row as its own `plan/backlog/{id}-{slug}/entry.md` per `ravintio-zero/templates/backlog-entry.template.md`.
+Read `references/implement-docs.md` before the documentation pass. It holds the rules.
 
 ## Parallel dispatch
 
-Independent requirements MUST be dispatched in parallel per `ravintio-zero/standards/agent-dispatch-standards.md`. Before writing any code:
-
-1. List all requirements for the phase.
-2. <!-- rule: piv-implement-parallel-batches --> Take the batches from the `## Concurrency plan` in `plan/current/execution-plan.md`. Do not map dependencies afresh.
-3. Dispatch each batch in a single parallel message, in batch order. Record a departure from the batches in the build log with its reason.
-4. Record the batch count in the build log. If nothing can be parallelised, state the dependency reason there.
-
-Per-component docs for independent components also parallelise. The registry and dependency graph wait until all component docs exist. If a dispatched subagent finds an out-of-scope bug or gap, it files a `plan/backlog/` entry directly per the dispatch standards.
-
-### Fast batch
-
-When `plan/.run-speed` holds `fast`, dispatch these batches in order, each in one message. Within a batch, every unit writes its own files.
-
-1. <!-- rule: piv-implement-fast-track --> One TDD track per leaf requirement whose files no other track writes. Each track runs test-writer, implementer, refactor, and the improvement loop in sequence.
-2. One TDD track per dependent requirement, after its dependencies finish.
-3. One unit per independent living doc and per-component doc set, before the full test suite starts.
-4. Inline: the registry and dependency graph, then the component manifest close-out.
-
-At `standard`, the steps above apply. The five-attempt escalation stays the same.
-
-### Shared tree
-
-Dispatched units share one working tree.
-
-- <!-- rule: orc-impl-no-tree-git --> Never run `git stash`, `git checkout -- {path}`, `git reset`, or `git clean` while any subagent runs. Each one removes the uncommitted work of the running units.
-- To test a clean tree mid-phase, use a scratch clone in a scratch folder.
-- If a tree-wide git operation cannot wait, wait for the subagents first. Record in the build log that the step waits for its subagents before the operation.
+Read `references/implement-dispatch.md` before you dispatch units. It holds the rules.
 
 ## Commit cadence
 

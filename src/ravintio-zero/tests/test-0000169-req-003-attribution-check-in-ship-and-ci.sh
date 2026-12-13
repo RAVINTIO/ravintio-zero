@@ -22,7 +22,7 @@ line() { printf '%s\n' "$2" | grep -n -F -- "$1" | head -1 | cut -d: -f1; }
 echo ""
 echo "=== 0000169 req-003 attribution-check-in-ship-and-ci ==="
 
-S9="$(section '### Step 9: PR' "$SHIP")"
+S9="$(section '### Step 9: PR' "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")"
 assert_rule shp-pr-attribution-check 'check-attribution.mjs' 'temporary file'
 # The stop message and the ordering checks read the Step 9 code blocks, so they keep the section cut.
 assert_equals "yes" "$(has 'P4 Ship: Blocked: attribution line in the PR body.' "$S9")" "Step 9 holds the stop message"

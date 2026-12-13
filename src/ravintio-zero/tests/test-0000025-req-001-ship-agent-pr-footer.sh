@@ -14,7 +14,7 @@ source "$SCRIPT_DIR/helpers/assert.sh"
 ZERO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SHIP_SKILL="$ZERO_DIR/skills/ravintio-ship/SKILL.md"
 
-SHIP_CONTENT=$(cat "$SHIP_SKILL")
+SHIP_CONTENT=$(cat "$SHIP_SKILL" "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")
 
 
 echo ""

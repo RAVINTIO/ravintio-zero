@@ -84,7 +84,7 @@ Read this file before you act on its topic.
 | Before you act on… | Read first |
 |--------------------|------------|
 | The Test impact scan | `references/test-impact-causes.md` |
-| The concurrency plan, a guard or hook change, or a dependency pin | `references/plan-rules.md` |
+| The concurrency plan, a guard or hook change, a dependency pin, or a unit that edits a skill | `references/plan-rules.md` |
 
 ## Test impact scan
 

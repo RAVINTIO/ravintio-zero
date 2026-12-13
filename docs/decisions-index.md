@@ -413,3 +413,4 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0392](adr/0392-a-step-waits-for-the-pipeline-run.md) | A step waits for the pipeline run of the PR head | accepted |
 | [ADR-0398](adr/0398-gate-write-keeps-steps-in-their-worktree.md) | gate-write keeps a step inside its worktree | accepted |
 | [ADR-0399](adr/0399-docs-check-reads-paragraphs-and-triggers.md) | The docs check reads paragraph length, history words, and trigger reasons | accepted |
+| [ADR-0400](adr/0400-skill-rule-text-moves-to-references.md) | Rule text moves from large skills to reference files | accepted |

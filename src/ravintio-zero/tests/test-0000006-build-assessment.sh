@@ -100,7 +100,7 @@ PLAN=$(cat "$SKILLS/ravintio-plan/SKILL.md")
 assert_contains "## Parallelism"             "$PLAN" "req-006: plan skill has Parallelism section"
 assert_contains "MUST parallelise"           "$PLAN" "req-006: plan skill has MUST parallelise table"
 
-IMPLEMENT=$(cat "$SKILLS/ravintio-implement/SKILL.md")
+IMPLEMENT=$(cat "$SKILLS/ravintio-implement/SKILL.md" "$SKILLS/ravintio-implement/references/implement-dispatch.md")
 assert_contains "## Parallel dispatch"       "$IMPLEMENT" "req-006: implement skill has Parallel dispatch section"
 assert_contains "MUST"                       "$IMPLEMENT" "req-006: implement skill uses MUST"
 
