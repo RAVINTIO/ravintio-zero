@@ -114,7 +114,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 1 | 0000877-skill-line-cap-leaves-headroom | Skill line cap leaves headroom | 0000787 | minor | 0.212.0 | merged | cap | |
 | 2 | 0000878-stop-lines-and-the-step-lifecycle | Stop lines and the step lifecycle | 0000854, 0000866, 0000869 | minor | | pending | driver | 1 |
 | 3 | 0000879-watcher-and-status-reads | Watcher and status reads | 0000716, 0000717, 0000754, 0000756, 0000696 | minor | | pending | driver | 1 |
-| 4 | 0000880-closing-push-waits-for-the-pipeline-run | Closing push waits for the pipeline run | 0000822, 0000815, 0000812 | minor | | pending | merge | 1 |
+| 4 | 0000880-closing-push-waits-for-the-pipeline-run | Closing push waits for the pipeline run | 0000822, 0000815, 0000812 | minor | 0.213.0 | merged | merge | 1 |
 | 5 | 0000881-queue-check-reads-and-recovery | Queue check reads and recovery | 0000855, 0000678, 0000689, 0000827 | minor | | pending | merge | 1 |
 | 6 | 0000882-shared-files-cover-common-conflicts | Shared files cover common conflicts | 0000872, 0000813, 0000801 | minor | | pending | merge | 1 |
 | 7 | 0000883-ids-stay-unique-during-a-run | Ids stay unique during a run | 0000867, 0000811, 0000775, 0000777 | minor | | pending | ids | 1 |
@@ -148,3 +148,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
 | 1 | #343 | tag v0.212.0 | 0.212.0 | 2026-12-13T03:42:07Z |
+| 4 | #345 | tag v0.213.0 | 0.213.0 | 2026-12-13T12:44:03Z |
