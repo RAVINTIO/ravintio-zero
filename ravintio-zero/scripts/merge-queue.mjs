@@ -27,6 +27,11 @@
  * named error, because GitHub starts no workflow for it. With no check after MQ_NOCHECKS_MS ms (default 600000)
  * the wait also stops (feature 0000483, ADR-0311).
  *
+ * After every listed check passed, the wait runs `pipeline-wait.mjs --branch {head branch} --sha {head commit}`.
+ * A partial check list then cannot pass (feature 0000880, ADR-0401). Only exit 0 lets the queue go on. Any other
+ * exit stops the queue with the last line of the wait. MQ_PIPELINE_WAIT_BIN replaces the script, as GH_BIN
+ * replaces gh. The wait gets PIPELINE_WAIT_SECONDS from MQ_TIMEOUT_MS.
+ *
  * A failed run can leave a set-version commit on the PR branch. Before the base merge, a rerun reverts
  * such commits in one new commit when the base version has moved, so the merge has no conflict on the
  * version rows. Nothing rewrites pushed history. The worktree ends on a detached HEAD after every run,
@@ -65,6 +70,7 @@ import { presentPaths, readEntries, readVersions, setVersions } from "./version-
 
 const GIT = process.env.GIT_BIN || "git";
 const GH = process.env.GH_BIN || "gh";
+const PIPELINE_WAIT = join(dirname(fileURLToPath(import.meta.url)), "pipeline-wait.mjs");
 const DEFAULT_CHART = "plan/current-initiative/initiative.md";
 const DEFAULT_LIST = join(dirname(fileURLToPath(import.meta.url)), "..", "version-files.txt");
 const MERGES_HEADER = ["Step", "PR", "Merge commit", "Version", "Merged at"];
@@ -113,7 +119,10 @@ function waitForChecks(root, pr) {
     if (Array.isArray(list) && list.length > 0) {
       const bad = list.filter((c) => c.bucket === "fail" || c.bucket === "cancel");
       if (bad.length) throw new Stop(`CI failed on PR #${pr}: ${bad.map((c) => c.name).join(", ")}`);
-      if (list.every((c) => c.bucket === "pass" || c.bucket === "skipping")) return;
+      if (list.every((c) => c.bucket === "pass" || c.bucket === "skipping")) {
+        waitForPipeline(root, pr);
+        return;
+      }
     } else {
       if (prState(root, pr).mergeable === "CONFLICTING") {
         throw new Stop(`PR #${pr} conflicts with its base branch, so GitHub runs no checks. Merge the base into the PR branch and rerun.`);
@@ -124,6 +133,34 @@ function waitForChecks(root, pr) {
     }
     if (Date.now() - start >= timeout) throw new Stop(`timed out waiting for CI on PR #${pr}`);
     sleepSync(poll);
+  }
+}
+
+/**
+ * Run pipeline-wait.mjs for the PR head after the listed checks passed (0000812, ADR-0401). The listed
+ * checks can omit the pipeline run, so only a finished run lets the queue go on. Exit 1 and exit 2 stop it.
+ */
+function waitForPipeline(root, pr) {
+  let branch = "";
+  try {
+    branch = String(JSON.parse(gh(root, ["pr", "view", pr, "--json", "headRefName"])).headRefName || "");
+  } catch {
+    branch = "";
+  }
+  const sha = String(prState(root, pr).headRefOid || "");
+  if (!branch || !/^[0-9a-f]{40}$/i.test(sha)) throw new Stop(`cannot read the head branch and commit of PR #${pr} for the pipeline wait`);
+  const limit = Math.max(1, Math.ceil((Number(process.env.MQ_TIMEOUT_MS) || 1800000) / 1000));
+  const bin = process.env.MQ_PIPELINE_WAIT_BIN;
+  const command = bin ? [bin] : [process.execPath, PIPELINE_WAIT];
+  const r = spawnSync(command[0], [...command.slice(1), "--branch", branch, "--sha", sha], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, PIPELINE_WAIT_SECONDS: String(limit) },
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  if (r.error || r.status !== 0) {
+    const line = String(r.stdout || "").trim().split("\n").pop() || (r.error ? r.error.message : `pipeline-wait exited ${r.status}`);
+    throw new Stop(`the pipeline run of PR #${pr} did not pass. ${line}`);
   }
 }
 

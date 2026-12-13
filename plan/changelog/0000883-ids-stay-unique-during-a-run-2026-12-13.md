@@ -17,7 +17,7 @@
 
 ## Why
 
-Two sessions of one run could file one id, and several helper scripts read unsafe input. The backlog entries 0000867, 0000811, 0000775, and 0000777 asked for these fixes. ADR-0401 records the sibling counter decision.
+Two sessions of one run could file one id, and several helper scripts read unsafe input. The backlog entries 0000867, 0000811, 0000775, and 0000777 asked for these fixes. ADR-0402 records the sibling counter decision.
 
 ## Deviations
 

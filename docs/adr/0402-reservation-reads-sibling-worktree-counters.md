@@ -1,16 +1,16 @@
 ---
-title: "ADR 0401: Reservation reads sibling worktree counters"
+title: "ADR 0402: Reservation reads sibling worktree counters"
 summary: "reserve-id.mjs starts a block above the same counter in the other worktrees of the repo, so that two unmerged sessions never take one id."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0401 - Reservation reads sibling worktree counters
+# ADR-0402 - Reservation reads sibling worktree counters
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000883-ids-stay-unique-during-a-run
 **Component:** ravintio-zero
-**File:** `docs/adr/0401-reservation-reads-sibling-worktree-counters.md`
+**File:** `docs/adr/0402-reservation-reads-sibling-worktree-counters.md`
 **Date:** 2026-12-13
 
 ## Context
