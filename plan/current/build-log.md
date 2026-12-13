@@ -28,8 +28,8 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:45:01Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-13T12:46:30Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -37,6 +37,7 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Complete: P0 (2026-12-13T12:46:30Z)
 - Baseline run started in a clean clone at 2026-12-13T12:45:01Z. Output path: `.t/baseline.out` in the step worktree (git-ignored).
 - Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
 - Decision applied (initiative chart): The step PR conflicts after ship archived the run
