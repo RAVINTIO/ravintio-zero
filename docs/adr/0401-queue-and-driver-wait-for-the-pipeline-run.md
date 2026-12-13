@@ -1,7 +1,7 @@
 ---
 title: "ADR 0401: The queue and the driver wait for the pipeline run"
 summary: "The merge queue and the driver call pipeline-wait.mjs after their check wait, so a partial check list never passes."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

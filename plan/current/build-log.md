@@ -137,3 +137,18 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 - Tests: CI runs the full suite (chart decision row for the tool time limit)
 - Decision applied (initiative chart): a full local suite run passes the tool time limit
 - Complete: P3 (2026-12-13T12:16:06Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:16:31Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
