@@ -86,6 +86,20 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - Human settings check: exit 0.
 - No new dependency, so no `Pin:` or `Version:` line.
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T03:53:44Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent builds the units inline, because they share one script. |
+
 ---
 
 ## Summary (filled at ship, P4)
