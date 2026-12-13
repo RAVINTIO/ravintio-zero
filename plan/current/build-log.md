@@ -73,8 +73,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T13:06:30Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-13T13:21:07Z` |
+| Wall clock | 7 |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -102,3 +102,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (docs, primary, low, 2026-12-13T13:13:38Z)
 - U4 note: the docs unit has no executable check before the edit. docs-check, prose-check, pack-facts, and sync-installed ran after it.
 - Lint: U4: docs-check check, prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:13:38Z)
+- Pin update: test-0000464-req-001-002-queue-branches.sh: the stub copies billing-failure.mjs with merge-queue.mjs (2026-12-13T13:21:07Z)
+- Tests run: 168 of 170 suites that name the changed files passed. The other two: test-0000464 fixed above, and test-0000031-req-001-rename.sh, which counts live files that name the old folder and fails in a worktree path (2026-12-13T13:21:07Z)
+- Full suite: left to CI by the chart decision for a full local run past the tool time limit
