@@ -161,6 +161,7 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - Complete: P4 (2026-12-13T12:14:40Z)
 - Rework: REQ-005: CI failed three suites after the closing edits. Step 14 of how-zero-works is one sentence again, the trace is re-recorded, and the new suite uses a here-string (2026-12-13T12:26:45Z)
 - Postmortem: plan/postmortems/2026-12-13-mark-script-step-failed-three-suites-in-ci.md (REQ-005) (2026-12-13T12:27:12Z)
+- CI duration: 475s (run 49110326831, 2026-12-13T12:44:21Z)
 
 ---
 
