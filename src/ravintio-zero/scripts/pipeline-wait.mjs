@@ -14,7 +14,8 @@
 //   or `pipeline-wait: conflict`.
 //
 // Env: PIPELINE_WAIT_SECONDS (default 3600) sets the limit. PIPELINE_WAIT_POLL (seconds, default 15)
-//   sets the interval. GH_BIN overrides the gh binary.
+//   sets the interval, with a floor of 1 second (0000883). GH_BIN overrides the gh binary.
+//   The workflow file must be a regular file of less than 64 KB. A link or a larger file fails.
 //
 // Exit codes: 0 every judged run finished as success, skipped, or neutral. 1 a run failed, the limit
 //   passed, or the workflow file gives no name. 2 bad usage, git cannot read the repo, or the PR
@@ -33,6 +34,8 @@ const WORKFLOW_FILE = '.github/workflows/ravintio.yml';
 const PASSING = new Set(['success', 'skipped', 'neutral']);
 const RUN_FIELDS = 'databaseId,workflowName,headSha,status,conclusion';
 const RUN_LIMIT = 100;
+const MAX_WORKFLOW_BYTES = 64 * 1024;
+const MIN_POLL_MS = 1000;
 
 function finish(code, line) {
   console.log(`pipeline-wait: ${line}`);
@@ -73,7 +76,13 @@ function git(args, reason) {
 function requiredWorkflow(root) {
   let text;
   try {
-    text = fs.readFileSync(path.join(root, WORKFLOW_FILE), 'utf8');
+    const file = path.join(root, WORKFLOW_FILE);
+    // A link or a pipe could feed the read from outside the repo, or without end.
+    const stat = fs.lstatSync(file);
+    if (!stat.isFile() || stat.size >= MAX_WORKFLOW_BYTES) {
+      finish(1, `failed: ${WORKFLOW_FILE} is not a regular file of less than 64 KB`);
+    }
+    text = fs.readFileSync(file, 'utf8');
   } catch (error) {
     if (error.code === 'ENOENT') return null;
     finish(1, `failed: cannot read ${WORKFLOW_FILE}`);
@@ -156,7 +165,7 @@ const branch = options.branch ?? git(['branch', '--show-current'], 'no current b
 const sha = options.sha?.toLowerCase() ?? git(['rev-parse', '--verify', 'HEAD^{commit}'], 'git cannot read HEAD, pass --sha');
 const required = requiredWorkflow(root);
 
-const poll = envMillis('PIPELINE_WAIT_POLL', 15);
+const poll = Math.max(MIN_POLL_MS, envMillis('PIPELINE_WAIT_POLL', 15));
 const deadline = Date.now() + envMillis('PIPELINE_WAIT_SECONDS', 3600);
 
 for (;;) {

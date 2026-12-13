@@ -224,7 +224,8 @@ while (checkCount() < 1) {
 if (!gh("pr", "checks", prNumber, "--watch").ok) block(`checks failed on PR #${prNumber}`);
 // The watch judges only the checks listed so far. A repo with the pipeline workflow also waits for
 // the whole run of the head (0000748, ADR-0392).
-if (fs.existsSync(path.join(root, ".github", "workflows", "ravintio.yml"))) {
+// lstat counts a dangling symlink as present, so the wait runs and refuses it (0000883).
+if (fs.lstatSync(path.join(root, ".github", "workflows", "ravintio.yml"), { throwIfNoEntry: false })) {
   const head = must(git("rev-parse", "HEAD"), "reading the head commit").out;
   const waiter = path.join(path.dirname(fileURLToPath(import.meta.url)), "pipeline-wait.mjs");
   const waited = spawnSync(process.execPath, [waiter, "--branch", featBranch, "--sha", head], { cwd: root, stdio: "inherit" });

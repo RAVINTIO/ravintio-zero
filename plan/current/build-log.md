@@ -130,3 +130,8 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 - Lint: u-collisions: prose-check, pack-facts --check, sync-installed --check: clean (2026-12-13T12:22:58Z)
 - Deviation: u-collisions changed the fixture of test-0000485-req-002-queue-renumbers.sh from step-N.txt to step-N.md, because the rewrite now covers Markdown files only.
 - Done: u-collisions (code, inline, none, 2026-12-13T12:22:58Z)
+- RED: u-wait-activate (2026-12-13T12:23:29Z)
+- GREEN: u-wait-activate (2026-12-13T12:25:05Z)
+- Tests run: REQ-007: test-0000883-req-007-wait-and-activate-reads.sh, test-0000748-req-001-002-pipeline-wait.sh, test-0000748-req-003-activate-wait.sh, test-0000840-req-006-wait-exits-on-conflict.sh, test-0000659-req-001-002-wait-and-block.sh, test-0000399-req-001-activate.sh (2026-12-13T12:25:09Z)
+- Lint: u-wait-activate: prose-check, pack-facts --check, sync-installed --check: clean (2026-12-13T12:25:09Z)
+- Done: u-wait-activate (code, inline, none, 2026-12-13T12:25:09Z)
