@@ -1,7 +1,7 @@
 ---
 title: "ADR 401: The strict banner explains itself and gains no quiet path"
 summary: "The strict-mode banner names its cause and the effect of the ack write, and the step adds no condition that silences the hook."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

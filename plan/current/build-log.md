@@ -102,6 +102,11 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 - Done: u-banner (code, inline, none, 2026-12-13T12:51:58Z)
 - Tests run: REQ-004, REQ-005: test-0000885-req-004-005-strict-banner.sh, test-0000548-req-001-suite-marker.sh, test-0000205-req-002-ack-and-trigger-hooks.sh, test-0000218-req-001-002-skill-owner-banner.sh, test-0000320-req-001-once-per-session.sh, test-0000399-req-007-coordinator-hooks.sh, test-0000009-rail-tightening.sh (2026-12-13T12:51:58Z)
 - Lint: u-banner: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-13T12:51:58Z)
+- RED: u-living-docs (docs, 2026-12-13T12:52:15Z)
+- GREEN: u-living-docs (docs, 2026-12-13T12:52:15Z)
+- Done: u-living-docs (docs, inline, none, 2026-12-13T12:52:15Z)
+- Note: u-living-docs has no executable check, so the RED and GREEN lines carry class docs. `docs-check.mjs check` ran clean (2026-12-13T12:52:15Z).
+- Lint: u-living-docs: docs-check.mjs check, prose-check.mjs check: clean (2026-12-13T12:52:15Z)
 
 ---
 
