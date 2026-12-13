@@ -163,6 +163,7 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | The end time marks the PR step. The closing push follows CI. |
 
+- CI duration: 424s (run 49061332695, 2026-12-13T03:31:18Z)
 - Complete: P4 (2026-12-13T03:23:33Z)
 
 ---
