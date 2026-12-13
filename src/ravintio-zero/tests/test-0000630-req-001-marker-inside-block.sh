@@ -58,10 +58,19 @@ fi
 echo "=== AC-3: no heading ==="
 printf '# Log\n\n### P2: Implement\n\n---\n' > "$TMP/nosum.md"
 node "$MARK" RED U4 --log "$TMP/nosum.md" > /dev/null
-if tail -1 "$TMP/nosum.md" | grep '^- RED: U4' >/dev/null; then
-  _pass_line "AC-3: the line goes at the end"
+RED=$(line_of '^- RED: U4' "$TMP/nosum.md")
+DIV=$(line_of '^---$' "$TMP/nosum.md")
+if [ "$RED" -lt "$DIV" ]; then
+  _pass_line "AC-3: the line ends the open block, above the divider (0000891)"
 else
-  _fail_line "AC-3: the line goes at the end"; FAIL=$((FAIL+1))
+  _fail_line "AC-3: the line ends the open block, above the divider (0000891)"; FAIL=$((FAIL+1))
+fi
+printf '# Log\n\n### P2: Implement\n\n| a | b |\n' > "$TMP/eof.md"
+node "$MARK" RED U5 --log "$TMP/eof.md" > /dev/null
+if tail -1 "$TMP/eof.md" | grep '^- RED: U5' >/dev/null; then
+  _pass_line "AC-3: a block that runs to the end of the log gets the line at the end"
+else
+  _fail_line "AC-3: a block that runs to the end of the log gets the line at the end"; FAIL=$((FAIL+1))
 fi
 
 print_summary

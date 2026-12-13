@@ -116,6 +116,8 @@ Each moved section keeps its lines word for word. The initiative stage prefix bl
 
 It still logs both markers with its class, and check 7 requires them (ADR-0353). Check 7 reads `inline` and `docs` in any of the first three `Done:` fields. It flags a value outside its own field. `build-log-check.mjs --unit {unit}` runs check 7 for one unit (ADR-0387). The implement skill runs that command after each `Done:` line. `build-log-mark.mjs Done` refuses an inline or docs unit with no earlier `RED:` and `GREEN:` line (ADR-0366). A WebFetch of a full reference page goes through a sonnet or haiku subagent that returns an extract. A unit report holds four fields: the RED line, the GREEN line, the commit hash, and any deviation.
 
+The script writes each marker at the end of the open phase block, which is the last block with no `Complete:` line (ADR-0402). It also writes `In progress:`, `Tests run:`, and `Rework:` lines. `build-log-mark.mjs Close P{n}` fills `End` and `Wall clock` and adds the `Complete:` line.
+
 The orchestrator rejects a report that lacks one and resumes the unit once (ADR-0346).
 
 ### Release sizing

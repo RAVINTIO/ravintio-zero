@@ -57,6 +57,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 -->
 
+<!-- Close rules. Ship runs ravintio-zero/scripts/build-log-check.mjs, which fails a closed
+     phase block in two cases. A block with a filled End needs a "Complete: P<n>" line.
+     The Wall clock must be within one minute of End minus Start. To close a block, run
+     "node ravintio-zero/scripts/build-log-mark.mjs Close P<n>". It reads the clock, fills
+     End and Wall clock, and adds the Complete line.
+-->
+
 <!-- Skipped phase. A phase with no block needs a line "Skipped: P<n> ({reason})".
      Ship runs ravintio-zero/scripts/build-log-check.mjs, which fails a missing
      block that has no such line.
