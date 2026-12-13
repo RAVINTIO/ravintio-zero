@@ -42,7 +42,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import {
-  INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS as BASE_GUARDS, GIT_REPO_VARS, chartBranch,
+  INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS as BASE_GUARDS, GIT_REPO_VARS, UPLOAD_PACK, chartBranch,
 } from './initiative-branch.mjs';
 
 const BACKLOG = 'plan/backlog';
@@ -79,7 +79,8 @@ function git(root, args, timeout = GIT_TIMEOUT_MS) {
 const items = (text) => text.split('\0').filter(Boolean);
 
 // A folder name is data. Control characters in it could move the cursor or add an output line.
-const oneLine = (text) => text.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+// Format characters such as U+202E, and the line and paragraph separators, can also reorder or split a line (0000883).
+const oneLine = (text) => text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]|\p{Cf}/gu, ' ');
 const printable = (name) => oneLine(name).slice(0, MAX_NAME);
 const shown = (path) => path.split('/').map(printable).join('/');
 
@@ -210,9 +211,11 @@ function targetFiles(root, names) {
 // Updates the origin ref of the initiative branch. The empty --refmap leaves every other ref.
 function fetchBranch(root, branch) {
   try {
+    // Without a URL, git reads a folder named origin as the remote. --upload-pack keeps a config command from running.
+    if (git(root, ['config', '--get', 'remote.origin.url']).trim() === '') throw new Error('no url');
     git(root, [
       'fetch', '--quiet', '--no-tags', '--no-prune', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=',
-      'origin', `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
+      UPLOAD_PACK, 'origin', `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
     ], FETCH_TIMEOUT_MS);
   } catch {
     say(`warning: could not fetch ${branch}. Using the local refs`);

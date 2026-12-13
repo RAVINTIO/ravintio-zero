@@ -10,6 +10,8 @@ export const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
 export const COUNTER_VALUE = /^\d{1,15}$/;
 // A tracked folder can pose as a bare repository and bring its own git config.
 export const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never'];
+// A value in the config of a repo could name a command for git to run in place of upload-pack.
+export const UPLOAD_PACK = '--upload-pack=git-upload-pack';
 // An inherited value would point git away from the repo that the caller means.
 export const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
 

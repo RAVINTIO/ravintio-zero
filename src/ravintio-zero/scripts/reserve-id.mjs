@@ -12,7 +12,8 @@
 // In an active initiative, the block starts at the higher of the local counter
 // and the same counter on the initiative branch on origin (0000738, ADR-0383).
 // The read writes no ref and no FETCH_HEAD. If origin can't be read, the script
-// warns on stderr and uses the local counter.
+// warns on stderr and uses the local counter. The read needs a remote.origin.url value,
+// and it passes --upload-pack so a config value runs no command (0000883).
 //
 // The block also starts above the same counter in each other worktree of the repo
 // (0000883). The script reads a regular file of at most 64 bytes that holds a
@@ -25,7 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS, GIT_REPO_VARS, branchLine } from './initiative-branch.mjs';
+import { INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS, GIT_REPO_VARS, UPLOAD_PACK, branchLine } from './initiative-branch.mjs';
 
 const MAX_QTY = 1000;
 const LOCK_WAIT_MS = 5000;
@@ -149,13 +150,20 @@ function baseCounter(file) {
     warn('the initiative chart names no valid branch');
     return null;
   }
+  // Without a URL, git reads a folder named origin as the remote.
+  try {
+    if (git(root, ['config', '--get', 'remote.origin.url']).trim() === '') throw new Error('no url');
+  } catch {
+    warn('the repo has no remote.origin.url');
+    return null;
+  }
   let text;
   try {
     const ref = `refs/heads/${branch}`;
-    const tip = /^([0-9a-f]{40,64})\t/.exec(git(root, ['ls-remote', '--exit-code', 'origin', ref]));
+    const tip = /^([0-9a-f]{40,64})\t/.exec(git(root, ['ls-remote', '--exit-code', UPLOAD_PACK, 'origin', ref]));
     if (!tip) throw new Error('no tip');
     // The empty --refmap and --no-write-fetch-head download objects and move nothing.
-    git(root, ['fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=', 'origin', ref]);
+    git(root, ['fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=', UPLOAD_PACK, 'origin', ref]);
     if (git(root, ['ls-tree', tip[1], '--', inRepo]) === '') return null;
     text = git(root, ['cat-file', 'blob', `${tip[1]}:${inRepo}`]).trim();
   } catch {
