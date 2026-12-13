@@ -127,7 +127,7 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 
 - Complete: P3 (2026-12-13T12:53:36Z)
 - Full suite: left to CI per the chart row. The baseline run waited for a suite slot and the agent stopped it. `baseline-failures.md` holds None with that reason.
-- Docs edit pass: 1 of 3 cycles. A subagent split one 24-word sentence in `docs/architecture-overview.md` and in ADR-0402. Final `prose-check.mjs check` exit 0 and `docs-check.mjs check` exit 0 (2026-12-13T12:53:12Z).
+- Docs edit pass: 1 of 3 cycles. A subagent split one 24-word sentence in `docs/architecture-overview.md` and in ADR-0403. Final `prose-check.mjs check` exit 0 and `docs-check.mjs check` exit 0 (2026-12-13T12:53:12Z).
 - Ack: the strict banner fired at P3 on a subagent hand-back and asked for the session id. The agent wrote it to `plan/.orchestrator-ack`.
 
 ### P4: Ship

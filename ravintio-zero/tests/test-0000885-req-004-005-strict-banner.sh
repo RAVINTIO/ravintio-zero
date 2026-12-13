@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests for feature 0000885-refused-writes-and-strict-mode, req-004 and req-005:
 # the strict banner names its cause and the effect of the ack write, never prints
-# ack file content, and gains no quiet path (ADR-0402).
+# ack file content, and gains no quiet path (ADR-0403).
 
 set -uo pipefail
 

@@ -72,7 +72,7 @@ Free lines under the cap: 156 of 1720. No unit edits a `SKILL.md`.
 | `src/ravintio-zero/hooks/enforcement/check-orchestrator-presence.mjs` | a885206b | u-banner |
 | `docs/decisions-index.md` | f550e160 | u-living-docs |
 | `docs/architecture-overview.md` | f550e160 | u-living-docs |
-| `docs/adr/0402-strict-banner-explains-itself-with-no-quiet-path.md` | new | u-living-docs |
+| `docs/adr/0403-strict-banner-explains-itself-with-no-quiet-path.md` | new | u-living-docs |
 
 ## Concurrency plan
 

@@ -35,7 +35,7 @@
  * banner even while an initiative is active.
  *
  * The strict banner names its cause and the effect of the ack write in fixed text, never
- * the ack file content. It adds no condition that silences the hook (0000885 ADR-0402).
+ * the ack file content. It adds no condition that silences the hook (0000885 ADR-0403).
  *
  * Design: REQ-008.
  * Exit codes: 0 always — this hook informs but never blocks via exit 2.
@@ -199,7 +199,7 @@ try {
     }
   }
 
-  // Fixed text only (0000802, 0000789, ADR-0402). The banner names the cause and the
+  // Fixed text only (0000802, 0000789, ADR-0403). The banner names the cause and the
   // effect of the ack write. It never prints ack file content and adds no silence.
   const cause = !sessionId
     ? "Cause: the hook received no session id. "

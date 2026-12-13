@@ -1,16 +1,16 @@
 ---
-title: "ADR 402: The strict banner explains itself and gains no quiet path"
+title: "ADR 403: The strict banner explains itself and gains no quiet path"
 summary: "The strict-mode banner names its cause and the effect of the ack write, and the step adds no condition that silences the hook."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0402 - The strict banner explains itself and gains no quiet path
+# ADR-0403 - The strict banner explains itself and gains no quiet path
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000885-refused-writes-and-strict-mode
 **Component:** ravintio-zero
-**File:** `docs/adr/0402-strict-banner-explains-itself-with-no-quiet-path.md`
+**File:** `docs/adr/0403-strict-banner-explains-itself-with-no-quiet-path.md`
 **Date:** 2026-12-13
 
 ## Context
