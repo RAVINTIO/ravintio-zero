@@ -23,11 +23,11 @@ summary: "The steps of a feature run and of an initiative."
 15. The implement skill runs affected suites by name, then logs the totals of a full clean-clone run.
 16. The skill that meets a hook block takes a sanctioned route or stops the run.
 17. The human accepts the implementation at the P2 gate of a gated run.
-18. The validation skill runs the P3 checks and may reuse the P2 suite run.
+18. The validation skill runs the P3 checks, reuses the P2 suite run, and limits each suite wait.
 19. The validation skill runs the software and writes a verification report.
 20. The validation skill reviews security and writes a report with a severity for each finding.
-21. The docs edit subagent fixes each edited user-facing doc until the prose check passes.
-22. The human accepts the P3 evidence in a gated run, or the validation skill records it.
+21. The docs edit subagent fixes edited docs until the prose check passes.
+22. The human accepts the P3 evidence, or the validation skill records it.
 23. The ship skill writes the changelog in `plan/changelog/` in P4.
 24. The ship skill marks the run's ADRs accepted between the build log and docs checks, which stop weakened manifests.
 25. The ship skill moves `plan/current/` to `plan/_archive/` and updates the links.
@@ -56,10 +56,10 @@ summary: "The steps of a feature run and of an initiative."
 15. The step session waits for the pipeline, then archives its plan.
 16. The step session pushes the closing commit.
 17. The step session writes the pull request number to its `ready` file after CI passes again.
-18. The merge queue sets the version and squash-merges the step pull request.
+18. The validation skill runs the P3 checks, reuses the P2 suite run, and limits each suite wait.
 19. The merge queue tags the merge commit.
 20. The driver starts more steps as lanes free up, and exits when every step has merged.
-21. The driver keeps a stop live if the step drops its line or asks before a build log.
+21. The docs edit subagent fixes edited docs until the prose check passes.
 22. The initiative skill renumbers clashing uncommitted backlog entries.
 23. The initiative skill archives the initiative through a coordinator pull request in I-E Delivery.
 24. The initiative skill runs the retrospective skill, which writes its record in `plan/retrospectives/`.
