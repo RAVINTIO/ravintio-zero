@@ -159,7 +159,8 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 | Notes | none |
 - Deviation: the P3 Start reads 2026-12-13T03:59:48Z and its close reads 12:14:05Z. The 494-minute wall clock spans a gap between sessions. The checks ran in about one minute.
 - Complete: P4 (2026-12-13T12:14:40Z)
-- Rework: CI failed three suites after the closing edits. Step 14 of how-zero-works is one sentence again, the trace is re-recorded, and the new suite uses a here-string (2026-12-13T12:26:45Z)
+- Rework: REQ-005: CI failed three suites after the closing edits. Step 14 of how-zero-works is one sentence again, the trace is re-recorded, and the new suite uses a here-string (2026-12-13T12:26:45Z)
+- Postmortem: plan/postmortems/2026-12-13-mark-script-step-failed-three-suites-in-ci.md (REQ-005) (2026-12-13T12:27:12Z)
 
 ---
 
