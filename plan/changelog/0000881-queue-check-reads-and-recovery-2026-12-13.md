@@ -10,7 +10,7 @@
 - The queue reads the run conclusion when a listed check stays pending past `MQ_PENDING_MS`. A head whose runs all completed with `success` counts as passed, and the pipeline wait still runs.
 - A new `billing-failure.mjs` finds a GitHub Actions billing failure in check annotations. The queue and `initiative-activate.mjs` quote the GitHub message in their stop line.
 - `initiative-run.mjs` commits uncommitted tracked changes of a step worktree before the restart merge and prints a `Saved:` line.
-- The roadmap standards rule `rm-queue-reads-runs`, the architecture overview, ADR-0402, and ADR-0403 describe the behaviour.
+- The roadmap standards rule `rm-queue-reads-runs`, the architecture overview, ADR-0404, and ADR-0403 describe the behaviour.
 
 ## Why
 

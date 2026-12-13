@@ -223,7 +223,7 @@ while (checkCount() < 1) {
   sleep(Math.min(pollSeconds * 1000, left));
 }
 if (!gh("pr", "checks", prNumber, "--watch").ok) {
-  // Name a GitHub Actions billing failure and quote its message (0000689, ADR-0402).
+  // Name a GitHub Actions billing failure and quote its message (0000689, ADR-0404).
   const head = git("rev-parse", "HEAD").out;
   const note = billingNote((args) => {
     const r = gh(...args);

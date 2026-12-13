@@ -1,16 +1,16 @@
 ---
-title: "ADR 0402: The queue reads runs when checks stall"
+title: "ADR 0404: The queue reads runs when checks stall"
 summary: "When no check appears or a check stays pending, the queue reads the workflow runs of the head commit and acts once."
 status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
-# ADR-0402 - The queue reads runs when checks stall
+# ADR-0404 - The queue reads runs when checks stall
 
 **Skill:** [plan](../../ravintio-zero/skills/ravintio-plan/SKILL.md)
 **Feature:** 0000881-queue-check-reads-and-recovery
 **Component:** ravintio-zero
-**File:** `docs/adr/0402-queue-reads-runs-when-checks-stall.md`
+**File:** `docs/adr/0404-queue-reads-runs-when-checks-stall.md`
 **Date:** 2026-12-13
 
 ## Context

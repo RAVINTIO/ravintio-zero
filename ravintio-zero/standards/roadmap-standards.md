@@ -350,7 +350,7 @@ The driver runs the scheduler when the chart holds `**Concurrency:**` (0000379 A
 11. The driver ends when every row has merged. It then prints the same `I-E Delivery:` lines as the serial path.
 
 <!-- rule: rm-queue-reads-runs -->
-The queue reads the workflow runs of the PR head when its CI wait stalls (0000881 ADR-0402).
+The queue reads the workflow runs of the PR head when its CI wait stalls (0000881 ADR-0404).
 
 - If no check appears within `MQ_NOCHECKS_MS` and every run of the head reads `queued`, GitHub holds the runs. The queue pushes one empty commit to the PR branch and waits again, once for each wait. If the second wait fails, the stop line names the held run ids.
 - If a listed check stays `pending` past `MQ_PENDING_MS` (default 900000) and every run is `completed` with conclusion `success`, the queue counts the checks as passed. The pipeline wait still runs.

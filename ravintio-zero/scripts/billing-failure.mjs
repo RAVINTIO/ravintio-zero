@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * billing-failure.mjs: finds a GitHub Actions billing failure in check annotations (feature 0000881, ADR-0402).
+ * billing-failure.mjs: finds a GitHub Actions billing failure in check annotations (feature 0000881, ADR-0404).
  *
  * GitHub stops every job when recent account payments have failed or the spending limit is too low.
  * The merge queue and the activate script call `billingNote` when a check fails, so their stop line names the

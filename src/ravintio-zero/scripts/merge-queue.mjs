@@ -29,15 +29,15 @@
  *
  * If no check appears within MQ_NOCHECKS_MS, the wait lists the runs of the head commit with
  * `gh run list --commit`. When at least one run exists and every run reads `queued`, GitHub holds the runs.
- * The queue then pushes one empty commit and waits again, once for each wait (feature 0000881, ADR-0402).
+ * The queue then pushes one empty commit and waits again, once for each wait (feature 0000881, ADR-0404).
  * The stop after that second wait names the held run ids.
  *
  * When a listed check stays pending past MQ_PENDING_MS ms (default 900000), the wait reads the runs of the head
  * commit. If at least one run exists and every run is `completed` with conclusion `success`, it counts the
- * checks as passed and prints `run conclusion read`. The pipeline wait still runs (feature 0000881, ADR-0402).
+ * checks as passed and prints `run conclusion read`. The pipeline wait still runs (feature 0000881, ADR-0404).
  *
  * A failed check stops the queue. If an annotation of a failed check reports a GitHub Actions billing failure, the
- * stop line names it and quotes the message (feature 0000881, ADR-0402).
+ * stop line names it and quotes the message (feature 0000881, ADR-0404).
  *
  * After every listed check passed, the wait runs `pipeline-wait.mjs --branch {head branch} --sha {head commit}`.
  * A partial check list then cannot pass (feature 0000880, ADR-0401). Only exit 0 lets the queue go on. Any other
@@ -193,7 +193,7 @@ function runsPassed(root, pr) {
   return runs.length > 0 && runs.every((r) => r.status === "completed" && r.conclusion === "success");
 }
 
-/** Push one empty commit to the PR branch so GitHub starts new runs (0000855, ADR-0402). */
+/** Push one empty commit to the PR branch so GitHub starts new runs (0000855, ADR-0404). */
 function pushRecoveryCommit(root, pr, held) {
   const branch = String(JSON.parse(gh(root, ["pr", "view", pr, "--json", "headRefName"])).headRefName || "");
   if (!branch || branch.startsWith("-")) throw new Stop(`cannot read the head branch of PR #${pr} for the recovery commit`);

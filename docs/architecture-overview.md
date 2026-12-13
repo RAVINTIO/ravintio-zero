@@ -220,7 +220,7 @@ An initiative is a chain of feature steps that the human approves once. The stan
 
   After every listed check passes, the queue runs `scripts/pipeline-wait.mjs` for the head. It stops on any exit but 0, so a partial check list cannot pass (ADR-0401). The driver does the same before it queues a green archived PR, and waits at most 60 seconds. Suites replace the script with `MQ_PIPELINE_WAIT_BIN` or `RAVINTIO_PIPELINE_WAIT_BIN`.
 
-  If no check appears within `MQ_NOCHECKS_MS` and every run of the head reads `queued`, the queue pushes one empty commit and waits again, once. A check that stays pending past `MQ_PENDING_MS` counts as passed if every run of the head completed with `success`. A failed check that reports a billing failure puts the GitHub message in the stop line, as `initiative-activate.mjs` does (ADR-0402). On a restart, the driver commits uncommitted tracked changes of the step worktree before it merges the initiative tip (ADR-0403).
+  If no check appears within `MQ_NOCHECKS_MS` and every run of the head reads `queued`, the queue pushes one empty commit and waits again, once. A check that stays pending past `MQ_PENDING_MS` counts as passed if every run of the head completed with `success`. A failed check that reports a billing failure puts the GitHub message in the stop line, as `initiative-activate.mjs` does (ADR-0404). On a restart, the driver commits uncommitted tracked changes of the step worktree before it merges the initiative tip (ADR-0403).
 
   Before the closing push, the step fetches the initiative branch and merges it if it has moved. Another step's merge then leaves no stale index in that push.
 
