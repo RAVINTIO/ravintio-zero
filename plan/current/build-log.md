@@ -67,6 +67,24 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 - Design confirmed: draft-accepted (initiative)
 - Deviation: the chart says to move rules into references the skill already points to. Ship, implement, and validate hold none, so each gains one reference file and one pointer line.
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T01:47:10Z` |
+| End | `2026-12-13T01:48:35Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The agent wrote the artifacts inline, because the units are small and share files. |
+
+- Consistency check: clean.
+- Human settings check: exit 0.
+- No new dependency, so no `Pin:` or `Version:` line.
+
 ---
 
 ## Summary (filled at ship, P4)
