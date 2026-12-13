@@ -107,6 +107,10 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - GREEN: u-kinds (2026-12-13T03:55:34Z)
 - Tests run: REQ-002: test-0000891-req-001-003-mark-open-block.sh (2026-12-13T03:55:34Z)
 - Done: u-kinds (code, inline, none, 2026-12-13T03:55:34Z)
+- RED: u-close (2026-12-13T03:56:14Z)
+- GREEN: u-close (2026-12-13T03:56:36Z)
+- Tests run: REQ-003: test-0000891-req-001-003-mark-open-block.sh (2026-12-13T03:56:36Z)
+- Done: u-close (code, inline, none, 2026-12-13T03:56:36Z)
 
 ---
 

@@ -147,4 +147,42 @@ else
   _fail_line "REQ-002 AC-3: the unit check reports clean: $OUT"; FAIL=$((FAIL+1))
 fi
 
+echo "=== REQ-003 AC-1: close fills the fields ==="
+STARTED=$(node -e 'console.log(new Date(Date.now() - 700000).toISOString().replace(/\.\d{3}Z$/, "Z"))')
+make_log "$TMP/x.md"
+sed -i.bak "s/| Start | \`2026-12-13T03:10:00Z\` |/| Start | \`$STARTED\` |/" "$TMP/x.md"
+run_mark Close P2 --log "$TMP/x.md"
+assert_equals "0" "$CODE" "REQ-003 AC-1: Close exits 0"
+P2=$(line_of '^### P2' "$TMP/x.md")
+P3=$(line_of '^### P3' "$TMP/x.md")
+CL=$(line_of '^- Complete: P2 (' "$TMP/x.md")
+if [ -n "$CL" ] && [ "$P2" -lt "$CL" ] && [ "$CL" -lt "$P3" ]; then
+  _pass_line "REQ-003 AC-1: the Complete line ends the P2 block"
+else
+  _fail_line "REQ-003 AC-1: the Complete line ends the P2 block"; FAIL=$((FAIL+1))
+fi
+assert_contains '| Wall clock | `12` |' "$(cat "$TMP/x.md")" "REQ-003 AC-1: Wall clock holds 12"
+if grep -E '^\| End \| `[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z` \|$' "$TMP/x.md" | grep -v 2026-12-13T03:10:00Z >/dev/null; then
+  _pass_line "REQ-003 AC-1: End holds a clock time"
+else
+  _fail_line "REQ-003 AC-1: End holds a clock time"; FAIL=$((FAIL+1))
+fi
+
+echo "=== REQ-003 AC-2: the check accepts the closed block ==="
+OUT=$(node "$CHECK" "$TMP/x.md" 2>&1)
+if printf '%s' "$OUT" | grep -E "P2:" >/dev/null; then
+  _fail_line "REQ-003 AC-2: the check reports no P2 finding: $(printf '%s' "$OUT" | grep 'P2:')"; FAIL=$((FAIL+1))
+else
+  _pass_line "REQ-003 AC-2: the check reports no P2 finding"
+fi
+
+echo "=== REQ-003 AC-3: refusals ==="
+make_log "$TMP/r.md"
+BEFORE=$(cksum < "$TMP/r.md")
+run_mark Close P4 --log "$TMP/r.md"
+assert_equals "2" "$CODE" "REQ-003 AC-3: a missing block exits 2"
+run_mark Close P1 --log "$TMP/r.md"
+assert_equals "2" "$CODE" "REQ-003 AC-3: a closed block exits 2"
+assert_equals "$BEFORE" "$(cksum < "$TMP/r.md")" "REQ-003 AC-3: the log keeps its content"
+
 print_summary
