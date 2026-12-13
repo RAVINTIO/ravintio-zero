@@ -2,7 +2,7 @@
 
 **Feature:** Skill line cap leaves headroom
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 343
 
 ## What changed
 
