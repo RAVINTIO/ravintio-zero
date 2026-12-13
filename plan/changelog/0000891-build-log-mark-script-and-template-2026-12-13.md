@@ -2,7 +2,7 @@
 
 **Feature:** Build log mark script and template
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 344
 
 ## What changed
 
