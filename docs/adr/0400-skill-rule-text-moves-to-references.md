@@ -1,7 +1,7 @@
 ---
 title: "ADR 400: Rule text moves from large skills to reference files"
 summary: "Ship and implement hold their step detail in references/ files, so the skill total keeps 120 lines under the 1720 cap."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
