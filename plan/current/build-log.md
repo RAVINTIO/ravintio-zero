@@ -150,6 +150,7 @@ Run mode: autonomous (2026-12-13T03:51:00Z, initiative step)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The step ran the closing archive after green CI. |
+- Pin update: how-zero-works-trace.tsv: run step 18 text changed, so the agent recorded the trace again (2026-12-13T13:07:50Z)
 - Complete: P4 (2026-12-13T12:56:46Z)
 
 ---
