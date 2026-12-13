@@ -112,3 +112,7 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 - Pin update: test-0000622-req-002-queue-green-archived-pr.sh: the stub gh lists headRefOid because the driver now reads it (2026-12-13T03:58:30Z)
 - Tests run: REQ-004: test-0000880-req-004-driver-waits-for-the-run.sh, test-0000622-req-002-queue-green-archived-pr.sh (2026-12-13T03:58:56Z)
 - Done: U3 (code, primary, standard, 2026-12-13T03:58:56Z)
+- In progress: U4 (2026-12-13T03:59:05Z)
+- RED: U4 (docs, 2026-12-13T03:59:10Z) the unit has no executable check
+- GREEN: U4 (docs, 2026-12-13T03:59:25Z) the unit has no executable check, and `docs-check.mjs check` exits 0
+- Done: U4 (docs, primary, standard, 2026-12-13T03:59:26Z)
