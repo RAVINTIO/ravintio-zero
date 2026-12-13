@@ -67,14 +67,17 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:47:20Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-13T12:49:25Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Complete: P1 (2026-12-13T12:49:25Z)
+- No new dependency, so no `Version:` or `Pin:` line applies.
 
 ---
 
