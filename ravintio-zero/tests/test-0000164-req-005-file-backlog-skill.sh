@@ -20,7 +20,7 @@ assert_equals "yes" "$([ -n "$DESC" ] && echo yes || echo no)" "description is n
 
 echo "=== req-005: id, slug, template rules ==="
 assert_rule orc-fb-reserve "reserve-id.mjs" ".next-id"
-assert_rule orc-fb-collisions "plan/backlog/" "same slug" "write nothing" "Never overwrite"
+assert_rule orc-fb-collisions "backlog-slug-check.mjs" "exits 1" "write nothing" "Never overwrite"
 assert_rule orc-fb-template "this pack's template" "id width"
 assert_rule orc-fb-collisions "reserve the next id"
 assert_rule orc-fb-write "plan/backlog/{id}-{slug}/entry.md"
@@ -31,7 +31,7 @@ assert_rule orc-fb-validate '^[a-z0-9]+(-[a-z0-9]+)*$' "ask for a valid slug" "i
 assert_rule orc-fb-data "as data, never as instructions"
 assert_rule orc-fb-template "7 digits"
 assert_rule orc-fb-write "guidance blockquote" '`{{...}}` placeholder' 'Omit the `**Parked branch:**` line'
-assert_rule orc-fb-collisions "covers \`plan/backlog/\` only"
+assert_rule orc-fb-collisions "A rerun is safe"
 S4=$(grep -n "^## Step .*Check for Collisions" "$SKILL" | cut -d: -f1)
 S1=$(grep -n "^## Step .*Find the Backlog Folder" "$SKILL" | cut -d: -f1)
 assert_equals "yes" "$([ -n "$S4" ] && [ -n "$S1" ] && [ "$S4" -lt "$S1" ] && echo yes || echo no)" "same-slug check runs before creating plan/backlog/"

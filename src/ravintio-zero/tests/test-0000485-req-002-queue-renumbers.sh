@@ -104,7 +104,7 @@ CHART
       echo "| [ADR-$adr](adr/$adr-step-$n.md) | Step $n |" >> docs/decisions-index.md
       mkdir -p "plan/backlog/0000010-step-$n"
       printf -- '---\ntitle: "Backlog Entry: 0000010 - Step %s"\nsummary: "An entry."\nstatus: "open"\npriority: "high"\ntheme: "queue"\n---\n# Backlog Entry: 0000010 - Step %s\n\n**Date filed:** 2026-11-10\n' "$n" "$n" > "plan/backlog/0000010-step-$n/entry.md"
-      echo "ADR-$adr is step $n" > "step-$n.txt"
+      echo "ADR-$adr is step $n" > "step-$n.md"
       echo "$(printf '%04d' $((10#$adr + 1)))" > docs/adr/.next-id
       echo 0000011 > plan/backlog/.next-id
       add_step_archive $n
@@ -149,7 +149,7 @@ assert_equals "yes" "$(remote_has docs/adr/0302-step-2.md)" "step 2 holds ADR 03
 assert_contains "# ADR-0302 - Step 2" "$(remote_show docs/adr/0302-step-2.md)" "the renamed ADR holds its new heading"
 assert_contains "[ADR-0302](adr/0302-step-2.md)" "$(remote_show docs/decisions-index.md)" "the index row holds 0302"
 assert_contains "[ADR-0301](adr/0301-step-1.md)" "$(remote_show docs/decisions-index.md)" "the step 1 index row stays"
-assert_contains "ADR-0302 is step 2" "$(remote_show step-2.txt)" "a file the PR changed cites the new number"
+assert_contains "ADR-0302 is step 2" "$(remote_show step-2.md)" "a file the PR changed cites the new number"
 assert_equals "0303" "$(remote_show docs/adr/.next-id)" "the counter moves past both"
 assert_equals "yes" "$(remote_has plan/backlog/0000011-step-2/entry.md)" "step 2's entry holds the next free id"
 assert_equals "0000012" "$(remote_show plan/backlog/.next-id)" "the backlog counter moves past both"

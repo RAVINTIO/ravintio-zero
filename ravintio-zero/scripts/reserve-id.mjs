@@ -12,7 +12,12 @@
 // In an active initiative, the block starts at the higher of the local counter
 // and the same counter on the initiative branch on origin (0000738, ADR-0383).
 // The read writes no ref and no FETCH_HEAD. If origin can't be read, the script
-// warns on stderr and uses the local counter.
+// warns on stderr and uses the local counter. The read needs a remote.origin.url value,
+// and it passes --upload-pack so a config value runs no command (0000883).
+//
+// The block also starts above the same counter in each other worktree of the repo
+// (0000883). The script reads a regular file of at most 64 bytes that holds a
+// number, never through a link. It warns on stderr and skips any other file.
 //
 // Prints one id per line and exits 0. On any failure it prints one line to
 // stderr and exits 1. A failure before the counter write leaves the counter as
@@ -21,19 +26,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { INITIATIVE_BRANCH, COUNTER_VALUE, GIT_GUARDS, GIT_REPO_VARS, UPLOAD_PACK, branchLine } from './initiative-branch.mjs';
 
 const MAX_QTY = 1000;
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 20;
 const REMOTE_TIMEOUT_MS = 30000;
 const CHART = path.join('plan', 'current-initiative', 'initiative.md');
-const INITIATIVE_BRANCH = /^initiative\/\d{7}-[a-z0-9-]{1,180}$/;
-const COUNTER_VALUE = /^\d{1,15}$/;
 const MAX_CHART_BYTES = 1024 * 1024;
-// A tracked folder can pose as a bare repository and bring its own git config.
-const GIT_GUARDS = ['-c', 'safe.bareRepository=explicit', '-c', 'protocol.ext.allow=never'];
-// An inherited value would point git away from the repo of the counter file.
-const GIT_REPO_VARS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE'];
+const MAX_COUNTER_BYTES = 64;
 
 function fail(message) {
   process.stderr.write(`reserve-id: ${message}\n`);
@@ -126,8 +127,7 @@ function initiativeBranch(root) {
   }
   const front = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(text);
   if (!front || !/^status:[ \t]*["']?active["']?[ \t]*(#.*)?\r?$/m.test(front[1])) return null;
-  const line = /^\*\*Branch:\*\*[ \t]*(.*?)[ \t\r]*$/m.exec(text);
-  return line ? line[1] : '';
+  return branchLine(text);
 }
 
 // The text of this counter on the initiative branch on origin, or null when
@@ -150,13 +150,20 @@ function baseCounter(file) {
     warn('the initiative chart names no valid branch');
     return null;
   }
+  // Without a URL, git reads a folder named origin as the remote.
+  try {
+    if (git(root, ['config', '--get', 'remote.origin.url']).trim() === '') throw new Error('no url');
+  } catch {
+    warn('the repo has no remote.origin.url');
+    return null;
+  }
   let text;
   try {
     const ref = `refs/heads/${branch}`;
-    const tip = /^([0-9a-f]{40,64})\t/.exec(git(root, ['ls-remote', '--exit-code', 'origin', ref]));
+    const tip = /^([0-9a-f]{40,64})\t/.exec(git(root, ['ls-remote', '--exit-code', UPLOAD_PACK, 'origin', ref]));
     if (!tip) throw new Error('no tip');
     // The empty --refmap and --no-write-fetch-head download objects and move nothing.
-    git(root, ['fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=', 'origin', ref]);
+    git(root, ['fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--no-recurse-submodules', '--refmap=', UPLOAD_PACK, 'origin', ref]);
     if (git(root, ['ls-tree', tip[1], '--', inRepo]) === '') return null;
     text = git(root, ['cat-file', 'blob', `${tip[1]}:${inRepo}`]).trim();
   } catch {
@@ -168,6 +175,52 @@ function baseCounter(file) {
     return null;
   }
   return text;
+}
+
+// The highest counter value among the other worktrees of the repo, as text, or null (0000883).
+function siblingCounter(file) {
+  let root;
+  let inRepo;
+  let listing;
+  try {
+    const dir = path.dirname(file);
+    root = fs.realpathSync(git(dir, ['rev-parse', '--show-toplevel']).trim());
+    inRepo = `${git(dir, ['rev-parse', '--show-prefix']).trim()}${path.basename(file)}`;
+    listing = git(root, ['worktree', 'list', '--porcelain']);
+  } catch {
+    return null;
+  }
+  let highest = null;
+  for (const line of listing.split('\n')) {
+    if (!line.startsWith('worktree ')) continue;
+    let tree;
+    try {
+      tree = fs.realpathSync(line.slice('worktree '.length).replace(/\r$/, ''));
+    } catch {
+      continue;
+    }
+    if (tree === root) continue;
+    const counter = path.join(tree, inRepo);
+    let text;
+    try {
+      const stat = fs.lstatSync(counter);
+      // A link or a large file could feed the read from outside the tree.
+      if (!stat.isFile() || stat.size > MAX_COUNTER_BYTES || !fs.realpathSync(counter).startsWith(tree + path.sep)) {
+        warn(`the counter in ${tree} is not a regular file of a normal size`);
+        continue;
+      }
+      text = fs.readFileSync(counter, 'utf8').trim();
+    } catch (err) {
+      if (err.code !== 'ENOENT') warn(`could not read the counter in ${tree}`);
+      continue;
+    }
+    if (!COUNTER_VALUE.test(text)) {
+      warn(`the counter in ${tree} does not hold a number`);
+      continue;
+    }
+    if (highest === null || Number(text) > Number(highest)) highest = text;
+  }
+  return highest;
 }
 
 function writeCounter(file, value, width) {
@@ -243,7 +296,9 @@ function commitCounter(reserved) {
 
 if (opts.init) fs.mkdirSync(path.dirname(file), { recursive: true });
 // The network read runs before the lock, so a slow origin never holds it.
-const base = baseCounter(file);
+const remote = baseCounter(file);
+const sibling = siblingCounter(file);
+const base = remote === null ? sibling : sibling === null ? remote : Number(sibling) > Number(remote) ? sibling : remote;
 const lockFd = takeLock(lockPath);
 let ids;
 let failure;
