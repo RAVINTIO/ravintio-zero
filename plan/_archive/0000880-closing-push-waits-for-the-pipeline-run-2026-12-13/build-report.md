@@ -43,3 +43,4 @@ Breaches: 1. The gate reports and does not block. Counts come from marker lines 
 | Class | Tier | Units | Rework |
 |-------|------|-------|--------|
 | unclassified | unclassified | 4 | 0 |
+Retrospective: plan/retrospectives/0000880-closing-push-waits-for-the-pipeline-run-2026-12-13.md
