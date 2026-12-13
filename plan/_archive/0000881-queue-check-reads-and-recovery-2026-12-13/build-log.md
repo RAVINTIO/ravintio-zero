@@ -125,3 +125,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Complete: P3 (2026-12-13T13:23:04Z)
 - Pin update: test-0000753-req-001-trace-process-reference.sh: the trace fixture records the new step 9 and rule hashes (2026-12-13T13:24:44Z)
 - Pin update: test-0000646-req-001-how-zero-works.sh: step 9 keeps one sentence and the doc stays within 800 words (2026-12-13T13:24:44Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T13:23:30Z` |
+| End | `2026-12-13T13:35:44Z` |
+| Wall clock | 12 |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The step waited for CI on PR 349, merged the initiative branch, and renumbered ADR 0402 to 0404. |
+- Complete: P4 (2026-12-13T13:35:44Z)
+- CI duration: 565s (run 49115175956, 2026-12-13T13:35:44Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 34 |
+| Total agents spawned | 0 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 0 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 2 |
+| Phases skipped | none |
