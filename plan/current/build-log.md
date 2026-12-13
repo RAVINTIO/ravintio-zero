@@ -87,3 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 (code, primary, medium, 2026-12-13T13:08:35Z)
 - Lint: U1: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:08:35Z)
 - Tests run: REQ-001, REQ-002: test-0000881-req-001-002-queue-reads-runs.sh (2026-12-13T13:08:35Z)
+- RED: U3 (2026-12-13T13:08:53Z)
+- GREEN: U3 (2026-12-13T13:09:23Z)
+- Done: U3 (code, primary, medium, 2026-12-13T13:10:05Z)
+- Lint: U3: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:10:05Z)
+- Tests run: REQ-004: test-0000881-req-004-restart-saves-changes.sh (2026-12-13T13:10:05Z)

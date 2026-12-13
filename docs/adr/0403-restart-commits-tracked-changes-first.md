@@ -19,7 +19,7 @@ version: "0.1.0"
 
 ## Decision
 
-The driver commits uncommitted tracked changes with the subject `{feature-id}: Save step changes before the restart merge`. It then runs the merge. It prints a saved line. `coordinator-merge.mjs` keeps its refusal.
+The driver commits uncommitted tracked changes with the subject `{id}: Save step changes before the restart merge`. It then runs the merge. It prints a saved line. `coordinator-merge.mjs` keeps its refusal.
 
 ## Alternatives Considered
 

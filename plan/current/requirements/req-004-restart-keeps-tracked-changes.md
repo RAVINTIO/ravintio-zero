@@ -17,7 +17,7 @@ As the driver, I commit uncommitted tracked changes before the restart merge, so
 
 ## Functional Requirements
 - Before `mergeTip` runs `coordinator-merge.mjs`, the driver checks `git status --porcelain --untracked-files=no` in the worktree.
-- If the status lists a change, the driver commits it with the subject `{feature-id}: Save step changes before the restart merge`.
+- If the status lists a change, the driver commits it with the subject `{id}: Save step changes before the restart merge`.
 - The driver prints `I-C Run: Saved: step {n} committed uncommitted tracked changes before the merge`.
 - The commit never discards a change. A failed commit stops the run with the existing `Blocked:` form.
 
