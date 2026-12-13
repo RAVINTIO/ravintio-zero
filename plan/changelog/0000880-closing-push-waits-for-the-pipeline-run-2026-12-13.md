@@ -2,7 +2,7 @@
 
 **Feature:** Closing push waits for the pipeline run
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 345
 
 ## What changed
 
