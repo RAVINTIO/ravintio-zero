@@ -21,7 +21,7 @@ The chart row for step 9 says to keep `strict-mode` able to block. It allows a c
 
 ## Decision
 
-`check-orchestrator-presence.mjs` adds two fixed sentences to the strict banner. One names the cause of the mismatch. The other says the ack write can change a tracked file, so a saved suite run stays reusable only if the write comes first. The hook never prints ack file content. It adds no condition that silences it. `clean-clone-test.mjs` and `suite-reuse.mjs` stay unchanged.
+`check-orchestrator-presence.mjs` adds two fixed sentences to the strict banner. One names the cause of the mismatch. The other says the ack write can change a tracked file. A saved suite run stays reusable only if the write comes first. The hook never prints ack file content. It adds no condition that silences it. `clean-clone-test.mjs` and `suite-reuse.mjs` stay unchanged.
 
 ## Alternatives Considered
 
