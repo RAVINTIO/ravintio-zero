@@ -10,7 +10,7 @@
 - `hook-enforcement.md` holds the rule `ob-hook-refusal-all-routes`. A refusal covers the Write tool, a heredoc, `tee`, and a redirect, and `/tmp` is no exception.
 - The plan rule `plan-guard-bypass-separators` lists the heredoc, `tee`, and temp folder redirect forms for a `gate-write` change.
 - The strict banner of `check-orchestrator-presence.mjs` names its cause and says the ack write can change a tracked file. It prints no ack file content.
-- ADR-0401 records the banner decision. Two new suites cover the text rules and the banner.
+- ADR-0402 records the banner decision. Two new suites cover the text rules and the banner.
 - This step builds backlog entries 0000803, 0000789, and 0000802. Entry 0000769 was already built by 0000842 (ADR-0398) and P0 closed it.
 
 ## Why
