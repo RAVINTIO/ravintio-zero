@@ -1,6 +1,6 @@
 ---
-version: "0.214.0"
-feature: "0000883-ids-stay-unique-during-a-run"
+version: "0.215.0"
+feature: "0000885-refused-writes-and-strict-mode"
 updated: "2026-12-13"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-13"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.214.0` |
-| Last feature | `0000883-ids-stay-unique-during-a-run` |
+| Version | `0.215.0` |
+| Last feature | `0000885-refused-writes-and-strict-mode` |
 | Updated | `2026-12-13` |
 
 ## What this is
