@@ -113,3 +113,9 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 - Lint: u-slug-check: prose-check, pack-facts --check, sync-installed --check: clean (2026-12-13T12:16:34Z)
 - Deviation: u-slug-check updated the two orc-fb-collisions pins in test-0000164-req-005-file-backlog-skill.sh in its own commit, because the rule text changed there. u-pins covers the rest.
 - Done: u-slug-check (code, inline, none, 2026-12-13T12:16:34Z)
+- RED: u-renumber-safety (2026-12-13T12:17:24Z)
+- GREEN: u-renumber-safety (2026-12-13T12:19:21Z)
+- Tests run: REQ-004: test-0000883-req-004-renumber-reread-and-report.sh, test-0000739-req-001-002-uncommitted-entries.sh (2026-12-13T12:19:25Z)
+- Lint: u-renumber-safety: prose-check, pack-facts --check, sync-installed --check: clean (2026-12-13T12:19:25Z)
+- Deviation: u-renumber-safety updated one pin in test-0000739-req-001-002-uncommitted-entries.sh, because the preview now lists each rewrite.
+- Done: u-renumber-safety (code, inline, none, 2026-12-13T12:19:25Z)

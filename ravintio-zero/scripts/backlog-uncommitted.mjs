@@ -9,6 +9,10 @@
 //   --root   the repository folder. Default is the current folder.
 //   --apply  renumber the clashing entries. Without it, the script prints the plan.
 //
+// The preview lists each file that --apply would rewrite, with its match count (0000883).
+// Before --apply writes a file, it reads the file again. If the text changed since the plan,
+// the run stops and names the file. A failed run names the old and new id of each folder.
+//
 // With --apply, each clashing folder gets a fresh id from reserve-id.mjs, above the counter
 // on the initiative branch. The script then rewrites the old ids in the files of all
 // uncommitted entries. If two clashing folders share one id, a reference to that id is
@@ -227,11 +231,12 @@ function warnShared(entries) {
   }
 }
 
-function printPlan(renames, unfit) {
+function printPlan(renames, unfit, rewrites) {
   for (const { name, clash } of renames) {
     say(`would renumber ${BACKLOG}/${name} (id ${clash.id} is at or below ${clash.branch} .next-id ${clash.counter})`);
   }
   warnShared(renames);
+  for (const { rel, count } of rewrites) say(`would rewrite ${shown(rel)} (${count} ${count === 1 ? 'match' : 'matches'})`);
   if (renames.length > 0) return;
   for (const { name } of unfit) say(`warning: --apply refuses the folder name ${BACKLOG}/${printable(name)}`);
 }
@@ -260,6 +265,20 @@ function plannedRewrites(root, files, pattern) {
     accessSync(dirname(join(root, rel)), constants.W_OK);
     return [{ rel, text }];
   });
+}
+
+// The files that the plan would rewrite, as { rel, count }. The preview only reads.
+function previewRewrites(root, names, pattern) {
+  if (!pattern) return [];
+  try {
+    return targetFiles(root, names).flatMap((rel) => {
+      const text = textToRewrite(join(root, rel), pattern);
+      return text === null ? [] : [{ rel, count: text.match(pattern).length }];
+    });
+  } catch (e) {
+    say(`warning: could not list the files to rewrite: ${printable(String(e.message))}`);
+    return [];
+  }
 }
 
 // What the counter and the folders allow for the fresh ids. It throws before any write.
@@ -316,6 +335,7 @@ function replaceFile(path, text) {
 // Renames the folders, then rewrites the files. A failure names what changed and what did not.
 function renumber(root, renames, rewrites, pattern, range) {
   const renamed = [];
+  const idPairs = [];
   const pending = new Set(rewrites.map((r) => r.rel));
   try {
     const fresh = freshIds(root, renames.length, range);
@@ -327,6 +347,7 @@ function renumber(root, renames, rewrites, pattern, range) {
     for (const { name, to } of moves) {
       renameSync(join(root, BACKLOG, name), join(root, BACKLOG, to));
       renamed.push(`${BACKLOG}/${name} to ${BACKLOG}/${to}`);
+      idPairs.push(`${moves.find((m) => m.name === name).id} to ${moves.find((m) => m.name === name).fresh}`);
       say(`renumbered ${renamed.at(-1)}`);
     }
     const newId = new Map(moves.map((m) => [m.id, m.fresh]));
@@ -335,6 +356,8 @@ function renumber(root, renames, rewrites, pattern, range) {
       const parts = rel.split('/');
       parts[2] = newName.get(parts[2]) ?? parts[2];
       const path = parts.join('/');
+      // Another session can edit the file after the plan. A stale rewrite would erase that edit.
+      if (readFileSync(join(root, path), 'latin1') !== text) throw new Error(`${shown(path)} changed since the plan`);
       replaceFile(join(root, path), text.replace(pattern, (id) => newId.get(id)));
       pending.delete(rel);
       say(`rewrote ${shown(path)}`);
@@ -343,6 +366,7 @@ function renumber(root, renames, rewrites, pattern, range) {
     const left = [...pending].map(shown);
     throw new Error(`the run failed after its checks: ${e.message}. `
       + `Renamed folders: ${renamed.join(', ') || 'none'}. `
+      + `Ids renumbered: ${idPairs.join(', ') || 'none'}. `
       + `Files not rewritten, by their old path: ${left.join(', ') || 'none'}. The counter can have moved`);
   }
 }
@@ -391,7 +415,7 @@ function runMode({ root, apply }) {
   if (clashing.length === 0) return sayNoClash();
   const renames = clashing.filter((e) => RENAMABLE.test(e.name));
   const unfit = clashing.filter((e) => !RENAMABLE.test(e.name));
-  if (!apply) return printPlan(renames, unfit);
+  if (!apply) return printPlan(renames, unfit, renames.length > 0 ? previewRewrites(root, names, oldIdPattern(renames)) : []);
   if (unfit.length > 0) {
     const list = unfit.map((e) => `${BACKLOG}/${printable(e.name)}`).join(', ');
     throw new Error(`refused the folder name ${list}. A folder to renumber needs the form {id}-{slug}, with a lower case slug`);
