@@ -1,7 +1,7 @@
 ---
-version: "0.211.0"
-feature: "0000378-merge-time-versioning"
-updated: "7 Nov 2026"
+version: "0.212.0"
+feature: "0000877-skill-line-cap-leaves-headroom"
+updated: "2026-12-13"
 ---
 # About
 
@@ -10,9 +10,9 @@ updated: "7 Nov 2026"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.211.0` |
-| Last feature | `0000378-merge-time-versioning` |
-| Updated | `7 Nov 2026` |
+| Version | `0.212.0` |
+| Last feature | `0000877-skill-line-cap-leaves-headroom` |
+| Updated | `2026-12-13` |
 
 ## What this is
 

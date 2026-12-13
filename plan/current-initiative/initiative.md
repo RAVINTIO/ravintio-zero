@@ -15,7 +15,7 @@ status: "active"  # proposed | charted | active | delivered | blocked
 
 **Status:** active
 
-**Position:** 1
+**Position:** 2
 
 **Step CI fixes:** allowed
 
@@ -111,7 +111,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 
 | Step | Feature id | Title | Backlog entries | Bump | Version | Status | Lane | After |
 |------|------------|-------|-----------------|------|---------|--------|------|-------|
-| 1 | 0000877-skill-line-cap-leaves-headroom | Skill line cap leaves headroom | 0000787 | minor | | pending | cap | |
+| 1 | 0000877-skill-line-cap-leaves-headroom | Skill line cap leaves headroom | 0000787 | minor | 0.212.0 | merged | cap | |
 | 2 | 0000878-stop-lines-and-the-step-lifecycle | Stop lines and the step lifecycle | 0000854, 0000866, 0000869 | minor | | pending | driver | 1 |
 | 3 | 0000879-watcher-and-status-reads | Watcher and status reads | 0000716, 0000717, 0000754, 0000756, 0000696 | minor | | pending | driver | 1 |
 | 4 | 0000880-closing-push-waits-for-the-pipeline-run | Closing push waits for the pipeline run | 0000822, 0000815, 0000812 | minor | | pending | merge | 1 |
@@ -147,3 +147,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 
 | Step | PR | Merge commit | Version | Merged at |
 |------|----|--------------|---------|-----------|
+| 1 | #343 | tag v0.212.0 | 0.212.0 | 2026-12-13T03:42:07Z |
