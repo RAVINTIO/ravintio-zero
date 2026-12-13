@@ -14,6 +14,10 @@
 // The read writes no ref and no FETCH_HEAD. If origin can't be read, the script
 // warns on stderr and uses the local counter.
 //
+// The block also starts above the same counter in each other worktree of the repo
+// (0000883). The script reads a regular file of at most 64 bytes that holds a
+// number, never through a link. It warns on stderr and skips any other file.
+//
 // Prints one id per line and exits 0. On any failure it prints one line to
 // stderr and exits 1. A failure before the counter write leaves the counter as
 // it was. A failed --commit keeps the new counter value, so no id is reused.
@@ -29,6 +33,7 @@ const LOCK_POLL_MS = 20;
 const REMOTE_TIMEOUT_MS = 30000;
 const CHART = path.join('plan', 'current-initiative', 'initiative.md');
 const MAX_CHART_BYTES = 1024 * 1024;
+const MAX_COUNTER_BYTES = 64;
 
 function fail(message) {
   process.stderr.write(`reserve-id: ${message}\n`);
@@ -164,6 +169,52 @@ function baseCounter(file) {
   return text;
 }
 
+// The highest counter value among the other worktrees of the repo, as text, or null (0000883).
+function siblingCounter(file) {
+  let root;
+  let inRepo;
+  let listing;
+  try {
+    const dir = path.dirname(file);
+    root = fs.realpathSync(git(dir, ['rev-parse', '--show-toplevel']).trim());
+    inRepo = `${git(dir, ['rev-parse', '--show-prefix']).trim()}${path.basename(file)}`;
+    listing = git(root, ['worktree', 'list', '--porcelain']);
+  } catch {
+    return null;
+  }
+  let highest = null;
+  for (const line of listing.split('\n')) {
+    if (!line.startsWith('worktree ')) continue;
+    let tree;
+    try {
+      tree = fs.realpathSync(line.slice('worktree '.length).replace(/\r$/, ''));
+    } catch {
+      continue;
+    }
+    if (tree === root) continue;
+    const counter = path.join(tree, inRepo);
+    let text;
+    try {
+      const stat = fs.lstatSync(counter);
+      // A link or a large file could feed the read from outside the tree.
+      if (!stat.isFile() || stat.size > MAX_COUNTER_BYTES || !fs.realpathSync(counter).startsWith(tree + path.sep)) {
+        warn(`the counter in ${tree} is not a regular file of a normal size`);
+        continue;
+      }
+      text = fs.readFileSync(counter, 'utf8').trim();
+    } catch (err) {
+      if (err.code !== 'ENOENT') warn(`could not read the counter in ${tree}`);
+      continue;
+    }
+    if (!COUNTER_VALUE.test(text)) {
+      warn(`the counter in ${tree} does not hold a number`);
+      continue;
+    }
+    if (highest === null || Number(text) > Number(highest)) highest = text;
+  }
+  return highest;
+}
+
 function writeCounter(file, value, width) {
   const tmp = `${file}.tmp-${process.pid}`;
   fs.writeFileSync(tmp, `${String(value).padStart(width, '0')}\n`, { flag: 'wx' });
@@ -237,7 +288,9 @@ function commitCounter(reserved) {
 
 if (opts.init) fs.mkdirSync(path.dirname(file), { recursive: true });
 // The network read runs before the lock, so a slow origin never holds it.
-const base = baseCounter(file);
+const remote = baseCounter(file);
+const sibling = siblingCounter(file);
+const base = remote === null ? sibling : sibling === null ? remote : Number(sibling) > Number(remote) ? sibling : remote;
 const lockFd = takeLock(lockPath);
 let ids;
 let failure;
