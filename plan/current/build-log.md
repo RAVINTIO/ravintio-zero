@@ -84,14 +84,17 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:49:39Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-13T12:52:24Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+
+- Complete: P2 (2026-12-13T12:52:24Z)
+- Decision applied: the full local suite waits for a suite slot behind other steps. The step ran the suites for the files it touches and leaves the full run to CI.
 - RED: u-text (2026-12-13T12:49:55Z)
 - GREEN: u-text (2026-12-13T12:50:43Z)
 - Done: u-text (content, inline, none, 2026-12-13T12:50:43Z)
