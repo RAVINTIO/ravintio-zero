@@ -91,8 +91,8 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T03:53:44Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-13T03:59:37Z` |
+| Wall clock | `6` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -125,6 +125,8 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - Deviation: the units u-open-block, u-kinds, and u-close share one suite, `test-0000891-req-001-003-mark-open-block.sh`. REQ-004 and REQ-005 share `test-0000891-req-004-005-template-and-skill-text.sh`. The plan named one suite for each unit.
 - Baseline: the agent stopped the baseline run at 2026-12-13T03:59:00Z, because it ran in the worktree while files changed. `baseline-failures.md` holds `None.` The chart decision leaves the full run to CI.
 - Tests run: full suite: not run locally, left to CI per the chart decision (2026-12-13T03:59:00Z)
+- Tests run: affected suites: 18 passed, 0 failed (2026-12-13T03:59:37Z)
+- Complete: P2 (2026-12-13T03:59:37Z)
 
 ---
 
