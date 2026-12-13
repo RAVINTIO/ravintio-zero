@@ -62,6 +62,20 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 - Closed 0000769: already built by 0000842 (commit 121914c1, ADR-0398). `gate-write` exits 2 for a step-session write outside the worktree.
 - 0000789 and 0000802: the chart row keeps `strict-mode` able to block. The step gives a clearer message and adds no quiet path. It leaves `clean-clone-test.mjs` and `suite-reuse.mjs` unchanged.
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:47:30Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
 ---
 
 ## Summary (filled at ship, P4)
