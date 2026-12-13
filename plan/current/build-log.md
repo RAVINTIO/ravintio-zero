@@ -123,3 +123,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Docs edit pass ran prose-check on four docs. Full suite left to CI. |
 - Complete: P3 (2026-12-13T13:23:04Z)
+- Pin update: test-0000753-req-001-trace-process-reference.sh: the trace fixture records the new step 9 and rule hashes (2026-12-13T13:24:44Z)
+- Pin update: test-0000646-req-001-how-zero-works.sh: step 9 keeps one sentence and the doc stays within 800 words (2026-12-13T13:24:44Z)
