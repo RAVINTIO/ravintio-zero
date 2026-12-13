@@ -1,7 +1,7 @@
 ---
 title: "ADR 0401: Mark script writes every marker and closes phases"
 summary: "build-log-mark.mjs writes each marker in the open phase block and closes a block, so a step types no build log line by hand."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

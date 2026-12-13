@@ -144,18 +144,34 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - Tests run: step 0000891 suites 11, 6, 15, and 1 passed. Full suite left to CI (2026-12-13T12:14:05Z)
 - Complete: P3 (2026-12-13T12:14:05Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:14:40Z` |
+| End | `2026-12-13T12:14:40Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- Deviation: the P3 Start reads 2026-12-13T03:59:48Z and its close reads 12:14:05Z. The 494-minute wall clock spans a gap between sessions. The checks ran in about one minute.
+- Complete: P4 (2026-12-13T12:14:40Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | `{{count}}` |
-| Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
-| Total agents spawned | `{{count}}` |
-| Total MCP calls | `{{count}}` |
-| Phases using parallelism | `{{count}}` |
-| Primary tier agent calls | `{{count}}` |
-| Cheaper tier agent calls | `{{count}}` |
-| Self-corrections | `{{count}}` |
-| Phases skipped | `{{list or "none"}}` |
+| Total phases completed | `5` |
+| Total wall clock | `505` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
