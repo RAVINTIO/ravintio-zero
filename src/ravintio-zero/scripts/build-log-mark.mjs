@@ -8,8 +8,9 @@
 //   RED, GREEN   - {KIND}: {unit} ({time}), or {KIND}: {unit} ({class}, {time}) with --class
 //   Done         - Done: {unit} ({class}, {tier}, {effort}, {time}). The three flags are required.
 // The kind is not case sensitive. The default log is plan/current/build-log.md.
-// The line goes above the "---" divider that precedes a "## Summary" heading, so it stays inside
-// the newest phase block (0000630 ADR-0364). With no divider it goes before the heading.
+// The line goes at the end of the open phase block, which is the last "### P<n>:" block with no
+// "Complete: P<n>" line (0000664 ADR-0401). With no open block it goes above the "---" divider that
+// precedes a "## Summary" heading (0000630 ADR-0364), or before the heading with no divider.
 // With no heading it goes at the end.
 // A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind,
 // a missing unit, a missing Done flag, a class outside the five unit classes, an inline or docs
@@ -82,8 +83,32 @@ if (kind === 'Done' && (flags.tier === 'inline' || flags.class === 'docs')) {
 }
 
 const lines = text.split('\n');
+
+// The open block is the last "### P<n>:" block with no "Complete: P<n>" line (0000664).
+// A block runs to the next "##" or "###" heading or "---" divider, or to the end of the log.
+function openBlock() {
+  let found = null;
+  for (let i = 0; i < lines.length; i++) {
+    const h = /^### P([0-4]):/.exec(lines[i]);
+    if (!h) continue;
+    let end = i + 1;
+    while (end < lines.length && !/^(#{2,3} |---\s*$)/.test(lines[end])) end++;
+    const body = lines.slice(i, end).join('\n');
+    if (!new RegExp(`^\\s*(?:[-*]\\s*)?Complete:\\s*P${h[1]}\\b`, 'm').test(body)) found = { start: i, end };
+  }
+  return found;
+}
+
+const block = openBlock();
 const at = lines.findIndex((l) => /^## Summary/.test(l));
-if (at >= 0) {
+if (block && block.end === lines.length) {
+  writeFileSync(log, text.replace(/\n*$/, '\n') + line + '\n');
+} else if (block) {
+  let insert = block.end;
+  while (insert > block.start + 1 && lines[insert - 1].trim() === '') insert--;
+  lines.splice(insert, 0, line);
+  writeFileSync(log, lines.join('\n'));
+} else if (at >= 0) {
   let insert = at;
   while (insert > 0 && lines[insert - 1].trim() === '') insert--;
   if (insert > 0 && lines[insert - 1].trim() === '---') {

@@ -99,6 +99,10 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | The agent builds the units inline, because they share one script. |
+- RED: u-open-block (2026-12-13T03:54:02Z)
+- GREEN: u-open-block (2026-12-13T03:54:54Z)
+- Pin update: test-0000630-req-001-marker-inside-block.sh: AC-3 expects the line above the divider of the open block (2026-12-13T03:55:04Z)
+- Done: u-open-block (code, inline, none, 2026-12-13T03:55:04Z)
 
 ---
 
