@@ -146,6 +146,7 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 
 - Complete: P4 (2026-12-13T12:54:11Z)
 - Rework: REQ-003: how-zero-works step 6 gained text for the docs check. Suites 0000646 and 0000753 failed in CI on shard 4. The step shortened it to one sentence and recorded the new step hash (2026-12-13T13:05:49Z).
+- Postmortem: plan/postmortems/2026-12-13-ci-failed-on-how-zero-works-trace.md REQ-003 (2026-12-13T13:06:29Z)
 
 ---
 
