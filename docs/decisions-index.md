@@ -415,3 +415,5 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0399](adr/0399-docs-check-reads-paragraphs-and-triggers.md) | The docs check reads paragraph length, history words, and trigger reasons | accepted |
 | [ADR-0400](adr/0400-skill-rule-text-moves-to-references.md) | Rule text moves from large skills to reference files | accepted |
 | [ADR-0401](adr/0401-queue-and-driver-wait-for-the-pipeline-run.md) | The merge queue and the driver wait for the pipeline run | accepted |
+| [ADR-0402](adr/0402-queue-reads-runs-when-checks-stall.md) | The queue reads runs when checks stall | proposed |
+| [ADR-0403](adr/0403-restart-commits-tracked-changes-first.md) | A restart commits tracked changes before the tip merge | proposed |

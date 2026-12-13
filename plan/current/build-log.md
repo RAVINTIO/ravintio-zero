@@ -97,3 +97,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, medium, 2026-12-13T13:11:34Z)
 - Lint: U2: prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:11:34Z)
 - Tests run: REQ-003: test-0000881-req-003-billing-failure.sh (2026-12-13T13:11:34Z)
+- RED: U4 (docs, 2026-12-13T13:13:23Z)
+- GREEN: U4 (docs, 2026-12-13T13:13:23Z)
+- Done: U4 (docs, primary, low, 2026-12-13T13:13:38Z)
+- U4 note: the docs unit has no executable check before the edit. docs-check, prose-check, pack-facts, and sync-installed ran after it.
+- Lint: U4: docs-check check, prose-check check, pack-facts --check, sync-installed --check: clean (2026-12-13T13:13:38Z)
