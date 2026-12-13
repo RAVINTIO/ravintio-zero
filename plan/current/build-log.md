@@ -149,18 +149,34 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 
 - Suite output: the harness task file `b5pdfvxbg.output`, a clean clone of HEAD at 14003626, started 2026-12-13T02:03:42Z.
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T03:23:33Z` |
+| End | `2026-12-13T03:23:33Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The end time marks the PR step. The closing push follows CI. |
+
+- Complete: P4 (2026-12-13T03:23:33Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | |
-| Total wall clock | |
-| Total agents spawned | |
-| Total MCP calls | |
-| Phases using parallelism | |
-| Primary tier agent calls | |
-| Cheaper tier agent calls | |
-| Self-corrections | |
-| Phases skipped | |
+| Total phases completed | `5` |
+| Total wall clock | `100` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | none |
