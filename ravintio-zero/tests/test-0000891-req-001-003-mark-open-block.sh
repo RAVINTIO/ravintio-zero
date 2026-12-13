@@ -141,7 +141,7 @@ run_mark GREEN U8 --log "$TMP/u.md"
 run_mark in-progress U8 --log "$TMP/u.md"
 run_mark Done U8 --class code --tier inline --effort none --log "$TMP/u.md"
 OUT=$(node "$CHECK" --unit U8 "$TMP/u.md" 2>&1)
-if printf '%s' "$OUT" | grep -q "unit clean"; then
+if grep -q "unit clean" <<<"$OUT"; then
   _pass_line "REQ-002 AC-3: the unit check reports clean"
 else
   _fail_line "REQ-002 AC-3: the unit check reports clean: $OUT"; FAIL=$((FAIL+1))
