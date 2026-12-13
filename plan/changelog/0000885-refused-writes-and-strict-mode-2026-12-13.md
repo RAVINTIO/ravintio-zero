@@ -2,7 +2,7 @@
 
 **Feature:** Refused writes and strict mode
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 346
 
 ## What changed
 
