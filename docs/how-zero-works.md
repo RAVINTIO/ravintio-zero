@@ -23,7 +23,7 @@ summary: "The steps of a feature run and of an initiative."
 15. The implement skill runs affected suites by name, then logs the totals of a full clean-clone run.
 16. The skill that meets a hook block takes a sanctioned route or stops the run.
 17. The human accepts the implementation at the P2 gate of a gated run.
-18. The validation skill runs the P3 checks and may reuse the P2 suite run.
+18. The validation skill runs the P3 checks, bounds suite waits, reuses the P2 run.
 19. The validation skill runs the software and writes a verification report.
 20. The validation skill reviews security and writes a report with a severity for each finding.
 21. The docs edit subagent fixes each edited user-facing doc until the prose check passes.

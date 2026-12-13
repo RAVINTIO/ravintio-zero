@@ -23,6 +23,7 @@
 //
 // Exports:
 //   MAX_LINE                              the longest line the driver prints or records
+//   RESOLVED_LINE                         the pattern of a Resolved: line, with its optional marker, time, and prefix
 //   MAX_LOG                               2 MB, the most of a build log that the driver reads
 //   blockIn(text)                         the open Blocked: or Question: line, or null
 //   archivedLog(root, featureId, since)   the archived build log of the feature, or ''
@@ -51,7 +52,8 @@ const ARCHIVE = 'plan/_archive';
 // A Blocked: or Question: line. It may carry a list marker, an hh:mm time, and a short prefix,
 // such as "13:41 I-D Advance: " (0000440).
 const BLOCK_LINE = /^\s*(?:[-*+]\s+)?(?:\d{1,2}:\d{2}\s+)?(?:[^:\n]{1,30}:\s+)?(?:Blocked:|Question:)/;
-const RESOLVED_LINE = /^\s*(?:[-*+]\s+)?Resolved:/;
+// A Resolved: line allows the same optional marker, time, and prefix as BLOCK_LINE (0000878).
+export const RESOLVED_LINE = /^\s*(?:[-*+]\s+)?(?:\d{1,2}:\d{2}\s+)?(?:[^:\n]{1,30}:\s+)?Resolved:/;
 
 // Template text in a build log. A comment opens at the start of a line, and its first "-->" ends a
 // line. The Summary section is its heading, then the blank lines and table rows below it. Both

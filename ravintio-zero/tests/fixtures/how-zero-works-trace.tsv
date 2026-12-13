@@ -15,7 +15,7 @@ run	14	implement-unit-check	45ce6add5b066f2b	95fb9b3c8114798d
 run	15	implement-affected-tests	6f59e598ffb6fbdd	3a8929776121a03c
 run	16	implement-hook-block	9504b5a3f3bc0d10	f4d93e40534c9976
 run	17	phase-run-mode	0d86593e3afd27ad	292a939f24ade785
-run	18	p3-suite-reuse	47f17ab177746906	8e0c6eb83b927d7e
+run	18	p3-suite-reuse	f599343c8fe296ad	8e0c6eb83b927d7e
 run	19	oa-validate-verify-run	97379a61c0ae4b8a	69bec27247656f18
 run	20	p3-security-report	096b7740acb9e416	4be40a0e13b65aea
 run	21	p3-docs-edit-pass	6cef611ce168361b	855c62d130d93809
