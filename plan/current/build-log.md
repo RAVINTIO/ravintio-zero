@@ -97,6 +97,11 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 - Done: u-text (content, inline, none, 2026-12-13T12:50:43Z)
 - Tests run: REQ-001, REQ-002, REQ-003: test-0000885-req-001-003-refusal-text.sh, test-0000742-req-001-003-plan-rules.sh, test-0000736-req-001-hook-block-rule.sh, test-0000245-req-001-hook-enforcement-reference.sh, test-0000151-req-007-dispatch-model-tiers.sh, test-0000493-req-004-handoff-text.sh (2026-12-13T12:50:49Z)
 - Lint: u-text: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-13T12:50:49Z)
+- RED: u-banner (2026-12-13T12:51:07Z)
+- GREEN: u-banner (2026-12-13T12:51:57Z)
+- Done: u-banner (code, inline, none, 2026-12-13T12:51:58Z)
+- Tests run: REQ-004, REQ-005: test-0000885-req-004-005-strict-banner.sh, test-0000548-req-001-suite-marker.sh, test-0000205-req-002-ack-and-trigger-hooks.sh, test-0000218-req-001-002-skill-owner-banner.sh, test-0000320-req-001-once-per-session.sh, test-0000399-req-007-coordinator-hooks.sh, test-0000009-rail-tightening.sh (2026-12-13T12:51:58Z)
+- Lint: u-banner: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-13T12:51:58Z)
 
 ---
 
