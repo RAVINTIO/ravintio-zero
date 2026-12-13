@@ -24,3 +24,10 @@ export function chartBranch(text) {
   const branch = branchLine(text);
   return INITIATIVE_BRANCH.test(branch) ? branch : null;
 }
+
+// The valid initiative branch of a chart whose status is active, or null (0000883).
+export function activeChartBranch(text) {
+  const front = /^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!front || !/^status:[ \t]*["']?active["']?[ \t]*(#.*)?\r?$/m.test(front[1])) return null;
+  return chartBranch(text);
+}
