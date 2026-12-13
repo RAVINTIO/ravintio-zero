@@ -79,6 +79,20 @@ Run mode: autonomous (2026-12-13T12:45:32Z, initiative step)
 - Complete: P1 (2026-12-13T12:49:25Z)
 - No new dependency, so no `Version:` or `Pin:` line applies.
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T12:49:39Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
 ---
 
 ## Summary (filled at ship, P4)
