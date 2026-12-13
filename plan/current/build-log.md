@@ -128,6 +128,20 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - Tests run: affected suites: 18 passed, 0 failed (2026-12-13T03:59:37Z)
 - Complete: P2 (2026-12-13T03:59:37Z)
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T03:59:48Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
 ---
 
 ## Summary (filled at ship, P4)
