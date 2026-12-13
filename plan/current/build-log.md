@@ -123,8 +123,8 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T12:13:29Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-13T12:16:06Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -136,3 +136,4 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 - Docs edit pass: 1 cycle, 5 prose edits in the ADR and the architecture overview, prose-check exit 0 (2026-12-13T12:15:59Z)
 - Tests: CI runs the full suite (chart decision row for the tool time limit)
 - Decision applied (initiative chart): a full local suite run passes the tool time limit
+- Complete: P3 (2026-12-13T12:16:06Z)
