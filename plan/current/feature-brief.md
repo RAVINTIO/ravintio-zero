@@ -10,7 +10,7 @@ version: "0.1.0"
 
 ## Business Goal
 
-An initiative stops today when GitHub holds CI runs in `queued`, when a check stays in progress after its run completed, or when a billing failure stops every job. A restart also stops a step that holds uncommitted tracked changes. Each stop needs a human, so unattended initiatives halt. This step lets the queue recover from the first two, names the third, and keeps the work in the fourth.
+An initiative stops today in four cases. GitHub holds CI runs in `queued`. A check stays in progress after its run completed. A billing failure stops every job. A restart finds a step with uncommitted tracked changes. Each stop needs a human. This step lets the queue recover from the first two, names the third, and keeps the work in the fourth.
 
 ## Features
 
@@ -59,7 +59,8 @@ One wave.
 ### In Scope
 - A held-run recovery in the queue wait, once per wait.
 - A pending-past-limit read of the run conclusion in the queue wait.
-- A helper that finds a billing failure message, used by the queue and the activate script, and a rule that tells a step to name it.
+- A helper that finds a billing failure message. The queue and the activate script use it.
+- A rule that tells a step to name a billing failure.
 - A restart merge that commits uncommitted tracked changes first.
 
 ### Out of Scope
@@ -88,7 +89,7 @@ One wave.
 
 ## Scenario Paths
 
-**Happy path:** The queue pushes the version commit, GitHub lists no check, every run of the head reads `queued`, the queue pushes one empty commit, new runs start, and the merge goes on.
+**Happy path:** The queue pushes the version commit and GitHub lists no check. Every run of the head reads `queued`. The queue pushes one empty commit, new runs start, and the merge goes on.
 
 > The first wait passes with checks, or the recovery runs once and the second wait passes.
 
