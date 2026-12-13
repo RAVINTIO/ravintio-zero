@@ -83,6 +83,11 @@ Run mode: autonomous (2026-12-13T03:51:00Z, initiative step)
 - Human settings check: exit 0.
 - No new dependency, so no `Pin:` or `Version:` line.
 - Complete: P1 (2026-12-13T03:54:52Z)
+- RED: u-stop-lines (code, 2026-12-13T03:55:30Z)
+- GREEN: u-stop-lines (code, 2026-12-13T03:56:51Z)
+- Done: u-stop-lines (code, inline, none, 2026-12-13T03:57:03Z)
+- Lint: u-stop-lines: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-13T03:57:03Z)
+- Tests run: REQ-001, REQ-003: test-0000878-req-001-003-stop-lines.sh and 10 status and stop suites (2026-12-13T03:57:11Z)
 
 ---
 

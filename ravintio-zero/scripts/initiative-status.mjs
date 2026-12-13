@@ -16,6 +16,9 @@
 //   - one "ready step {n} PR #{k}" line for each ready step
 //   - one "running step {n}" line for each running step with no live stop
 //   - one "stopped step {n}" line for each running step with a live stop
+//   - one "ended step {n}: the session wrote its result and has not exited" line for each running
+//     step whose log plan/.initiative-logs/step-{n}.log ends on a result event (0000878). The
+//     script reads the last 64 KB of the log as data. A symlinked log stops the script.
 //   - one "stop step {n}: {text}" line for each live stop, cut to 200 characters,
 //     or "no live stops"
 //   - one "warning: uncommitted backlog entry plan/backlog/{folder}" line for each folder
@@ -52,14 +55,15 @@
 //
 // Importing the file runs nothing. It exports collect, Stop, and the path readers, which
 // console-read.mjs uses so the console status never forks from this view (0000641). The collect
-// result also holds stopped, the set of running steps with a live stop.
+// result also holds stopped, the set of running steps with a live stop, and ended, the set of
+// running steps whose session wrote its result.
 
-import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { closeSync, existsSync, fstatSync, lstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseChart } from './initiative-chart.mjs';
 import { uncommittedEntries } from './backlog-uncommitted.mjs';
-import { openStopRecord } from './step-stops.mjs';
+import { RESOLVED_LINE, openStopRecord } from './step-stops.mjs';
 
 const INITIATIVE = 'plan/current-initiative/initiative.md';
 const LOCK = 'plan/.initiative-runner.lock';
@@ -128,8 +132,7 @@ function openStops(text) {
 }
 
 // The count of Resolved: lines that step-stops.mjs counts against a stop record.
-const RESOLVED_COUNT = /^\s*(?:[-*+]\s+)?Resolved:/;
-const resolvedCount = (text) => text.split(/\r?\n/).filter((l) => RESOLVED_COUNT.test(l)).length;
+const resolvedCount = (text) => text.split(/\r?\n/).filter((l) => RESOLVED_LINE.test(l)).length;
 
 // The line of the stop record of a step, or null. A missing, malformed, symlinked, or foreign
 // record gives null, and so does a record that a later Resolved: line has cleared (0000840).
@@ -144,6 +147,37 @@ function recordedStop(root, n, featureId, logText) {
     return line;
   } catch {
     return null;
+  }
+}
+
+// True when the last event of the step log is a result event (0000878). The script reads at most
+// the last LOG_TAIL bytes. It treats the text as data, and it refuses a symlinked log.
+const LOG_TAIL = 64 * 1024;
+function endedSession(root, n) {
+  const rel = `${LOGS}/step-${n}.log`;
+  refuseLinks(root, rel);
+  const file = join(root, rel);
+  if (!existsSync(file)) return false;
+  const fd = openSync(file, 'r');
+  try {
+    const size = fstatSync(fd).size;
+    const len = Math.min(size, LOG_TAIL);
+    const buf = Buffer.alloc(len);
+    let got = 0;
+    while (got < len) {
+      const r = readSync(fd, buf, got, len - got, size - len + got);
+      if (r === 0) break;
+      got += r;
+    }
+    const last = buf.subarray(0, got).toString('utf8').split(/\r?\n/).filter((l) => l.trim() !== '').at(-1);
+    if (last === undefined) return false;
+    try {
+      return JSON.parse(last)?.type === 'result';
+    } catch {
+      return false;
+    }
+  } finally {
+    closeSync(fd);
   }
 }
 
@@ -202,7 +236,8 @@ export function collect(root) {
   }
   // A running step with an open stop is stopped, not running.
   const stopped = new Set([...running].filter((n) => stops.has(n)));
-  return { chart, merged, ready, running, stopped, pending, stops };
+  const ended = new Set([...running].filter((n) => endedSession(root, n)));
+  return { chart, merged, ready, running, stopped, ended, pending, stops };
 }
 
 function main(argv) {
@@ -218,6 +253,7 @@ function main(argv) {
   out(`${PREFIX} merged ${s.merged.size}, ready ${s.ready.size}, running ${s.running.size}, pending ${s.pending} of ${s.chart.steps.length}, stopped ${s.stopped.size}`);
   for (const n of [...s.ready.keys()].sort((a, b) => a - b)) out(`${PREFIX} ready step ${n} PR #${s.ready.get(n)}`);
   for (const n of [...s.running].sort((a, b) => a - b)) out(`${PREFIX} ${s.stopped.has(n) ? 'stopped' : 'running'} step ${n}`);
+  for (const n of [...s.ended].sort((a, b) => a - b)) out(`${PREFIX} ended step ${n}: the session wrote its result and has not exited`);
   const nums = [...s.stops.keys()].sort((a, b) => a - b);
   if (nums.length === 0) out(`${PREFIX} no live stops`);
   for (const n of nums) for (const t of s.stops.get(n)) out(`${PREFIX} stop step ${n}: ${t}`);
