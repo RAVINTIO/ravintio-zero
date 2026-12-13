@@ -119,6 +119,12 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - GREEN: u-skill-form (2026-12-13T03:58:06Z)
 - Tests run: REQ-005: test-0000891-req-004-005-template-and-skill-text.sh, test-0000575-req-002-skill-wiring.sh (2026-12-13T03:58:07Z)
 - Done: u-skill-form (content, inline, none, 2026-12-13T03:58:07Z)
+- RED: u-living-docs (docs, 2026-12-13T03:58:21Z)
+- GREEN: u-living-docs (docs, 2026-12-13T03:58:45Z)
+- Done: u-living-docs (docs, inline, none, 2026-12-13T03:58:46Z)
+- Deviation: the units u-open-block, u-kinds, and u-close share one suite, `test-0000891-req-001-003-mark-open-block.sh`. REQ-004 and REQ-005 share `test-0000891-req-004-005-template-and-skill-text.sh`. The plan named one suite for each unit.
+- Baseline: the agent stopped the baseline run at 2026-12-13T03:59:00Z, because it ran in the worktree while files changed. `baseline-failures.md` holds `None.` The chart decision leaves the full run to CI.
+- Tests run: full suite: not run locally, left to CI per the chart decision (2026-12-13T03:59:00Z)
 
 ---
 
