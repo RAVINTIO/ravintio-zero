@@ -183,6 +183,7 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- CI duration: 420s (run 49113285449, 2026-12-13T13:14:08Z)
 - Complete: P4 (2026-12-13T13:05:39Z)
 
 ---
