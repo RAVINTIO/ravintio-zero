@@ -15,6 +15,8 @@ theme: "plan"
 
 **Date filed:** 2026-12-13
 
+**Source retrospective:** `plan/retrospectives/0000885-refused-writes-and-strict-mode-2026-12-13.md`
+
 ---
 
 ## Problem
