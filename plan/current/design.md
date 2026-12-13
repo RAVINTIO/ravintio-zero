@@ -11,7 +11,7 @@
   - US-001: As a coordinator, I reserve an id that no other tree of the run holds, so that two sessions never file one id.
   - US-002: As a coordinator, I get a refusal that names an open entry with the same slug, so that a step never refiles an entry.
   - US-003: As a pack maintainer, I read the initiative branch and counter in one module, so that the status warning and the reservation never disagree.
-  - US-004: As a coordinator, I rerun the renumber helper, so that a failed run finishes with no lost edit.
+  - US-004: As a coordinator, I run the renumber helper, so that it loses no edit and names the ids of a failed run.
   - US-005: As a pack maintainer, I rely on scripts that refuse unsafe input, so that a symlink does no harm.
 - Acceptance criteria confirmed: 4
 - Constraints: Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. Each fix refuses more input and never less.
@@ -43,7 +43,7 @@
 - docs/
 
 ## Scope
-- In: Sibling worktree counters in `reserve-id.mjs`. A slug filing check and its skill line. A shared initiative branch module. The 0000777 hardening of `backlog-uncommitted.mjs` and the `origin` URL check in `reserve-id.mjs`. The 0000811 hardening of four scripts.
+- In: Sibling worktree counters in `reserve-id.mjs`. A slug filing check and its skill line. A shared initiative branch module. The 0000777 hardening of `backlog-uncommitted.mjs` and the `origin` URL check in both id scripts. A failed renumber names its old and new ids, and a second run does not finish it. The 0000811 hardening of four scripts.
 - Out: Findings S-007 to S-009 of 0000739. Any change that lets a guard pass more input.
 - Deferred: Nothing deferred.
 
@@ -69,8 +69,11 @@ None
 | REQ-001 - sibling counters in reserve-id | ravintio-implement | Script change with a suite |
 | REQ-002 - slug filing check | ravintio-implement | New script, skill line, and suite |
 | REQ-003 - shared branch module | ravintio-implement | Refactor under existing suites |
-| REQ-004 - renumber helper hardening | ravintio-implement | Script change with suites |
-| REQ-005 - wait and queue script hardening | ravintio-implement | Script changes with suites |
+| REQ-004 - renumber helper reread, preview, and failure line | ravintio-implement | Script change with a suite |
+| REQ-005 - fetch and output safety | ravintio-implement | Script changes with a suite |
+| REQ-006 - id-collisions hardening | ravintio-implement | Script change with a suite |
+| REQ-007 - workflow file reads and poll clamp | ravintio-implement | Script changes with a suite |
+| REQ-008 - queue base value | ravintio-implement | Script change with a suite |
 
 ## Repo Instructions
 - Git permissions: fetch, pull, push, and `gh pr create` need no prompt. Merging into `main` and committing to `main` stay human-only.

@@ -65,3 +65,4 @@ Run mode: autonomous (2026-12-13T03:51:30Z, initiative step)
 - Backlog pickup: 0000867, 0000811, 0000775, and 0000777 pulled in. The commit deletes their folders and rebuilds the index.
 - Design confirmed: draft-accepted (initiative)
 - Complete: P0 (2026-12-13T03:52:08Z)
+- Deviation: the design scope read "finishes a failed rewrite on a second run" for S-004. The security report asks only for a failure line that names the old and new ids. The design, the brief, and the Skill Map now match that. The map lists eight requirements, because each holds at most three acceptance criteria.

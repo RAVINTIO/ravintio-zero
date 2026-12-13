@@ -19,7 +19,7 @@ Two sessions took backlog id 0000856 in one run, and a step refiled two entries 
 | Unique ids across trees | As a coordinator, I reserve an id that no other tree of the run holds, so that two sessions never file one id. | must-have | 1 |
 | Refuse a repeated slug | As a coordinator, I get a refusal that names an open entry with the same slug, so that a step never refiles an entry. | must-have | 1 |
 | Shared branch read | As a pack maintainer, I read the initiative branch and counter in one module, so that the status warning and the reservation never disagree. | should-have | 1 |
-| Hardened renumber helper | As a coordinator, I run the renumber helper with no config fetch, no lost edit, and a clear preview, so that a renumber is safe to repeat. | must-have | 1 |
+| Hardened renumber helper | As a coordinator, I run the renumber helper with no config fetch, no lost edit, so that a renumber is safe to repeat. | must-have | 1 |
 | Hardened wait and queue scripts | As a pack maintainer, I rely on scripts that refuse unsafe input, so that a symlink or a flag value does no harm. | must-have | 1 |
 
 ## Target Architecture
@@ -43,7 +43,7 @@ Two sessions took backlog id 0000856 in one run, and a step refiled two entries 
 - A new filing check refuses a slug that an open entry holds, and `ravintio-file-backlog` runs it.
 - A new module holds the initiative branch pattern, the counter pattern, the branch read, and the git guards. `reserve-id.mjs` and `backlog-uncommitted.mjs` import it.
 - `backlog-uncommitted.mjs` rereads each file before its write and lists rewrites in the preview.
-- It finishes a failed rewrite on a second run. It ignores the local config for its fetch and widens its name filter.
+- A failed renumber names its old and new ids. The fetch ignores a local upload-pack setting, and the name filter covers Unicode format characters.
 - The hardening list of 0000811 in `id-collisions.mjs`, `pipeline-wait.mjs`, `initiative-activate.mjs`, and `initiative-queue.mjs`.
 
 ### Out of Scope
@@ -84,7 +84,7 @@ Two sessions took backlog id 0000856 in one run, and a step refiled two entries 
 
 **Cross-session continuity:** A renumber stops after the rename and before the rewrite.
 
-> A second run finishes the rewrite.
+> The failure line names each old and new id, so the coordinator can repair it by hand.
 
 ## Acceptance Criteria
 
