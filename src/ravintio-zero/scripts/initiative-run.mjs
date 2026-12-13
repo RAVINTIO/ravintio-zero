@@ -1383,12 +1383,13 @@ function checkPassed(c) {
 // Looks up the one open PR of the step branch and returns its number when the step may go to the
 // queue with no ready file (0000674, ADR-0362). It returns '' unless all of these hold. The PR base
 // is the initiative branch. The PR lists at least one check and every check passed. No PR file sits
-// under plan/current/. Any gh failure, other answer, or PR count but one returns ''. The branch goes to
+// under plan/current/. The pipeline wait then exits 0 for the PR head, so a partial check list never passes
+// (0000812, ADR-0401). Any gh failure, other answer, or PR count but one returns ''. The branch goes to
 // gh as one argument and never to a shell.
 function greenArchivedPr(root, featureId, base) {
   if (!FEATURE.test(featureId ?? '')) return '';
   const gh = process.env.RAVINTIO_GH_BIN || 'gh';
-  const r = spawnSync(gh, ['pr', 'list', '--head', `feat/${featureId}`, '--state', 'open', '--json', 'number,baseRefName,statusCheckRollup,files'], {
+  const r = spawnSync(gh, ['pr', 'list', '--head', `feat/${featureId}`, '--state', 'open', '--json', 'number,baseRefName,headRefOid,statusCheckRollup,files'], {
     cwd: root,
     encoding: 'utf8',
   });
@@ -1407,7 +1408,22 @@ function greenArchivedPr(root, featureId, base) {
   if (!Array.isArray(checks) || checks.length === 0 || !checks.every(checkPassed)) return '';
   const files = pr.files;
   if (!Array.isArray(files) || files.some((f) => typeof f?.path !== 'string' || f.path.startsWith('plan/current/'))) return '';
-  return n;
+  return pipelineFinished(root, featureId, pr.headRefOid) ? n : '';
+}
+
+// True when pipeline-wait.mjs exits 0 for the head commit. RAVINTIO_PIPELINE_WAIT_BIN replaces the script. The
+// wait gets 60 seconds, so the driver never blocks for the default hour. Any other exit, a bad commit, or a
+// script that cannot run gives false, and the resume rule applies. The arguments go as an array.
+function pipelineFinished(root, featureId, sha) {
+  if (typeof sha !== 'string' || !/^[0-9a-f]{40}$/i.test(sha)) return false;
+  const bin = process.env.RAVINTIO_PIPELINE_WAIT_BIN;
+  const command = bin ? [bin] : [process.execPath, join(dirname(fileURLToPath(import.meta.url)), 'pipeline-wait.mjs')];
+  const r = spawnSync(command[0], [...command.slice(1), '--branch', `feat/${featureId}`, '--sha', sha], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, PIPELINE_WAIT_SECONDS: '60' },
+  });
+  return !r.error && r.status === 0;
 }
 
 // Writes the ready file of a step with the PR number. Refuses a symlink in the control area.
