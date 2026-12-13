@@ -11,7 +11,7 @@ summary: "The steps of a feature run and of an initiative."
 3. The orchestrator writes its findings about the repository to `plan/current/discovery.md`.
 4. The orchestrator asks one question at a time and logs each answer in the build log.
 5. The human picks the run mode and speed, then confirms the design in `plan/current/design.md`.
-6. The plan skill writes a P1 plan. It lists tests at risk, free skill lines, and guard bypass forms, heredocs included.
+6. The plan skill writes a P1 plan. It lists tests at risk, free skill lines, and guard bypass forms.
 7. The plan skill writes the story map and the scope.
 8. The plan skill writes the risk register and the glossary.
 9. The plan skill writes a proposed ADR in `docs/adr/` for each significant decision.
@@ -54,7 +54,7 @@ summary: "The steps of a feature run and of an initiative."
 13. The initiative skill brings each open decision to the human.
 14. The step session raises a pull request into the initiative branch in I-D Advance.
 15. The step session waits for the pipeline, then archives its plan.
-16. The step session pushes the closing commit.
+16. The step session merges, then pushes the closing commit.
 17. The step session writes the pull request number to its `ready` file after CI passes again.
 18. The merge queue sets the version and squash-merges the step pull request.
 19. The merge queue tags the merge commit.

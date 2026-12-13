@@ -119,6 +119,8 @@ A PR into `main` comes from a `chore/*`, `hotfix/*`, or `initiative/*` branch. A
 
 <!-- rule: rm-ship-initiative-ready --> The step never edits the chart and never merges. It writes `ready` only after every check on the closing push passed and `pipeline-wait.mjs` exited 0 for that head. A pending or failed check means no `ready`. If `pipeline-wait.mjs` exits 2 with `conflict:`, the step merges the initiative branch into the PR branch, pushes, and runs the wait again. After green CI, it hands the PR to the merge queue, as I-D Advance describes. If `RAVINTIO_INITIATIVE_QUEUE` is `1`, it runs `node ravintio-zero/scripts/initiative-ready.mjs --pr {n}`, which writes the PR number to `$RAVINTIO_INITIATIVE_CONTROL/ready` and prints `I-D Advance: Ready: PR #{n}`, and ends. Writing `ready` is the last action of the step. The helper reads the file back and fails on a mismatch. A failed read-back means `I-D Advance: Blocked: ready file not written for PR #{n}`, never `Ready:`. Otherwise it runs `node ravintio-zero/scripts/merge-queue.mjs run --step {step} --pr {n}`.
 
+<!-- rule: rm-ship-closing-refresh --> Before the closing push, the step runs `git fetch origin`. If `origin/initiative/{id}-{slug}` is not an ancestor of `HEAD`, it merges that branch, runs `id-collisions.mjs` and `backlog-index.mjs`, and commits what they change. It then pushes once.
+
 <!-- rule: rm-ship-initiative-plain-merge --> The queue merges with this plain line. `{n}` is the literal PR number from the `gh pr create` output. A merge line takes no command substitution, variables, or pipes, or `merge-guard` cannot confirm the squash and blocks it.
 
 <!-- rule: rm-ship-initiative-merge-line -->

@@ -35,6 +35,10 @@ a helper in `helpers/assert.sh`. See section 8 of `standards/testing-standards.m
 
 Setup copies only committed pack and override files, so a suite that runs `setup.sh` commits the pack in its workspace first. Call `commit_workspace_pack "$ws"` from `helpers/assert.sh` after the copy and after any file you plant in `ravintio-zero/` or `ravintio-overrides/`. The PowerShell helper `Invoke-Setup` commits before each run. `Save-WorkspacePack` does the same on request.
 
+## Pipeline wait stub
+
+`assert.sh` exports `MQ_PIPELINE_WAIT_BIN` and `RAVINTIO_PIPELINE_WAIT_BIN` with the path of `helpers/pipeline-wait-stub.sh`, unless the suite already sets them. The merge queue and the driver then run a stub that exits 0, so a fake `gh` never makes `pipeline-wait.mjs` wait for a real run (0000880). A suite that tests the wait sets its own stub.
+
 ## Git isolation
 
 Both runners give each suite a temporary global git config that holds `user.useConfigOnly = true`. They hide the system config and clear the author, committer, and `EMAIL` variables (0000462, ADR-0303). A commit with no identity then fails on a developer machine, as it does on a CI runner. A suite that commits sets `-c user.name` and `-c user.email` in its own git call. `helpers/git-isolation.sh` holds `isolate_git_env` and `remove_git_isolation` for the Bash runner. `run-tests.ps1` sets the same variables.

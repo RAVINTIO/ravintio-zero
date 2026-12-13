@@ -163,6 +163,11 @@ orch_combined() {
 
 _ASSERT_PACK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
+# A suite that runs the merge queue or the driver gets a passing wait stub by default (0000880), so a
+# fake gh never makes pipeline-wait.mjs wait for a real run. A suite that tests the wait sets its own.
+export MQ_PIPELINE_WAIT_BIN="${MQ_PIPELINE_WAIT_BIN-$_ASSERT_PACK_ROOT/tests/helpers/pipeline-wait-stub.sh}"
+export RAVINTIO_PIPELINE_WAIT_BIN="${RAVINTIO_PIPELINE_WAIT_BIN-$_ASSERT_PACK_ROOT/tests/helpers/pipeline-wait-stub.sh}"
+
 # orch_section "<heading>" prints one section from SKILL.md, the orchestrator
 # references, and the roadmap standards. A section runs from its heading to the
 # next heading of the same or higher level. Headings inside fenced code do not

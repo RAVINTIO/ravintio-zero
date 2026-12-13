@@ -1,6 +1,6 @@
 ---
-version: "0.212.0"
-feature: "0000877-skill-line-cap-leaves-headroom"
+version: "0.213.0"
+feature: "0000880-closing-push-waits-for-the-pipeline-run"
 updated: "2026-12-13"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-13"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.212.0` |
-| Last feature | `0000877-skill-line-cap-leaves-headroom` |
+| Version | `0.213.0` |
+| Last feature | `0000880-closing-push-waits-for-the-pipeline-run` |
 | Updated | `2026-12-13` |
 
 ## What this is

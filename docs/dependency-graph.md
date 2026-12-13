@@ -21,6 +21,7 @@ graph TD
         DRIVER["scripts/initiative-run.mjs"]
         CHART["scripts/initiative-chart.mjs"]
         QUEUE["scripts/merge-queue.mjs"]
+        PIPEWAIT["scripts/pipeline-wait.mjs"]
         LABELS["scripts/initiative-labels.mjs"]
         STOPS["scripts/step-stops.mjs"]
         ATTRIB["scripts/check-attribution.mjs"]
@@ -75,6 +76,8 @@ graph TD
     DRIVER -->|"imports the chart parser"| CHART
     DRIVER -->|"runs one ready PR at a time"| QUEUE
     QUEUE --> GH
+    QUEUE -->|"waits for the pipeline run"| PIPEWAIT
+    DRIVER -->|"waits before it queues a green PR"| PIPEWAIT
     SKILLS -->|"orchestrator loads on demand"| REFS
     SKILLS -->|"ship runs at Steps 5 and 9"| METRICS
     METRICS -->|"reads thresholds"| STANDARDS
