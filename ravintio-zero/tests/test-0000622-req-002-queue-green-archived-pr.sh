@@ -24,13 +24,13 @@ base="initiative/0000050-demo"
 ok='{"status":"COMPLETED","conclusion":"SUCCESS"}'
 archived='{"path":"plan/_archive/0000051-s1-2026-11-29/build-report.md"}'
 case "${GH_MODE:-green}" in
-  green) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"statusCheckRollup\":[$ok,{\"state\":\"SUCCESS\"}],\"files\":[$archived]}]" ;;
-  failing) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"statusCheckRollup\":[$ok,{\"status\":\"COMPLETED\",\"conclusion\":\"FAILURE\"}],\"files\":[$archived]}]" ;;
-  pending) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"statusCheckRollup\":[$ok,{\"status\":\"IN_PROGRESS\",\"conclusion\":\"\"}],\"files\":[$archived]}]" ;;
-  nochecks) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"statusCheckRollup\":[],\"files\":[$archived]}]" ;;
-  otherbase) echo "[{\"number\":77,\"baseRefName\":\"main\",\"statusCheckRollup\":[$ok],\"files\":[$archived]}]" ;;
-  current) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"statusCheckRollup\":[$ok],\"files\":[$archived,{\"path\":\"plan/current/build-log.md\"}]}]" ;;
-  two) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"statusCheckRollup\":[$ok],\"files\":[$archived]},{\"number\":78,\"baseRefName\":\"$base\",\"statusCheckRollup\":[$ok],\"files\":[$archived]}]" ;;
+  green) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok,{\"state\":\"SUCCESS\"}],\"files\":[$archived]}]" ;;
+  failing) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok,{\"status\":\"COMPLETED\",\"conclusion\":\"FAILURE\"}],\"files\":[$archived]}]" ;;
+  pending) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok,{\"status\":\"IN_PROGRESS\",\"conclusion\":\"\"}],\"files\":[$archived]}]" ;;
+  nochecks) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[],\"files\":[$archived]}]" ;;
+  otherbase) echo "[{\"number\":77,\"baseRefName\":\"main\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok],\"files\":[$archived]}]" ;;
+  current) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok],\"files\":[$archived,{\"path\":\"plan/current/build-log.md\"}]}]" ;;
+  two) echo "[{\"number\":77,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok],\"files\":[$archived]},{\"number\":78,\"baseRefName\":\"$base\",\"headRefOid\":\"0123456789abcdef0123456789abcdef01234567\",\"statusCheckRollup\":[$ok],\"files\":[$archived]}]" ;;
   none) echo '[]' ;;
   fail) exit 1 ;;
 esac
