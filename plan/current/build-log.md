@@ -154,7 +154,7 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 
 - Complete: P4 steps 1 to 3 before the PR (initiative order)
 - Rework: CI failed on PR 345 in 3 suites. The new helper `helpers/pipeline-wait-stub.sh` was not in the runner's known files, and the how-zero-works trace pinned steps 16 of the initiative list (2026-12-13T12:27:20Z)
-- Pin update: `how-zero-works-trace.tsv` re-recorded after the step 16 wording and the rule text changed (2026-12-13T12:27:20Z)
+- Postmortem: plan/postmortems/2026-12-13-ci-failed-on-unrun-pin-suites.md (2026-12-13T12:27:55Z)
 - Decision applied (initiative chart): CI fix inside the step's own scope (Step CI fixes: allowed)
 
 ## Summary (filled at ship, P4)
