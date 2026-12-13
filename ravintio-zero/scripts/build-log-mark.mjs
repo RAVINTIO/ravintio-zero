@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // Appends a RED, GREEN, or Done marker line to the build log (0000575 ADR-0348).
 //
-// Usage: node build-log-mark.mjs <RED|GREEN|Done> <unit> [--class C --tier T --effort E] [--log path]
+// Usage: node build-log-mark.mjs <RED|GREEN|Done|in-progress|tests-run|rework> <unit or text> [--class C --tier T --effort E] [--log path]
 // RED and GREEN take an optional --class. A unit with no executable check logs class docs (0000580).
 //
 // The script reads the clock and writes the time itself, so no session types one.
 //   RED, GREEN   - {KIND}: {unit} ({time}), or {KIND}: {unit} ({class}, {time}) with --class
 //   Done         - Done: {unit} ({class}, {tier}, {effort}, {time}). The three flags are required.
+//   in-progress  - In progress: {unit} ({time})
+//   tests-run    - Tests run: {text} ({time})
+//   rework       - Rework: {text} ({time})
 // The kind is not case sensitive. The default log is plan/current/build-log.md.
 // The line goes at the end of the open phase block, which is the last "### P<n>:" block with no
 // "Complete: P<n>" line (0000664 ADR-0401). With no open block it goes above the "---" divider that
@@ -18,7 +21,10 @@
 
 import { readFileSync, writeFileSync, lstatSync } from 'node:fs';
 
-const KINDS = { red: 'RED', green: 'GREEN', done: 'Done' };
+const KINDS = {
+  red: 'RED', green: 'GREEN', done: 'Done',
+  'in-progress': 'In progress', 'tests-run': 'Tests run', rework: 'Rework',
+};
 const CLASSES = ['content', 'code', 'test', 'config', 'docs'];
 
 function refuse(message) {
@@ -41,7 +47,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 if (positional.length === 0) refuse('Usage: build-log-mark.mjs <RED|GREEN|Done> <unit>');
-const kind = KINDS[positional[0].toLowerCase()];
+const kind = KINDS[positional[0].toLowerCase().replace(/ /g, '-')];
 if (!kind) refuse(`unknown kind ${positional[0]}`);
 const unit = positional.slice(1).join(' ').trim();
 if (!unit) refuse('the unit is missing');
@@ -58,6 +64,10 @@ if (kind === 'Done') {
   }
   if (!CLASSES.includes(flags.class)) refuse(`the class ${flags.class} is not one of ${CLASSES.join(', ')}`);
   line = `- Done: ${unit} (${flags.class}, ${flags.tier}, ${flags.effort}, ${time})`;
+} else if (kind === 'In progress' || kind === 'Tests run' || kind === 'Rework') {
+  // These kinds take free text in place of a unit and no flags (0000671, 0000780).
+  if (flags.class || flags.tier || flags.effort) refuse(`${kind} takes no --class, --tier, or --effort`);
+  line = `- ${kind}: ${unit} (${time})`;
 } else {
   line = `- ${kind}: ${unit} (${flags.class ? `${flags.class}, ` : ''}${time})`;
 }
