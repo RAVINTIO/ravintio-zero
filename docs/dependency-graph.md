@@ -99,6 +99,8 @@ graph TD
 
 **`gate-write.mjs` and `docs-check.mjs` share `docs-rules.mjs`.** The module parses doc manifests and holds each content rule.
 
+**`check-orchestrator-presence.mjs` reads three marker files.** It reads `plan/.orchestrator-ack`, `plan/.initiative-ack`, and `plan/.suite-running`. The strict banner names its cause from those files and never prints their content (ADR-0403).
+
 **Setup wires ten hooks into `.claude/settings.json`.** `gate-write`, `ratchet-check`, and `em-dash-guard` run on `PreToolUse` for Write and Edit. `merge-guard` runs on `PreToolUse` for Bash. `auto-trigger-orchestrator`, `check-orchestrator-presence`, and `check-design` run on `UserPromptSubmit`, in that order. `check-reply-prefix` and `check-reply-writing` run on `Stop`. `clock-context` runs on `PostToolUse`. Setup finds its own entries by module name on any matcher, and replaces a non-array event value with a warning.
 
 **`check-reply-writing.mjs` runs `initiative-ready.mjs`.** In a step session, a reply can claim `I-D Advance: Ready:`. The hook then starts the project root's copy of the script as a Node child process.

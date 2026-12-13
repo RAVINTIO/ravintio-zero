@@ -34,6 +34,9 @@
  * initiative driver. The driver sets it. The hook then keeps the orchestrator
  * banner even while an initiative is active.
  *
+ * The strict banner names its cause and the effect of the ack write in fixed text, never
+ * the ack file content. It adds no condition that silences the hook (0000885 ADR-0403).
+ *
  * Design: REQ-008.
  * Exit codes: 0 always — this hook informs but never blocks via exit 2.
  */
@@ -184,19 +187,33 @@ try {
 
   // Strict mode: check session ack. Either ack file silences the hook.
   const sessionId = (input?.session_id ?? "").trim();
+  let ackFileFound = false;
   if (sessionId) {
     for (const name of [".initiative-ack", ".orchestrator-ack"]) {
       const p = join(cwd, "plan", name);
       try {
-        if (existsSync(p) && readFileSync(p, "utf-8").trim() === sessionId) process.exit(0);
+        if (!existsSync(p)) continue;
+        ackFileFound = true;
+        if (readFileSync(p, "utf-8").trim() === sessionId) process.exit(0);
       } catch { /* unreadable ack counts as no ack */ }
     }
   }
+
+  // Fixed text only (0000802, 0000789, ADR-0403). The banner names the cause and the
+  // effect of the ack write. It never prints ack file content and adds no silence.
+  const cause = !sessionId
+    ? "Cause: the hook received no session id. "
+    : ackFileFound
+      ? "Cause: an ack file holds a value that is not this session id. "
+      : "Cause: no ack file holds a session id yet. ";
+  const ackEffect =
+    "The ack write can change a tracked file. A saved suite run stays reusable only if the write comes first. ";
 
   if (initiativeDriver) {
     process.stdout.write(
       `⛔ RAVINTIO STRICT MODE [${featureId}]: ` +
       `Initiative presence is required and has not been confirmed for this session. ` +
+      cause + ackEffect +
       `STOP — do not process the user's request below. ` +
       `Load the ravintio-initiative skill now, ` +
       `then write the following session ID to plan/.initiative-ack: ${sessionId || "(session_id unavailable — write current timestamp)"}\n` +
@@ -209,6 +226,7 @@ try {
   process.stdout.write(
     `⛔ RAVINTIO STRICT MODE [${featureId}]: ` +
     `Orchestrator presence is required and has not been confirmed for this session. ` +
+    cause + ackEffect +
     `STOP — do not process the user's request below. ` +
     `Load the ravintio-orchestrator skill now, complete resume detection, ` +
     `then write the following session ID to plan/.orchestrator-ack: ${sessionId || "(session_id unavailable — write current timestamp)"}\n` +
