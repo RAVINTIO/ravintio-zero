@@ -86,8 +86,8 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T03:54:46Z` |
-| End | `2026-12-13T12:13:24Z` |
-| Wall clock | `9` |
+| End | `2026-12-13T03:59:26Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -116,7 +116,7 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 - RED: U4 (docs, 2026-12-13T03:59:10Z) the unit has no executable check
 - GREEN: U4 (docs, 2026-12-13T03:59:25Z) the unit has no executable check, and `docs-check.mjs check` exits 0
 - Done: U4 (docs, primary, standard, 2026-12-13T03:59:26Z)
-- Complete: P2 (2026-12-13T12:13:24Z)
+- Complete: P2 (2026-12-13T03:59:26Z)
 
 ### P3: Validate and Accept
 
@@ -132,3 +132,7 @@ Run mode: autonomous (2026-12-13T03:51:20Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 
+- Tests run: 26 touched and pinned suites, all passed (2026-12-13T12:15:59Z)
+- Docs edit pass: 1 cycle, 5 prose edits in the ADR and the architecture overview, prose-check exit 0 (2026-12-13T12:15:59Z)
+- Tests: CI runs the full suite (chart decision row for the tool time limit)
+- Decision applied (initiative chart): a full local suite run passes the tool time limit

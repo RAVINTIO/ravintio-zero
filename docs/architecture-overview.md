@@ -216,7 +216,7 @@ An initiative is a chain of feature steps that the human approves once. The stan
 
   After each push it waits until GitHub shows the pushed head, then for CI on that head. Before the squash it waits until GitHub reports the PR mergeable, and it retries a "not mergeable" refusal once. While `gh pr checks` lists no check, the CI wait reads `mergeable`. It stops on `CONFLICTING`, because GitHub starts no workflow for a conflicting PR. `scripts/pipeline-wait.mjs` also exits 2 on a conflicting PR, and the step then merges the initiative branch and pushes again. It also stops if no check appears within `MQ_NOCHECKS_MS`. A step reads `mergeable` before its own CI poll and merges the initiative branch if the PR conflicts (ADR-0311).
 
-  After every listed check passes, the queue runs `scripts/pipeline-wait.mjs` for the head. It stops on any exit but 0, so a partial check list cannot pass (ADR-0401). The driver does the same before it queues a green archived PR, with a limit of 60 seconds. `MQ_PIPELINE_WAIT_BIN` and `RAVINTIO_PIPELINE_WAIT_BIN` replace the script in suites.
+  After every listed check passes, the queue runs `scripts/pipeline-wait.mjs` for the head. It stops on any exit but 0, so a partial check list cannot pass (ADR-0401). The driver does the same before it queues a green archived PR, and waits at most 60 seconds. Suites replace the script with `MQ_PIPELINE_WAIT_BIN` or `RAVINTIO_PIPELINE_WAIT_BIN`.
 
   Before the closing push, the step fetches the initiative branch and merges it if it has moved. Another step's merge then leaves no stale index in that push.
 

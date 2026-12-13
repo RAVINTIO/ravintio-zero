@@ -15,11 +15,11 @@ version: "0.1.0"
 
 ## Context
 
-ADR-0392 made a step wait for the pipeline run of its PR head. The merge queue and the driver still judge the listed checks only. After a version push, GitHub can list the early checks before the pipeline run lists a job, so a partial list can pass.
+ADR-0392 made a step wait for the pipeline run of its PR head. The merge queue and the driver still judge the listed checks only. After a version push, GitHub can list the early checks first. The pipeline run lists its jobs later. A partial list can then pass.
 
 ## Decision
 
-`waitForChecks` in `merge-queue.mjs` and `greenArchivedPr` in `initiative-run.mjs` run `pipeline-wait.mjs` with the head branch and commit after their check wait. Only exit 0 passes. `MQ_PIPELINE_WAIT_BIN` and `RAVINTIO_PIPELINE_WAIT_BIN` replace the script path for tests. The driver limits its wait to 60 seconds.
+`waitForChecks` in `merge-queue.mjs` and `greenArchivedPr` in `initiative-run.mjs` run `pipeline-wait.mjs` with the head branch and commit after their check wait. Only exit 0 passes. Tests replace the script path with `MQ_PIPELINE_WAIT_BIN` or `RAVINTIO_PIPELINE_WAIT_BIN`. The driver waits at most 60 seconds.
 
 ## Alternatives Considered
 
