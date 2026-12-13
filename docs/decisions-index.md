@@ -109,17 +109,17 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0093](adr/0093-restore-continuous-run-p1-p3.md) | Restore continuous_run exception for P1-P3 gates | accepted |
 | [ADR-0094](adr/0094-product-yml-for-single-component-projects.md) | product.yml Extended to Single-Component Projects as Declared Product ID Home | accepted |
 | [ADR-0095](adr/0095-ship-agent-pr-footer-default-off.md) | Ship-agent PR footer default-off, opt-in via repo instruction | accepted |
-| [ADR-0096](adr/0096-setup-config-overrides-precedence.md) | Setup config overrides precedence | proposed |
+| [ADR-0096](adr/0096-setup-config-overrides-precedence.md) | Setup config overrides precedence | accepted |
 | [ADR-0097](adr/0097-scope-lock-default-drafted-batch-presented.md) | Scope Lock Default-Drafted, Batch-Presented Answers | accepted |
 | [ADR-0098](adr/0098-product-yml-live-component-versions.md) | product.yml components[] as Path Pointers, Not Cached Versions | accepted |
 | [ADR-0099](adr/0099-telemetry-emit-event-receipt-backstop.md) | Telemetry emit_event receipt backstop | accepted |
 | [ADR-0100](adr/0100-framework-update-policy-p0-step.md) | Framework Update Policy as a new P0 step, not a migrator extension | accepted |
 | [ADR-0101](adr/0101-skill-scope-principle.md) | Skill-scope principle — does this skill earn its place | accepted |
 | [ADR-0102](adr/0102-minimal-phase-1-artifact-set.md) | Minimal default Phase 1 artifact set | accepted |
-| [ADR-0103](adr/0103-network-level-retry-semantics.md) | Network-level retry semantics for telemetry emission | proposed |
-| [ADR-0104](adr/0104-shared-module-placement-and-install-topology.md) | Shared module placement and install topology | proposed |
-| [ADR-0105](adr/0105-em-dash-guard-attachment-point-and-bypass.md) | Em dash guard attachment point and bypass | proposed |
-| [ADR-0106](adr/0106-self-modification-sequencing.md) | Self-modification sequencing for hook extraction and reinstall | proposed |
+| [ADR-0103](adr/0103-network-level-retry-semantics.md) | Network-level retry semantics for telemetry emission | accepted |
+| [ADR-0104](adr/0104-shared-module-placement-and-install-topology.md) | Shared module placement and install topology | accepted |
+| [ADR-0105](adr/0105-em-dash-guard-attachment-point-and-bypass.md) | Em dash guard attachment point and bypass | accepted |
+| [ADR-0106](adr/0106-self-modification-sequencing.md) | Self-modification sequencing for hook extraction and reinstall | accepted |
 | [ADR-0107](adr/0107-claude-code-only-target.md) | Claude Code is the only supported tool target | accepted |
 | [ADR-0108](adr/0108-five-phase-contract.md) | Five-phase pipeline contract and skill consolidation | accepted |
 | [ADR-0109](adr/0109-rename-and-product-identity.md) | Folder rename and product identity | accepted |
@@ -328,7 +328,7 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0312](adr/0312-renumber-colliding-ids-in-the-merge-queue.md) | Renumber colliding ids in the merge queue | accepted |
 | [ADR-0313](adr/0313-regenerate-in-a-separate-commit.md) | Regenerate in a separate commit after every base merge | accepted |
 | [ADR-0314](adr/0314-coordinator-status-view-and-events.md) | Coordinator status view and event notices | accepted |
-| [ADR-0315](adr/0315-coordinator-merge-command.md) | A coordinator merge command | proposed |
+| [ADR-0315](adr/0315-coordinator-merge-command.md) | A coordinator merge command | accepted |
 | [ADR-0316](adr/0316-check-decision-rows-in-the-build-log.md) | Check the Decisions rows in the build log | accepted |
 | [ADR-0317](adr/0317-coordinator-task-scripts.md) | Coordinator task scripts and a shell section | accepted |
 | [ADR-0318](adr/0318-question-asks-the-human.md) | Question asks the human something | accepted |
@@ -346,7 +346,7 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0330](adr/0330-uninstall-from-manifest-and-markers.md) | Uninstall from manifest and markers | accepted |
 | [ADR-0331](adr/0331-baseline-by-suite-name.md) | Baseline failures match by suite name | accepted |
 | [ADR-0332](adr/0332-clean-clone-by-script.md) | Clean clone through a script | accepted |
-| [ADR-0333](adr/0333-coordinator-skip-uses-env-marker-and-lock.md) | Coordinator skip uses env marker and lock | proposed |
+| [ADR-0333](adr/0333-coordinator-skip-uses-env-marker-and-lock.md) | Coordinator skip uses env marker and lock | accepted |
 | [ADR-0334](adr/0334-postmortem-coverage-by-count.md) | Postmortem coverage by line | accepted |
 | [ADR-0335](adr/0335-queue-polls-checks-json.md) | Queue polls checks as JSON | accepted |
 | [ADR-0336](adr/0336-shared-brand-guard-allowlist.md) | One brand guard allowlist file | accepted |
@@ -367,8 +367,8 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0351](adr/0351-check-phase-start-against-first-commit.md) | Check each phase Start against its first artifact commit | accepted |
 | [ADR-0352](adr/0352-step-sessions-use-a-private-temp-folder.md) | Step sessions use a private temp folder | accepted |
 | [ADR-0355](adr/0355-check-marker-order-in-the-build-log.md) | Check marker order in the build log | accepted |
-| [ADR-0354](adr/0354-delivery-archives-driver-state-in-the-git-folder.md) | Delivery archives driver state in the git folder | proposed |
-| [ADR-0353](adr/0353-docs-class-for-units-with-no-test.md) | Docs class for units with no test | proposed |
+| [ADR-0354](adr/0354-delivery-archives-driver-state-in-the-git-folder.md) | Delivery archives driver state in the git folder | accepted |
+| [ADR-0353](adr/0353-docs-class-for-units-with-no-test.md) | Docs class for units with no test | accepted |
 | [ADR-0356](adr/0356-background-suite-runs-name-a-long-timeout.md) | Background suite runs name a long timeout | accepted |
 | [ADR-0358](adr/0358-anchor-edit-cause-in-test-impact-scan.md) | Anchor edit cause in the test impact scan | accepted |
 | [ADR-0357](adr/0357-sentinel-gets-its-own-call.md) | The sentinel gets its own call | accepted |
@@ -380,7 +380,7 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0364](adr/0364-marker-inside-phase-block.md) | Marker inside the phase block | accepted |
 | [ADR-0367](adr/0367-setup-refuses-boot-file-link.md) | Setup refuses a link at the boot file path | accepted |
 | [ADR-0366](adr/0366-done-fields-any-order-and-early-check.md) | Done fields in any order and an early unit check | accepted |
-| [ADR-0368](adr/0368-approval-commit-on-step-branch.md) | A human approval lands as a commit on the step branch | proposed |
+| [ADR-0368](adr/0368-approval-commit-on-step-branch.md) | A human approval lands as a commit on the step branch | accepted |
 | [ADR-0370](adr/0370-retrospective-check-and-ready-read-back.md) | Retrospective in every step and a ready read-back | accepted |
 | [ADR-0365](adr/0365-baseline-command-key.md) | Baseline command key in product.yml | accepted |
 | [ADR-0369](adr/0369-activate-waits-for-first-check.md) | Activation waits for the first CI check | accepted |
@@ -415,5 +415,5 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0399](adr/0399-docs-check-reads-paragraphs-and-triggers.md) | The docs check reads paragraph length, history words, and trigger reasons | accepted |
 | [ADR-0400](adr/0400-skill-rule-text-moves-to-references.md) | Rule text moves from large skills to reference files | accepted |
 | [ADR-0401](adr/0401-queue-and-driver-wait-for-the-pipeline-run.md) | The merge queue and the driver wait for the pipeline run | accepted |
-| [ADR-0402](adr/0402-queue-reads-runs-when-checks-stall.md) | The queue reads runs when checks stall | proposed |
-| [ADR-0403](adr/0403-restart-commits-tracked-changes-first.md) | A restart commits tracked changes before the tip merge | proposed |
+| [ADR-0402](adr/0402-queue-reads-runs-when-checks-stall.md) | The queue reads runs when checks stall | accepted |
+| [ADR-0403](adr/0403-restart-commits-tracked-changes-first.md) | A restart commits tracked changes before the tip merge | accepted |

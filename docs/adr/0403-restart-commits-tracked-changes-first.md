@@ -1,7 +1,7 @@
 ---
 title: "ADR 0403: A restart commits tracked changes before the tip merge"
 summary: "The driver commits uncommitted tracked changes of a step worktree before it merges the initiative tip."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

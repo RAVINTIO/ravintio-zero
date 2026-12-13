@@ -1,7 +1,7 @@
 ---
 title: "ADR 0402: The queue reads runs when checks stall"
 summary: "When no check appears or a check stays pending, the queue reads the workflow runs of the head commit and acts once."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
