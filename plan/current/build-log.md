@@ -28,8 +28,8 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T01:44:54Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-13T01:46:26Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -58,6 +58,14 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 - Adoption mode: standard-iterative (signal: `plan/_archive/` holds prior runs and `src/` holds source).
 - Skills inbox: empty.
 - Pending migrations: none found.
+- Scope Lock Challenge, happy path: skills total at most 1620 lines and every rule suite passes [source: draft-accepted (initiative)]
+- Scope Lock Challenge, first-run path: not applicable, the change edits existing files [source: draft-accepted (initiative)]
+- Scope Lock Challenge, error path: a suite reads a moved rule by file path, so the step updates the pin [source: draft-accepted (initiative)]
+- Scope Lock Challenge, cross-session path: one commit per moved block, so a resume reads `git log` [source: draft-accepted (initiative)]
+- Version: last known 0.211.0, minor bump to plan with 0.212.0. P4 writes no version.
+- Backlog pickup: 0000787 pulled in and its folder deleted with the index rebuilt.
+- Design confirmed: draft-accepted (initiative)
+- Deviation: the chart says to move rules into references the skill already points to. Ship, implement, and validate hold none, so each gains one reference file and one pointer line.
 
 ---
 
