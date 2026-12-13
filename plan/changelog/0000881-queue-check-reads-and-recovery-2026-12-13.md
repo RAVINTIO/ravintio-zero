@@ -2,7 +2,7 @@
 
 **Feature:** Queue check reads and recovery
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 349
 
 ## What changed
 
