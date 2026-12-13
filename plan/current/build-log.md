@@ -135,14 +135,17 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T02:03:42Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-13T03:23:04Z` |
+| Wall clock | `79` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Tests run: clean clone of HEAD 2728c236, 640 feature suites passed, 0 failed (2026-12-13T03:23:04Z)
+- Docs edit pass: prose-check.mjs on two changed docs, exit 0. The agent ran it inline. The edits were small.
+- Complete: P3 (2026-12-13T03:23:04Z)
 
 - Suite output: the harness task file `b5pdfvxbg.output`, a clean clone of HEAD at 14003626, started 2026-12-13T02:03:42Z.
 
