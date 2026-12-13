@@ -115,6 +115,10 @@ Run mode: autonomous (2026-12-13T03:49:50Z, initiative step)
 - GREEN: u-template (2026-12-13T03:57:07Z)
 - Tests run: REQ-004: test-0000891-req-004-005-template-and-skill-text.sh (2026-12-13T03:57:07Z)
 - Done: u-template (content, inline, none, 2026-12-13T03:57:07Z)
+- RED: u-skill-form (2026-12-13T03:57:19Z)
+- GREEN: u-skill-form (2026-12-13T03:58:06Z)
+- Tests run: REQ-005: test-0000891-req-004-005-template-and-skill-text.sh, test-0000575-req-002-skill-wiring.sh (2026-12-13T03:58:07Z)
+- Done: u-skill-form (content, inline, none, 2026-12-13T03:58:07Z)
 
 ---
 
