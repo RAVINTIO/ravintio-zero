@@ -20,7 +20,7 @@ assert_rule orc-dispatch-backlog-filing "plan/backlog/{id}-{slug}/entry.md"
 assert_rule orc-dispatch-backlog-id "pre-computes the next available backlog ID" "Subagent self-lookup"
 
 for skill in ravintio-orchestrator ravintio-plan ravintio-implement ravintio-validate-and-accept; do
-  skill_content=$(cat "$ZERO_DIR/skills/$skill/SKILL.md")
+  skill_content=$(cat "$ZERO_DIR/skills/$skill/SKILL.md" "$ZERO_DIR/skills/$skill"/references/*.md 2>/dev/null)
   assert_contains "backlog" "$skill_content" "req-003: $skill references backlog guidance"
 done
 

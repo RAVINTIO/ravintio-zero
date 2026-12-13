@@ -100,6 +100,21 @@ Run mode: autonomous (2026-12-13T01:46:00Z, initiative step)
 | Notes | The agent builds the units inline, because they are small and share files. |
 - RED: u-move-blocks (2026-12-13T01:49:26Z)
 - RED: u-plan-rule (2026-12-13T01:49:26Z)
+- GREEN: u-move-blocks (2026-12-13T01:50:23Z)
+- GREEN: u-plan-rule (2026-12-13T01:50:23Z)
+- Pin update: test-0000006-build-assessment.sh: implement dispatch text moved to implement-dispatch.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000025-req-001-ship-agent-pr-footer.sh: ship Step 9 text moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000027-req-003-005-007-008-governance-docs.sh: implement documentation text moved to implement-docs.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000037-req-005-override-phase-names.sh: ship Step 9 text moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000042-req-002-gate-and-exception-stops.sh: ship Step 9 text moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000042-req-011-exception-stop-records-and-redaction.sh: ship Step 9 text moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000169-req-003-attribution-check-in-ship-and-ci.sh: ship Step 9 section moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000172-req-002-fast-batches.sh: implement Fast batch section moved to implement-dispatch.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000172-req-003-phase-timing.sh: ship Step 5 section moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000203-req-002-trigger-and-report.sh: ship Step 5 section moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000318-req-003-pr-number-before-squash.sh: ship Initiative steps section moved to ship-steps.md (2026-12-13T02:01:29Z)
+- Pin update: test-0000388-req-003-explicit-agreement.sh: the agree-explicit pointer moved with ship Step 9 (2026-12-13T02:01:29Z)
+- Pin update: test-0000392-req-004-pr-title-form.sh: ship Step 9 text moved to ship-steps.md (2026-12-13T02:01:29Z)
 
 ---
 

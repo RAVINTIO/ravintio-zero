@@ -14,7 +14,7 @@ CATALOGUE="$ZERO_DIR/skills/ravintio-orchestrator/references/orchestrator-skills
 SHIP="$ZERO_DIR/skills/ravintio-ship/SKILL.md"
 
 STOPS=$(orch_section "## Exception Stops")
-STEP5=$(awk '/^### Step 5: Build assessment/{f=1;next} /^### /{f=0} f' "$SHIP")
+STEP5=$(awk '/^### Step 5: Build assessment/{f=1;next} /^### /{f=0} f' "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")
 
 echo ""
 echo "=== req-002 AC-1: the orchestrator runs the skill after a Resolved line ==="

@@ -20,7 +20,7 @@ VAL="$ZERO_DIR/skills/ravintio-validate-and-accept/SKILL.md"
 SHIP="$ZERO_DIR/skills/ravintio-ship/SKILL.md"
 
 VAL_CONTENT="$(cat "$VAL")"
-SHIP_CONTENT="$(cat "$SHIP")"
+SHIP_CONTENT="$(cat "$SHIP" "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")"
 ORCH_CONTENT="$(orch_combined "$ZERO_DIR/skills/ravintio-orchestrator")"
 ORCH_CONTENT="$(cat "$ORCH_CONTENT")"
 

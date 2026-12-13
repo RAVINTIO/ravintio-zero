@@ -38,7 +38,7 @@ check "req-003 AC-2: Phase Invocation fills End and Wall clock when a phase comp
 
 # AC-3: ship Steps 3 and 5 name wall-clock time, Step 5 names run speed and not recorded
 s3="$(awk '/^### Step 3/{f=1;next} /^### /{f=0} f' "$SHIP")"
-s5="$(awk '/^### Step 5/{f=1;next} /^### /{f=0} f' "$SHIP")"
+s5="$(awk '/^### Step 5/{f=1;next} /^### /{f=0} f' "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")"
 ok=1
 if [ -n "$s3" ] && [ -n "$s5" ] \
   && printf '%s\n' "$s3" | grep -i 'wall-clock' >/dev/null \

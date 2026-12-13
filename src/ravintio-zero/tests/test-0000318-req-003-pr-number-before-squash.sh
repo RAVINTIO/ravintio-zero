@@ -22,7 +22,7 @@ echo "=== req-003 AC-1: ship orders the PR number before the squash ==="
 
 assert_rule shp-initiative-pr-number 'sets `**PR:**` to the PR number' 'commits' 'pushes it before it waits on CI' 'before the squash' 'never commits after the squash'
 # The merge line sits in a code block, so it has no rule anchor.
-INIT="$(section '## Initiative steps' "$SHIP")"
+INIT="$(section '## Initiative steps' "$SCRIPT_DIR/../skills/ravintio-ship/references/ship-steps.md")"
 assert_equals "yes" "$(has 'merge --squash --delete-branch {n}' "$INIT")" \
   "AC-1: the merge line stays"
 

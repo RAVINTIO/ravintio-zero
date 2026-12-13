@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-SHIP="$(cat "$ZERO_DIR/skills/ravintio-ship/SKILL.md")"
+SHIP="$(cat "$ZERO_DIR/skills/ravintio-ship/SKILL.md" "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")"
 POST="$(cat "$ZERO_DIR/skills/ravintio-postmortem/SKILL.md")"
 QUEUE="$ZERO_DIR/scripts/merge-queue.mjs"
 WORK="$(mktemp -d)"

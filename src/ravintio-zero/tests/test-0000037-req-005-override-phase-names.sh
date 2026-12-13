@@ -55,7 +55,7 @@ echo ""
 echo "=== req-005 (d): option [1] still matches the ship skill ==="
 
 # The option text sits in a code block, so it has no rule anchor.
-assert_contains "[1] Agent pushes + creates PR" "$(cat "$SHIP_SKILL")" \
+assert_contains "[1] Agent pushes + creates PR" "$(cat "$SHIP_SKILL" "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")" \
   "req-005 (d): ship skill option [1] is still the push and PR choice"
 
 print_summary

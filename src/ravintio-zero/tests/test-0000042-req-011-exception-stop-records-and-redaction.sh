@@ -20,7 +20,7 @@ REF="$ZERO_DIR/pipeline-reference.md"
 FLOW="$ZERO_DIR/workflows/feature-pipeline.md"
 
 STOPS="$(orch_section '## Exception Stops')"
-SHIP_CONTENT="$(cat "$SHIP")"
+SHIP_CONTENT="$(cat "$SHIP" "$ZERO_DIR/skills/ravintio-ship/references/ship-steps.md")"
 CRED_MSG='Blocked: possible credential in {path}. Remove it or confirm it is not a secret.'
 
 echo ""
