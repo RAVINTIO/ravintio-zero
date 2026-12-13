@@ -1,0 +1,83 @@
+---
+title: "Build Log - 0000878-stop-lines-and-the-step-lifecycle"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000878-stop-lines-and-the-step-lifecycle
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000878-stop-lines-and-the-step-lifecycle` |
+| Pipeline start | `2026-12-13T03:49:20Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+Run mode: autonomous (2026-12-13T03:51:00Z, initiative step)
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T03:49:20Z` |
+| End | `2026-12-13T03:52:30Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Baseline run started in a clean clone at 2026-12-13T03:49:40Z. Output in `/tmp/step2-baseline.out`.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check
+- Decision applied (initiative chart): An entry is already done
+- Decision applied (initiative chart): A step adds skill lines past the cap
+- Adoption mode: standard-iterative (signal: `plan/_archive/` holds prior runs and `src/` holds source).
+- Skills inbox: empty.
+- Pending migrations: none apply.
+- Version: last known 0.212.0, minor bump to plan with 0.213.0. P4 writes no version.
+- Backlog pickup: 0000854, 0000866, and 0000869 pulled in and their folders deleted with the index rebuilt.
+- Scope Lock Challenge, happy path: a timed `Resolved:` line clears a stop. A session that wrote its `result` ends within one poll [source: draft-accepted (initiative)]
+- Scope Lock Challenge, first-run path: not applicable, the change edits existing scripts [source: draft-accepted (initiative)]
+- Scope Lock Challenge, error path: a failed process-list read leaves the child to exit on its own [source: draft-accepted (initiative)]
+- Scope Lock Challenge, cross-session path: a restarted driver reads the log, and the status script names an ended session [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+- Complete: P0 (2026-12-13T03:52:30Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `` |
+| Total wall clock | `` |
+| Total agents spawned | `` |
+| Total MCP calls | `` |
+| Phases using parallelism | `` |
+| Primary tier agent calls | `` |
+| Cheaper tier agent calls | `` |
+| Self-corrections | `` |
+| Phases skipped | `` |
