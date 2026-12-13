@@ -79,10 +79,12 @@ Free lines under the cap: not applicable, no unit edits a `SKILL.md`.
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 queue reads runs (REQ-001, REQ-002) | none | `merge-queue.mjs`, its suite, in both trees | 1 | none | none |
-| U3 restart saves changes (REQ-004) | none | `initiative-run.mjs`, its suite, in both trees | 1 | none | none |
-| U2 billing failure (REQ-003) | U1 | `billing-failure.mjs`, `merge-queue.mjs`, `initiative-activate.mjs`, its suite, in both trees | 2 | It edits `merge-queue.mjs` after U1 | none |
-| U4 rule text and living docs | U1, U2, U3 | `roadmap-standards.md` in both trees, `docs/` pages | 3 | It describes the finished behaviour | none |
+| U1 | none | `src/ravintio-zero/scripts/merge-queue.mjs`, `ravintio-zero/scripts/merge-queue.mjs`, `src/ravintio-zero/tests/test-0000881-req-001-002-queue-reads-runs.sh`, `ravintio-zero/tests/test-0000881-req-001-002-queue-reads-runs.sh` | 1 | none | none |
+| U3 | none | `src/ravintio-zero/scripts/initiative-run.mjs`, `ravintio-zero/scripts/initiative-run.mjs`, `src/ravintio-zero/tests/test-0000881-req-004-restart-saves-changes.sh`, `ravintio-zero/tests/test-0000881-req-004-restart-saves-changes.sh` | 1 | none | none |
+| U2 | U1 | `src/ravintio-zero/scripts/billing-failure.mjs`, `ravintio-zero/scripts/billing-failure.mjs`, `src/ravintio-zero/scripts/initiative-activate.mjs`, `ravintio-zero/scripts/initiative-activate.mjs`, `src/ravintio-zero/scripts/merge-queue.mjs`, `ravintio-zero/scripts/merge-queue.mjs`, `src/ravintio-zero/tests/test-0000881-req-003-billing-failure.sh`, `ravintio-zero/tests/test-0000881-req-003-billing-failure.sh` | 2 | It edits `merge-queue.mjs` after U1 | none |
+| U4 | U1, U2, U3 | `src/ravintio-zero/standards/roadmap-standards.md`, `ravintio-zero/standards/roadmap-standards.md`, `docs/about.md` | 3 | It describes the finished behaviour | none |
+
+U1 is the queue reads unit. U2 is the billing failure unit. U3 is the restart saves changes unit. U4 is the rule text and living docs unit.
 
 ## Assumptions
 

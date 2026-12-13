@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-13T13:01:51Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-13T13:04:30Z` |
+| Wall clock | 3 |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -54,3 +54,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry of step 5 offers one
 - Decision not applicable (initiative chart): An entry is already done: the four entries all need a build
 - Decision applied (initiative chart): A step adds skill lines past the cap
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-13T13:04:30Z` |
+| End | `2026-12-13T13:05:43Z` |
+| Wall clock | 2 |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Subagents skipped: the artifacts are small and share one context. Plan gate self-confirmed by the initiative chart. |
