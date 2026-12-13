@@ -711,7 +711,48 @@ function sandboxDirs(cwd, tempDir, extra = []) {
   return [resolve(cwd), ...(ran0(common) ? [common.stdout.trim()] : []), ...extra, tempDir];
 }
 
-// Runs one claude -p session for the step. With a session id it adds --resume and the continue
+// A session that printed its result event may keep a child process, such as a wait loop. The driver
+// gives the session RESULT_GRACE_MS to exit, then stops the child and its descendants (0000878).
+// RAVINTIO_RESULT_GRACE_MS replaces the grace period, so a test can use a short one.
+const GRACE_ENV = process.env.RAVINTIO_RESULT_GRACE_MS;
+const RESULT_GRACE_MS = GRACE_ENV && Number(GRACE_ENV) >= 0 ? Number(GRACE_ENV) : 5000;
+const KILL_WAIT_MS = 3000;
+
+// The pids below a root pid, from one `ps -axo pid=,ppid=` read. A failed read gives [].
+function descendantsOf(rootPid) {
+  const r = spawnSync('ps', ['-axo', 'pid=,ppid='], { encoding: 'utf8' });
+  if (r.status !== 0 || typeof r.stdout !== 'string') return [];
+  const kids = new Map();
+  for (const line of r.stdout.split('\n')) {
+    const m = /^\s*(\d+)\s+(\d+)\s*$/.exec(line);
+    if (!m) continue;
+    if (!kids.has(Number(m[2]))) kids.set(Number(m[2]), []);
+    kids.get(Number(m[2])).push(Number(m[1]));
+  }
+  const found = [];
+  const queue = [rootPid];
+  while (queue.length > 0) {
+    for (const pid of kids.get(queue.shift()) ?? []) {
+      if (found.includes(pid)) continue;
+      found.push(pid);
+      queue.push(pid);
+    }
+  }
+  return found;
+}
+
+// Sends a signal to a pid and ignores a pid that has already gone.
+function signalPid(pid, sig) {
+  try {
+    process.kill(pid, sig);
+  } catch {
+    // The process ended.
+  }
+}
+
+// Runs one claude -p session for the step. A session that printed its result event and has not exited
+// after RESULT_GRACE_MS ends: the driver stops the child and its descendants and resolves with code 0
+// for a result without is_error (0000878). With a session id it adds --resume and the continue
 // prompt. Returns the exit status and the last session_id the child printed, or '' if none.
 // The concurrent driver passes opts.cwd, the step worktree, and opts.env, the extra variables.
 // opts.watch runs on each stdout chunk, once a second, and once after the child ends.
@@ -740,6 +781,35 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
     let rest = '';
     let reply = '';
     let pending = '';
+    let forced = false;
+    let resultFailed = false;
+    let graceTimer = null;
+    let finished = false;
+    const finish = (code, signal) => {
+      if (finished) return;
+      finished = true;
+      clearInterval(timer);
+      clearTimeout(graceTimer);
+      watch();
+      for (const m of rest.matchAll(SESSION_FIELD)) session = m[1];
+      readReply(pending);
+      // A session that the driver ended after a good result counts as a clean exit (0000878).
+      if (forced && !resultFailed) resolveStep({ code: 0, signal: null, session, reply });
+      else resolveStep({ code: forced && code === null ? 1 : code, signal: forced ? null : signal, session, reply });
+    };
+    // Stops the child and its descendants. The descendants come from the process tree below the child.
+    const endSession = () => {
+      if (finished || child.exitCode !== null || child.signalCode !== null) return;
+      forced = true;
+      const tree = descendantsOf(child.pid);
+      for (const pid of [...tree, child.pid]) signalPid(pid, 'SIGTERM');
+      setTimeout(() => {
+        for (const pid of [...tree, child.pid]) signalPid(pid, 'SIGKILL');
+        child.stdout.destroy();
+        child.stderr.destroy();
+        finish(child.exitCode, child.signalCode);
+      }, KILL_WAIT_MS).unref();
+    };
     // Keeps the text of the last result event. A line that is not JSON, or a result that is not
     // a string, adds nothing. The text is data and goes to blockIn only (0000440).
     const readReply = (line) => {
@@ -747,6 +817,10 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
       try {
         const ev = JSON.parse(line);
         if (ev && ev.type === 'result' && typeof ev.result === 'string') reply = ev.result;
+        if (ev && ev.type === 'result' && graceTimer === null) {
+          resultFailed = ev.is_error === true;
+          graceTimer = setTimeout(endSession, RESULT_GRACE_MS);
+        }
       } catch {
         // Not an event line.
       }
@@ -774,15 +848,10 @@ function runStep(root, position, cfg, fd, labels, resumeId, opts = {}) {
     });
     child.on('error', (e) => {
       clearInterval(timer);
+      clearTimeout(graceTimer);
       resolveStep({ error: e.code || 'spawn error', session: '' });
     });
-    child.on('close', (code, signal) => {
-      clearInterval(timer);
-      watch();
-      for (const m of rest.matchAll(SESSION_FIELD)) session = m[1];
-      readReply(pending);
-      resolveStep({ code, signal, session, reply });
-    });
+    child.on('close', (code, signal) => finish(code, signal));
   });
 }
 

@@ -33,8 +33,10 @@
 //     - a new "Resolved:" line
 //     - a new commit, with its subject only
 //
-//   New events (0000735): the event text is a build log line without its bullet or heading marks.
-//   The watcher counts how often it has seen each event text. Each pass prints each copy above
+//   New events (0000735, 0000878): the event text is a build log line without its bullet or heading marks.
+//   A Complete or Resolved line counts under its phase prefix and status, so a new time or new wording
+//   prints no second event. A Blocked or Question line counts under its text without a leading time.
+//   The watcher counts how often it has seen each key. Each pass prints each copy above
 //   that count, so a new line prints wherever the step writes it. A count never falls. A missing,
 //   shorter, or restored log therefore repeats nothing. The serial path keeps one record for each
 //   build log heading, so a log that moves to its archive keeps its record. Each concurrent step
@@ -79,6 +81,9 @@
 //   counts from the creation of the clean-clone folder. The watcher reads the process list with
 //   one `ps -axo pid=,command=` call through spawnSync with an argument array. RAVINTIO_WATCH_PS
 //   names another executable for tests. The stale check prints nothing while a suite runs.
+//   0000878: a process whose command line names run-tests.sh or a test-*.sh file also counts when
+//   `lsof -a -d cwd -p {pid} -Fn` reports a folder in the step worktree. RAVINTIO_WATCH_LSOF names
+//   another executable for tests. A clean-clone match wins. The age counts from the process start.
 //
 //   Stop events (0000840): the driver writes plan/.initiative-logs/step-{n}.stop.json, JSON with
 //   featureId, line, and resolved. The watcher reads it as data. It prints one
@@ -138,6 +143,7 @@ const MAX_LINE = 500;
 const MAX_TAIL = 200;
 const MAX_ACTIVITY = 200;
 const LOGS = 'plan/.initiative-logs';
+const MAX_CWD_CHECKS = 20;
 const MAX_COMMITS = 100;
 const MAX_STOP_RECORD = 65536;
 
@@ -357,7 +363,16 @@ function eventLine(line) {
   return '';
 }
 
-// Returns, in file order, each event text copy in lines above its count in seen, and raises that
+// The key that counts an event (0000878 REQ-005). A Complete or Resolved line keys on its phase
+// prefix and status, so a new time or new wording is the same event. A Blocked or Question line
+// keys on its text without the leading time.
+function eventKey(e) {
+  const m = /^(?:[0-2][0-9]:[0-5][0-9]\s+)?(P[0-9]+\s[^:]+:)\s(Complete|Resolved):/.exec(e);
+  if (m) return `${m[1]} ${m[2]}`;
+  return e.replace(/^[0-2][0-9]:[0-5][0-9]\s+/, '');
+}
+
+// Returns, in file order, the first copy of each event key above its count in seen, and raises that
 // count. A count never falls (0000735).
 function newEvents(seen, lines) {
   const found = new Map();
@@ -365,10 +380,11 @@ function newEvents(seen, lines) {
   for (const l of lines) {
     const e = eventLine(l);
     if (!e) continue;
-    const n = (found.get(e) ?? 0) + 1;
-    found.set(e, n);
-    if (n <= (seen.get(e) ?? 0)) continue;
-    seen.set(e, n);
+    const k = eventKey(e);
+    const n = (found.get(k) ?? 0) + 1;
+    found.set(k, n);
+    if (n <= (seen.get(k) ?? 0)) continue;
+    seen.set(k, n);
     added.push(e);
   }
   return added;
@@ -420,10 +436,27 @@ function processLines() {
   return r.status === 0 && typeof r.stdout === 'string' ? r.stdout.split('\n') : [];
 }
 
-// "suite running {name}, {age}" when a process runs under {dir}/.t/ravintio-clean-clone-*, or ''.
-// The name is the suite file of the command line, else "full suite". The age is the time since
-// the clean-clone folder came into being. The clean-clone script makes that folder in the
-// step's private temp folder, which the driver sets to {worktree}/.t.
+// The lines of an lsof call for one pid, or ''. RAVINTIO_WATCH_LSOF names the executable, for tests.
+function cwdOf(pid) {
+  const r = spawnSync(process.env.RAVINTIO_WATCH_LSOF || 'lsof', ['-a', '-d', 'cwd', '-p', String(pid), '-Fn'], { encoding: 'utf8' });
+  if (r.status !== 0 || typeof r.stdout !== 'string') return '';
+  return r.stdout.split('\n').find((l) => l.startsWith('n'))?.slice(1) ?? '';
+}
+
+// The time since a process started, from `ps -o etime= -p {pid}`, or 'unknown' (0000878 REQ-006).
+function processAge(pid) {
+  const r = spawnSync(process.env.RAVINTIO_WATCH_PS || 'ps', ['-o', 'etime=', '-p', String(pid)], { encoding: 'utf8' });
+  const m = r.status === 0 && typeof r.stdout === 'string' ? /^\s*(?:(\d+)-)?(?:(\d+):)?(\d+):(\d+)\s*$/.exec(r.stdout) : null;
+  if (!m) return 'unknown';
+  return ago((((Number(m[1] ?? 0) * 24 + Number(m[2] ?? 0)) * 60 + Number(m[3])) * 60 + Number(m[4])) * 1000);
+}
+
+const suiteName = (line) => /\btest-[A-Za-z0-9._-]+\.sh\b/.exec(line)?.[0] ?? 'full suite';
+
+// "suite running {name}, {age}" when a process runs under {dir}/.t/ravintio-clean-clone-*, or when
+// a run-tests.sh or test-*.sh process has its working folder in {dir} (0000878 REQ-006). A clean
+// clone wins. The name is the suite file of the command line, else "full suite". The clean-clone
+// age is the time since the folder came into being. The worktree age is the process age.
 function suiteRunning(dir, procs, now) {
   let real = dir;
   try {
@@ -431,13 +464,13 @@ function suiteRunning(dir, procs, now) {
   } catch {
     // A missing folder keeps the given path.
   }
-  for (const base of new Set([dir, real])) {
+  const bases = new Set([dir, real]);
+  for (const base of bases) {
     const prefix = `${base}/.t/ravintio-clean-clone-`;
     for (const line of procs) {
       const at = line.indexOf(prefix);
       if (at === -1) continue;
       const folder = /^[^/\s"']+/.exec(line.slice(at + prefix.length));
-      const name = /\btest-[A-Za-z0-9._-]+\.sh\b/.exec(line)?.[0] ?? 'full suite';
       let since = 'unknown';
       try {
         const st = statSync(`${prefix}${folder ? folder[0] : ''}`);
@@ -445,8 +478,16 @@ function suiteRunning(dir, procs, now) {
       } catch {
         // The folder is gone, so the age is unknown.
       }
-      return `suite running ${name}, ${since}`;
+      return `suite running ${suiteName(line)}, ${since}`;
     }
+  }
+  let checked = 0;
+  for (const line of procs) {
+    const m = /^\s*([0-9]+)\s/.exec(line);
+    if (!m || !/\b(?:run-tests|test-[A-Za-z0-9._-]+)\.sh\b/.test(line) || checked >= MAX_CWD_CHECKS) continue;
+    checked += 1;
+    const cwd = cwdOf(m[1]);
+    if (cwd && [...bases].some((b) => cwd === b || cwd.startsWith(`${b}/`))) return `suite running ${suiteName(line)}, ${processAge(m[1])}`;
   }
   return '';
 }
