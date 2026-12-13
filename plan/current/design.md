@@ -11,8 +11,8 @@
   - US-001: As a coordinator, I reserve an id that no other tree of the run holds, so that two sessions never file one id.
   - US-002: As a coordinator, I get a refusal that names an open entry with the same slug, so that a step never refiles an entry.
   - US-003: As a pack maintainer, I read the initiative branch and counter in one module, so that the status warning and the reservation never disagree.
-  - US-004: As a coordinator, I run the renumber helper with no config fetch, no lost edit, and a clear preview, so that a renumber is safe to repeat.
-  - US-005: As a pack maintainer, I rely on wait and queue scripts that refuse unsafe input, so that a symlink or a flag value does no harm.
+  - US-004: As a coordinator, I rerun the renumber helper, so that a failed run finishes with no lost edit.
+  - US-005: As a pack maintainer, I rely on scripts that refuse unsafe input, so that a symlink does no harm.
 - Acceptance criteria confirmed: 4
 - Constraints: Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. Each fix refuses more input and never less.
 - Integrations: none
@@ -49,7 +49,7 @@
 
 ## Assumptions
 - Other worktrees of the repo list through `git worktree list --porcelain` - impact if wrong: the sibling read finds none and keeps today's result.
-- A moved or new test file needs a copy in both test trees - impact if wrong: the pack facts check fails and the step adds the copy.
+- A new test file needs a copy in both test trees - impact if wrong: the pack facts check fails.
 
 ## Risks
 - A fix to `id-collisions.mjs` changes the merge queue path. Likelihood low, impact medium. The existing queue suites run in P3.
