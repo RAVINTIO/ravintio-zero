@@ -36,8 +36,8 @@ initiative	5	rm-chart-guard-bullets	adc2974666d4e35c	dd091cf90d90423f
 initiative	6	rm-activate-steps	37eccd8d02c8acd4	e330e7479360b700
 initiative	7	rm-activate-steps	f1d45d0e38d66238	e330e7479360b700
 initiative	8	rm-activate-steps	cad61f339441d20d	e330e7479360b700
-initiative	9	driver-refresh-worktree	15a693c0e2396ea1	a329de0b3789dc8b
-initiative	10	rm-run-sequence	c0cdf13460032473	bef9c9b9cb8d0f6b
+initiative	9	driver-refresh-worktree	4ade2bcfd837aef9	12b2e677ca8cc243
+initiative	10	rm-run-sequence	01f7e359b793555f	bef9c9b9cb8d0f6b
 initiative	11	rm-reserve-base	04af24c764427b8f	e62f43bcfd37d016
 initiative	12	ini-report-cadence	0341242724fb5831	13d9f9c08cee2e0c
 initiative	13	rm-ini-report-parts	36995d9b65015969	2d81e97a075764a0

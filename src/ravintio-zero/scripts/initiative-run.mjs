@@ -1122,11 +1122,20 @@ function refreshWorktree(wt, n, ref, featureId) {
 // counters. id-collisions.mjs then renumbers an id that the step and the tip both took, and the driver
 // commits that change. A conflict outside the shared files, or a script that cannot run, stops the
 // run, and the worktree holds no merge in progress. COORDINATOR_MERGE_BIN replaces the script path.
+// Uncommitted tracked changes are committed first, so the merge runs and keeps them (0000827, ADR-0403).
 function mergeTip(wt, n, tip, featureId) {
   const here = dirname(fileURLToPath(import.meta.url));
   const bin = process.env.COORDINATOR_MERGE_BIN || join(here, 'coordinator-merge.mjs');
   const stop = (why) => new Stop(`I-C Run: Blocked: step ${n} worktree could not merge the initiative branch. ${why}`.slice(0, MAX_LINE));
   if (!existsSync(bin)) throw stop('The merge script is missing.');
+  // coordinator-merge.mjs refuses a tree with uncommitted tracked changes, so commit them first (0000827, ADR-0403).
+  if (gitIn(wt, ['status', '--porcelain', '--untracked-files=no']).stdout.trim() !== '') {
+    const add = gitIn(wt, ['add', '--update']);
+    if (!ran0(add)) throw stop(lastLine(add.stderr || add.stdout));
+    const save = gitIn(wt, ['commit', '-q', '-m', `${featureId.slice(0, 7)}: Save step changes before the restart merge`]);
+    if (!ran0(save)) throw stop(lastLine(save.stderr || save.stdout) || 'The commit of the step changes failed.');
+    out(`I-C Run: Saved: step ${n} committed uncommitted tracked changes before the merge`);
+  }
   const merged = spawnSync(process.execPath, [bin, '--base', tip, '--id', featureId], { cwd: wt, encoding: 'utf8' });
   if (merged.error || merged.status !== 0) {
     const text = `${merged.stderr || ''}\n${merged.stdout || ''}`;

@@ -27,6 +27,18 @@
  * named error, because GitHub starts no workflow for it. With no check after MQ_NOCHECKS_MS ms (default 600000)
  * the wait also stops (feature 0000483, ADR-0311).
  *
+ * If no check appears within MQ_NOCHECKS_MS, the wait lists the runs of the head commit with
+ * `gh run list --commit`. When at least one run exists and every run reads `queued`, GitHub holds the runs.
+ * The queue then pushes one empty commit and waits again, once for each wait (feature 0000881, ADR-0404).
+ * The stop after that second wait names the held run ids.
+ *
+ * When a listed check stays pending past MQ_PENDING_MS ms (default 900000), the wait reads the runs of the head
+ * commit. If at least one run exists and every run is `completed` with conclusion `success`, it counts the
+ * checks as passed and prints `run conclusion read`. The pipeline wait still runs (feature 0000881, ADR-0404).
+ *
+ * A failed check stops the queue. If an annotation of a failed check reports a GitHub Actions billing failure, the
+ * stop line names it and quotes the message (feature 0000881, ADR-0404).
+ *
  * After every listed check passed, the wait runs `pipeline-wait.mjs --branch {head branch} --sha {head commit}`.
  * A partial check list then cannot pass (feature 0000880, ADR-0401). Only exit 0 lets the queue go on. Any other
  * exit stops the queue with the last line of the wait. MQ_PIPELINE_WAIT_BIN replaces the script, as GH_BIN
@@ -64,6 +76,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { billingNote } from "./billing-failure.mjs";
 import { renumberCollisions } from "./id-collisions.mjs";
 import { regenerateSharedFiles, resolveSharedConflicts } from "./shared-files.mjs";
 import { presentPaths, readEntries, readVersions, setVersions } from "./version-files.mjs";
@@ -102,7 +115,10 @@ function waitForChecks(root, pr) {
   const poll = Number(process.env.MQ_POLL_MS) || 10000;
   const timeout = Number(process.env.MQ_TIMEOUT_MS) || 1800000;
   const noChecks = Number(process.env.MQ_NOCHECKS_MS) || 600000;
+  const pending = Number(process.env.MQ_PENDING_MS) || 900000;
   const start = Date.now();
+  let noChecksSince = start;
+  let recovered = false;
   for (;;) {
     let out = "";
     try {
@@ -118,8 +134,16 @@ function waitForChecks(root, pr) {
     }
     if (Array.isArray(list) && list.length > 0) {
       const bad = list.filter((c) => c.bucket === "fail" || c.bucket === "cancel");
-      if (bad.length) throw new Stop(`CI failed on PR #${pr}: ${bad.map((c) => c.name).join(", ")}`);
+      if (bad.length) {
+        const note = billingNote((args) => gh(root, args), String(prState(root, pr).headRefOid || ""));
+        throw new Stop(`CI failed on PR #${pr}: ${bad.map((c) => c.name).join(", ")}${note}`);
+      }
       if (list.every((c) => c.bucket === "pass" || c.bucket === "skipping")) {
+        waitForPipeline(root, pr);
+        return;
+      }
+      if (Date.now() - start >= pending && runsPassed(root, pr)) {
+        console.log(`merge-queue: run conclusion read: every run of PR #${pr} completed with success`);
         waitForPipeline(root, pr);
         return;
       }
@@ -127,12 +151,58 @@ function waitForChecks(root, pr) {
       if (prState(root, pr).mergeable === "CONFLICTING") {
         throw new Stop(`PR #${pr} conflicts with its base branch, so GitHub runs no checks. Merge the base into the PR branch and rerun.`);
       }
-      if (Date.now() - start >= noChecks) {
-        throw new Stop(`no CI checks appeared on PR #${pr} within ${noChecks / 1000}s`);
+      if (Date.now() - noChecksSince >= noChecks) {
+        const held = heldRunIds(root, pr);
+        if (!recovered && held.length) {
+          recovered = true;
+          pushRecoveryCommit(root, pr, held);
+          noChecksSince = Date.now();
+        } else {
+          const named = recovered && held.length ? `. GitHub still holds runs ${held.join(", ")} after the recovery commit` : "";
+          throw new Stop(`no CI checks appeared on PR #${pr} within ${noChecks / 1000}s${named}`);
+        }
       }
     }
     if (Date.now() - start >= timeout) throw new Stop(`timed out waiting for CI on PR #${pr}`);
     sleepSync(poll);
+  }
+}
+
+/** Run list of the PR head commit, as an array. A failed call gives an empty array. */
+function headRuns(root, pr, fields) {
+  const sha = String(prState(root, pr).headRefOid || "");
+  if (!/^[0-9a-f]{40}$/i.test(sha)) return [];
+  try {
+    const list = JSON.parse(gh(root, ["run", "list", "--commit", sha, "--json", fields]));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Ids of the head runs when at least one run exists and every run reads queued. Otherwise an empty array. */
+function heldRunIds(root, pr) {
+  const runs = headRuns(root, pr, "databaseId,status");
+  if (runs.length === 0 || !runs.every((r) => r.status === "queued")) return [];
+  return runs.map((r) => String(r.databaseId)).filter((id) => /^\d+$/.test(id));
+}
+
+/** True when at least one head run exists and every run is completed with conclusion success. */
+function runsPassed(root, pr) {
+  const runs = headRuns(root, pr, "databaseId,status,conclusion");
+  return runs.length > 0 && runs.every((r) => r.status === "completed" && r.conclusion === "success");
+}
+
+/** Push one empty commit to the PR branch so GitHub starts new runs (0000855, ADR-0404). */
+function pushRecoveryCommit(root, pr, held) {
+  const branch = String(JSON.parse(gh(root, ["pr", "view", pr, "--json", "headRefName"])).headRefName || "");
+  if (!branch || branch.startsWith("-")) throw new Stop(`cannot read the head branch of PR #${pr} for the recovery commit`);
+  console.log(`merge-queue: GitHub holds runs ${held.join(", ")} in queued. Pushing one empty commit to ${branch}`);
+  try {
+    git(root, ["commit", "--allow-empty", "-m", "chore: Start the CI runs that GitHub holds"]);
+    git(root, ["push", "origin", `HEAD:${branch}`]);
+  } catch (e) {
+    throw new Stop(`the recovery commit for PR #${pr} failed: ${failText(e)}`);
   }
 }
 
