@@ -19,7 +19,7 @@ A migration proposal can cite `plan/current-initiative/initiative.md`. Delivery 
 
 ## Decision
 
-The check fails a pull request that adds the path to a file under `src/{component}/docs/`. Proposals live there.
+The check fails a pull request that adds `plan/current-initiative` to a file under `src/{component}/docs/`. Proposals live there.
 
 ## Alternatives Considered
 

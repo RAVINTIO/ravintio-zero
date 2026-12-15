@@ -29,7 +29,7 @@ None.
 
 ## Quirks
 
-- The chart link check reads `docs/` folders only, because pack source names the active path in code (ADR-0412).
+- The chart link check reads `src/{component}/docs/` folders only, because pack source names the active path in code (ADR-0412).
 
 ## Recommended Improvements
 

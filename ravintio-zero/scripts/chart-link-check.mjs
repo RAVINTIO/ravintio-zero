@@ -30,7 +30,7 @@ if (argv.length !== 2 || argv[0] !== '--base' || !argv[1] || argv[1].startsWith(
 }
 const range = `${argv[1]}...HEAD`;
 // These flags stop repo config from running a command during a diff.
-const diff = ['diff', '--no-ext-diff', '--no-textconv', '--no-renames'];
+const diff = ['diff', '--text', '--no-ext-diff', '--no-textconv', '--no-renames'];
 const files = git(...diff, '--name-only', '-z', range, '--', DOCS).split('\0').filter(Boolean);
 
 const bad = files.filter((file) => {

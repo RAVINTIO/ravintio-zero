@@ -118,3 +118,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Pin update: how-zero-works-trace.tsv: the delivery rule names a flag (2026-12-15T23:47:16Z)
 - Tests run: REQ-002: test-0000753-req-001-trace-process-reference.sh, 1 passed, 0 failed (2026-12-15T23:47:16Z)
 - Complete: P2 (2026-12-15T23:47:16Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T23:47:30Z` |
+| End | pending |
+| Wall clock | pending |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 1 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | docs edit pass dispatched at the sonnet tier |
+
+- Docs edit pass: cycle 1, the reviewer reworded three architecture sentences, the ADR, and the iteration log (2026-12-15T23:48:39Z)
+- Rework: REQ-001: the security review added `--text` so a git attribute cannot hide a link (2026-12-15T23:48:39Z)
+- Tests run: REQ-001: test-0000899-req-001-chart-link-check.sh, 9 passed, 0 failed (2026-12-15T23:48:39Z)

@@ -37,6 +37,9 @@ assert_contains "src/app/docs/new.md" "$OUT" "AC-1: names the file"
 d="$(new_repo)"; mv "$d/src/app/lib/note.md" "$d/src/app/docs/note.md"; printf '%s\n' "$LINK" >> "$d/src/app/docs/note.md"; commit "$d"; check "$d"
 assert_equals "1" "$CODE" "AC-1: a renamed file with the link exits 1"
 
+d="$(new_repo)"; printf '*.md binary\n' > "$d/.gitattributes"; printf '%s\n' "$LINK" > "$d/src/app/docs/attr.md"; commit "$d"; check "$d"
+assert_equals "1" "$CODE" "AC-1: a binary attribute does not hide the link"
+
 echo "=== AC-2: a clean branch passes ==="
 d="$(new_repo)"; printf '%s\n' "$LINK" > "$d/src/app/lib/code.js"; rm "$d/src/app/docs/old.md"; commit "$d"; check "$d"
 assert_equals "0" "$CODE" "AC-2: a link outside docs and a deleted doc exit 0"
