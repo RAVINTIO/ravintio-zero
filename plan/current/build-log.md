@@ -112,14 +112,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T07:44:49Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T08:20:50Z` |
+| Wall clock | `36` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | 0 |
+| Agents spawned | 2 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
 - Docs edit pass: 3 changed docs, 0 fix cycles, prose-check.mjs exit 0, docs-check.mjs exit 0 (2026-12-15T07:45:22Z)
 - Rework: REQ-004: the security review found that finalSummary skipped its checks when no line starts with the totals text (2026-12-15T07:46:24Z)
 - Security review: 0 critical, 0 high, 2 low, 1 informational. The agent fixed the first low finding.
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-18/1f8af2d5-3c40-4485-b974-cad618489f0d/tasks/b7ko78w8o.output
+- Tests run: full suite: 657 passed, 0 failed (2026-12-15T08:20:49Z)
+- Baseline check: exit 0, no new or inherited failure
