@@ -113,3 +113,10 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 - Done: u-hook (code, inline, none, 2026-12-15T13:10:12Z)
 - Tests run: REQ-004 to REQ-009: test-0000886-req-005-009-quoted-gh-text.sh, test-0000886-req-001-guard-advice-text.sh, test-0000317-req-002-block-forced-add.sh, test-0000357-req-002-wider-forced-add-guard.sh, test-0000393-req-002-forced-add-options.sh, test-0000357-req-003-forced-add-in-codex.sh, test-0000636-req-001-literal-add-paths.sh, test-0000035-req-001-hook-parity.sh, test-0000474-req-001-004-shell-section-and-guards.sh, test-0000842-req-008-009-ship-guards.sh, test-0000317-req-001-003-004-rules-ignores-checks.sh (2026-12-15T13:10:12Z)
 - Lint: u-hook: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T13:10:12Z)
+- RED: u-living-docs (docs, 2026-12-15T13:14:58Z)
+- GREEN: u-living-docs (docs, 2026-12-15T13:14:58Z)
+- Done: u-living-docs (docs, inline, none, 2026-12-15T13:14:59Z)
+- Decision applied: the docs unit had a failing check first. `docs-check.mjs ship` listed four docs as NOT updated. It now passes.
+- Pin update: how-zero-works-trace.tsv: step 2 hash after the start action 4 and how-zero-works.md edits (2026-12-15T13:14:59Z)
+- Tests run: docs unit: 44 suites that name an edited doc, 42 passed. The pin update fixed `test-0000753`. `test-0000031` counts the baseline clone under `.t`, so it reruns after the baseline ends.
+- Lint: u-living-docs: prose-check.mjs check, docs-check.mjs check, docs-check.mjs ship: clean (2026-12-15T13:14:59Z)
