@@ -117,8 +117,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T11:31:50Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T12:06:13Z` |
+| Wall clock | `35` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -126,6 +126,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Autonomous run. Evidence goes to the PR. |
 - Docs edit pass: 1 cycle, no changes, prose-check exit 0
+- Suite output: /tmp/claude-step8/p3.out (2026-12-15T12:06:13Z)
+- OS gap: local macos, CI ubuntu, windows
+- Suite reuse: the P2 output ended with a line after the exit line, and the ack commit changed a file outside plan/current. The agent ran a fresh clean-clone suite.
+- Tests run: full suite: 660 passed, 0 failed (2026-12-15T12:06:13Z)
+- Baseline check: no new failing suite. The regenerated index clears the base failure of `test-0000321-req-005-applied.sh`.
+- Complete: P3 (2026-12-15T12:06:13Z)
 
 ---
 
