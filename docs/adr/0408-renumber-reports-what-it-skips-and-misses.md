@@ -1,7 +1,7 @@
 ---
 title: "ADR 0408: The renumber reports what it skips and misses"
 summary: "id-collisions.mjs rewrites a spaced ADR reference, warns about a missed id, skips a hand rename, and names a collision it cannot fix. The queue stops on that last case."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000884-adr-renumber-covers-every-reference"

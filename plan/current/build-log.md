@@ -133,10 +133,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline check: no new failing suite. The regenerated index clears the base failure of `test-0000321-req-005-applied.sh`.
 - Complete: P3 (2026-12-15T12:06:13Z)
 
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T12:06:13Z` |
+| End | `2026-12-15T12:06:40Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent raises the PR before the archive, as I-D Advance says. |
+
+- Queue item backlog-coordinator-id-clashes-with-step-branch-ids: the branch holds the entry as 0000919 (8bcf0c44). The squash carries it.
+- Complete: P4 (2026-12-15T12:06:40Z)
+
 ---
 
 ## Summary (filled at ship, P4)
 
 | Metric | Value |
 |--------|-------|
-| Total phases completed | 0 |
+| Total phases completed | 5 |
+| Total wall clock | `82` minutes |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
