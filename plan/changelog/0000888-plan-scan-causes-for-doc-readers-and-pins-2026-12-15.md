@@ -2,7 +2,7 @@
 
 **Feature:** Plan scan causes for doc readers and pins
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 356
 
 ## What changed
 
