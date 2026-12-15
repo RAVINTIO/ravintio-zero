@@ -1,0 +1,75 @@
+---
+title: "Build Log - 0000884-adr-renumber-covers-every-reference"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000884-adr-renumber-covers-every-reference
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000884-adr-renumber-covers-every-reference` |
+| Pipeline start | `2026-12-15T10:44:50Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T10:44:50Z` |
+| End | `2026-12-15T10:50:00Z` |
+| Wall clock | `5` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative 0000876 step 8. The earlier session lost its build log, so this run starts at P0. |
+
+- Run mode: autonomous (2026-12-15T10:45:40Z)
+- Run speed: standard (2026-12-15T10:45:40Z)
+- Baseline started: clean clone suite, output at `/tmp/claude-step8/baseline.out` (2026-12-15T10:44:50Z)
+- Queue item backlog-coordinator-id-clashes-with-step-branch-ids: the branch already holds the entry as 0000919 (8bcf0c44). The agent files no second entry.
+- Entry 0000836 is already built: `renumberCollisions` matches a padded ADR title and keeps the padding, and `test-0000623-req-001-seven-digit-adr.sh` line 77 pins it (commit 2869ec27, feature 0000623). The step builds nothing for it and closes it.
+- Entry 0000810 has two parts left. Commit 92c7b643 (feature 0000748) built the command line, the printed lines, and the exit codes. The step builds the rest. A hand-renamed ADR no longer fails the function. An unfixable collision prints a line and exits 1.
+- Design confirmed: draft-accepted (initiative) (2026-12-15T10:49:50Z)
+- Backlog pull-in: 0000836, 0000800, 0000810 folded into the feature brief and deleted from `plan/backlog/`
+- Scope Lock (happy path): A merge adds an ADR and a backlog entry that collide. The renumber rewrites `ADR-{id}` and `ADR {id}` on the lines the PR added and names each added line that still holds the old id. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): Not applicable, because the script and its suites already exist. [source: draft-accepted (initiative)]
+- Scope Lock (error path): The agent renamed the ADR by hand before the run, or the new name already exists. The first case finishes with no error. The second prints an `unresolved:` line and exits 1. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The change is one script and its suites in two trees. A test that compares the trees fails if only one tree holds the edit. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the driver runs the setup command, the step runs none
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at P0. P4 applies it if one arises.
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no workspace failure at P0
+- Decision applied (initiative chart): A hook blocks a command
+- Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
+- Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry of the step offers one
+- Decision applied (initiative chart): An entry is already done: 0000836 closed with commit 2869ec27, and 0000810 closed in part with commit 92c7b643
+- Decision not applicable (initiative chart): A step adds skill lines past the cap: the step edits no `SKILL.md`
+- Complete: P0 (2026-12-15T10:50:00Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 0 |
