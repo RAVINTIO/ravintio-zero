@@ -16,6 +16,8 @@
 2. Human approval
 3. A data backup plan
 
+A proposal that cites an initiative chart uses the archive path, `plan/_archive/{id}-{slug}-initiative-{date}/initiative.md`. Delivery moves the active chart there, so a link to the active path goes stale. `chart-link-check.mjs` fails a pull request that adds the active path to a file under `src/{component-id}/docs/`.
+
 ---
 
 ## 3. Data Contracts

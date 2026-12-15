@@ -4,6 +4,8 @@
 // Env: RAVINTIO_ACTIVATE_CHECK_WAIT (seconds, default 120) and RAVINTIO_ACTIVATE_CHECK_POLL (seconds, default 5) set the wait for a first check.
 // Runs only git, gh, and pipeline-wait.mjs. Never force-pushes. Merges only into initiative/* branches.
 // A rerun after a stop resumes at the PR step. Prints the driver and watcher commands.
+// At the end it moves old step logs into a folder named after the newest archived initiative,
+// so the status view shows no old stop (0000899 REQ-003).
 
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -114,6 +116,10 @@ if (fs.existsSync(activeFile) && !onActivateBranch) {
   }
 }
 
+const logDir = path.join(root, "plan", ".initiative-logs");
+const logStat = fs.lstatSync(logDir, { throwIfNoEntry: false });
+if (logStat && !logStat.isDirectory()) block("refused: plan/.initiative-logs is not a real folder");
+
 const localFeat = git("rev-parse", "--verify", "-q", `refs/heads/${featBranch}`).ok;
 let resume = false;
 if (remoteHasBranch) {
@@ -129,6 +135,7 @@ const plan = [
   `gh pr create --base ${initBranch} --title "${title}"`,
   "wait for a first check, then gh pr checks --watch, then the pipeline wait",
   "gh pr merge --squash --delete-branch",
+  "move old step logs into a folder for the older initiative",
 ];
 
 console.log(`${PREFIX} Starting: ${resume ? "resuming " : ""}activation of ${idSlug}`);
@@ -233,6 +240,31 @@ if (fs.lstatSync(path.join(root, ".github", "workflows", "ravintio.yml"), { thro
 }
 if (!initBranch.startsWith("initiative/")) block("refusing to merge into a non-initiative branch");
 must(gh("pr", "merge", prNumber, "--squash", "--delete-branch"), `merging PR #${prNumber}`);
+
+// Step 5: a running driver owns its logs, so nothing moves while its lock exists.
+function archiveLogs() {
+  const lock = path.join(root, "plan", ".initiative-runner.lock");
+  if (!logStat || fs.lstatSync(lock, { throwIfNoEntry: false })) return;
+  const files = fs.readdirSync(logDir, { withFileTypes: true }).filter((e) => !e.isDirectory());
+  if (files.length === 0) return;
+  const archive = path.join(root, "plan", "_archive");
+  const older = (fs.existsSync(archive) ? fs.readdirSync(archive) : [])
+    .map((name) => ({ name, date: (name.match(/-initiative-(\d{4}-\d{2}-\d{2})$/) || [])[1] }))
+    .filter((e) => e.date && fs.existsSync(path.join(archive, e.name, "initiative.md")))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.name.localeCompare(a.name));
+  const base = older.length > 0 ? older[0].name : "previous";
+  // A folder that exists keeps its logs, so a second move takes a numbered name.
+  let target = path.join(logDir, base);
+  for (let i = 2; fs.lstatSync(target, { throwIfNoEntry: false }); i++) target = path.join(logDir, `${base}-${i}`);
+  fs.mkdirSync(target);
+  for (const e of files) fs.renameSync(path.join(logDir, e.name), path.join(target, e.name));
+  console.log(`${PREFIX} moved ${files.length} old log files to plan/.initiative-logs/${path.basename(target)}/`);
+}
+try {
+  archiveLogs();
+} catch (e) {
+  block(`the activation merged, but the old step logs did not move: ${e.code || e.message}`);
+}
 
 console.log(`${PREFIX} Complete: ${idSlug} merged into ${initBranch}`);
 console.log("Start the driver and the watcher as background tasks:");
