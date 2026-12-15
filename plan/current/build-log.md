@@ -166,3 +166,4 @@ Complete: P4 (2026-12-15T08:21:24Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+Postmortem: plan/postmortems/2026-12-15-reuse-check-skipped-checks-without-a-totals-line.md REQ-004 (2026-12-15T08:22:09Z)
