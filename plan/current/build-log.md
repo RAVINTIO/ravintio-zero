@@ -119,3 +119,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 - Docs edit pass: 1 cycle, a fresh-context reviewer made no change, prose-check exit 0 (2026-12-15T17:25:47Z)
 - Complete: P3 (2026-12-15T17:25:47Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T17:25:54Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
