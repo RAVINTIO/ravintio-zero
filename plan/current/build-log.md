@@ -115,12 +115,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T09:36:16Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T10:12:29Z` |
+| Wall clock | `36` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Autonomous run. Evidence goes to the PR. |
-
+- Suite output: /tmp/claude-step22/p3.out (2026-12-15T10:12:29Z)
+- OS gap: local macos, CI ubuntu, windows
+- Suite reuse: the P2 run went stale after the strict-mode ack commit changed a file outside plan/current. The agent ran a fresh clean-clone suite.
+- Tests run: full suite: 658 passed, 0 failed (2026-12-15T10:12:29Z)
+- Baseline check: no new failing suite, no inherited suite
+- Docs edit pass: 1 cycle, no changes, prose-check exit 0
+- Complete: P3 (2026-12-15T10:12:29Z)
