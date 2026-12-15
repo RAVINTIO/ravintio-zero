@@ -64,3 +64,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry offers a widening option
 - Decision not applicable (initiative chart): An entry is already done: no entry has a fix in the tree. A grep of the causes file and plan rules found none.
 - Decision applied (initiative chart): A step adds skill lines past the cap: the plan `SKILL.md` adds no line, and the P3 edit is in place
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T15:02:07Z` |
+| End | `2026-12-15T15:02:58Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent writes the artifacts inline, because the change is three small text edits. |
+
+- No ADR. The causes follow the existing scan pattern and no decision is costly to reverse.
+- Audit: no requirement targets an advisory or a dependency version.
+- Complete: P1 (2026-12-15T15:02:58Z)
