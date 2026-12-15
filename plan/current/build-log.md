@@ -52,3 +52,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): An entry is already done: close it in P0 with the fixing commit
 - Decision applied (initiative chart): A step adds skill lines past the cap: free the lines in the same skill first
 - Baseline run started 2026-12-15T16:50:40Z. Output in the `mktemp` folder named in `/tmp/claude-step14-baseline-dir`.
+- Run mode: autonomous (2026-12-15T16:51:52Z)
+- Scope Lock (happy path): A plan author applies each rule to a requirement and the plan lists the case before P2. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): Not applicable, the rules add text to existing references. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A reference that omits a pinned rule fails its suite. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): Not applicable, the rules hold no state. [source: draft-accepted (initiative)]
+- Adoption mode: standard-iterative, assumed from the signal source in src/ beside plan/_archive/
+- Version: plan with 0.223.0 (minor bump on 0.222.0)
+- Backlog pull-in: 0000796, 0000805, 0000809, 0000816, 0000821 folded into the brief and deleted
