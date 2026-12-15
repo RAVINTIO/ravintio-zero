@@ -40,7 +40,7 @@ summary: "The steps of a feature run and of an initiative."
 ## An initiative
 
 1. The initiative skill drafts a chart of steps and lanes in I-A Chart.
-2. The initiative skill adds the version bumps and the decisions to the chart.
+2. The initiative skill adds the bumps, decisions, and checks to the chart.
 3. The human confirms the chart and so approves its decisions.
 4. The same confirmation approves the schema changes and dependencies.
 5. The human approves each widening of a guard separately from the chart.

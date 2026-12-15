@@ -101,3 +101,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001 to REQ-004: test-0000898-req-001-004-chart-checks.sh and 35 pinning suites for the standards file (2026-12-15T08:59:15Z)
 - Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T08:59:15Z)
 - Done: U1 (content, inline, none, 2026-12-15T08:59:15Z)
+- RED: U2 (2026-12-15T08:59:34Z)
+- GREEN: U2 (2026-12-15T09:00:23Z)
+- Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T09:00:23Z)
+- Done: U2 (docs, inline, none, 2026-12-15T09:00:23Z)

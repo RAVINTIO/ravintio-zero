@@ -29,7 +29,7 @@ run	28	orc-ship-pr-gated	80948fe78f89b9e9	b33b5c5b295a022c
 run	29	shp-hard-limit-merge	d385c300587d1269	fefb095cfbc355fe
 run	30	rm-ship-no-tag	2ea9a5c115acf72a	bf9fadbe830bf1a7
 initiative	1	rm-run-sequence	0630ab5d26a6d1d2	bef9c9b9cb8d0f6b
-initiative	2	rm-chart-also	46175299be68c083	907fa58d924bf591
+initiative	2	rm-chart-also	365356f064ae4802	907fa58d924bf591
 initiative	3	rm-decisions-approval	00b3756906db35e2	defe7fd7f648ec41
 initiative	4	rm-schema-intro	50b3cd742a7889c2	0fcd554d0d8098d5
 initiative	5	rm-chart-guard-bullets	adc2974666d4e35c	dd091cf90d90423f
