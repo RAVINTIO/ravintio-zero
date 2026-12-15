@@ -163,6 +163,7 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 
 - Complete: P4 (2026-12-15T14:27:30Z)
 - Postmortem: plan/postmortems/2026-12-15-quote-skip-hid-a-substitution.md REQ-005 REQ-010 (2026-12-15T14:28:14Z)
+- CI duration: 512s (run 49563418560, 2026-12-15T14:38:14Z)
 
 ---
 

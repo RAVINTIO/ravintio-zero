@@ -15,6 +15,8 @@ theme: "guards"
 
 **Date filed:** 2026-12-15
 
+**Source retrospective:** `plan/retrospectives/0000886-guard-advice-and-hook-false-positives-2026-12-15.md`
+
 ---
 
 ## Problem
