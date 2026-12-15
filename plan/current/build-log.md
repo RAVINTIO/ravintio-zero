@@ -137,11 +137,30 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T16:18:08Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T16:30:34Z` |
+| Wall clock | `12` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | The agent raises the PR before the archive, as I-D Advance says. |
+
+- CI duration: 687s (run 49587511255, 2026-12-15T16:30:34Z)
+- Complete: P4 (2026-12-15T16:30:34Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | `93` minutes |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
