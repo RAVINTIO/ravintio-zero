@@ -52,3 +52,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry offers a widening option
 - Decision applied (initiative chart): An entry is already done
 - Decision applied (initiative chart): A step adds skill lines past the cap
+- Scope Lock (happy path): P2 runs the docs pass and the full suite, P3 reuses the run [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): no changed docs, the pass exits 0 and the suite runs as before [source: draft-accepted (initiative)]
+- Scope Lock (error path): a security fix moves a file, so P3 runs one full suite on the final commit [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): the build log holds the pass result and the `Suite output:` line [source: draft-accepted (initiative)]
+- Version: 0.217.0 plus a minor bump, 0.218.0 (the merge queue sets it)
+- Adoption mode: standard-iterative (signal: src/ beside plan/_archive/)
+- Discovery gate: design self-confirmed (draft-accepted (initiative)) (2026-12-15T06:59:34Z)
