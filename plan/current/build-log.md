@@ -99,3 +99,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001 to REQ-003: test-0000889-req-001-003-plan-input-and-permission-rules.sh and 16 pinning suites (2026-12-15T05:19:56Z)
 - Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T05:19:56Z)
 - Done: U1 (content, inline, none, 2026-12-15T05:19:56Z)
+- RED: U2 (docs, 2026-12-15T05:20:21Z)
+- GREEN: U2 (docs, 2026-12-15T05:21:11Z)
+- Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T05:21:11Z)
+- Done: U2 (docs, inline, none, 2026-12-15T05:21:15Z)

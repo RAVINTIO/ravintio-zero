@@ -39,7 +39,7 @@ Each acceptance criterion is one checkbox line, `- [ ] AC-{n}: {name}`, with ind
 
 Check 8 also reads an optional `Shared resources` column and reports two units in one batch that name one resource. Check 9 reports an ADR that names a Bash 4 feature without an `Oldest shell:` line. Check 10 reports a plan with no unit that writes under `docs/`. Check 3 resolves ADR references in `plan/current/adr/` and `docs/adr/`. The implement phase dispatches by those batches. Before the concurrency plan, the plan skill's Test impact scan greps `ravintio-zero/tests/` and the repo's own test folders. It looks for tests that hold a skill count, a skill-text budget, a size cap, or a backlog entry id.
 
-It also looks for tests that hold a reference file name, a runner allowlist entry, or a fixture-pinned line. The `New test file` cause lists the style tests. The causes live in `skills/ravintio-plan/references/test-impact-causes.md`. A `Pack file edit` cause lists `test-0000493-req-004-handoff-text.sh`. An `Output order` cause lists suites that match an edited printed line or read the last line of the output. A `Hook change` cause lists four pins to grep for when a run adds, removes, or changes a hook. They are the hook name, hook count words, the `expected-after.txt` fixture with `pack-facts`, and the margin or status text. A `Path move` cause fires when a run renames or moves a folder.
+It also looks for tests that hold a reference file name, a runner allowlist entry, or a fixture-pinned line. The `New test file` cause lists the style tests. The causes live in `skills/ravintio-plan/references/test-impact-causes.md`. Other causes cover pack files, output order, hooks, and paths.
 
 It lists suites that find the repo root with `$ZERO_DIR/..` or `SCRIPT_DIR/../..`. It also lists each state file that keys data by path, such as `plan/state/prose-baseline.json`. A `History move` cause fires when a run moves or copies archived content into a live folder. It lists each suite that holds a `plan/_archive/` exclusion. The `Size cap` cause lists every test that measures the edited skill with each cap value and plans growth against the lowest cap. The `Reference file edit` cause names `test-0000151-req-011-orchestrator-references-split.sh`, which freezes every base line of the orchestrator skill and caps the boot template. A `Prose rewrite` cause greps `ravintio-zero/tests/` and its fixtures for each edited sentence and lists the matches in the execution plan.
 
@@ -497,6 +497,12 @@ The file `skills/ravintio-plan/references/plan-rules.md` holds the plan rules fo
 - A requirement that changes a guard or a hook lists each bypass form, with one acceptance criterion for each. A bypass form is an input that could get past that check. The requirement template holds a `## Bypass forms` section for the list.
 - Each dependency that a run adds or edits gets a `Pin:` line in the build log. The plan compares the pin with the server that the project installs.
 - A unit that edits a skill gets a `Free lines under the cap: {n} of 1720` line under `## Test impact`. A unit that adds lines past the cap first moves rule text from the same skill to a reference file.
+- Added script state names its reset.
+- A unit that parses another program's file holds a real sample of it.
+- A permission by reference gets one criterion for each action it must exclude.
+- A unit that contains a process lists what that process leaves behind.
+- The living docs unit lists each doc that an `update_when` glob triggers.
+- Each Test impact row that needs an edit becomes a unit or a checklist line.
 
 `ravintio-zero/tests/e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes model calls, so a person runs it on request. The runner lists it as a known non-suite file and never runs it. CI never names it, and `test-0000640-codex-e2e-script.sh` checks both rules. The script copies the sign-in into a temp `CODEX_HOME`. It reaches the trusted state only with a trust record that the person made by hand. It never bypasses hook trust (ADR-0375, ADR-0376). No real run has verified its four criteria, so no record shows a hook refusal. A later build runs it.
 
