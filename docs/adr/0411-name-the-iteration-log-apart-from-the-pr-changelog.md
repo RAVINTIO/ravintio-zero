@@ -1,7 +1,7 @@
 ---
 title: "ADR 0411: Name the iteration log apart from the PR changelog"
 summary: "The iteration log takes an -iteration suffix, so ship no longer overwrites it."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
