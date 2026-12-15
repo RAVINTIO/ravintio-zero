@@ -1,6 +1,6 @@
 ---
-version: "0.222.0"
-feature: "0000888-plan-scan-causes-for-doc-readers-and-pins"
+version: "0.223.0"
+feature: "0000890-plan-rules-for-guards-and-p3-runs"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.222.0` |
-| Last feature | `0000888-plan-scan-causes-for-doc-readers-and-pins` |
+| Version | `0.223.0` |
+| Last feature | `0000890-plan-rules-for-guards-and-p3-runs` |
 | Updated | `2026-12-15` |
 
 ## What this is

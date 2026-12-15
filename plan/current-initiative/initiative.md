@@ -124,7 +124,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 11 | 0000887-plan-scan-causes-for-anchors-and-living-docs | Plan scan causes for anchors and living docs | 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 | minor | 0.216.0 | merged | scan | 1 |
 | 12 | 0000888-plan-scan-causes-for-doc-readers-and-pins | Plan scan causes for doc readers and pins | 0000828, 0000856, 0000864, 0000676, 0000700 | minor | 0.222.0 | merged | scan | 1 |
 | 13 | 0000889-plan-rules-for-inputs-and-permissions | Plan rules for inputs and permissions | 0000755, 0000765, 0000770, 0000782, 0000774, 0000786 | minor | 0.217.0 | merged | plan | 1 |
-| 14 | 0000890-plan-rules-for-guards-and-p3-runs | Plan rules for guards and P3 runs | 0000796, 0000805, 0000809, 0000816, 0000821 | minor | | pending | plan | 1 |
+| 14 | 0000890-plan-rules-for-guards-and-p3-runs | Plan rules for guards and P3 runs | 0000796, 0000805, 0000809, 0000816, 0000821 | minor | 0.223.0 | merged | plan | 1 |
 | 15 | 0000891-build-log-mark-script-and-template | Build log mark script and template | 0000664, 0000671, 0000673, 0000712, 0000759, 0000780 | minor | | pending | buildlog | 1 |
 | 16 | 0000892-build-log-check-ranges-and-suite-output | Build log check ranges and suite output | 0000764, 0000857, 0000865 | minor | | pending | buildlog | 1 |
 | 17 | 0000893-implement-units-log-one-by-one | Implement units log one by one | 0000850, 0000871, 0000873, 0000788 | minor | | pending | buildlog | 1 |
@@ -158,3 +158,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 8 | #354 | tag v0.220.0 | 0.220.0 | 2026-12-15T12:25:07Z |
 | 10 | #355 | tag v0.221.0 | 0.221.0 | 2026-12-15T14:47:25Z |
 | 12 | #356 | tag v0.222.0 | 0.222.0 | 2026-12-15T16:40:14Z |
+| 14 | #357 | tag v0.223.0 | 0.223.0 | 2026-12-15T17:46:05Z |
