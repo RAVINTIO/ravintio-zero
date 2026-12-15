@@ -83,14 +83,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T18:05:33Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T18:10:06Z` |
+| Wall clock | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | Full local suite run left to CI per the chart decision row. The baseline run still runs in the background. |
 - RED: u1 (2026-12-15T18:06:06Z)
 - GREEN: u1 (2026-12-15T18:06:35Z)
 - Tests run: REQ-002 REQ-003: test-0000895-req-002-003-build-log-checks.sh, test-0000248-req-002-build-log-wall-clock-check.sh, test-0000358-req-002-003-build-log-checks.sh, test-0000617-req-004-clean-log-passes.sh, test-0000746-req-001-check-13-range.sh (2026-12-15T18:06:51Z)
@@ -114,6 +114,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: test-0000646-req-001-how-zero-works.sh, test-0000753-req-001-trace-process-reference.sh, test-0000888-req-001-003-plan-scan-doc-reader-causes.sh (2026-12-15T18:09:54Z)
 - Lint: u4: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T18:09:54Z)
 - Done: u4 (docs, inline, none, 2026-12-15T18:09:54Z)
+
+- Complete: P2 (2026-12-15T18:10:06Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T18:10:06Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
 
 ---
 
