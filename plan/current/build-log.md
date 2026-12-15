@@ -83,8 +83,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T22:40:36Z` |
-| End | pending |
-| Wall clock | pending |
+| End | `2026-12-15T23:47:16Z` |
+| Wall clock | `66` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -112,3 +112,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline result: 674 feature and 19 regression suites passed
 - Deviation: the agent wrote plan/.orchestrator-ack late, after the strict banner asked for it (2026-12-15T23:12:13Z)
 - Rework: REQ-001: living docs word limit needed shorter text (2026-12-15T23:12:13Z)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-23/9a255bf0-e5e4-4567-80d5-3a83cd7e6ed1/tasks/bgtbphhaf.output (2026-12-15T23:47:16Z)
+- Tests run: full suite: 695 passed, 1 failed (2026-12-15T23:47:16Z)
+- Rework: REQ-002: the trace fixture pinned the old delivery rule text, so the agent recorded two hashes (2026-12-15T23:47:16Z)
+- Pin update: how-zero-works-trace.tsv: the delivery rule names a flag (2026-12-15T23:47:16Z)
+- Tests run: REQ-002: test-0000753-req-001-trace-process-reference.sh, 1 passed, 0 failed (2026-12-15T23:47:16Z)
+- Complete: P2 (2026-12-15T23:47:16Z)
