@@ -16,7 +16,7 @@ summary: "The steps of a feature run and of an initiative."
 8. The plan skill writes the risk register and the glossary.
 9. The plan skill writes a proposed ADR in `docs/adr/` for each significant decision.
 10. The human accepts the P1 artifacts at the plan gate of a gated run.
-11. The test-writer skill writes one failing test for each requirement in P2.
+11. The test-writer skill writes a failing test per requirement, covering validation lines.
 12. The implementer skill writes the minimum code that makes the failing test pass.
 13. The refactor skill produces cleaner code while the tests stay green.
 14. The implement skill checks each unit, and it writes docs and lints before each commit.
@@ -30,7 +30,7 @@ summary: "The steps of a feature run and of an initiative."
 22. The human accepts the P3 evidence in a gated run, or the validation skill records it.
 23. The ship skill writes the changelog in `plan/changelog/` in P4.
 24. The ship skill marks the run's ADRs accepted between the build log and docs checks, which stop weakened manifests.
-25. The ship skill moves `plan/current/` to `plan/_archive/` and updates the links.
+25. The ship skill commits and archives `plan/current/`, then updates the links.
 26. The ship skill writes a build report and a retrospective for the run.
 27. The ship skill writes the version to the version files and clears the run markers.
 28. The ship skill raises the pull request, unless the human of a gated run takes its description.
