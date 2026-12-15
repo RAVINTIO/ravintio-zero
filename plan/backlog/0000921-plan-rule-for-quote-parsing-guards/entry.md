@@ -23,16 +23,7 @@ Step 10 added a quote scanner to `block-forced-add.mjs`. The plan listed separat
 
 ## Suggested Action
 
-Add a sentence to rule `plan-guard-bypass-list` in the plan skill. A guard change that reads or removes quoted text lists the quote forms in its bypass list. The forms are single, double, ` Each form gets one criterion.
-
-## Observable condition
-
-The plan rule names the quote forms, and a suite reads the rule text.
-
-## Why Deferred
-
-The step builds entries 0000766, 0000779, 0000682, and 0000683. A plan rule edit is outside its scope.
-`, `$"`, an escaped quote, and an unterminated quote. Each form gets one criterion.
+Add a sentence to rule `plan-guard-bypass-list` in the plan skill. A guard change that reads or removes quoted text lists the quote forms in its bypass list. The forms are single, double, ANSI-C, an escaped quote, and an unterminated quote. Each form gets one criterion.
 
 ## Observable condition
 
