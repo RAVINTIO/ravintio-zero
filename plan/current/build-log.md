@@ -58,3 +58,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline command: `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh"`
 - Adoption mode: standard-iterative (signal: archive beside source), assumed without asking
 - Version: planned bump minor from 0.224.0. P4 writes no version.
+- Backlog: pulled in 0000686, 0000703, 0000695, 0000705, and 0000727. The step deleted each folder and regenerated the index. Entries 0000686 and 0000703 ask for one change, so the step builds it once.
+- Scope lock: In scope and out of scope as in `feature-brief.md` [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+- Complete: P0 (2026-12-15T19:21:11Z)
