@@ -131,6 +131,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | none |
 
+- Suite run: baseline ended (2026-12-15T18:35:38Z, 34 minutes)
+- Baseline: 665 feature suites and 19 regression suites passed on the base commit. `plan/current/baseline-failures.md` lists none. Output at `/tmp/ravintio-step19-base.fm6bzV/baseline.out`.
+- Tests run: full suite: 665 passed, 0 failed (2026-12-15T18:35:38Z)
+- Full local suite on the branch head: left to CI per the chart decision row. The agent ran 22 targeted suites, all green.
+
 ---
 
 ## Summary (filled at ship, P4)
