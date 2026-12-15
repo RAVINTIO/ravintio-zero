@@ -151,6 +151,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | none |
 
+- CI duration: 473s (run 49617117816, 2026-12-15T18:58:37Z)
 - Complete: P4 (2026-12-15T18:36:25Z)
 
 ---
