@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T05:14:15Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-15T05:15:25Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -39,3 +39,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run speed: standard (2026-12-15T05:14:15Z)
 - Baseline started: clean clone suite, output at `/tmp/claude-501/step13/baseline.out` (2026-12-15T05:13:50Z)
 - Queue items naming step 13: none
+- Design confirmed: draft-accepted (initiative) (2026-12-15T05:15:25Z)
+- Complete: P0 (2026-12-15T05:15:25Z)
+- Backlog pull-in: 0000755, 0000765, 0000770, 0000782, 0000774, 0000786 folded into the feature brief and deleted from `plan/backlog/`
+- Scope Lock (happy path): A plan that meets one of six cases gets a named extra step from the plan skill. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): Not applicable, because the reference file already exists. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A sentence that breaks a pin fails a suite in P2. The unit fixes the wording. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The edit is a few files in two trees, and `test-0000567` fails if only one tree holds an edit. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the driver runs the setup command after the merge, the step runs none
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at P0. P4 applies it if one arises.
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no workspace failure at P0
+- Decision applied (initiative chart): A hook blocks a command
+- Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
+- Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry offers a widening option
+- Decision not applicable (initiative chart): An entry is already done: no entry has a fix in the tree. A grep of the plan skill and templates found none.
+- Decision applied (initiative chart): A step adds skill lines past the cap: the step adds no `SKILL.md` line. 156 lines are free under the cap.
