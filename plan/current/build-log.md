@@ -62,3 +62,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope lock: In scope and out of scope as in `feature-brief.md` [source: draft-accepted (initiative)]
 - Design confirmed: draft-accepted (initiative)
 - Complete: P0 (2026-12-15T19:21:11Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T19:21:36Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |

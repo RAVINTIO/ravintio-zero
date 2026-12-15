@@ -12,7 +12,7 @@
   - US-002: As the agent, I log a long chart fork on a fenced line. Check 9 still reads it and the prose check skips it (0000695)
   - US-003: As the human, I read each chart fork in active voice under 25 words. The build log then commits with no prose finding (0000705)
   - US-004: As the human, I get the same sentence and passive findings from the docs check and the prose check (0000727)
-- Acceptance criteria confirmed: 8 (see `feature-brief.md`)
+- Acceptance criteria confirmed: 9 (see `feature-brief.md`)
 - Constraints: keep each prose rule as strict as today. Share code only. Both trees hold the same file. No skill grows past the cap. No baseline count rises.
 - Integrations: none
 
