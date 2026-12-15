@@ -123,8 +123,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T19:54:32Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-15T19:55:45Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -132,3 +132,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | none |
 - Docs edit pass: 6 changed docs, 1 cycle, a fresh-context subagent fixed 3 findings by the agent, prose-check.mjs exit 0 (2026-12-15T19:55:07Z)
+- Full suite: left to CI (chart decision row: a full local suite run passes the tool time limit). The affected suites and the baseline run on the base commit passed.
+- Complete: P3 (2026-12-15T19:55:45Z)
