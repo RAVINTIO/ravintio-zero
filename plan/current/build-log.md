@@ -95,6 +95,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Two inline units. U1 holds the suite and the edit. U2 holds the docs. |
+- RED: U1 (2026-12-15T03:24:34Z)
 
 ---
 
