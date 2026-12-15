@@ -63,7 +63,7 @@ Free lines under the cap: 156 of 1720. The units add under 20 lines to the two s
 | Rule edit `orc-p3-fast-suite-wait` | `test-0000557-req-001-safe-suite-wait.sh`, `test-0000633-req-001-monitor-expiry-rearm.sh`, `test-0000172-req-002-fast-batches.sh` | U-001 |
 | Reference file edit `implement-docs.md` | `test-0000877-req-001-003-skill-references.sh`, `test-0000634-req-002-phase-text.sh` | U-001 |
 | Output order of `suite-reuse.mjs` | `test-0000747-req-003-suite-reuse.sh` | U-002 |
-| Rule text pinned by trace | `fixtures/how-zero-works-trace.tsv`, rows 18 and 21 | U-003 |
+| Rule text pinned by trace | `fixtures/how-zero-works-trace.tsv`, rows 18 and 21: `test-0000753-req-001-trace-process-reference.sh` | U-003 |
 | Living doc edit | `docs/how-zero-works.md`, `docs/architecture-overview.md`: `test-0000646-req-001-how-zero-works.sh` | U-003 |
 | Backlog entry ids 0000773, 0000776, 0000785, 0000793, 0000814 | none found | U-003 |
 | New test file | `test-0000164-req-008`, `run-tests.sh`, `src/ravintio-zero/tests/` copy, `test-0000314-req-003-suite-keeps-step-logs.sh` | U-001, U-002 |

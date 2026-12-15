@@ -1,7 +1,7 @@
 ---
 title: "ADR 0406: Edits finish before the full suite"
 summary: "The docs edit pass and the security review end before the full suite starts, so P3 can reuse the P2 run."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

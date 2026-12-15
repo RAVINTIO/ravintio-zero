@@ -33,6 +33,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | none |
 
+Complete: P0 (2026-12-15T06:59:56Z)
+
 - Baseline run started at 2026-12-15T06:58:34Z, output `$RAVINTIO_STEP_TMP/baseline.out`.
 - Run mode: autonomous (2026-12-15T06:58:34Z)
 - Run speed: standard (2026-12-15T06:58:34Z)
@@ -66,13 +68,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-15T06:59:56Z` |
 | End | `2026-12-15T07:02:28Z` |
-| Wall clock | `4` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Pin: none, no new dependency |
+
+Complete: P1 (2026-12-15T07:02:28Z)
 
 ### P2: Implement
 
@@ -87,6 +91,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | The strict-mode ack write at ea5848d3 made this run stale for reuse. P3 runs its own suite. |
+
+Complete: P2 (2026-12-15T07:44:49Z)
 - RED: U-001 (2026-12-15T07:02:54Z)
 - GREEN: U-001 (2026-12-15T07:03:45Z)
 - Done: U-001 (content, inline, none, 2026-12-15T07:03:45Z)
@@ -120,9 +126,43 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
+
+Complete: P3 (2026-12-15T08:20:50Z)
 - Docs edit pass: 3 changed docs, 0 fix cycles, prose-check.mjs exit 0, docs-check.mjs exit 0 (2026-12-15T07:45:22Z)
 - Rework: REQ-004: the security review found that finalSummary skipped its checks when no line starts with the totals text (2026-12-15T07:46:24Z)
 - Security review: 0 critical, 0 high, 2 low, 1 informational. The agent fixed the first low finding.
 - Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-18/1f8af2d5-3c40-4485-b974-cad618489f0d/tasks/b7ko78w8o.output
 - Tests run: full suite: 657 passed, 0 failed (2026-12-15T08:20:49Z)
 - Baseline check: exit 0, no new or inherited failure
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T08:21:24Z` |
+| End | `2026-12-15T08:21:24Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+Complete: P4 (2026-12-15T08:21:24Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `87` |
+| Total agents spawned | `2` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `2` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
