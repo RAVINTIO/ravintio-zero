@@ -90,8 +90,8 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T13:05:58Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T13:50:25Z` |
+| Wall clock | `44` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
