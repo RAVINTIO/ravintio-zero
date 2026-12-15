@@ -117,3 +117,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Suite run: baseline ended (2026-12-15T19:53:54Z, 35 minutes)
 - Suite output: /tmp/step20-base.TEIP6G/baseline.out
 - Complete: P2 (2026-12-15T19:54:19Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T19:54:32Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 1 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
