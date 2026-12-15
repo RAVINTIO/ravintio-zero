@@ -66,6 +66,12 @@
  *      The finding names the unit. A unit with no check that can fail logs
  *      "Skipped: RED {unit} ({reason})" and no RED line.
  *
+ *  15. A "Run mode:" or "Run speed:" line in plan/current/build-log.md has its
+ *      run file, plan/.run-mode or plan/.run-speed (0000790). A log elsewhere skips it.
+ *
+ *  16. A "Suite run:" line reads "Suite run: {baseline | P3} ended
+ *      ({ISO-8601 timestamp}, {minutes} minutes)" (0000685).
+ *
  * Every finding names the phase, the unit, or the line. Exit codes: 0 = clean,
  * 1 = findings or an unreadable log, 2 = unit mode with no unit name.
  */
@@ -476,6 +482,40 @@ function ownCommitLookup(path) {
   } catch {
     // A log outside git, or a git failure, skips the check.
   }
+}
+
+// Check 15: a "Run mode:" or "Run speed:" line needs its run file (0000790).
+// It applies only to a log at {root}/plan/current/build-log.md. A log elsewhere skips it.
+// Lines inside a code fence are examples and never count.
+// Check 16: a "Suite run:" line has the form
+// "Suite run: {baseline | P3} ended ({ISO-8601 timestamp}, {minutes} minutes)" (0000685).
+{
+  const planDir = dirname(dirname(file));
+  const atCurrent = basename(file) === "build-log.md" && basename(dirname(file)) === "current" && basename(planDir) === "plan";
+  const RUN_FILES = [
+    ["Run mode:", ".run-mode"],
+    ["Run speed:", ".run-speed"],
+  ];
+  const SUITE = /^Suite run: (baseline|P3) ended \(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z, \d+ minutes\)\s*$/;
+  let fence = null;
+  const missing = new Set();
+  text.split("\n").forEach((row, i) => {
+    const f = /^\s*(```|~~~)/.exec(row);
+    if (f) { fence = fence === null ? f[1] : fence === f[1] ? null : fence; return; }
+    if (fence !== null) return;
+    const line = row.replace(/^\s*(?:[-*]\s*)?/, "");
+    if (atCurrent) {
+      for (const [label, name] of RUN_FILES) {
+        if (line.startsWith(label) && !missing.has(name) && !existsSync(join(planDir, name))) {
+          missing.add(name);
+          findings.push(`Run file missing: line ${i + 1} holds "${label}" and plan/${name} does not exist`);
+        }
+      }
+    }
+    if (line.startsWith("Suite run:") && !SUITE.test(line)) {
+      findings.push(`Suite run line ${i + 1} is malformed: "${line}". Use "Suite run: {baseline | P3} ended ({ISO-8601 timestamp}, {minutes} minutes)"`);
+    }
+  });
 }
 
 const total = field(text, "Total wall clock");

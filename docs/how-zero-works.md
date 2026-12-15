@@ -7,7 +7,7 @@ summary: "The steps of a feature run and of an initiative."
 ## A feature run
 
 1. The human gives the orchestrator a feature brief, and the orchestrator starts P0.
-2. The orchestrator runs the base commit tests outside the worktree, then records the failures.
+2. The orchestrator records the base commit failures from a CI log or a run.
 3. The orchestrator writes its findings about the repository to `plan/current/discovery.md`.
 4. The orchestrator asks one question at a time and logs each answer in the build log.
 5. The human picks the run mode and speed, then confirms the design in `plan/current/design.md`.

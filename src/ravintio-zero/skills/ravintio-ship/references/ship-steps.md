@@ -27,6 +27,7 @@
 <!-- rule: shp-assessment-input --> Read the archived `build-log.md`. It is now the only copy. Write `build-report.md` into the same archive folder:
 
 - <!-- rule: shp-assessment-contents --> The run speed from the build-log header.
+- The `Suite run:` lines of the build log, with the baseline and P3 durations side by side.
 - Agent counts, model tiers, and wall-clock time per phase. A phase with no `End` row reads `not recorded`.
 - Parallelism used, and multi-task phases that ran sequentially.
 - Self-corrections, with whether each was avoidable.
