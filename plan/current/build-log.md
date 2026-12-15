@@ -79,14 +79,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T07:02:28Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T07:44:49Z` |
+| Wall clock | `42` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
-| Notes | none |
+| Notes | The strict-mode ack write at ea5848d3 made this run stale for reuse. P3 runs its own suite. |
 - RED: U-001 (2026-12-15T07:02:54Z)
 - GREEN: U-001 (2026-12-15T07:03:45Z)
 - Done: U-001 (content, inline, none, 2026-12-15T07:03:45Z)
@@ -104,3 +104,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: U-003: docs-check.mjs check, prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T07:09:37Z)
 - Sync: ravintio-zero/tests/test-0000842-req-002-003-manifests.sh differed from its src copy, and sync-installed.mjs restored parity (2026-12-15T07:09:37Z)
 - Baseline: 655 passed, 0 failed on 2d3f6123. Output at the step temp folder, baseline.out (2026-12-15T07:33:01Z)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-18/1f8af2d5-3c40-4485-b974-cad618489f0d/tasks/bmy97ft1q.output
+- Tests run: full suite: 657 passed, 0 failed (2026-12-15T07:44:43Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T07:44:49Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
