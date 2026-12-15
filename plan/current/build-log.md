@@ -120,3 +120,7 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 - Pin update: how-zero-works-trace.tsv: step 2 hash after the start action 4 and how-zero-works.md edits (2026-12-15T13:14:59Z)
 - Tests run: docs unit: 44 suites that name an edited doc, 42 passed. The pin update fixed `test-0000753`. `test-0000031` counts the baseline clone under `.t`, so it reruns after the baseline ends.
 - Lint: u-living-docs: prose-check.mjs check, docs-check.mjs check, docs-check.mjs ship: clean (2026-12-15T13:14:59Z)
+- Baseline run: ended with 660 feature suites and 19 regression suites passing. Output: /tmp/claude-zero-s10-yMnWEp/baseline.out
+- Suite output: /tmp/claude-zero-s10-yMnWEp/full.out
+- Tests run: full suite: 663 passed, 0 failed (2026-12-15T13:50:25Z)
+- Complete: P2 (2026-12-15T13:50:25Z)
