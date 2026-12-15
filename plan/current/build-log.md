@@ -65,3 +65,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): A step adds skill lines past the cap: the step edits no `SKILL.md`
 - Decision applied (initiative chart): A list conflict on forced doc edits (0000792): the queue stop stays and the lane rule goes into Chart-time lanes
 - Complete: P0 (2026-12-15T08:55:34Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T08:55:59Z` |
+| End | `2026-12-15T08:57:24Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent writes the artifacts inline, because the change is one file. |
+
+- ADR 0407 proposed. The checks join the standards as anchored rules and change no script.
+- Complete: P1 (2026-12-15T08:57:24Z)
