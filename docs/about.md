@@ -1,6 +1,6 @@
 ---
-version: "0.217.0"
-feature: "0000889-plan-rules-for-inputs-and-permissions"
+version: "0.218.0"
+feature: "0000894-docs-pass-and-validate-order"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.217.0` |
-| Last feature | `0000889-plan-rules-for-inputs-and-permissions` |
+| Version | `0.218.0` |
+| Last feature | `0000894-docs-pass-and-validate-order` |
 | Updated | `2026-12-15` |
 
 ## What this is

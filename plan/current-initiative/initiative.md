@@ -128,7 +128,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 15 | 0000891-build-log-mark-script-and-template | Build log mark script and template | 0000664, 0000671, 0000673, 0000712, 0000759, 0000780 | minor | | pending | buildlog | 1 |
 | 16 | 0000892-build-log-check-ranges-and-suite-output | Build log check ranges and suite output | 0000764, 0000857, 0000865 | minor | | pending | buildlog | 1 |
 | 17 | 0000893-implement-units-log-one-by-one | Implement units log one by one | 0000850, 0000871, 0000873, 0000788 | minor | | pending | buildlog | 1 |
-| 18 | 0000894-docs-pass-and-validate-order | Docs pass and validate order | 0000793, 0000814, 0000785, 0000773, 0000776 | minor | | pending | phases | 1 |
+| 18 | 0000894-docs-pass-and-validate-order | Docs pass and validate order | 0000793, 0000814, 0000785, 0000773, 0000776 | minor | 0.218.0 | merged | phases | 1 |
 | 19 | 0000895-p0-start-order-and-baseline-timing | P0 start order and baseline timing | 0000668, 0000685, 0000714, 0000790 | minor | | pending | phases | 1 |
 | 20 | 0000896-prose-check-friction | Prose check friction | 0000686, 0000703, 0000695, 0000705, 0000727 | minor | | pending | prose | 1 |
 | 21 | 0000897-ship-template-and-test-writer-text | Ship, template, and test writer text | 0000820, 0000852, 0000851, 0000874, 0000781, 0000778 | minor | | pending | text | 1 |
@@ -153,3 +153,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 9 | #346 | tag v0.215.0 | 0.215.0 | 2026-12-13T13:37:36Z |
 | 11 | #350 | tag v0.216.0 | 0.216.0 | 2026-12-15T05:03:45Z |
 | 13 | #351 | tag v0.217.0 | 0.217.0 | 2026-12-15T06:48:30Z |
+| 18 | #352 | tag v0.218.0 | 0.218.0 | 2026-12-15T08:41:26Z |
