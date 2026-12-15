@@ -15,7 +15,7 @@ version: "0.1.0"
 
 ## Context
 
-The implement phase and ship both write `plan/changelog/{feature-id}-{date}.md`. On one date, ship replaces the iteration log.
+The implement phase and ship both write `plan/changelog/{feature-id}-{date}.md`. If both writes fall on one date, ship replaces the iteration log.
 
 ## Decision
 
