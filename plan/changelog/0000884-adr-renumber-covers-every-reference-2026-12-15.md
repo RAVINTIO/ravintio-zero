@@ -2,7 +2,7 @@
 
 **Feature:** ADR renumber covers every reference
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 354
 
 ## What changed
 
