@@ -66,3 +66,21 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 - Scope Lock (cross-session continuity): every change is a committed file. An interrupted session loses nothing that git holds. [source: draft-accepted (initiative)]
 - Pulled in entries 0000766, 0000779, 0000682, and 0000683 and deleted their folders.
 - Complete: P0 (2026-12-15T13:01:37Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T13:02:15Z` |
+| End | `2026-12-15T13:05:07Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
+- Complete: P1 (2026-12-15T13:05:07Z)
+- No new dependency, so no `Version:` or `Pin:` line applies.
+- Consistency check: clean.
