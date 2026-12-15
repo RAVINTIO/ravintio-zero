@@ -62,6 +62,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: draft-accepted (initiative)
 - Complete: P0 (2026-12-15T18:03:10Z)
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T18:04:15Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
 ---
 
 ## Summary (filled at ship, P4)
