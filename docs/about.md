@@ -1,6 +1,6 @@
 ---
-version: "0.225.0"
-feature: "0000896-prose-check-friction"
+version: "0.226.0"
+feature: "0000897-ship-template-and-test-writer-text"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.225.0` |
-| Last feature | `0000896-prose-check-friction` |
+| Version | `0.226.0` |
+| Last feature | `0000897-ship-template-and-test-writer-text` |
 | Updated | `2026-12-15` |
 
 ## What this is
