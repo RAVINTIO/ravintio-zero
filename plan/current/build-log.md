@@ -63,3 +63,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a refused removal leads to a commit and a rerun [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): an interrupted ship resumes from the committed build log [source: draft-accepted (initiative)]
 - Design confirmation: draft-accepted (initiative) (2026-12-15T20:50:30Z)
+
+Complete: P0 (2026-12-15T20:50:38Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T20:50:38Z` |
+| End | `2026-12-15T20:52:01Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+Complete: P1 (2026-12-15T20:52:01Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T20:52:01Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | inline units, too small to justify subagent overhead |
+
