@@ -63,3 +63,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry offers a widening option
 - Decision not applicable (initiative chart): An entry is already done: no entry has a fix in the tree. A grep of the plan skill and templates found none.
 - Decision applied (initiative chart): A step adds skill lines past the cap: the step adds no `SKILL.md` line. 156 lines are free under the cap.
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T05:16:28Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent writes the artifacts inline, because the change is one reference file. |
+
