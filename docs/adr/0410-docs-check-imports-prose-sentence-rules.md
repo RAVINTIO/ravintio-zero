@@ -1,7 +1,7 @@
 ---
 title: "ADR 0410: Docs check imports the prose sentence rules"
 summary: "docs-rules.mjs imports one sentence-length function and one passive function from prose-rules.mjs, so both checks agree."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---

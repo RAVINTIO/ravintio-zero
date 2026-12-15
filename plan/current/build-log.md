@@ -134,3 +134,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 6 changed docs, 1 cycle, a fresh-context subagent fixed 3 findings by the agent, prose-check.mjs exit 0 (2026-12-15T19:55:07Z)
 - Full suite: left to CI (chart decision row: a full local suite run passes the tool time limit). The affected suites and the baseline run on the base commit passed.
 - Complete: P3 (2026-12-15T19:55:45Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T19:56:07Z` |
+| End | `2026-12-15T19:56:08Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
+
+- Complete: P4 (2026-12-15T19:56:08Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | 38 |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 1 |
+| Phases skipped | none |
