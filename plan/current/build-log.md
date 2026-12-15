@@ -103,3 +103,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Pin update: test-0000753-req-001-trace-process-reference.sh: trace rows 18 and 21 record the edited doc lines (2026-12-15T07:09:37Z)
 - Lint: U-003: docs-check.mjs check, prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T07:09:37Z)
 - Sync: ravintio-zero/tests/test-0000842-req-002-003-manifests.sh differed from its src copy, and sync-installed.mjs restored parity (2026-12-15T07:09:37Z)
+- Baseline: 655 passed, 0 failed on 2d3f6123. Output at the step temp folder, baseline.out (2026-12-15T07:33:01Z)
