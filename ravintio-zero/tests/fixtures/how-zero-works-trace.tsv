@@ -18,7 +18,7 @@ run	17	phase-run-mode	0d86593e3afd27ad	292a939f24ade785
 run	18	p3-suite-reuse	47f17ab177746906	8e0c6eb83b927d7e
 run	19	oa-validate-verify-run	97379a61c0ae4b8a	69bec27247656f18
 run	20	p3-security-report	096b7740acb9e416	4be40a0e13b65aea
-run	21	p3-docs-edit-pass	6cef611ce168361b	855c62d130d93809
+run	21	p3-docs-edit-pass	31fdc775fb3185fc	4f03d662bf175bba
 run	22	orc-p3-gate-gated	99d4229178d4fdb7	748fa38ec390052d
 run	23	shp-changelog	70517544af00fb69	53a44a384f9b8a9d
 run	24	shp-archive-adrs	1f8b2e71dce674c1	c33b674eb00f1c56

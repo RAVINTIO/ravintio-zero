@@ -26,7 +26,7 @@ summary: "The steps of a feature run and of an initiative."
 18. The validation skill runs the P3 checks and may reuse the P2 suite run.
 19. The validation skill runs the software and writes a verification report.
 20. The validation skill reviews security and writes a report with a severity for each finding.
-21. The docs edit subagent fixes each edited user-facing doc until the prose check passes.
+21. The docs edit subagent fixes each edited user-facing doc until the checks pass.
 22. The human accepts the P3 evidence in a gated run, or the validation skill records it.
 23. The ship skill writes the changelog in `plan/changelog/` in P4.
 24. The ship skill marks the run's ADRs accepted between the build log and docs checks, which stop weakened manifests.
