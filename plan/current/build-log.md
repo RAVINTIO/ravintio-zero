@@ -108,3 +108,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-15T22:43:58Z)
 - GREEN: U3 (2026-12-15T22:43:58Z)
 - Done: U3 (content, inline, none, 2026-12-15T22:43:58Z)
+- Suite run: baseline ended (2026-12-15T23:12:07Z, 35 minutes)
+- Baseline result: 674 feature and 19 regression suites passed
+- Deviation: the agent wrote plan/.orchestrator-ack late, after the strict banner asked for it (2026-12-15T23:12:13Z)
+- Rework: REQ-001: living docs word limit needed shorter text (2026-12-15T23:12:13Z)
