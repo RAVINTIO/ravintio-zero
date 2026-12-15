@@ -112,5 +112,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: u4-living-docs (docs, 2026-12-15T19:30:29Z)
 - GREEN: u4-living-docs (docs, 2026-12-15T19:30:30Z)
 - Done: u4-living-docs (docs, inline, none, 2026-12-15T19:30:30Z)
-- Rework: REQ-001: test-0000888 pinned the plan skill at 213 lines, so the step updated the pin to 215 (2026-12-15T19:30:30Z)
+- Rework: REQ-001: four suites pin the plan skill at 213 lines, so the step moved its sentence onto the last line (2026-12-15T19:30:30Z)
 - Lint: u4-living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:30:30Z)
