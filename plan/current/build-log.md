@@ -76,3 +76,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | none |
 - Test impact scan, branch-point reread, and consistency check done. No ADR: no decision meets an ADR criterion.
 - Complete: P1 (2026-12-15T16:54:11Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T16:54:21Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
