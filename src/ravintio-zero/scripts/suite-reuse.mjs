@@ -89,6 +89,7 @@ function exitCode(lines) {
 function finalSummary(lines) {
   let start = -1;
   lines.forEach((line, i) => { if (/^Feature suites:/.test(line)) start = i; });
+  need(start >= 0, 'the output has no totals line of its own');
   return lines.slice(start).join('\n');
 }
 

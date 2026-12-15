@@ -121,3 +121,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | none |
 - Docs edit pass: 3 changed docs, 0 fix cycles, prose-check.mjs exit 0, docs-check.mjs exit 0 (2026-12-15T07:45:22Z)
+- Rework: REQ-004: the security review found that finalSummary skipped its checks when no line starts with the totals text (2026-12-15T07:46:24Z)
+- Security review: 0 critical, 0 high, 2 low, 1 informational. The agent fixed the first low finding.

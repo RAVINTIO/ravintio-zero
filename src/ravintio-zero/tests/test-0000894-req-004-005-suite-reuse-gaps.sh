@@ -77,6 +77,13 @@ write_log verdict-ok.log "$HEAD_OK" "$FAIL_TOTALS" "Failed suites:" "  test-fina
 expect_reuse verdict-ok.log "a fail verdict with exit 1"
 
 echo ""
+echo "=== req-004 AC-3: a totals text with no totals line is refused ==="
+printf '%s\n' "$HEAD_OK" > "$OUTS/cr.log"
+printf 'x\rFeature suites:    1 passed, 0 failed.\n' >> "$OUTS/cr.log"
+printf '%s\n' "Changed skills:    1 (named above)" "clean-clone-test: exit 0" >> "$OUTS/cr.log"
+expect_run cr.log "a totals text after a bare carriage return"
+
+echo ""
 echo "=== req-005 AC-1: a replace ref cannot hide a change ==="
 write_log good.log "$HEAD_OK" "$PASS_TOTALS" "All tests passed." "clean-clone-test: exit 0"
 expect_reuse good.log "an unchanged tree"
