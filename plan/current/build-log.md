@@ -127,8 +127,8 @@ Complete: P1 (2026-12-15T20:52:01Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T21:32:42Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T22:07:47Z` |
+| Wall clock | `35` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -138,3 +138,7 @@ Complete: P1 (2026-12-15T20:52:01Z)
 
 - Docs edit: one sentence in ADR 0411 reworded by the edit subagent (primary tier), 1 cycle, prose check exit 0 (2026-12-15T21:32:42Z)
 - Suite reuse: run: a file outside plan/current/ differs from the tested commit (2026-12-15T21:32:42Z)
+- Suite run: P3 ended (2026-12-15T22:07:00Z, 34 minutes)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-21/6f080c3b-ed2a-4f86-a1b5-acb564704332/tasks/byoacuxqv.output
+- Tests run: full suite: 693 passed, 0 failed (2026-12-15T22:07:47Z)
+- Complete: P3 (2026-12-15T22:07:47Z)
