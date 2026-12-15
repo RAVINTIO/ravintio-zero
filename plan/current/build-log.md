@@ -109,3 +109,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: u3-fork-wording (content, inline, none, 2026-12-15T19:28:55Z)
 - Lint: u3-fork-wording: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:28:55Z)
 - Tests run: REQ-003: test-0000896-req-003-fork-wording.sh (2026-12-15T19:28:55Z)
+- RED: u4-living-docs (docs, 2026-12-15T19:30:29Z)
+- GREEN: u4-living-docs (docs, 2026-12-15T19:30:30Z)
+- Done: u4-living-docs (docs, inline, none, 2026-12-15T19:30:30Z)
+- Rework: REQ-001: test-0000888 pinned the plan skill at 213 lines, so the step updated the pin to 215 (2026-12-15T19:30:30Z)
+- Lint: u4-living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:30:30Z)

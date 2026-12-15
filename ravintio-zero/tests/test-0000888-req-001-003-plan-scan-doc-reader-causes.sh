@@ -38,9 +38,9 @@ echo "=== REQ-002 AC-2: the P3 test step names a detached run ==="
 assert_rule piv-p3-test-step "baseline-command.mjs" "repo's own test" "time limit" "detached" "7200000"
 
 echo ""
-echo "=== REQ-002 AC-3: the plan SKILL.md keeps 213 lines ==="
+echo "=== REQ-002 AC-3: the plan SKILL.md keeps 215 lines ==="
 PLAN_LINES=$(wc -l < "$PLAN" | tr -d ' ')
-assert_equals "213" "$PLAN_LINES" "REQ-002 AC-3: the plan SKILL.md keeps 213 lines"
+assert_equals "215" "$PLAN_LINES" "REQ-002 AC-3: the plan SKILL.md keeps 215 lines"
 
 echo ""
 echo "=== REQ-003 AC-1: a new test file is compared with the runner ==="
