@@ -122,8 +122,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T18:10:06Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T18:35:53Z` |
+| Wall clock | `26` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 0 |
@@ -134,6 +134,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Suite run: baseline ended (2026-12-15T18:35:38Z, 34 minutes)
 - Baseline: 665 feature suites and 19 regression suites passed on the base commit. `plan/current/baseline-failures.md` lists none. Output at `/tmp/ravintio-step19-base.fm6bzV/baseline.out`.
 - Full local suite on the branch head: left to CI per the chart decision row. The agent ran 22 targeted suites, all green.
+
+- Complete: P3 (2026-12-15T18:35:53Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T18:35:53Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
 
 ---
 
