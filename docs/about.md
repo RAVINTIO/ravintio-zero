@@ -1,6 +1,6 @@
 ---
-version: "0.216.0"
-feature: "0000887-plan-scan-causes-for-anchors-and-living-docs"
+version: "0.217.0"
+feature: "0000889-plan-rules-for-inputs-and-permissions"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.216.0` |
-| Last feature | `0000887-plan-scan-causes-for-anchors-and-living-docs` |
+| Version | `0.217.0` |
+| Last feature | `0000889-plan-rules-for-inputs-and-permissions` |
 | Updated | `2026-12-15` |
 
 ## What this is
