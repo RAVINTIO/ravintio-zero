@@ -10,7 +10,7 @@
 - User stories:
   - US-001: As a coordinator, I read that a script never runs a blocked action, so that no script becomes a way round a guard.
   - US-002: As a dispatched unit, I build a scratch repo through a helper in the suite scratch folder, so that no probe trips `block-forced-add`.
-  - US-003: As a step session, I write the baseline output under `/tmp`, so that `gate-write` does not block it before the design exists.
+  - US-003: As a step session, I write the baseline output in `$TMPDIR`, so that `gate-write` does not block it before the design exists.
   - US-004: As a step session, I raise a PR whose title names `git add`, so that the guard passes a call that runs none.
 - Acceptance criteria confirmed: 4
 - Constraints: Edit `src/ravintio-zero/` and mirror to `ravintio-zero/`. Never raise the skill line cap. No change widens a guard.
@@ -42,7 +42,7 @@
 - docs/
 
 ## Scope
-- In: Narrow `rm-shell-guards`. Add `scratch-repo.sh` and name it in the dispatch template. Name a `/tmp` folder for the baseline output in start action 4. Make `block-forced-add` skip quoted text in a `gh pr` or `gh issue` call whose quotes hold no command substitution. Suites for each.
+- In: Narrow `rm-shell-guards`. Add `scratch-repo.sh` and name it in the dispatch template. Name a `$TMPDIR` folder for the baseline output in start action 4. Make `block-forced-add` skip quoted text in a `gh pr` or `gh issue` call whose quotes hold no command substitution. Suites for each.
 - Out: A `gate-write` allowance for `RAVINTIO_STEP_TMP` before a design. Any change to `sh -c`, `eval`, or real `git add` handling. A helper that touches the real repo.
 - Deferred: Nothing deferred.
 

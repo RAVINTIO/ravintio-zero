@@ -59,7 +59,7 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 - Skills inbox: empty.
 - Queue: no item names step 10.
 - Version: last known 0.220.0, planned 0.221.0 (minor).
-- Entry 0000682: not built. The widening option (allow `RAVINTIO_STEP_TMP` in `gate-write` before a design) is out. The step moves the baseline output to `/tmp` in the start action text.
+- Entry 0000682: not built. The widening option (allow `RAVINTIO_STEP_TMP` in `gate-write` before a design) is out. The step moves the baseline output to `mktemp -d` in `$TMPDIR` in the start action text.
 - Scope Lock (happy path): a `gh pr create` call quotes `git add` in its title and uses a variable body path. The guard passes it. [source: draft-accepted (initiative)]
 - Scope Lock (first-run path): a unit builds a scratch repo through the helper. The repo sits under the suite scratch folder. [source: draft-accepted (initiative)]
 - Scope Lock (error path): the helper refuses a target outside the scratch folder. The guard still blocks a forced add, `sh -c`, and `eval`. [source: draft-accepted (initiative)]

@@ -13,7 +13,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | Read guard advice | Read that a script never runs a blocked action | US-001 | REQ-001 |
 | Build a scratch repo | Run the helper in the suite scratch folder | US-002 | REQ-002 |
 | Build a scratch repo | Read the helper in the dispatch template | US-002 | REQ-003 |
-| Start the baseline | Write the output under `/tmp` | US-003 | REQ-004 |
+| Start the baseline | Write the output in `$TMPDIR` | US-003 | REQ-004 |
 | Raise a PR | Quote `git add` in a `gh` title | US-004 | REQ-005 |
 | Raise a PR | Keep a quoted substitution blocked | US-004 | REQ-006 |
 | Raise a PR | Keep a real add blocked after a `gh` call | US-004 | REQ-007 |

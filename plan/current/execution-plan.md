@@ -18,7 +18,7 @@ None.
 | [req-001-shell-guard-advice-names-what-a-script-may-hold.md](requirements/req-001-shell-guard-advice-names-what-a-script-may-hold.md) | The shell guard rule says a script never runs a blocked action |
 | [req-002-scratch-repo-helper.md](requirements/req-002-scratch-repo-helper.md) | A helper builds a scratch repo under the suite scratch folder |
 | [req-003-dispatch-standard-names-the-helper.md](requirements/req-003-dispatch-standard-names-the-helper.md) | The dispatch standard names the helper |
-| [req-004-baseline-output-outside-the-worktree.md](requirements/req-004-baseline-output-outside-the-worktree.md) | The baseline output goes under `/tmp` |
+| [req-004-baseline-output-outside-the-worktree.md](requirements/req-004-baseline-output-outside-the-worktree.md) | The baseline output goes in `$TMPDIR` |
 | [req-005-quoted-text-in-a-gh-call-passes.md](requirements/req-005-quoted-text-in-a-gh-call-passes.md) | Inert quoted text in a `gh pr` or `gh issue` call passes |
 | [req-006-quoted-substitution-stays-blocked.md](requirements/req-006-quoted-substitution-stays-blocked.md) | A quoted substitution stays blocked |
 | [req-007-other-commands-stay-blocked.md](requirements/req-007-other-commands-stay-blocked.md) | `sh -c`, `eval`, and other first words stay blocked |

@@ -25,7 +25,7 @@ The chart row for step 10 says to keep `block-forced-add` and `gate-write` as st
 
 `ravintio-zero/tests/helpers/scratch-repo.sh` builds a scratch repo with literal file names under an allowed scratch root. It refuses any other target and passes no force flag. The dispatch standard names it.
 
-`gate-write` stays unchanged. Start action 4 moves the baseline output to a `mktemp -d` folder under `/tmp`.
+`gate-write` stays unchanged. Start action 4 moves the baseline output to a `mktemp -d` folder in `$TMPDIR`.
 
 ## Alternatives Considered
 

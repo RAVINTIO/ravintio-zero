@@ -16,7 +16,7 @@ version: "0.1.0"
 
 - Narrow rule `rm-shell-guards` in `roadmap-standards.md`.
 - A helper `scratch-repo.sh` in `ravintio-zero/tests/helpers/`, named in the dispatch standard.
-- Start action 4 names a `/tmp` folder for the baseline output.
+- Start action 4 names a `$TMPDIR` folder for the baseline output.
 - `block-forced-add` skips quoted text in a `gh pr` or `gh issue` call.
 - A suite for each change, in both test trees.
 
