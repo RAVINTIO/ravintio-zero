@@ -133,6 +133,8 @@ Chart runs a clarity check on each backlog entry of each step:
 - Chart records each approved widening as a `## Decisions` row whose Fork starts with `Widening:`.
 - The check adds chart text only. It changes no hook.
 
+<!-- rule: rm-chart-binding-check --> Chart runs a binding check on each backlog entry that adds a key, shortcut, flag, or command name. Chart greps the product for the existing bindings and lists each clash. Chart asks the human to pick a name for the new binding before it takes the chart confirmation.
+
 <!-- rule: rm-chart-retro-read --> Before it coaches, Chart reads the latest records in `plan/retrospectives/`, newest first, and names any change they filed that is still open. If the folder is empty, Chart says so.
 
 <!-- rule: rm-chart-also --> Chart also collects the schema approvals the steps need. See Chart-time schema approval. It collects the dependency approvals too. See Chart-time dependency approval. It builds the `## Decisions`, `## Baselines`, and `## Criteria` tables. See Chart-time decisions. It lists the step confirmations. See Chart-time confirmations. It fills the `## P1 skips` table. See Chart-time P1 skips. It sets the lanes. See Chart-time lanes.
@@ -171,6 +173,8 @@ At Chart:
 
 Chart asks no fallback question. A dependency that no row lists stops the step. The step takes the dependency exception stop in the orchestrator skill. In P0, copy the step's rows into the `Approved dependencies` field of `design.md`. The stop check still reads `initiative.md`.
 
+<!-- rule: rm-dependency-module-check --> Chart runs a module check on each Go package that a row lists. Run `go list -deps {package}` and list each module that `go.sum` lacks. Record each such module as its own row in `## Dependencies`, or Chart strikes the package.
+
 ### Chart-time decisions
 
 <!-- rule: rm-decisions-approval --> A step stops when it meets a fork that no one approved. The human is present at Chart and absent during the steps, so Chart takes these decisions up front. Chart writes three tables in `initiative.md`: `## Decisions`, `## Baselines`, and `## Criteria`. The human's confirmation of the chart approves every row left in them.
@@ -186,6 +190,8 @@ At Chart, for each step:
 7. **Retrospective input.** Read the stops in the latest records in `plan/retrospectives/`. Turn each stop that can recur into a row in `## Decisions`.
 
 Chart asks no fallback question. A fork that no row covers stops the step.
+
+<!-- rule: rm-decisions-path-check --> If an answer names a file path, Chart opens the file and confirms that it holds the cited content. Chart records the match in the row. If the file lacks the content, Chart corrects the path with the human before the confirmation.
 
 #### Worked example
 
@@ -246,6 +252,7 @@ The driver runs steps at once when the chart allows it. Chart fills the `Lane` a
 - **After.** List the steps that must merge before this step starts, as numbers and ranges such as `6, 13` or `5-18`. An empty cell means no wait.
 - **A step that changes most files.** List every earlier step in its `After`, and every later step lists it in theirs. It then runs alone.
 - **Concurrency.** The most steps that run at once, a whole number from 1 to 9. The default is 3. A value of 1 runs one step at a time through the concurrent driver.
+- <!-- rule: rm-lanes-doc-globs --> **Doc globs.** Read the `update_when` globs in `docs/manifest/`. If the files of two steps match the globs of one doc, both steps force an edit of that doc. Put those steps in one lane.
 - **No field.** A chart without `**Concurrency:**` runs on the serial driver path, one step at a time, as charts did before 0000379.
 
 The `Status` column holds `pending`, `running`, `ready`, or `merged`. The committed chart holds only `pending` and `merged`, and the merge queue writes `merged`. The driver derives `running` and `ready` from its control folders and never commits them. `scripts/initiative-chart.mjs` reads the table by header name.
