@@ -2,7 +2,7 @@
 
 **Feature:** Plan scan causes for anchors and living docs
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 350
 
 ## What changed
 
