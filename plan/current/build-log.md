@@ -131,3 +131,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 664 passed, 0 failed (2026-12-15T16:17:44Z)
 - Baseline check: no new failing suite, no inherited suite
 - Complete: P3 (2026-12-15T16:17:44Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T16:18:08Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent raises the PR before the archive, as I-D Advance says. |
