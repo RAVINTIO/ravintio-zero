@@ -84,8 +84,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T19:23:34Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-15T19:54:19Z` |
+| Wall clock | `30` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -112,5 +112,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: u4-living-docs (docs, 2026-12-15T19:30:29Z)
 - GREEN: u4-living-docs (docs, 2026-12-15T19:30:30Z)
 - Done: u4-living-docs (docs, inline, none, 2026-12-15T19:30:30Z)
-- Rework: REQ-001: four suites pin the plan skill at 213 lines, so the step moved its sentence onto the last line (2026-12-15T19:30:30Z)
+- Note: four suites pin the plan skill at 213 lines, so the step moved its sentence onto the last line (2026-12-15T19:30:30Z)
 - Lint: u4-living-docs: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:30:30Z)
+- Suite run: baseline ended (2026-12-15T19:53:54Z, 35 minutes)
+- Suite output: /tmp/step20-base.TEIP6G/baseline.out
+- Complete: P2 (2026-12-15T19:54:19Z)
