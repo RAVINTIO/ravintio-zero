@@ -2,7 +2,7 @@
 
 **Feature:** Guard advice and hook false positives
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 355
 
 ## What changed
 
