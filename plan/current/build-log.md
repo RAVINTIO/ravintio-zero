@@ -143,6 +143,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | The agent raises the PR before the archive, as I-D Advance says. |
 
+- Pin update: how-zero-works-trace.tsv: CI shard 4 failed `test-0000753`, because step 6 of `docs/how-zero-works.md` changed. The agent recorded the new step hash in both trees (2026-12-15T04:45:38Z)
+
 
 ---
 
