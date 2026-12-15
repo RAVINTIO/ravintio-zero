@@ -27,6 +27,7 @@ graph TD
         ATTRIB["scripts/check-attribution.mjs"]
         RELTAG["scripts/release-tag.mjs"]
         METRICS["scripts/workflow-metrics.mjs"]
+        SUITEREUSE["scripts/suite-reuse.mjs"]
         EVALRUN["scripts/eval-run.mjs"]
         REFS["skills/ravintio-orchestrator/references/\n(seven orchestrator-*.md files)"]
         LOGS["plan/.initiative-logs/step-N.log"]
@@ -80,6 +81,7 @@ graph TD
     DRIVER -->|"waits before it queues a green PR"| PIPEWAIT
     SKILLS -->|"orchestrator loads on demand"| REFS
     SKILLS -->|"ship runs at Steps 5 and 9"| METRICS
+    SKILLS -->|"P3 checks if it may reuse the P2 suite run"| SUITEREUSE
     METRICS -->|"reads thresholds"| STANDARDS
     METRICS --> NODE
     EVALRUN -->|"scores each run folder"| METRICS
