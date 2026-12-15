@@ -88,8 +88,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T10:50:45Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T11:31:19Z` |
+| Wall clock | `41` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -107,6 +107,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T10:55:16Z)
 - Done: U2 (docs, inline, none, 2026-12-15T10:55:16Z)
 - Docs edit pass: 1 cycle, no changes, prose-check exit 0 (2026-12-15T10:55:42Z)
+- Baseline: 657 feature suites and 19 regression suites passed, 1 failed on the base commit. `test-0000321-req-005-applied.sh` fails because the base commit holds backlog entry 0000919 with no index row. Output at `/tmp/claude-step8/baseline.out`.
+- Suite output: /tmp/claude-step8/full.out (2026-12-15T11:31:19Z)
+- Tests run: full suite: 660 passed, 0 failed (2026-12-15T11:31:19Z)
+- Complete: P2 (2026-12-15T11:31:19Z)
 
 ---
 
