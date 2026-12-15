@@ -95,3 +95,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | Two inline units. U1 holds the suite and the edits. U2 holds the docs. |
 - RED: U1 (content, 2026-12-15T05:18:09Z)
+- GREEN: U1 (content, 2026-12-15T05:19:56Z)
+- Tests run: REQ-001 to REQ-003: test-0000889-req-001-003-plan-input-and-permission-rules.sh and 16 pinning suites (2026-12-15T05:19:56Z)
+- Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T05:19:56Z)
+- Done: U1 (content, inline, none, 2026-12-15T05:19:56Z)

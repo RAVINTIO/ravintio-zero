@@ -1,6 +1,6 @@
 # Plan reference: Batch, guard, and pin rules
 
-> Read this file before you write the concurrency plan, a guard or hook requirement, a dependency pin, or a skill edit. The plan `SKILL.md` points here from its Pack Index.
+> Read this file before you write the concurrency plan, a guard or hook requirement, a dependency pin, or a skill edit. Also read it for script state, a permission, a contained process, a parsed input, a doc trigger, or a Test impact row. The plan `SKILL.md` points here from its Pack Index.
 
 ## Inline units
 
@@ -23,3 +23,18 @@ A guard is a fail-closed check, such as a hook that blocks a command or a write.
 ## Skill line cap
 
 - <!-- rule: plan-skill-free-lines --> If a unit edits a `SKILL.md`, count the lines of `skills/*/SKILL.md` at the branch point, as `cat ravintio-zero/skills/*/SKILL.md | wc -l`. Write `Free lines under the cap: {n} of 1720` under `## Test impact` in the execution plan. If a unit adds lines that pass the cap, plan a unit that moves rule text from the same skill to a reference file first. Never raise the cap.
+
+## State and inputs
+
+- <!-- rule: plan-state-reset --> If a requirement adds state to a long-running script, it names what resets that state. An example is a record of seen lines that outlives a step. The requirement gets one acceptance criterion that runs across that reset.
+- <!-- rule: plan-input-sample --> If a unit parses a file or stream that another program writes, the requirement holds a sample captured from a real run. One test reads that sample. A file that a test builds by hand misses lines that the host adds, such as a trailer.
+
+## Permissions and contained processes
+
+- <!-- rule: plan-permission-exclusions --> If a requirement permits an action by reference to other text, the plan reads that text. An example is a block message that tells the reader to add a path to `design.md`. List each action the permission must exclude. Write one acceptance criterion for each. Split the requirement if the list needs more than three.
+- <!-- rule: plan-contained-process-cases --> If a unit contains or sandboxes another process, the plan lists what that process can leave behind and what the parent hands it. Examples are an inherited `GIT_DIR` and output links that the runner follows. Write one acceptance criterion for each case.
+
+## Living docs and Test impact
+
+- <!-- rule: plan-living-docs-triggers --> Match the files of each unit against the `update_when` globs in `docs/manifest/`. List each doc that a glob triggers in the living docs unit. `docs-check.mjs ship` fails a triggered doc that the branch leaves unchanged.
+- <!-- rule: plan-test-impact-unit --> Turn each Test impact row that needs an edit into a unit or a checklist line. Name that unit in the row. A listed file with no owner, such as `run-tests.sh`, fails in CI.
