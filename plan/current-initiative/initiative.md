@@ -120,7 +120,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 7 | 0000883-ids-stay-unique-during-a-run | Ids stay unique during a run | 0000867, 0000811, 0000775, 0000777 | minor | 0.214.0 | merged | ids | 1 |
 | 8 | 0000884-adr-renumber-covers-every-reference | ADR renumber covers every reference | 0000836, 0000800, 0000810 | minor | 0.220.0 | merged | ids | 1 |
 | 9 | 0000885-refused-writes-and-strict-mode | Refused writes and strict mode | 0000803, 0000789, 0000802, 0000769 | minor | 0.215.0 | merged | guards | 1 |
-| 10 | 0000886-guard-advice-and-hook-false-positives | Guard advice and hook false positives | 0000766, 0000779, 0000682, 0000683 | minor | | pending | guards | 1 |
+| 10 | 0000886-guard-advice-and-hook-false-positives | Guard advice and hook false positives | 0000766, 0000779, 0000682, 0000683 | minor | 0.221.0 | merged | guards | 1 |
 | 11 | 0000887-plan-scan-causes-for-anchors-and-living-docs | Plan scan causes for anchors and living docs | 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 | minor | 0.216.0 | merged | scan | 1 |
 | 12 | 0000888-plan-scan-causes-for-doc-readers-and-pins | Plan scan causes for doc readers and pins | 0000828, 0000856, 0000864, 0000676, 0000700 | minor | | pending | scan | 1 |
 | 13 | 0000889-plan-rules-for-inputs-and-permissions | Plan rules for inputs and permissions | 0000755, 0000765, 0000770, 0000782, 0000774, 0000786 | minor | 0.217.0 | merged | plan | 1 |
@@ -156,3 +156,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 18 | #352 | tag v0.218.0 | 0.218.0 | 2026-12-15T08:41:26Z |
 | 22 | #353 | tag v0.219.0 | 0.219.0 | 2026-12-15T10:32:03Z |
 | 8 | #354 | tag v0.220.0 | 0.220.0 | 2026-12-15T12:25:07Z |
+| 10 | #355 | tag v0.221.0 | 0.221.0 | 2026-12-15T14:47:25Z |
