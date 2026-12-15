@@ -35,7 +35,7 @@ Docs rules:
 - Account for every artifact. Produce what is missing, or note a legitimate absence explicitly (for example no data contract when `ownsData: false`).
 - Keep cross-references consistent: registry links to each purpose doc, and the dependency graph matches the per-component dependency files.
 - Check for drift between spec and implementation: endpoints, glossary terms, component boundaries, data ownership, ADR compliance, and dependency direction. Flag drift, do not silently fix it.
-- <!-- rule: oa-impl-iteration-log --> Write the change record at `plan/changelog/{feature-id}-{date}.md` from `ravintio-zero/templates/iteration-log.template.md`.
+- <!-- rule: oa-impl-iteration-log --> Write the change record at `plan/changelog/{feature-id}-{date}-iteration.md` from `ravintio-zero/templates/iteration-log.template.md`.
 - File each deferred item and tech debt row as its own `plan/backlog/{id}-{slug}/entry.md` per `ravintio-zero/templates/backlog-entry.template.md`.
 
 ## Docs edit pass before the suite

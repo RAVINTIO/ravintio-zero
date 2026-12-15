@@ -46,6 +46,9 @@ A light run still writes `discovery.md`, `design.md`, and the build log. The des
 
 Keep each section short. Write "none" when a section has nothing to say.
 
+<!-- rule: light-manifest-path -->
+If the change bumps a component version, list that `component.yml` under `## Component Paths`. A docs-only change needs the line too.
+
 ### Track marker
 
 <!-- rule: light-marker -->

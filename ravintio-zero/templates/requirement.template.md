@@ -55,11 +55,14 @@ Include this section only when the requirement changes a guard or a hook. Delete
 
 ## Input Validation
 
-<!-- conditional: only include when this requirement reads untrusted external content into displayed or injected output. Delete if not applicable. -->
+<!-- rule: piv-template-input-condition -->
+<!-- conditional: only include when this requirement reads untrusted external content into displayed or injected output, or takes a number or time as input. Delete if not applicable. -->
 
 - [ ] Input source: {{filesystem path | hook stdin field | env var name | other}}
 - [ ] Allowed character pattern: `{{e.g. [a-zA-Z0-9\-_.]}}`, all other characters stripped before use
 - [ ] maximum length: {{N}} characters, the system truncates content beyond this limit
+<!-- rule: piv-template-numeric-range -->
+- [ ] Numeric range, for a number or time: lower bound {{min}} and upper bound {{max}}
 - [ ] Failure behaviour: {{e.g. substitute default value "unknown" and continue | exit with code 0 | throw error}}
 - [ ] Logging policy: {{raw value not logged | raw value logged at debug level only | sanitised value only in output}}
 

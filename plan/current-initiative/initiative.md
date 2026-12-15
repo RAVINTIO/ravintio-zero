@@ -131,7 +131,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 18 | 0000894-docs-pass-and-validate-order | Docs pass and validate order | 0000793, 0000814, 0000785, 0000773, 0000776 | minor | 0.218.0 | merged | phases | 1 |
 | 19 | 0000895-p0-start-order-and-baseline-timing | P0 start order and baseline timing | 0000668, 0000685, 0000714, 0000790 | minor | 0.224.0 | merged | phases | 1 |
 | 20 | 0000896-prose-check-friction | Prose check friction | 0000686, 0000703, 0000695, 0000705, 0000727 | minor | 0.225.0 | merged | prose | 1 |
-| 21 | 0000897-ship-template-and-test-writer-text | Ship, template, and test writer text | 0000820, 0000852, 0000851, 0000874, 0000781, 0000778 | minor | | pending | text | 1 |
+| 21 | 0000897-ship-template-and-test-writer-text | Ship, template, and test writer text | 0000820, 0000852, 0000851, 0000874, 0000781, 0000778 | minor | 0.226.0 | merged | text | 1 |
 | 22 | 0000898-chart-checks | Chart checks | 0000819, 0000853, 0000713, 0000792 | minor | 0.219.0 | merged | chart | 1 |
 | 23 | 0000899-archived-chart-paths-and-activation | Archived chart paths and activation | 0000835, 0000870, 0000795, 0000707 | minor | | pending | chart | 1 |
 | 24 | 0000900-doc-trigger-guards | Doc trigger guards | 0000807, 0000808, 0000804 | minor | | pending | docs | 1 |
@@ -161,3 +161,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 14 | #357 | tag v0.223.0 | 0.223.0 | 2026-12-15T17:46:05Z |
 | 19 | #358 | tag v0.224.0 | 0.224.0 | 2026-12-15T19:09:42Z |
 | 20 | #359 | tag v0.225.0 | 0.225.0 | 2026-12-15T20:17:08Z |
+| 21 | #360 | tag v0.226.0 | 0.226.0 | 2026-12-15T22:27:08Z |

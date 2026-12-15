@@ -82,7 +82,7 @@ gh pr create
 
 <!-- rule: rm-ship-option1-capture --> In option [1], capture the PR number and URL, and update the changelog's `**PR:**` field.
 
-<!-- rule: shp-ci-duration-marker --> When the CI wait ends, run `gh run view {run-id} --json startedAt,updatedAt`. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})` to the archived `build-log.md` before Step 5. If `gh` returns no run, write no marker.
+<!-- rule: shp-ci-duration-marker --> When the CI wait ends, run `gh run view {run-id} --json startedAt,updatedAt`. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})` to the archived `build-log.md` before Step 5. If `gh` returns no run, write no marker. An initiative step has no archive yet, so append the line to `plan/current/build-log.md` and commit it before Step 4.
 
 <!-- rule: rm-ship-option2 --> In option [2], print the PR title and description. The human pushes the branch later. CI tags the merge commit on `main`. In the local-git-only case, print the tag commands for the human to run on the merge commit after merging. You may instead note that the CI `release-tag` job does it:
 

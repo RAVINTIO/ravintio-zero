@@ -61,7 +61,7 @@ When reviewing a PR that RAVINTIO produced:
 
 ## File Location
 
-`plan/changelog/{feature-id}-<YYYY-MM-DD>.md`
+`plan/changelog/{feature-id}-<YYYY-MM-DD>-iteration.md`
 
 If waved: `plan/iteration-log-wave-{n}.md`
 

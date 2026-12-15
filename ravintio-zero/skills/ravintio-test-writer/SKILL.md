@@ -30,6 +30,8 @@ The test file:
 - Takes the requirement's name: `test-{req-id}-{slug}.{ext}`
 - Has a test description that includes the requirement ID: e.g. `describe('req-001-tdd-subloop-protocol: ...')` or `# req-001`
 - Tests exactly the behaviour described in the requirement's acceptance criteria, one criterion per test function: the test file is the unit per requirement
+- <!-- rule: tw-input-validation-cases --> Holds one case for each `Input Validation` line of the requirement. If no case can observe a line, the file holds a comment that names the line and says why
+- <!-- rule: tw-numeric-bounds --> For a number or time with bounds, holds a case for one value past each bound
 
 ## Process
 
