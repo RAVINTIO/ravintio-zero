@@ -24,6 +24,7 @@ None.
 | [req-007-other-commands-stay-blocked.md](requirements/req-007-other-commands-stay-blocked.md) | `sh -c`, `eval`, and other first words stay blocked |
 | [req-008-separator-forms-stay-blocked.md](requirements/req-008-separator-forms-stay-blocked.md) | Parentheses, brace groups, and `case` patterns stay blocked |
 | [req-009-redirect-and-brace-expansion-forms-stay-blocked.md](requirements/req-009-redirect-and-brace-expansion-forms-stay-blocked.md) | Redirect and brace expansion forms stay blocked |
+| [req-010-ansi-c-quotes-stay-blocked.md](requirements/req-010-ansi-c-quotes-stay-blocked.md) | A segment with an ANSI-C quote keeps every quote in view. P3 added it after a security finding. |
 
 ## Non-Functional Requirements
 

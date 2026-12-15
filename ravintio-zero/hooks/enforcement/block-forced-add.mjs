@@ -28,7 +28,8 @@
  * Quoted text in a gh pr or gh issue call (feature 0000886, ADR-0409). A segment whose
  * first words are `gh pr` or `gh issue` loses each inert quoted span before any check. A
  * span is inert when it holds no `$(` and no backtick, and a single-quoted span is always
- * inert. An unterminated quote stays. No other first word gets the skip, so `sh -c`,
+ * inert. An unterminated quote stays. A segment that holds a `$'` or `$"` quote keeps every
+ * quote, because a backslash can end that kind of quote early and hide a command. No other first word gets the skip, so `sh -c`,
  * `eval`, and `gh api` keep every quote in view. The split on separators runs first, so a
  * quoted title that holds `;` or `&&` still splits and can block.
  *
@@ -155,7 +156,9 @@ try {
 
 try {
   for (const raw of command.split(/&&|\|\||[;&|\n]/)) {
-    const outer = GH_CALL.test(raw) ? stripInertQuotes(raw) : raw;
+    // A $' or $" quote lets a backslash escape its closing quote, so the scan can misread
+    // where a span ends. Such a segment keeps every quote in view.
+    const outer = GH_CALL.test(raw) && !/\$['"]/.test(raw) ? stripInertQuotes(raw) : raw;
     // A variable glued to git, as in git${IFS}add, hides the subcommand.
     if (/\bgit\$/.test(outer.replace(/["'\\]/g, ""))) {
       block("A git command built from a variable is blocked, because the guard can't read it. Write the command out. The literal-path rule applies: every git add path is a literal path, with no variable, glob, or brace group. ");

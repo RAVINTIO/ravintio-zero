@@ -19,6 +19,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | Raise a PR | Keep a real add blocked after a `gh` call | US-004 | REQ-007 |
 | Raise a PR | Keep separator forms blocked | US-004 | REQ-008 |
 | Raise a PR | Keep redirect and brace forms blocked | US-004 | REQ-009 |
+| Raise a PR | Keep an ANSI-C quote blocked | US-004 | REQ-010 |
 | Start the baseline | Let `gate-write` allow `RAVINTIO_STEP_TMP` before a design | none | gap: out of scope |
 
 ## Gaps

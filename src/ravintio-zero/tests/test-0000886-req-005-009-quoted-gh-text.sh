@@ -44,6 +44,11 @@ check "REQ-009 AC-1: a redirect" 2 'gh pr create --title "x"; git add $F > out.t
 check "REQ-009 AC-2: a brace expansion" 2 'gh pr create --title "x"; git add {-f,y}'
 
 echo ""
+echo "=== REQ-010 AC-1: an ANSI-C quote with an escaped closing quote stays blocked ==="
+ANSI_CALL="gh pr create --title \$'x\\'' \$(git add \$F) ''"
+check "REQ-010 AC-1: a hidden substitution after an escaped quote" 2 "$ANSI_CALL"
+
+echo ""
 echo "=== Unchanged: an unterminated quote and a plain call keep today's result ==="
 check "an unterminated quote with a variable add" 2 'gh pr create --title "x git add $F'
 check "a plain gh pr create call" 0 'gh pr create --title "x" --body-file $B'
