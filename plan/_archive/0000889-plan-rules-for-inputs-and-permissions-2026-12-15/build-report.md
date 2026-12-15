@@ -56,3 +56,5 @@ Breaches: 1. The gate reports and does not block. Counts come from marker lines 
 |-------|------|-------|--------|
 | content | inline | 1 | 0 |
 | docs | inline | 1 | 0 |
+
+Retrospective: plan/retrospectives/0000889-plan-rules-for-inputs-and-permissions-2026-12-15.md
