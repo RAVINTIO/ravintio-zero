@@ -129,3 +129,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 655 passed, 0 failed (2026-12-15T06:30:44Z)
 - Baseline check: no new failing suite, no inherited suite
 - Complete: P3 (2026-12-15T06:30:44Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T06:31:17Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent raises the PR before the archive, as I-D Advance says. |
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | `{minutes from pipeline start to the P4 End}` |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |
+
