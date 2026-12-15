@@ -291,7 +291,7 @@ Use these commands for repeated tasks:
 | Check open step PRs for overlap | `node ravintio-zero/scripts/coordinator-pr-check.mjs {base-commit} --base initiative/{id}-{slug}` |
 | Apply literal edits to many files | `node ravintio-zero/scripts/bulk-edit.mjs {spec.json}`. Write the spec with the Write tool. Add `--dry-run` to preview. |
 
-<!-- rule: rm-shell-guards --> `merge-guard` and `block-forced-add` stay strict. They block variables and compound commands in the forms they guard. They also block quoted flags. Never ask to widen them. Put such a command in a script instead.
+<!-- rule: rm-shell-guards --> `merge-guard` and `block-forced-add` stay strict. They block variables and compound commands in the forms they guard. They also block quoted flags. Never ask to widen them. A script never runs an action that a guard blocks. A script may hold a repeated task, such as a status read, a report build, or a suite run.
 
 ### I-B Activate
 

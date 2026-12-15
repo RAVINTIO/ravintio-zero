@@ -84,3 +84,18 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 - Complete: P1 (2026-12-15T13:05:07Z)
 - No new dependency, so no `Version:` or `Pin:` line applies.
 - Consistency check: clean.
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T13:05:58Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+- RED: u-text (2026-12-15T13:05:58Z)
