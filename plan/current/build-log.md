@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T18:00:00Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T18:03:10Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -55,6 +55,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A step adds skill lines past the cap
 - Baseline: the first launch wrote to `.t/` in the worktree. The `gate-write` hook blocked it before the design existed. The second launch writes to `/tmp/ravintio-step19-base.fm6bzV/baseline.out`, a path outside the worktree. Start 2026-12-15T18:00:50Z.
 - Baseline command: `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh"`
+- Adoption mode: standard-iterative (signal: archive beside source), assumed without asking
+- Version: planned bump minor from 0.223.0. P4 writes no version.
+- Backlog: pulled in 0000668, 0000685, 0000714, and 0000790. The step deleted each folder and regenerated the index. Entry 0000714 has partial coverage, so the step builds the rest.
+- Scope lock: In scope and out of scope as in `feature-brief.md` [source: draft-accepted (initiative)]
+- Design confirmed: draft-accepted (initiative)
+- Complete: P0 (2026-12-15T18:03:10Z)
 
 ---
 
