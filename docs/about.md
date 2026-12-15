@@ -1,7 +1,7 @@
 ---
-version: "0.215.0"
-feature: "0000885-refused-writes-and-strict-mode"
-updated: "2026-12-13"
+version: "0.216.0"
+feature: "0000887-plan-scan-causes-for-anchors-and-living-docs"
+updated: "2026-12-15"
 ---
 # About
 
@@ -10,9 +10,9 @@ updated: "2026-12-13"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.215.0` |
-| Last feature | `0000885-refused-writes-and-strict-mode` |
-| Updated | `2026-12-13` |
+| Version | `0.216.0` |
+| Last feature | `0000887-plan-scan-causes-for-anchors-and-living-docs` |
+| Updated | `2026-12-15` |
 
 ## What this is
 
