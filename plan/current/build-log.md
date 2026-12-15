@@ -91,6 +91,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
+- RED: u1 (2026-12-15T18:06:06Z)
+- GREEN: u1 (2026-12-15T18:06:35Z)
+- Tests run: REQ-002 REQ-003: test-0000895-req-002-003-build-log-checks.sh, test-0000248-req-002-build-log-wall-clock-check.sh, test-0000358-req-002-003-build-log-checks.sh, test-0000617-req-004-clean-log-passes.sh, test-0000746-req-001-check-13-range.sh (2026-12-15T18:06:51Z)
+- Lint: u1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T18:06:51Z)
+- Done: u1 (content, inline, none, 2026-12-15T18:06:51Z)
 
 ---
 
