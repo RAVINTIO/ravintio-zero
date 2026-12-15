@@ -55,39 +55,38 @@ The grep for each cause is in the build log. The edited file is `ravintio-zero/s
 <!-- rule: piv-template-test-impact-table -->
 | Cause | Test | Unit |
 |-------|------|------|
-| Reference file edit | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh`, `test-0000563-req-001-output-order-cause.sh`, `test-0000564-req-001-hook-change-cause.sh`, `test-0000565-req-001-path-move-cause.sh`, `test-0000566-req-001-history-move-cause.sh`, `test-0000567-req-001-002-size-cap-frozen-lines.sh`, `test-0000568-req-001-prose-rewrite-cause.sh` | U2 |
-| Reference file edit (cont.) | `test-0000569-req-001-pack-content-cause.sh`, `test-0000570-req-001-sibling-copy-line.sh`, `test-0000571-req-001-skill-wide-grep-pin.sh`, `test-0000577-req-001-diff-reader-cause.sh`, `test-0000620-req-001-002-anchor-edit-cause.sh`, `test-0000627-req-001-new-test-source-copy.sh`, `test-0000628-req-001-renumbered-list-cause.sh`, `test-0000741-req-001-003-new-scan-causes.sh`, `helpers/anchor-conversions.txt` | U2 |
-| Rule edit (`piv-cause-anchor-edit`) | `test-0000620-req-001-002-anchor-edit-cause.sh` | U2 |
-| Rule edit (`piv-cause-reference-edit`) | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh`, `test-0000567-req-001-002-size-cap-frozen-lines.sh` | U2 |
-| Rule edit (`piv-cause-new-test-file`) | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh`, `test-0000577-req-001-diff-reader-cause.sh`, `test-0000627-req-001-new-test-source-copy.sh` | U2 |
-| Rule edit (`piv-cause-diff-reader`) | `test-0000577-req-001-diff-reader-cause.sh` | U2 |
-| Rule edit (`piv-cause-fixture-pinned`) | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh` | U2 |
-| Size cap and scan cap | `test-0000383` and `test-0000567` and `test-0000741` hold a cap of 25 | U2 |
-| Pack file edit | `test-0000493-req-004-handoff-text.sh` | U2 |
+| Reference file edit | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh`, `test-0000563-req-001-output-order-cause.sh`, `test-0000564-req-001-hook-change-cause.sh`, `test-0000565-req-001-path-move-cause.sh`, `test-0000566-req-001-history-move-cause.sh`, `test-0000567-req-001-002-size-cap-frozen-lines.sh`, `test-0000568-req-001-prose-rewrite-cause.sh` | U1 |
+| Reference file edit (cont.) | `test-0000569-req-001-pack-content-cause.sh`, `test-0000570-req-001-sibling-copy-line.sh`, `test-0000571-req-001-skill-wide-grep-pin.sh`, `test-0000577-req-001-diff-reader-cause.sh`, `test-0000620-req-001-002-anchor-edit-cause.sh`, `test-0000627-req-001-new-test-source-copy.sh`, `test-0000628-req-001-renumbered-list-cause.sh`, `test-0000741-req-001-003-new-scan-causes.sh`, `helpers/anchor-conversions.txt` | U1 |
+| Rule edit (`piv-cause-anchor-edit`) | `test-0000620-req-001-002-anchor-edit-cause.sh` | U1 |
+| Rule edit (`piv-cause-reference-edit`) | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh`, `test-0000567-req-001-002-size-cap-frozen-lines.sh` | U1 |
+| Rule edit (`piv-cause-new-test-file`) | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh`, `test-0000577-req-001-diff-reader-cause.sh`, `test-0000627-req-001-new-test-source-copy.sh` | U1 |
+| Rule edit (`piv-cause-diff-reader`) | `test-0000577-req-001-diff-reader-cause.sh` | U1 |
+| Rule edit (`piv-cause-fixture-pinned`) | `test-0000383-req-001-005-test-impact-causes.sh`, `test-0000562-req-001-003-pack-file-edit-cause.sh` | U1 |
+| Size cap and scan cap | `test-0000383` and `test-0000567` and `test-0000741` hold a cap of 25 | U1 |
+| Pack file edit | `test-0000493-req-004-handoff-text.sh` | U1 |
 | New test file | `test-0000164-req-008-no-process-substitution-loops.sh`, `test-0000314-req-003-suite-keeps-step-logs.sh`, the source copy under `src/ravintio-zero/tests/` | U1 |
-| Fixture-pinned line | none found in `ravintio-zero/tests/fixtures/` | U2 |
-| Skill-text budget, skill count | none found. No `SKILL.md` edit. | U2 |
-| Living doc edit | `docs/decisions-index.md`: grep of `ravintio-zero/tests/` for the file name | U3 |
-| Regression copies | none found for the listed suites | U2 |
+| Fixture-pinned line | none found in `ravintio-zero/tests/fixtures/` | U1 |
+| Skill-text budget, skill count | none found. No `SKILL.md` edit. | U1 |
+| Living doc edit | `docs/decisions-index.md`: grep of `ravintio-zero/tests/` for the file name | U2 |
+| Regression copies | none found for the listed suites | U1 |
 
 ## Branch-point reads
 
 | File | Commit read | Unit |
 |------|-------------|------|
-| `src/ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | 013a9065 | U2 |
-| `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | 013a9065 | U2 |
+| `src/ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | 013a9065 | U1 |
+| `ravintio-zero/skills/ravintio-plan/references/test-impact-causes.md` | 013a9065 | U1 |
 | `src/ravintio-zero/tests/test-0000887-req-001-006-plan-scan-causes.sh` | new | U1 |
 | `ravintio-zero/tests/test-0000887-req-001-006-plan-scan-causes.sh` | new | U1 |
-| `docs/decisions-index.md` | e5cdda2c | U3 |
+| `docs/decisions-index.md` | e5cdda2c | U2 |
 | `docs/adr/0405-scan-causes-fold-into-existing-bullets.md` | new | P1 |
 
 ## Concurrency plan
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | the new suite in both test trees | 1 | The suite must fail before the edit | none |
-| U2 | U1 | `test-impact-causes.md` in both trees | 2 | The edit turns the suite green | none |
-| U3 | U2 | `docs/decisions-index.md` | 3 | The index row follows the final ADR text | none |
+| U1 | none | the new suite in both test trees, and `test-impact-causes.md` in both trees | 1 | The suite fails first, then the edit turns it green | none |
+| U2 | U1 | `docs/decisions-index.md` | 2 | The index row follows the final ADR text | none |
 
 ## Assumptions
 

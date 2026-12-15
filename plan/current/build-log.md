@@ -82,6 +82,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - ADR 0405 proposed. The scan cap stays at 25.
 - Complete: P1 (2026-12-15T03:23:38Z)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:24:13Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Two inline units. U1 holds the suite and the edit. U2 holds the docs. |
+
 ---
 
 ## Summary (filled at ship, P4)
