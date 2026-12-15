@@ -56,7 +56,7 @@ summary: "The steps of a feature run and of an initiative."
 15. The step session waits for the pipeline, then archives its plan.
 16. The step session merges, then pushes the closing commit.
 17. The step session writes the pull request number to its `ready` file after CI passes again.
-18. The merge queue sets the version and squash-merges the step pull request.
+18. The merge queue renumbers clashing ids, sets the version, and squash-merges the pull request.
 19. The merge queue tags the merge commit.
 20. The driver starts more steps as lanes free up, and exits when every step has merged.
 21. The driver keeps a stop live if the step drops its line or asks before a build log.

@@ -417,6 +417,7 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0405](adr/0405-scan-causes-fold-into-existing-bullets.md) | Scan causes fold into existing bullets | accepted |
 | [ADR-0406](adr/0406-edits-finish-before-the-full-suite.md) | Edits finish before the full suite | accepted |
 | [ADR-0407](adr/0407-chart-checks-are-standards-rules.md) | Chart checks are standards rules | accepted |
+| [ADR-0408](adr/0408-renumber-reports-what-it-skips-and-misses.md) | The renumber reports what it skips and misses | accepted |
 | [ADR-0403](adr/0403-strict-banner-explains-itself-with-no-quiet-path.md) | The strict banner explains itself and gains no quiet path | accepted |
 | [ADR-0402](adr/0402-reservation-reads-sibling-worktree-counters.md) | Reservation reads sibling worktree counters | accepted |
 | [ADR-0401](adr/0401-queue-and-driver-wait-for-the-pipeline-run.md) | The merge queue and the driver wait for the pipeline run | accepted |

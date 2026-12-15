@@ -568,6 +568,12 @@ function renumberIds({ root, base, oursHead, featureId }) {
   } catch (e) {
     throw new Stop(`renumber of colliding ids failed: ${e.message}`);
   }
+  for (const w of changes.warnings ?? []) console.log(`warning: ${w.file}:${w.line}: still holds ${w.id}`);
+  const stuck = changes.unresolved ?? [];
+  if (stuck.length > 0) {
+    const names = stuck.map((u) => `${u.kind} ${u.from} (${u.reason})`).join(", ");
+    throw new Stop(`renumber of colliding ids left ${names}. Fix each by hand, then run the queue again.`);
+  }
   if (changes.length === 0) return;
   git(root, ["commit", "-m", `${featureId.slice(0, 7)}: Renumber colliding ids`]);
   for (const c of changes) console.log(`renumbered: ${c.kind === "adr" ? "adr" : "backlog"} ${c.from} -> ${c.to}`);
