@@ -146,3 +146,36 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 - OS gap: local macos, CI ubuntu, windows
 - Tests run: full suite: 663 passed, 0 failed (2026-12-15T14:27:04Z)
 - Complete: P3 (2026-12-15T14:27:04Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T14:27:30Z` |
+| End | `2026-12-15T14:27:30Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | The end time marks the PR step. The closing push follows CI. |
+
+- Complete: P4 (2026-12-15T14:27:30Z)
+- Postmortem: plan/postmortems/2026-12-15-quote-skip-hid-a-substitution.md REQ-005 REQ-010 (2026-12-15T14:28:14Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `88` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | none |
