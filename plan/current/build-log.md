@@ -40,6 +40,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline started: clean clone suite, output at `/tmp/ravintio-step11-baseline.out` (2026-12-15T03:18:30Z)
 - Note: gate-write refused a baseline redirect into the worktree before a design existed. The baseline output goes to `/tmp`, outside the repo, as the start actions say.
 - Queue items naming step 11: none
+- Backlog pull-in: 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 folded into the feature brief and deleted from `plan/backlog/`
+- Scope Lock (happy path): A plan that edits an anchor or a doc gets the extra grep from one cause bullet. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): Not applicable, because the reference file already exists. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A sentence that breaks a pin fails a suite in P2. The unit fixes the wording. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The edit is one file in two trees, and `test-0000567` fails if only one tree holds it. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the driver runs the setup command after the merge, the step runs none
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at P0. P4 applies it if one arises.
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no workspace failure at P0
+- Decision applied (initiative chart): A hook blocks a command
+- Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check: entry 0000784 asks for a higher scan cap. The design folds the new causes into existing bullets. The cap stays at 25.
+- Decision not applicable (initiative chart): An entry is already done: no entry has a fix in the tree. A grep of the reference file found none.
+- Decision applied (initiative chart): A step adds skill lines past the cap: the step adds no `SKILL.md` line. The scan keeps 25 lines.
 
 ---
 
