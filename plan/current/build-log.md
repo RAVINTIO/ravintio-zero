@@ -82,8 +82,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T16:54:21Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T16:56:44Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -100,3 +100,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: U2: how-zero-works, trace, prefixes, prose, and living docs suites (2026-12-15T16:56:35Z)
 - Lint: U2: docs-check.mjs check, sync-installed.mjs --check: clean (2026-12-15T16:56:35Z)
 - Done: U2 (content, inline, none, 2026-12-15T16:56:35Z)
+- Decision applied (initiative chart): the full local suite run goes to CI. The agent ran the 24 suites that the plan names and the pack checks.
+- Complete: P2 (2026-12-15T16:56:44Z)
