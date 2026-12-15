@@ -5,7 +5,7 @@
 - Library audit: no dependency added.
 - New suite `test-0000889-req-001-003-plan-input-and-permission-rules.sh`: 16 passed, 0 failed.
 - 17 affected suites: 17 passed, 0 failed.
-- Full suite in a clean clone: see the build log for the P3 count.
+- Full suite in a clean clone: 655 passed, 0 failed. Regression suite: 19 passed, 0 failed.
 - `prose-check.mjs`, `pack-facts.mjs --check`, `sync-installed.mjs --check`, and `docs-check.mjs check`: exit 0.
 - Self-correction cycles: 0.
 

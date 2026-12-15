@@ -113,8 +113,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T05:56:54Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-15T06:30:44Z` |
+| Wall clock | `34` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -125,3 +125,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Suite reuse refused the P2 output, because a marker line follows the exit line. The agent reruns the suite in a clean clone, output at /tmp/claude-501/step13/p3.out (2026-12-15T05:56:54Z)
 - Docs edit pass: 1 cycle, no changes, prose-check exit 0 (2026-12-15T05:57:21Z)
 - OS gap: local macos, CI ubuntu, windows
+- Suite output: /tmp/claude-501/step13/p3.out (2026-12-15T06:30:44Z)
+- Tests run: full suite: 655 passed, 0 failed (2026-12-15T06:30:44Z)
+- Baseline check: no new failing suite, no inherited suite
+- Complete: P3 (2026-12-15T06:30:44Z)
