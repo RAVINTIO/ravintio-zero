@@ -101,6 +101,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001 to REQ-005: test-0000884-req-001-004-renumber-reports.sh, test-0000884-req-005-queue-stop.sh, and 10 suites on the script and the queue (2026-12-15T10:52:30Z)
 - Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T10:52:30Z)
 - Done: U1 (content, inline, none, 2026-12-15T10:52:31Z)
+- RED: U2 (2026-12-15T10:53:32Z)
+- GREEN: U2 (2026-12-15T10:53:32Z)
+- Tests run: REQ-001 to REQ-005 docs: 39 pinning suites for the standards file, the living doc, and the script, and the wording suite (2026-12-15T10:55:16Z)
+- Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T10:55:16Z)
+- Done: U2 (docs, inline, none, 2026-12-15T10:55:16Z)
 
 ---
 

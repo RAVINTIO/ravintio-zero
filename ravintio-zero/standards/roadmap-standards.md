@@ -628,8 +628,11 @@ Steps that run at once reserve ADR numbers and backlog ids from the counter on t
 - A PR file collides when it holds an ADR number or a backlog id that another file in the merged tree also holds.
 - An ADR number has four to seven digits. The new number keeps the width of the old one, so a seven-digit ADR gets a seven-digit id (0000623).
 - The module gives the PR's file the next free id. That id is above the highest id in the tree and the counter.
-- It renames the file or folder. It fixes the heading, the title, the index row, and the PR's lines that cite the old id.
+- It renames the file or folder. It fixes the heading, the title, the index row, and the PR's lines that cite the old id. It matches `ADR-{id}` and `ADR {id}` (0000800).
 - It raises the counter and rebuilds `plan/backlog/index.md`.
+- It prints `warning: {file}:{line}: still holds {id}` for each added Markdown line that still holds an old id. Fix that line by hand.
+- It skips a collision whose PR file the agent already renamed and prints `skipped: {adr|backlog} {id}` (0000810).
+- If `git mv` cannot fix a collision, it prints `unresolved: {adr|backlog} {id}: {reason}` as its last line and exits 1. The queue stops with that reason before it commits.
 - The queue commits the change with the subject `{first 7 digits of Feature id}: Renumber colliding ids`. It prints one `renumbered: {adr|backlog} {old} -> {new}` line for each change.
 - With no collision, the queue adds no commit and prints no line.
 
