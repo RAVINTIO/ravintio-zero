@@ -107,3 +107,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 655 passed, 0 failed (2026-12-15T05:56:25Z)
 - Baseline: 654 passed, 0 failed on the base commit, output at /tmp/claude-501/step13/baseline.out. The new suite adds the one extra pass.
 - Complete: P2 (2026-12-15T05:56:25Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T05:56:54Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | 1 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Autonomous run. Evidence goes to the PR. |
+
+- Suite reuse refused the P2 output, because a marker line follows the exit line. The agent reruns the suite in a clean clone, output at /tmp/claude-501/step13/p3.out (2026-12-15T05:56:54Z)
