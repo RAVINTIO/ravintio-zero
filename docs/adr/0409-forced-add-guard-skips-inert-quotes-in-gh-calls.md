@@ -1,7 +1,7 @@
 ---
 title: "ADR 409: The forced-add guard skips inert quotes in gh pr and gh issue calls"
 summary: "block-forced-add removes inert quoted text from a gh pr or gh issue segment, and a scratch repo helper gives units a supported fixture route."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
