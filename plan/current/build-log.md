@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:17:00Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T03:21:07Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -40,6 +40,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline started: clean clone suite, output at `/tmp/ravintio-step11-baseline.out` (2026-12-15T03:18:30Z)
 - Note: gate-write refused a baseline redirect into the worktree before a design existed. The baseline output goes to `/tmp`, outside the repo, as the start actions say.
 - Queue items naming step 11: none
+- Design confirmed: draft-accepted (initiative) (2026-12-15T03:20:00Z)
+- Complete: P0 (2026-12-15T03:21:07Z)
 - Backlog pull-in: 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 folded into the feature brief and deleted from `plan/backlog/`
 - Scope Lock (happy path): A plan that edits an anchor or a doc gets the extra grep from one cause bullet. [source: draft-accepted (initiative)]
 - Scope Lock (first-run path): Not applicable, because the reference file already exists. [source: draft-accepted (initiative)]
