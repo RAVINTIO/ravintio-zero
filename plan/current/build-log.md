@@ -146,6 +146,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | The agent raises the PR before the archive, as I-D Advance says. |
 
 - Queue item backlog-merges-table-records-ready-time: the branch holds the entry as 0000917 (688e2a1c). The squash carries it.
+- CI duration: 458s (run 49516231376, 2026-12-15T10:21:55Z)
 - Complete: P4 (2026-12-15T10:12:59Z)
 
 ---
