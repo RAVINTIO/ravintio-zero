@@ -63,6 +63,7 @@ graph TD
     GUARDRUN -->|"starts"| ENFORCE
     ENFORCE -->|"check-reply-writing reads the writing rules"| PROSERULES
     ENFORCE -->|"gate-write reads the doc rules"| DOCSRULES
+    DOCSRULES -->|"imports the sentence and passive functions"| PROSERULES
     DOCSCHECK --> DOCSRULES
     SETUP -->|"runs init"| DOCSCHECK
     SKILLS -->|"ship runs check and ship"| DOCSCHECK
@@ -100,6 +101,8 @@ graph TD
 **Every enforcement hook imports `read-stdin.mjs`.** All eight hooks share the one module. Setup copies `hooks/enforcement/` as a unit, so the import always resolves.
 
 **`gate-write.mjs` and `docs-check.mjs` share `docs-rules.mjs`.** The module parses doc manifests and holds each content rule.
+
+**`docs-rules.mjs` imports `prose-rules.mjs`.** The docs check and the prose check use one sentence splitter, one word limit function, and one passive function (ADR-0410).
 
 **`check-orchestrator-presence.mjs` reads three marker files.** It reads `plan/.orchestrator-ack`, `plan/.initiative-ack`, and `plan/.suite-running`. The strict banner names its cause from those files and never prints their content (ADR-0403).
 

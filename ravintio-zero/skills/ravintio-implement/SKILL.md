@@ -135,3 +135,5 @@ Read `references/implement-dispatch.md` before you dispatch units. It holds the 
 ## Commit cadence
 
 <!-- rule: oa-impl-commit-cadence --> Commit after every requirement's completed TDD cycle at minimum, and after every meaningful artifact write. Never batch changes to the phase gate. Each commit carries the code and the docs that describe it together.
+
+**Prose check.** After you write a record and before you commit it, run `node ravintio-zero/scripts/prose-check.mjs check --files {new records}` and fix each finding.

@@ -171,3 +171,5 @@ At `standard`, the paragraph above applies.
 Commit fix batches as they land. Do not batch changes waiting for the gate.
 
 <!-- rule: p3-commit-reports --> **Commit each report as it lands.** Commit `verification-report.md`, `security-report.md`, and `acceptance-evidence.md` by explicit path right after you write each one. After the first report, log the `### P3: Validate and Accept` block, then fill its end time at the close. A session that stops early then leaves a commit and a block for the next session to read.
+
+**Prose check.** After you write a record and before you commit it, run `node ravintio-zero/scripts/prose-check.mjs check --files {new records}` and fix each finding.

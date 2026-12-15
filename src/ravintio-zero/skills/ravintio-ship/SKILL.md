@@ -29,6 +29,8 @@ Read `references/ship-steps.md` before Step 1, Step 5, Step 9, `## PRs into main
 
 Work through the steps in order. Write each step's artifacts to disk and commit them as they land. Do not batch commits.
 
+**Prose check.** After you write a record and before you commit it, run `node ravintio-zero/scripts/prose-check.mjs check --files {new records}` and fix each finding.
+
 ### Step 1: Changelog
 
 The rules for this part are in `references/ship-steps.md`, under `Step 1: Changelog`.

@@ -210,4 +210,4 @@ When the confirmed design groups features into waves:
 
 ## Commit cadence
 
-<!-- rule: oa-plan-commit-cadence --> Commit after every meaningful artifact write. Do not batch commits to the phase gate.
+<!-- rule: oa-plan-commit-cadence --> Commit after every meaningful artifact write. Do not batch commits to the phase gate. After you write a record and before you commit it, run `node ravintio-zero/scripts/prose-check.mjs check --files {new records}` and fix each finding.

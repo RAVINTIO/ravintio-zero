@@ -1,6 +1,6 @@
 ---
-version: "0.224.0"
-feature: "0000895-p0-start-order-and-baseline-timing"
+version: "0.225.0"
+feature: "0000896-prose-check-friction"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.224.0` |
-| Last feature | `0000895-p0-start-order-and-baseline-timing` |
+| Version | `0.225.0` |
+| Last feature | `0000896-prose-check-friction` |
 | Updated | `2026-12-15` |
 
 ## What this is
