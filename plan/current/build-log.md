@@ -60,3 +60,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard-iterative, assumed from the signal source in src/ beside plan/_archive/
 - Version: plan with 0.223.0 (minor bump on 0.222.0)
 - Backlog pull-in: 0000796, 0000805, 0000809, 0000816, 0000821 folded into the brief and deleted
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T16:52:08Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
