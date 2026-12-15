@@ -182,6 +182,8 @@ Chart asks no fallback question. A dependency that no row lists stops the step. 
 At Chart, for each step:
 
 1. <!-- rule: rm-decisions-steps --> **Pre-mortem.** Ask what would stop the step. Record each likely fork as a row in `## Decisions` with its pre-approved answer. Name one fork per row.
+   - Word each fork with no passive verb and under 25 words. The build log repeats the fork on one line, and the prose check blocks a long or passive line.
+   - If a row holds a fork about a state, such as whether a tool reports a state, name the file or command that settles it.
 2. **Pre-approved fallbacks.** If a row's answer adds scope, name that scope in the row, as in "may also change `setup.sh`".
 3. **Bump rule.** Give each row a bump effect, as in "rises to minor if the fallback scope is used". Use `none` if the bump stays as charted.
 4. **Baseline.** A speed or size target needs a profile taken at Chart that shows where the cost goes. Record it in `## Baselines`. Take the target and the planned fix from that profile.

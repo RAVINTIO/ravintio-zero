@@ -104,3 +104,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Lint: u2-phase-text: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:28:25Z)
 - Tests run: REQ-001: test-0000896-req-001-002-text.sh (2026-12-15T19:28:25Z)
 - Tests run: REQ-002: test-0000896-req-001-002-text.sh (2026-12-15T19:28:25Z)
+- RED: u3-fork-wording (content, 2026-12-15T19:28:33Z)
+- GREEN: u3-fork-wording (content, 2026-12-15T19:28:55Z)
+- Done: u3-fork-wording (content, inline, none, 2026-12-15T19:28:55Z)
+- Lint: u3-fork-wording: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:28:55Z)
+- Tests run: REQ-003: test-0000896-req-003-fork-wording.sh (2026-12-15T19:28:55Z)
