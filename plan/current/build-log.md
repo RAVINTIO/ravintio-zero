@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T06:58:34Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T06:59:56Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -59,3 +59,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.217.0 plus a minor bump, 0.218.0 (the merge queue sets it)
 - Adoption mode: standard-iterative (signal: src/ beside plan/_archive/)
 - Discovery gate: design self-confirmed (draft-accepted (initiative)) (2026-12-15T06:59:34Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T06:59:56Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
