@@ -2,7 +2,7 @@
 
 **Feature:** Plan rules for inputs and permissions
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 351
 
 ## What changed
 
