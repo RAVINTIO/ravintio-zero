@@ -134,8 +134,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T04:38:46Z` |
-| End | `2026-12-15T04:38:46Z` |
-| Wall clock | `0` |
+| End | |
+| Wall clock | |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -143,8 +143,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | The agent raises the PR before the archive, as I-D Advance says. |
 
-- Pin update: how-zero-works-trace.tsv: CI shard 4 failed `test-0000753`, because step 6 of `docs/how-zero-works.md` changed. The agent recorded the new step hash in both trees (2026-12-15T04:45:38Z)
-
+- Rework: REQ-006: CI shard 4 failed `test-0000753`, because step 6 of `docs/how-zero-works.md` changed. The agent recorded the new step hash in both trees (2026-12-15T04:45:48Z)
+- Postmortem: plan/postmortems/2026-12-15-ci-failed-on-how-zero-works-trace-again.md REQ-006 (2026-12-15T04:46:33Z)
 
 ---
 
