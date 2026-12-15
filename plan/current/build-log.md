@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T20:49:16Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T20:50:30Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -52,3 +52,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): An entry offers an option that widens a guard or a check
 - Decision applied (initiative chart): An entry is already done
 - Decision applied (initiative chart): A step adds skill lines past the cap
+- Track: full
+- Adoption mode: standard-iterative, from the prior features in `plan/_archive/`
+- Version: 0.226.0 planned (minor), from 0.225.0
+- Backlog pulled in: 0000820, 0000852, 0000851, 0000874, 0000781, 0000778
+- Already done: the literal-path part of 0000852, fixed in commit `121914c1`
+- Queue: no item names step 21
+- Scope Lock (happy path): the archive runs with no failed command and each validation line has a test [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): consumers get the new templates at setup, and old requirement files stay valid [source: draft-accepted (initiative)]
+- Scope Lock (error path): a refused removal leads to a commit and a rerun [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): an interrupted ship resumes from the committed build log [source: draft-accepted (initiative)]
+- Design confirmation: draft-accepted (initiative) (2026-12-15T20:50:30Z)
