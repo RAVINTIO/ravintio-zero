@@ -88,8 +88,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T15:03:21Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T15:42:33Z` |
+| Wall clock | `39` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -105,3 +105,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (docs, 2026-12-15T15:05:09Z)
 - Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T15:06:46Z)
 - Done: U2 (docs, inline, none, 2026-12-15T15:06:46Z)
+- Suite output: /var/folders/6c/f2zkjmp17kqggf4l4yt83_z40000gn/T/tmp.QWehFyr26q/full.out (2026-12-15T15:42:33Z)
+- Tests run: full suite: 664 passed, 0 failed (2026-12-15T15:42:33Z)
+- Baseline: 663 passed, 0 failed on the base commit, output at /var/folders/6c/f2zkjmp17kqggf4l4yt83_z40000gn/T/tmp.QWehFyr26q/baseline.out. The new suite adds the one extra pass.
+- Complete: P2 (2026-12-15T15:42:33Z)
