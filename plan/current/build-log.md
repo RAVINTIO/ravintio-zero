@@ -69,8 +69,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T05:16:28Z` |
-| End | `{{timestamp, filled when the phase completes}}` |
-| Wall clock | `{{whole minutes from Start to End}}` |
+| End | `2026-12-15T05:17:28Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
@@ -78,3 +78,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | The agent writes the artifacts inline, because the change is one reference file. |
 
+- No ADR. The six rules follow the existing rule file pattern and no decision is costly to reverse.
+- Complete: P1 (2026-12-15T05:17:28Z)
