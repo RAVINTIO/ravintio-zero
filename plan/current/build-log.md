@@ -1,0 +1,54 @@
+---
+title: "Build Log - 0000897-ship-template-and-test-writer-text"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000897-ship-template-and-test-writer-text
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000897-ship-template-and-test-writer-text` |
+| Pipeline start | `2026-12-15T20:49:16Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T20:49:16Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative 0000876 step 21 |
+
+- Suite run: baseline started (2026-12-15T20:49:16Z), output `/tmp/step21-base.HXnSv0/baseline.out`
+- No CI log exists for the base commit, because the initiative push run skips. The baseline runs locally.
+- Run mode: autonomous (2026-12-15T20:49:35Z)
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): The step PR conflicts after ship archived the run
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check
+- Decision applied (initiative chart): An entry is already done
+- Decision applied (initiative chart): A step adds skill lines past the cap
