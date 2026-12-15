@@ -130,3 +130,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline check: no new failing suite, no inherited suite
 - Docs edit pass: 1 cycle, no changes, prose-check exit 0
 - Complete: P3 (2026-12-15T10:12:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T10:12:59Z` |
+| End | `2026-12-15T10:12:59Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent raises the PR before the archive, as I-D Advance says. |
+
+- Queue item backlog-merges-table-records-ready-time: the branch holds the entry as 0000917 (688e2a1c). The squash carries it.
+- Complete: P4 (2026-12-15T10:12:59Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | 5 |
+| Total wall clock | `81` minutes |
+| Total agents spawned | 1 |
+| Total MCP calls | 0 |
+| Phases using parallelism | 0 |
+| Primary tier agent calls | 1 |
+| Cheaper tier agent calls | 0 |
+| Self-corrections | 0 |
+| Phases skipped | none |

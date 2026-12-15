@@ -1,7 +1,7 @@
 ---
 title: "ADR 0407: Chart checks are standards rules"
 summary: "Four chart checks join the roadmap standards as anchored rules. No script or hook changes, and the queue stop for list conflicts stays."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000898-chart-checks"
