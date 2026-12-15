@@ -20,7 +20,7 @@ The run added four plan rules and extended one scan cause. It also added one sui
 ## What helped
 
 - The archive of step 13 gave a shape for every plan artifact, so P0 and P1 took two minutes each (`plan/_archive/0000889-plan-rules-for-inputs-and-permissions-2026-12-15/`).
-- Both living docs sat at their word limits. Unit U2 needed three passes to cut text and keep the trace hash (`build-log.md`, U2 lines).
+- Pins on the Pack Index row caught no break. The edit kept every pinned term and added no line (`build-log.md`, Tests run line for P2).
 - The baseline run ran during P1 and P2, so no phase waited for it (`build-log.md`, baseline lines).
 
 ## What slowed the work
