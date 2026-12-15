@@ -115,8 +115,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T15:43:12Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T16:17:44Z` |
+| Wall clock | `34` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -125,3 +125,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Autonomous run. Evidence goes to the PR. |
 
 - Docs edit pass: 1 cycle, one change. The subagent shortened a sentence in `docs/architecture-overview.md` that chained three `that` clauses. prose-check exit 0 (2026-12-15T15:43:12Z)
+- Suite reuse refused the P2 output, because the ack write and the docs edit changed files outside `plan/current/`. The agent reruns the suite in a clean clone, output at /var/folders/6c/f2zkjmp17kqggf4l4yt83_z40000gn/T/tmp.QWehFyr26q/p3.out
+- OS gap: local macos, CI ubuntu, windows
+- Suite output: /var/folders/6c/f2zkjmp17kqggf4l4yt83_z40000gn/T/tmp.QWehFyr26q/p3.out (2026-12-15T16:17:44Z)
+- Tests run: full suite: 664 passed, 0 failed (2026-12-15T16:17:44Z)
+- Baseline check: no new failing suite, no inherited suite
+- Complete: P3 (2026-12-15T16:17:44Z)
