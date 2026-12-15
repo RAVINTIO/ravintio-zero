@@ -1,6 +1,6 @@
 # Plan reference: Batch, guard, and pin rules
 
-> Read this file before you write the concurrency plan, a guard or hook requirement, a dependency pin, or a skill edit. Also read it for script state, a permission, a contained process, or a parsed input. Read it too for a doc trigger, a planned human stop, or a Test impact row. The plan `SKILL.md` points here from its Pack Index.
+> Read this file before you write the concurrency plan, a guard or hook requirement, a dependency pin, or a skill edit. Also read it for script state, a permission, a contained process, or a parsed input. Read it too for a doc trigger or a planned human stop. Read it for a P3 run, a guard on free text, a working tree read, a UI message, or a Test impact row. The plan `SKILL.md` points here from its Pack Index.
 
 ## Inline units
 
@@ -12,7 +12,17 @@ A guard is a fail-closed check, such as a hook that blocks a command or a write.
 
 - <!-- rule: plan-guard-bypass-list --> If a requirement changes a guard or a hook, list its bypass forms under `## Bypass forms` in the requirement. A bypass form is an input that could get past the changed check. Write one acceptance criterion for each form. The rule also covers a change that aims to widen nothing.
 - <!-- rule: plan-guard-bypass-separators --> List at least the forms that a command tokenizer treats as separators: parentheses, `case` patterns, redirects, and brace groups. Then add each other form that the changed check reads. For a change to `gate-write`, also list a heredoc into a file, `tee`, and a redirect into a temp folder.
+- <!-- rule: plan-guard-text-forms --> If a requirement adds a guard that matches free text, such as a reply, its `## Bypass forms` list names the text forms. Name Markdown marks between and inside the words, extra or missing spaces, letter case, and a changed prefix. Write one acceptance criterion for each form. Split the requirement if the list needs more than three.
+- <!-- rule: plan-guard-input-source --> If a requirement changes a guard, the plan asks where the guard reads each input, from a commit or from the working tree. Give each working tree read a row under `## Bypass forms`, with one acceptance criterion. Examples are a deleted file and a file that becomes a link.
 - <!-- rule: plan-guard-bypass-split --> A requirement holds three acceptance criteria at most. If the list needs more, split the requirement. Never put two forms in one criterion.
+
+## P3 runs
+
+- <!-- rule: plan-p3-run-method --> If an acceptance criterion needs a driving script in P3, the plan names the P3 run method for it. The plan makes the driving script a suite case under the Component Paths. A scratch script in a temp folder fails, because `gate-write` blocks it. Never plan a change that loosens `gate-write`.
+
+## UI messages
+
+- <!-- rule: plan-ui-message-read --> If a requirement names a message that a UI shows, the plan reads the code that draws it in the named screen state. Another element, such as a prompt, can hide the message in that state. List that file in the `## Branch-point reads` table with the unit that edits it.
 
 ## Dependency pins
 

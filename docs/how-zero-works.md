@@ -11,7 +11,7 @@ summary: "The steps of a feature run and of an initiative."
 3. The orchestrator writes its findings about the repository to `plan/current/discovery.md`.
 4. The orchestrator asks one question at a time and logs each answer in the build log.
 5. The human picks the run mode and speed, then confirms the design in `plan/current/design.md`.
-6. The plan skill writes a P1 plan with at-risk tests, free lines, triggered docs, and guard bypass forms, heredocs included.
+6. The plan skill writes a P1 plan with at-risk tests, free lines, triggered docs, P3 runs, and guard bypass forms.
 7. The plan skill writes the story map and the scope.
 8. The plan skill writes the risk register and the glossary.
 9. The plan skill writes a proposed ADR in `docs/adr/` for each significant decision.

@@ -84,7 +84,7 @@ Read this file before you act on its topic.
 | Before you act on… | Read first |
 |--------------------|------------|
 | The Test impact scan | `references/test-impact-causes.md` |
-| The concurrency plan, a guard or hook change, a dependency pin, a unit that edits a skill, script state, a permission by reference, a contained process, a host-written input, a doc trigger, a planned human stop, or a Test impact row | `references/plan-rules.md` |
+| The concurrency plan, a guard or hook change, a dependency pin, a unit that edits a skill, script state, a permission by reference, a contained process, a host-written input, a doc trigger, a planned human stop, a P3 run, a guard on free text, a working tree read, a UI message, or a Test impact row | `references/plan-rules.md` |
 
 ## Test impact scan
 

@@ -504,8 +504,9 @@ The file `skills/ravintio-plan/references/plan-rules.md` holds the plan rules fo
 - The living docs unit lists each doc that an `update_when` glob triggers.
 - Each Test impact row that needs an edit becomes a unit or a checklist line.
 - A human stop lists the edits for each answer.
+- A guard lists free-text forms and working tree reads.
 
-`ravintio-zero/tests/e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes model calls, so a person runs it on request. The runner lists it as a known non-suite file and never runs it. CI never names it, and `test-0000640-codex-e2e-script.sh` checks both rules. The script copies the sign-in into a temp `CODEX_HOME`. It reaches the trusted state only with a trust record that the person made by hand. It never bypasses hook trust (ADR-0375, ADR-0376). No real run has verified its four criteria, so no record shows a hook refusal. A later build runs it.
+`ravintio-zero/tests/e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes model calls, so a person runs it on request. The runner lists it as a known non-suite file and never runs it. CI never names it, and `test-0000640-codex-e2e-script.sh` checks both rules. The script copies the sign-in into a temp `CODEX_HOME`. It reaches the trusted state only with a trust record that the person made by hand. It never bypasses hook trust (ADR-0375, ADR-0376). No real run has verified its four criteria, so no record shows a hook refusal.
 
 The PowerShell suites run `setup.ps1` in temporary projects. Both runners read `RAVINTIO_SHARD=i/n` and run only shard i of n. In CI, the `windows-powershell-shard` job runs the `.ps1` suites under Windows PowerShell 5.1 in 4 parallel shards, and no shard cancels another. Helpers print per-case timing. `run-tests.ps1` also prints `[timing] setup.ps1 total: {ms} ms over {n} cases` before its summary. Suites append each setup time to the file that `RAVINTIO_TIMING_FILE` names, and the runner deletes it at the end.
 
