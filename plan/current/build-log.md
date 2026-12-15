@@ -102,3 +102,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (content, inline, none, 2026-12-15T16:56:35Z)
 - Decision applied (initiative chart): the full local suite run goes to CI. The agent ran the 24 suites that the plan names and the pack checks.
 - Complete: P2 (2026-12-15T16:56:44Z)
+- Baseline run ended 2026-12-15 17:24 local. 664 feature and 19 regression suites passed, 0 failed. Output: tmp.WfazABsLLQ/baseline.out
