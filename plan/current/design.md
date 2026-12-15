@@ -12,7 +12,8 @@
   - US-002: As a step, I see a warning for each added line that still holds an old id (0000800)
   - US-003: As a step, I run the command after a hand rename and it finishes with no error (0000810)
   - US-004: As a step, I see a collision that the command cannot fix named in a line, and the exit code is 1 (0000810)
-- Acceptance criteria confirmed: 6 (see `feature-brief.md`)
+  - US-005: As the merge queue, I stop on a collision that stays unresolved and print each warning (0000810, 0000800)
+- Acceptance criteria confirmed: 7 (see `feature-brief.md`)
 - Constraints: every existing suite on `id-collisions.mjs` keeps passing. Both trees hold the same file.
 - Integrations: none
 
@@ -40,13 +41,16 @@
 ## Scope
 - In: the four script changes, their suites in both trees, and the docs that name the command.
 - Out: the PR body, any `SKILL.md` edit.
+- Also in: the queue prints the warnings and stops on an unresolved collision (REQ-005).
 - Deferred: nothing deferred.
 
 Design choices:
 - 0000836 is already built (commit 2869ec27). The step closes the entry and builds nothing for it.
-- `renumberCollisions` keeps returning an array of changes. The array also carries a `warnings` property and an `unresolved` property. Existing callers read the array and see no change.
-- A collision stays unresolved when the target name already exists. The renumber skips a PR file that the agent renamed away.
-- The command prints `warning:` lines and `unresolved:` lines after the `renumbered:` lines. It exits 1 when any unresolved line prints, and stays at exit 0 for a warning.
+- `renumberCollisions` keeps returning an array of changes. The array also carries `warnings`, `skipped`, and `unresolved` properties. Existing callers read the array and see no change.
+- The renumber skips a PR file that the agent renamed away, because the file is no longer in the index.
+- A collision stays unresolved when `git mv` fails. The function records it, goes on with the next collision, and never throws for it.
+- The command prints `warning:`, `skipped:`, and `unresolved:` lines after the `renumbered:` lines. It exits 1 when any `unresolved:` line prints and stays at exit 0 for a warning.
+- The merge queue prints each `warning:` line. It stops with a reason when a collision stays unresolved.
 
 ## Assumptions
 - A hand-renamed ADR leaves the PR file absent from the index - impact if wrong: the skip never triggers and the command still fails.
@@ -71,6 +75,7 @@ None
 | REQ-002 - missed id warning (0000800) | ravintio-implement | Same script, same suite |
 | REQ-003 - hand-renamed ADR (0000810) | ravintio-implement | Same script, same suite |
 | REQ-004 - unfixable collision (0000810) | ravintio-implement | Same script, same suite |
+| REQ-005 - queue stop (0000810, 0000800) | ravintio-implement | One call site in `merge-queue.mjs` |
 
 ## Repo Instructions
 - Git permissions: fetch, pull, push, and `gh pr create` need no asking. Work on a `feat/` branch. Never commit to `main` or merge into `main`.

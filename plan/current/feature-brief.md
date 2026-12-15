@@ -22,6 +22,7 @@ A renumber after a base merge left old ids behind in three repos, and a step fix
 | Missed id warning (0000800) | As a step, I see one warning for each added line that still holds an old id, so that I fix it before the push | should-have | 1 |
 | Hand-renamed ADR (0000810) | As a step, I run the command after I renamed an ADR by hand, so that it finishes with no error | should-have | 1 |
 | Unfixable collision (0000810) | As a step, I see a collision that the command cannot fix named in a line, so that I never read silence as success | should-have | 1 |
+| Queue stop (0000810, 0000800) | As the merge queue, I print each warning and stop on a collision that stays unresolved | should-have | 1 |
 | Padded ADR title (0000836) | Already built by feature 0000623. The step closes the entry. | n/a | n/a |
 
 ## Waves
@@ -64,6 +65,7 @@ None. The merge queue and I-D Advance call the command as before.
 - Report each added line that still holds an old id after the renumber, in the module result and as a line in the command.
 - Skip an ADR that the agent already renamed, with no error.
 - Report a collision that the renumber cannot fix, and exit 1.
+- The merge queue prints the warnings and stops on an unresolved collision.
 - Suites for each change, and the docs that name the command.
 - Close entry 0000836 as already built.
 
@@ -115,4 +117,5 @@ None. The merge queue and I-D Advance call the command as before.
 - [ ] The function skips an ADR that the agent already renamed, and the command exits 0 (0000810).
 - [ ] The command prints an `unresolved:` line for a collision it cannot fix and exits 1 (0000810).
 - [ ] A suite renumbers a padded ADR title, and `test-0000623-req-001-seven-digit-adr.sh` is the pin (0000836).
+- [ ] The merge queue prints each `warning:` line and stops with a reason when a collision stays unresolved (0000810).
 - [ ] The two trees match.
