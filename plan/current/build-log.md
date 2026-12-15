@@ -123,3 +123,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | Autonomous run. Evidence goes to the PR. |
 
 - Suite reuse refused the P2 output, because a marker line follows the exit line. The agent reruns the suite in a clean clone, output at /tmp/claude-501/step13/p3.out (2026-12-15T05:56:54Z)
+- Docs edit pass: 1 cycle, no changes, prose-check exit 0 (2026-12-15T05:57:21Z)
+- OS gap: local macos, CI ubuntu, windows
