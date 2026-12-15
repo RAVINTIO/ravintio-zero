@@ -99,3 +99,7 @@ Run mode: autonomous (2026-12-15T13:01:00Z, initiative step)
 | Parallel task batches | `0` |
 | Notes | none |
 - RED: u-text (2026-12-15T13:05:58Z)
+- GREEN: u-text (2026-12-15T13:07:08Z)
+- Done: u-text (content, inline, none, 2026-12-15T13:07:08Z)
+- Tests run: REQ-001, REQ-003, REQ-004: test-0000886-req-001-guard-advice-text.sh, test-0000474-req-001-004-shell-section-and-guards.sh, test-0000559-req-001-baseline-first.sh, test-0000385-req-002-baseline-failures.sh, test-0000385-req-003-clean-clone.sh, test-0000626-req-001-baseline-timeout.sh, test-0000634-req-002-phase-text.sh, test-0000151-req-011-orchestrator-references-split.sh, test-0000151-req-007-dispatch-model-tiers.sh, test-0000573-req-001-unit-report-fields.sh, test-0000386-req-002-unit-class-tier-effort.sh, test-0000885-req-001-003-refusal-text.sh, test-0000493-req-004-handoff-text.sh (2026-12-15T13:07:08Z)
+- Lint: u-text: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T13:07:08Z)
