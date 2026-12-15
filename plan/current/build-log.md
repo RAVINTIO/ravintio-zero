@@ -82,3 +82,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - ADR 0407 proposed. The checks join the standards as anchored rules and change no script.
 - Complete: P1 (2026-12-15T08:57:24Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T08:57:44Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Two inline units. U1 holds the suite and the edit. U2 holds the docs. |
+- RED: U1 (2026-12-15T08:57:51Z)
+- GREEN: U1 (2026-12-15T08:58:32Z)
+- Tests run: REQ-001 to REQ-004: test-0000898-req-001-004-chart-checks.sh and 35 pinning suites for the standards file (2026-12-15T08:59:15Z)
+- Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T08:59:15Z)
+- Done: U1 (content, inline, none, 2026-12-15T08:59:15Z)
