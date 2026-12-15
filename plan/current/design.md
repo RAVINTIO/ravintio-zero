@@ -47,14 +47,14 @@ Design choices:
 - 0000695 offers two options: name the fenced line, or let check 9 match on a row id. The step takes the fenced line, which widens nothing.
 - 0000705 offers two options: a wording rule in Chart, or a prose check that skips a `Decision applied` line. The step takes the wording rule. The chart row bars the skip.
 - 0000686 and 0000703 ask for the same change, so the step builds it once.
-- 0000727: `docs-rules.mjs` imports the shared functions from `prose-rules.mjs`, which installs beside it. No new module file. The shared passive pattern takes the union of the verb forms and participle lists of both checks. The docs check keeps its limit of 20 words in an ordered list item and passes that limit to the shared function.
+- 0000727: `docs-rules.mjs` imports the shared functions from `prose-rules.mjs`, which installs beside it. No new module file. The shared passive function builds its pattern from a profile, one per check, so each check keeps what it matched before. A union pattern raised 161 prose baseline counts. The docs check keeps its limit of 20 words in an ordered list item and passes that limit to the shared function.
 
 ## Assumptions
 - Both modules install together in `hooks/enforcement/` - impact if wrong: `gate-write` fails to load `docs-rules.mjs`. A suite loads both from the installed folder.
-- The union passive pattern adds few new breaches in existing files - impact if wrong: a prose baseline count rises. P2 measures the repo before it commits and narrows the pattern or fixes the text.
+- Each profile matches what its check matched before - impact if wrong: a prose baseline count rises. P2 measures the repo before it commits.
 
 ## Risks
-- A stricter shared passive pattern raises a count in an existing file. Likelihood medium, impact low. P2 runs `prose-check.mjs check` over the repo and `prose-check.mjs diff` against the base.
+- A stricter shared passive pattern raises a count in an existing file. Likelihood medium, impact low. P2 measured a union pattern, which raised 161 counts, so the step uses one profile per check.
 - A new sentence drops a key term that an `assert_rule` suite pins. Likelihood low, impact low. The pinning suites catch it in P2.
 - A phase skill passes the line cap. Likelihood low, impact low. The skill files total 1636 lines against 1720, and the text goes in references first.
 

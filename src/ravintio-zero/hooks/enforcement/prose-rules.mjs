@@ -31,17 +31,50 @@ const BLOCKLIST_RE = new RegExp(
   "gi",
 );
 
-const IRREGULAR = new Set([
-  "done", "made", "written", "given", "shown", "taken", "kept", "built", "set", "put", "cut",
-  "read", "left", "held", "sent", "found", "seen", "known", "chosen", "broken", "run", "begun",
-  "spoken", "driven", "hidden", "paid", "told", "sold", "lost", "meant", "thrown", "drawn",
-  "grown", "worn", "torn", "caught", "led", "laid", "spent", "shut",
-]);
-const NOT_PARTICIPLES = new Set([
-  "indeed", "need", "feed", "seed", "speed", "proceed", "exceed", "succeed", "embed",
-  "bleed", "breed", "hundred", "naked", "sacred", "wicked", "kindred",
-]);
-const PASSIVE_RE = /(?<![\w-])(?:is|are|was|were)\s+(?:not\s+)?(?:[a-z]+ly\s+)?([a-z]+)(?![\w-])/gi;
+// One function finds passive voice for both checks. A profile holds what each check
+// matched before they shared the rule, so neither check gets stricter or weaker.
+// "standard" is the prose check. "extended" is the docs check.
+const PROFILES = {
+  standard: {
+    verbs: "is|are|was|were",
+    lead: "(?<![\\w-])",
+    adverb: "(?:not\\s+)?(?:[a-z]+ly\\s+)?",
+    stem: "[a-z]{3,}ed",
+    irregular: [
+      "done", "made", "written", "given", "shown", "taken", "kept", "built", "set", "put", "cut",
+      "read", "left", "held", "sent", "found", "seen", "known", "chosen", "broken", "run", "begun",
+      "spoken", "driven", "hidden", "paid", "told", "sold", "lost", "meant", "thrown", "drawn",
+      "grown", "worn", "torn", "caught", "led", "laid", "spent", "shut",
+    ],
+    edge: "(?![\\w-])",
+    notParticiples: [
+      "indeed", "need", "feed", "seed", "speed", "proceed", "exceed", "succeed", "embed",
+      "bleed", "breed", "hundred", "naked", "sacred", "wicked", "kindred",
+    ],
+  },
+  extended: {
+    verbs: "am|is|are|was|were|be|been|being",
+    lead: "\\b",
+    adverb: "(?:(?:not|also|never|always|only|then|still|\\w+ly)\\s+)?",
+    stem: "\\w+ed",
+    irregular: [
+      "written", "rewritten", "set", "run", "read", "held", "kept", "sent", "built", "rebuilt", "made",
+      "done", "given", "taken", "found", "shown", "known", "chosen", "broken", "put", "cut", "split",
+      "left", "lost", "met", "paid", "said", "sold", "told", "thrown", "drawn", "driven", "hidden",
+      "bound", "brought", "bought", "caught", "taught", "thought", "seen", "begun", "got", "gotten",
+      "hit", "shut", "spent", "stood", "understood", "overwritten",
+    ],
+    edge: "\\b",
+    notParticiples: [
+      "need", "red", "bed", "feed", "speed", "seed", "embed", "shed", "hundred", "sacred", "indeed",
+      "proceed", "exceed", "succeed", "bleed", "breed", "unused", "kindred", "naked", "wicked",
+    ],
+  },
+};
+const PASSIVE = Object.fromEntries(Object.entries(PROFILES).map(([name, p]) => [name, {
+  re: new RegExp(`${p.lead}(?:${p.verbs})\\s+${p.adverb}(${p.stem}|${p.irregular.join("|")})${p.edge}`, "gi"),
+  skip: new Set(p.notParticiples),
+}]));
 
 const ABBREVIATIONS = new Set(["e.g", "i.e", "etc", "vs", "cf", "approx", "fig", "eg", "ie"]);
 
@@ -190,25 +223,44 @@ export function wordCount(sentence) {
   return sentence.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
-function isParticiple(word) {
-  const w = word.toLowerCase();
-  if (NOT_PARTICIPLES.has(w)) return false;
-  return IRREGULAR.has(w) || /^[a-z]{3,}ed$/.test(w);
+/** Splits plain text into sentences. Returns the sentence strings. */
+export function splitSentences(text) {
+  return sentencesOf({ text }).map((s) => s.text);
+}
+
+/** Returns the word count of a sentence that is over the limit, or 0. */
+export function overLimit(sentence, limit = MAX_WORDS) {
+  const words = wordCount(sentence);
+  return words > limit ? words : 0;
+}
+
+/** Returns every passive phrase in a sentence, or an empty list. The profile is "standard" or "extended". */
+export function passivePhrases(sentence, profile = "standard") {
+  const { re, skip } = PASSIVE[profile];
+  const found = [];
+  for (const m of sentence.matchAll(re)) {
+    if (skip.has(m[1].toLowerCase())) continue;
+    found.push(m[0].replace(/\s+/g, " "));
+  }
+  return found;
+}
+
+/** Returns the first passive phrase in a sentence, or null. */
+export function passiveIn(sentence, profile = "standard") {
+  return passivePhrases(sentence, profile)[0] ?? null;
 }
 
 /** Finds breaches in one sentence. Returns { rule, detail } pairs. */
 export function sentenceBreaches(sentence) {
   const found = [];
-  const words = wordCount(sentence);
-  if (words > MAX_WORDS) found.push({ rule: "sentence-length", detail: `${words} words` });
+  const words = overLimit(sentence);
+  if (words) found.push({ rule: "sentence-length", detail: `${words} words` });
   if (sentence.includes("\u2014")) found.push({ rule: "em-dash", detail: "em dash" });
   if (sentence.includes(";")) found.push({ rule: "semicolon", detail: "semicolon" });
   for (const m of sentence.matchAll(BLOCKLIST_RE)) {
     found.push({ rule: "blocklist", detail: `"${m[1].toLowerCase().replace(/\s+/g, " ")}"` });
   }
-  for (const m of sentence.matchAll(PASSIVE_RE)) {
-    if (isParticiple(m[1])) found.push({ rule: "passive", detail: `"${m[0].replace(/\s+/g, " ")}"` });
-  }
+  for (const phrase of passivePhrases(sentence)) found.push({ rule: "passive", detail: `"${phrase}"` });
   return found;
 }
 

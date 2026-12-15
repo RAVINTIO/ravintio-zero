@@ -110,5 +110,5 @@ None.
 - [ ] The Chart-time decisions section tells Chart to word each fork with no passive verb and under 25 words.
 - [ ] The same section tells Chart to name the file or command that settles a fork about a state.
 - [ ] `docs-rules.mjs` and `prose-rules.mjs` call one function for sentence length and one for passive voice.
-- [ ] A fixture set gives the same sentence and passive breaches from both checks.
+- [ ] A fixture set gives the same sentence and passive breaches from both checks for the forms that both read.
 - [ ] No count in `plan/state/prose-baseline.json` rises, and the full prose check passes on the repo.

@@ -92,3 +92,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | inline units |
+- RED: u1-shared-rules (content, 2026-12-15T19:24:45Z)
+- GREEN: u1-shared-rules (content, 2026-12-15T19:25:12Z)
+- Done: u1-shared-rules (content, inline, none, 2026-12-15T19:26:54Z)
+- Lint: u1-shared-rules: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T19:26:54Z)
+- Tests run: REQ-004: test-0000896-req-004-005-shared-rules.sh (2026-12-15T19:26:58Z)
+- Tests run: REQ-005: test-0000896-req-004-005-shared-rules.sh (2026-12-15T19:26:58Z)

@@ -19,7 +19,7 @@ version: "0.1.0"
 
 ## Decision
 
-`prose-rules.mjs` exports one function for sentence splitting, one for word count against a limit, and one for passive voice. `docs-rules.mjs` imports them. The passive pattern takes the union of both old patterns, so neither check passes a sentence that it blocks today. The docs check passes its own limit of 20 words for an ordered list item. Both modules install in `hooks/enforcement/`, so the import needs no new install entry.
+`prose-rules.mjs` exports one function for sentence splitting, one for word count against a limit, and one for passive voice. `docs-rules.mjs` imports them. The passive function builds its pattern from a profile. The profile `standard` holds what the prose check matched before. The profile `extended` holds what the docs check matched before. Neither check gets stricter or weaker. The docs check passes its own limit of 20 words for an ordered list item. Both modules install in `hooks/enforcement/`, so the import needs no new install entry.
 
 ## Alternatives Considered
 
@@ -27,6 +27,7 @@ version: "0.1.0"
 |-------------|------|------|-------------|
 | A third shared module | Neither rules file depends on the other | A new file in each install list and test list | The two files already install together |
 | Keep two copies and add a parity test | No code change | The copies drift again | The parity test carries the cost forever |
+| Use one union pattern | One profile | The prose check finds 161 files with new breaches, so a baseline count rises | The chart row bars a rising count |
 | Use the pattern of one check only | Smaller change | One check gets weaker | The chart row bars any weaker rule |
 
 ## Affected Components
@@ -42,11 +43,11 @@ version: "0.1.0"
 - One place holds each rule.
 
 **Negative:**
-- The union pattern can find breaches that one check missed before.
+- The two profiles still differ, so a form such as "has been written" fails the docs check only.
 - `gate-write.mjs` now fails to load if `prose-rules.mjs` is absent.
 
 **Risks:**
-- A prose baseline count rises. P2 measures the repo before it commits.
+- A later edit to one profile makes the checks drift again. The fixture suite pins the forms that differ.
 
 ## Related ADRs
 

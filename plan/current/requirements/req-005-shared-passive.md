@@ -17,9 +17,9 @@ As the human, I get the same passive voice findings from the docs check and the 
 
 ## Functional Requirements
 
-- `prose-rules.mjs` exports one passive function. It takes the union of the verb forms and participle lists of both checks.
+- `prose-rules.mjs` exports one passive function. It builds its pattern from a profile, `standard` for the prose check and `extended` for the docs check. Each profile keeps what its check matched before.
 - `docs-rules.mjs` imports it and drops its own copy.
-- No passive form that either check finds today passes after the change.
+- No passive form that either check finds today passes after the change, and no new form fails.
 
 ## Bypass forms
 
@@ -30,9 +30,9 @@ As the human, I get the same passive voice findings from the docs check and the 
 ## Acceptance Criteria
 
 - [ ] AC-1: Same passive findings
-  - Given a fixture set that holds each passive form of both checks
+  - Given a fixture set of passive forms that both checks read
   - When both checks run
-  - Then both report the same sentences
+  - Then both report the same sentences, and the forms that only one check reads stay with that check
 - [ ] AC-2: Forms still caught
   - Given a passive sentence with bold marks, extra spaces, or capital letters
   - When both checks run

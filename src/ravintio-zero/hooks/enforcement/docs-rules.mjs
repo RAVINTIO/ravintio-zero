@@ -5,6 +5,8 @@
 // governs the whole docs/adr/ folder. The rules are on only in a repo that holds
 // docs/manifest/manifest.schema.json.
 
+import { overLimit, passiveIn, splitSentences, wordCount } from "./prose-rules.mjs";
+
 export const SCHEMA_REL = "docs/manifest/manifest.schema.json";
 export const README_REL = "docs/manifest/README.md";
 export const ADR_DIR = "docs/adr/";
@@ -220,21 +222,6 @@ const ONCE = "(?<!^\\s*)(?<![.!?][\"')\\]]*\\s+)(?<!\\bat\\s+)once\\b" +
   `(?!\\s*(?:[.,;:!?)(]|$)|\\s+(?:${ONCE_BEFORE})\\b)`;
 const CHANGE_WORD = new RegExp(`\\b(previously|no longer|new|changed|since|will|used to|formerly|anymore)\\b|\\b${ONCE}`, "i");
 
-const IRREGULAR = "written|rewritten|set|run|read|held|kept|sent|built|rebuilt|made|done|given|taken|found|shown|" +
-  "known|chosen|broken|put|cut|split|left|lost|met|paid|said|sold|told|thrown|drawn|driven|hidden|bound|" +
-  "brought|bought|caught|taught|thought|seen|begun|got|gotten|hit|shut|spent|stood|understood|overwritten";
-const NOT_PARTICIPLES = new Set(["need", "red", "bed", "feed", "speed", "seed", "embed", "shed", "hundred",
-  "sacred", "indeed", "proceed", "exceed", "succeed", "bleed", "breed", "unused", "kindred", "naked", "wicked"]);
-const PASSIVE = new RegExp(
-  `\\b(?:am|is|are|was|were|be|been|being)\\s+(?:(?:not|also|never|always|only|then|still|\\w+ly)\\s+)?(\\w+ed|${IRREGULAR})\\b`, "gi");
-
-function passiveIn(sentence) {
-  for (const m of sentence.matchAll(PASSIVE)) if (!NOT_PARTICIPLES.has(m[1].toLowerCase())) return m[0];
-  return null;
-}
-
-const wordsIn = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-const sentencesOf = (s) => s.split(/(?<=[.!?])["')\]]*\s+(?=["'(\[]*[A-Z0-9])/).filter((x) => x.trim());
 const short = (s) => (s.length > 60 ? `${s.slice(0, 57)}...` : s);
 
 /** The headings below the title, in order, as a manifest lists them. */
@@ -243,7 +230,7 @@ export function headingsOf(text) {
 }
 
 export function countWords(text) {
-  return blocksOf(text).blocks.reduce((n, b) => n + wordsIn(clean(b.text)), 0);
+  return blocksOf(text).blocks.reduce((n, b) => n + wordCount(clean(b.text)), 0);
 }
 
 export function longestList(text) {
@@ -260,7 +247,7 @@ export function checkDocument(text, manifest) {
   let total = 0;
   for (const block of blocks) {
     const cleaned = clean(block.text);
-    total += wordsIn(cleaned);
+    total += wordCount(cleaned);
     if (block.quoted) continue;
     const lineAt = (re) => {
       const k = block.text.split("\n").findIndex((l) => re.test(clean(l)));
@@ -284,14 +271,14 @@ export function checkDocument(text, manifest) {
     if (block.kind === "heading") continue;
     const paragraphLimit = manifest.limits.paragraph_words;
     if (paragraphLimit && (block.kind === "para" || block.kind === "item")) {
-      const n = wordsIn(cleaned);
+      const n = wordCount(cleaned);
       if (n > paragraphLimit) add(block.line, "paragraph-too-long", `${n} words, limit ${paragraphLimit}`);
     }
     const limit = block.kind === "item" && block.ordered ? 20 : 25;
-    for (const sentence of sentencesOf(cleaned.replace(/\s+/g, " "))) {
-      const n = wordsIn(sentence);
-      if (n > limit) add(block.line, "sentence-too-long", `${n} words, limit ${limit}: "${short(sentence)}"`);
-      const passive = passiveIn(sentence);
+    for (const sentence of splitSentences(cleaned.replace(/\s+/g, " "))) {
+      const n = overLimit(sentence, limit);
+      if (n) add(block.line, "sentence-too-long", `${n} words, limit ${limit}: "${short(sentence)}"`);
+      const passive = passiveIn(sentence, "extended");
       if (passive) add(block.line, "passive-voice", `"${passive}"`);
     }
   }

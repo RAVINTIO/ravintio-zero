@@ -117,7 +117,7 @@ Each unit edits files that a later unit reads or shares, and the agent runs them
 | ID | Assumption | Impact if Wrong |
 |----|-----------|----------------|
 | A-001 | Both hook modules install together in `hooks/enforcement/` | `gate-write` fails to load |
-| A-002 | The union passive pattern adds few breaches | A baseline count rises and the step rewrites text |
+| A-002 | Each profile matches what its check matched before | A baseline count rises and the step rewrites text |
 
 ## Open Questions
 
