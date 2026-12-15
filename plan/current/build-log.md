@@ -88,8 +88,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T08:57:44Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T09:36:03Z` |
+| Wall clock | `39` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -105,3 +105,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-15T09:00:23Z)
 - Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T09:00:23Z)
 - Done: U2 (docs, inline, none, 2026-12-15T09:00:23Z)
+- Baseline: 657 feature suites and 19 regression suites passed, 0 failed, on the base commit. Output at `/tmp/claude-step22/baseline.out`.
+- Suite output: /tmp/claude-step22/full.out (2026-12-15T09:36:03Z)
+- Tests run: full suite: 658 passed, 0 failed (2026-12-15T09:36:03Z)
+- Complete: P2 (2026-12-15T09:36:03Z)
