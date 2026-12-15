@@ -95,4 +95,9 @@ Complete: P1 (2026-12-15T20:52:01Z)
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | inline units, too small to justify subagent overhead |
-
+- RED: u1-ship-text (2026-12-15T20:52:30Z)
+- GREEN: u1-ship-text (2026-12-15T20:52:41Z)
+- Done: u1-ship-text (content, inline, none, 2026-12-15T20:52:41Z)
+- Lint: u1-ship-text: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T20:52:45Z)
+- Tests run: REQ-001: test-0000897-req-001-002-ship-text.sh (2026-12-15T20:52:45Z)
+- Tests run: REQ-002: test-0000897-req-001-002-ship-text.sh (2026-12-15T20:52:45Z)
