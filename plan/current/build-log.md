@@ -33,7 +33,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | 0 |
 | Notes | initiative 0000876 step 21 |
 
-- Suite run: baseline started (2026-12-15T20:49:16Z), output `/tmp/step21-base.HXnSv0/baseline.out`
+- Baseline run started (2026-12-15T20:49:16Z), output `/tmp/step21-base.HXnSv0/baseline.out`
 - No CI log exists for the base commit, because the initiative push run skips. The baseline runs locally.
 - Run mode: autonomous (2026-12-15T20:49:35Z)
 - Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
@@ -142,3 +142,35 @@ Complete: P1 (2026-12-15T20:52:01Z)
 - Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-21/6f080c3b-ed2a-4f86-a1b5-acb564704332/tasks/byoacuxqv.output
 - Tests run: full suite: 693 passed, 0 failed (2026-12-15T22:07:47Z)
 - Complete: P3 (2026-12-15T22:07:47Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T22:07:47Z` |
+| End | `2026-12-15T22:08:12Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative step order: PR and CI before the archive |
+
+- Complete: P4 (2026-12-15T22:08:12Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `78` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
