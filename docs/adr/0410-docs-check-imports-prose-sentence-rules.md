@@ -15,11 +15,17 @@ version: "0.1.0"
 
 ## Context
 
-`docs-rules.mjs` and `prose-rules.mjs` each split sentences and find passive voice with separate code. A doc can pass one check and fail the other. The patterns differ in the verb forms, the participle lists, and the sentence splitter.
+`docs-rules.mjs` and `prose-rules.mjs` each split sentences and find passive voice with separate code. A doc can pass one check and fail the other. The passive patterns differ in the verb forms and the participle lists. The sentence splitters also differ.
 
 ## Decision
 
-`prose-rules.mjs` exports one function for sentence splitting, one for word count against a limit, and one for passive voice. `docs-rules.mjs` imports them. The passive function builds its pattern from a profile. The profile `standard` holds what the prose check matched before. The profile `extended` holds what the docs check matched before. Neither check gets stricter or weaker. The docs check passes its own limit of 20 words for an ordered list item. Both modules install in `hooks/enforcement/`, so the import needs no new install entry.
+`prose-rules.mjs` exports three functions, and `docs-rules.mjs` imports them.
+
+- `splitSentences` splits text into sentences.
+- `overLimit` checks a sentence against a word limit.
+- `passiveIn` finds passive voice.
+
+The passive function builds its pattern from a profile. The profile `standard` holds what the prose check matched before. The profile `extended` holds what the docs check matched before. Neither check gets stricter or weaker. The docs check passes its own limit of 20 words for an ordered list item. Both modules install in `hooks/enforcement/`, so the import needs no new install entry.
 
 ## Alternatives Considered
 

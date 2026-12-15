@@ -131,3 +131,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
+- Docs edit pass: 6 changed docs, 1 cycle, a fresh-context subagent fixed 3 findings by the agent, prose-check.mjs exit 0 (2026-12-15T19:55:07Z)

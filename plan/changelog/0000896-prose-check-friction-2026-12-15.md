@@ -12,7 +12,7 @@
 - `prose-rules.mjs` exports `splitSentences`, `overLimit`, `passivePhrases`, and `passiveIn`. `docs-rules.mjs` imports them and holds no sentence or passive code of its own.
 - The passive function builds its pattern from a profile. The profile `standard` serves the prose check and the profile `extended` serves the docs check. Each profile keeps what its check matched before.
 - ADR-0410 records the shared functions.
-- Step 3 of the feature run list in `docs/how-zero-works.md`, the dependency graph, the architecture overview, and the decisions index describe the change.
+- Four docs describe the change: step 3 of the feature run list in `docs/how-zero-works.md`, the dependency graph, the architecture overview, and the decisions index.
 - Two new suites pin the text and the shared functions. Both trees carry each file.
 - This step builds backlog entries 0000686, 0000703, 0000695, 0000705, and 0000727.
 
