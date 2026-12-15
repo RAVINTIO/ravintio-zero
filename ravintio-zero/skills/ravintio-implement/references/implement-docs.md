@@ -37,3 +37,10 @@ Docs rules:
 - Check for drift between spec and implementation: endpoints, glossary terms, component boundaries, data ownership, ADR compliance, and dependency direction. Flag drift, do not silently fix it.
 - <!-- rule: oa-impl-iteration-log --> Write the change record at `plan/changelog/{feature-id}-{date}.md` from `ravintio-zero/templates/iteration-log.template.md`.
 - File each deferred item and tech debt row as its own `plan/backlog/{id}-{slug}/entry.md` per `ravintio-zero/templates/backlog-entry.template.md`.
+
+## Docs edit pass before the suite
+
+- <!-- rule: implement-docs-pass-before-suite --> Run this pass after the last requirement is GREEN and before the full suite starts. Then P3 finds its docs already edited and reuses the run.
+  - Scope and loop: the same as the `p3-docs-edit-pass` rule in `ravintio-validate-and-accept`. The loop ends when `node ravintio-zero/scripts/prose-check.mjs check --files {changed docs}` exits 0.
+  - After the loop, run `node ravintio-zero/scripts/docs-check.mjs check`. Also run each suite that names an edited doc under `ravintio-zero/tests/`, through `run-tests.sh`, as the `implement-affected-tests` rule says. Fix each failure first.
+  - If no user-facing doc changed, write `Skipped: docs edit pass (no user-facing doc changed)` in the build log.

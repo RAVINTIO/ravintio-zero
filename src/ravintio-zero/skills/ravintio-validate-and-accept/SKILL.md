@@ -43,10 +43,11 @@ Run the stack's declared checks in this order:
 3. **Typecheck**
 4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-zero/scripts/baseline-command.mjs` prints. For this pack it prints `RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh`, which shows only failures and the summary. If a suite fails, read the `Failed suites:` list under the totals for each file name.
    - <!-- rule: p3-suite-reuse --> **Reuse.** Before a full run, run `node ravintio-zero/scripts/suite-reuse.mjs check {output}`. Take `{output}` from the `Suite output:` line of the build log. If the check exits 0, do not run the suite again. Use that file for the baseline check and log the verdict line. After any other exit, run the suite.
-   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c "{suite command}"`. Start it as a background run with a `timeout` of 7200000. The suite needs about 25 minutes, and the host stops a background command at 10. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
+   - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-zero/scripts/clean-clone-test.mjs -- sh -c '{command}'`. `{command}` is the suite command. Single quotes stop the outer shell from expanding a `$`. Start it as a background run with a `timeout` of 7200000. The suite needs about 25 minutes, and the host stops a background command at 10. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
    - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-zero/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
    - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance. A reused P2 run counts.
+   - <!-- rule: p3-edits-before-suite --> **Order.** Finish the docs edit pass and the security review with its fixes before a full run or a reuse check. A later edit makes the run stale.
 5. **Build**
 6. <!-- rule: ob-validate-archetype-gates --> **Archetype gates**: run `node ravintio-zero/scripts/archetype-gates.mjs`. Exit 1 fails the check. Self-correct it like any other.
 
@@ -92,11 +93,12 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 
 ## Docs edit pass
 
-- <!-- rule: p3-docs-edit-pass --> Scope: changed user-facing docs. That means files under `docs/`, README files, and the changelog. Plan records under `plan/` are out of scope.
+- <!-- rule: p3-docs-edit-pass --> Run this pass before the reuse check. Scope: changed user-facing docs. That means files under `docs/`, README files, and the changelog. Plan records under `plan/` are out of scope.
 - Dispatch a fresh-context subagent at the primary tier, per `ravintio-zero/standards/agent-dispatch-standards.md`.
 - It reviews each changed doc against `ravintio-zero/standards/writing-standards.md` for problems a script misses. Examples are items grouped in threes for rhythm, a definition packed into one sentence, and a fragment that restates the sentence before it.
 - The subagent fixes what it finds. You record each change in the build log.
 - Loop mechanics follow `ravintio-loop-runner`, with loop id `docs-edit` and a cap of 3. The pass ends only when `node ravintio-zero/scripts/prose-check.mjs check --files {changed docs}` exits 0.
+- After the loop, run `node ravintio-zero/scripts/docs-check.mjs check`. Also run each suite that names an edited doc, through `run-tests.sh`. Fix each failure first.
 - After 3 failed cycles, escalate in both run modes, in the loop-runner format.
 - If no user-facing doc changed, write `Skipped: docs edit pass (no user-facing doc changed)` in the build log.
 
@@ -152,6 +154,9 @@ When `plan/.run-speed` holds `fast`, dispatch batch 1 in one message:
 
 - Execution verification in one unit.
 - The security review in one unit.
+
+After the security review and its fixes end, start the full suite:
+
 - <!-- rule: orc-p3-fast-suite-wait --> The full test suite in the background.
   - Wait for it on its end marker or on the process id that the launch returned. Never wait with `pgrep -f`, because the pattern also matches the shell that runs the loop.
   - Run the suite as the background command itself. The harness wakes the step when the command exits, so no wait can expire. Never run it in a subshell that you send to the background, because the call then ends at once.

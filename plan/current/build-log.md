@@ -87,3 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
+- RED: U-001 (2026-12-15T07:02:54Z)
+- GREEN: U-001 (2026-12-15T07:03:45Z)
+- Done: U-001 (content, inline, none, 2026-12-15T07:03:45Z)
+- Tests run: REQ-001: test-0000894-req-001-003-docs-pass-and-validate-order.sh (2026-12-15T07:03:56Z)
+- Lint: U-001: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T07:03:56Z)
