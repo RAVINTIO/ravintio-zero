@@ -2,7 +2,7 @@
 
 **Feature:** Plan rules for guards and P3 runs
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 357
 
 ## What changed
 
