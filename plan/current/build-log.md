@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T10:44:50Z` |
-| End | `2026-12-15T10:50:00Z` |
-| Wall clock | `5` |
+| End | `2026-12-15T10:47:05Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -41,7 +41,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Queue item backlog-coordinator-id-clashes-with-step-branch-ids: the branch already holds the entry as 0000919 (8bcf0c44). The agent files no second entry.
 - Entry 0000836 is already built: `renumberCollisions` matches a padded ADR title and keeps the padding, and `test-0000623-req-001-seven-digit-adr.sh` line 77 pins it (commit 2869ec27, feature 0000623). The step builds nothing for it and closes it.
 - Entry 0000810 has two parts left. Commit 92c7b643 (feature 0000748) built the command line, the printed lines, and the exit codes. The step builds the rest. A hand-renamed ADR no longer fails the function. An unfixable collision prints a line and exits 1.
-- Design confirmed: draft-accepted (initiative) (2026-12-15T10:49:50Z)
+- Design confirmed: draft-accepted (initiative) (2026-12-15T10:47:00Z)
 - Backlog pull-in: 0000836, 0000800, 0000810 folded into the feature brief and deleted from `plan/backlog/`
 - Scope Lock (happy path): A merge adds an ADR and a backlog entry that collide. The renumber rewrites `ADR-{id}` and `ADR {id}` on the lines the PR added and names each added line that still holds the old id. [source: draft-accepted (initiative)]
 - Scope Lock (first-run path): Not applicable, because the script and its suites already exist. [source: draft-accepted (initiative)]
@@ -64,7 +64,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): An entry offers an option that widens a guard or a check: no entry of the step offers one
 - Decision applied (initiative chart): An entry is already done: 0000836 closed with commit 2869ec27, and 0000810 closed in part with commit 92c7b643
 - Decision not applicable (initiative chart): A step adds skill lines past the cap: the step edits no `SKILL.md`
-- Complete: P0 (2026-12-15T10:50:00Z)
+- Complete: P0 (2026-12-15T10:47:05Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T10:47:20Z` |
+| End | `2026-12-15T10:49:52Z` |
+| Wall clock | `3` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent writes the artifacts inline, because the change is one script family. |
+
+- ADR 0408 proposed. The script returns its warnings, skips, and unresolved collisions as properties of the result array.
+- Complete: P1 (2026-12-15T10:49:52Z)
 
 ---
 
