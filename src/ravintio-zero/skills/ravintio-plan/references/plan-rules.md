@@ -1,6 +1,6 @@
 # Plan reference: Batch, guard, and pin rules
 
-> Read this file before you write the concurrency plan, a guard or hook requirement, a dependency pin, or a skill edit. Also read it for script state, a permission, a contained process, a parsed input, a doc trigger, or a Test impact row. The plan `SKILL.md` points here from its Pack Index.
+> Read this file before you write the concurrency plan, a guard or hook requirement, a dependency pin, or a skill edit. Also read it for script state, a permission, a contained process, or a parsed input. Read it too for a doc trigger, a planned human stop, or a Test impact row. The plan `SKILL.md` points here from its Pack Index.
 
 ## Inline units
 
@@ -37,4 +37,5 @@ A guard is a fail-closed check, such as a hook that blocks a command or a write.
 ## Living docs and Test impact
 
 - <!-- rule: plan-living-docs-triggers --> Match the files of each unit against the `update_when` globs in `docs/manifest/`. List each doc that a glob triggers in the living docs unit. `docs-check.mjs ship` fails a triggered doc that the branch leaves unchanged.
+- <!-- rule: plan-human-stop-edits --> If the plan holds a planned human stop, list the edits that follow each possible answer. Name the suites, docs, ADRs, and reports that each answer changes. Give each edit to a unit.
 - <!-- rule: plan-test-impact-unit --> Turn each Test impact row that needs an edit into a unit or a checklist line. Name that unit in the row. A listed file with no owner, such as `run-tests.sh`, fails in CI.

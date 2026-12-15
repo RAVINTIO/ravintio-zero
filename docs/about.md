@@ -1,6 +1,6 @@
 ---
-version: "0.221.0"
-feature: "0000886-guard-advice-and-hook-false-positives"
+version: "0.222.0"
+feature: "0000888-plan-scan-causes-for-doc-readers-and-pins"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.221.0` |
-| Last feature | `0000886-guard-advice-and-hook-false-positives` |
+| Version | `0.222.0` |
+| Last feature | `0000888-plan-scan-causes-for-doc-readers-and-pins` |
 | Updated | `2026-12-15` |
 
 ## What this is
