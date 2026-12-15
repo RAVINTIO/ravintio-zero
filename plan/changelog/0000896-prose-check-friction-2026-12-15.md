@@ -2,7 +2,7 @@
 
 **Feature:** Prose check friction
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** 359
 
 ## What changed
 
