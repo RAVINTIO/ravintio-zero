@@ -118,7 +118,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 5 | 0000881-queue-check-reads-and-recovery | Queue check reads and recovery | 0000855, 0000678, 0000689, 0000827 | minor | | pending | merge | 1 |
 | 6 | 0000882-shared-files-cover-common-conflicts | Shared files cover common conflicts | 0000872, 0000813, 0000801 | minor | | pending | merge | 1 |
 | 7 | 0000883-ids-stay-unique-during-a-run | Ids stay unique during a run | 0000867, 0000811, 0000775, 0000777 | minor | 0.214.0 | merged | ids | 1 |
-| 8 | 0000884-adr-renumber-covers-every-reference | ADR renumber covers every reference | 0000836, 0000800, 0000810 | minor | | pending | ids | 1 |
+| 8 | 0000884-adr-renumber-covers-every-reference | ADR renumber covers every reference | 0000836, 0000800, 0000810 | minor | 0.220.0 | merged | ids | 1 |
 | 9 | 0000885-refused-writes-and-strict-mode | Refused writes and strict mode | 0000803, 0000789, 0000802, 0000769 | minor | 0.215.0 | merged | guards | 1 |
 | 10 | 0000886-guard-advice-and-hook-false-positives | Guard advice and hook false positives | 0000766, 0000779, 0000682, 0000683 | minor | | pending | guards | 1 |
 | 11 | 0000887-plan-scan-causes-for-anchors-and-living-docs | Plan scan causes for anchors and living docs | 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 | minor | 0.216.0 | merged | scan | 1 |
@@ -155,3 +155,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 13 | #351 | tag v0.217.0 | 0.217.0 | 2026-12-15T06:48:30Z |
 | 18 | #352 | tag v0.218.0 | 0.218.0 | 2026-12-15T08:41:26Z |
 | 22 | #353 | tag v0.219.0 | 0.219.0 | 2026-12-15T10:32:03Z |
+| 8 | #354 | tag v0.220.0 | 0.220.0 | 2026-12-15T12:25:07Z |

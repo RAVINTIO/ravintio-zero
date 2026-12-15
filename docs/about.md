@@ -1,6 +1,6 @@
 ---
-version: "0.219.0"
-feature: "0000898-chart-checks"
+version: "0.220.0"
+feature: "0000884-adr-renumber-covers-every-reference"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.219.0` |
-| Last feature | `0000898-chart-checks` |
+| Version | `0.220.0` |
+| Last feature | `0000884-adr-renumber-covers-every-reference` |
 | Updated | `2026-12-15` |
 
 ## What this is
