@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T08:52:40Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T08:55:35Z` |
+| Wall clock | `4` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -40,3 +40,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline started: clean clone suite, output at `/tmp/claude-step22/baseline.out` (2026-12-15T08:53:10Z)
 - Queue item backlog-merges-table-records-ready-time: the branch already holds the entry as 0000917 (688e2a1c). The agent files no second entry.
 - Queue item step-22-run-the-pipeline: the coordinator asks for P0 to P4 with no question. The destination is `plan/_archive/`, which P4 fills.
+- Design confirmed: draft-accepted (initiative) (2026-12-15T08:55:34Z)
+- Backlog pull-in: 0000819, 0000853, 0000713, 0000792 folded into the feature brief and deleted from `plan/backlog/`
+- Scope Lock (happy path): A chart answer names a path, or an entry adds a key, a Go package, or a doc edit. Chart applies the matching check. [source: draft-accepted (initiative)]
+- Scope Lock (first-run path): Not applicable, because the standards file already exists. [source: draft-accepted (initiative)]
+- Scope Lock (error path): A new sentence breaks a pin. A suite fails in P2 and the unit fixes the wording. [source: draft-accepted (initiative)]
+- Scope Lock (cross-session continuity): The edit is one file in two trees, and a two-tree match test fails if only one tree holds it. [source: draft-accepted (initiative)]
+- Scope Lock complete. All four scenario paths captured.
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: the driver runs the setup command after the merge, the step runs none
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at P0. P4 applies it if one arises.
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no workspace failure at P0
+- Decision applied (initiative chart): A hook blocks a command
+- Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check: entry 0000792 offers a queue that resolves list conflicts. The step builds the lane rule only.
+- Decision not applicable (initiative chart): An entry is already done: a grep of the standards file found no fix for any of the four entries.
+- Decision not applicable (initiative chart): A step adds skill lines past the cap: the step edits no `SKILL.md`
+- Decision applied (initiative chart): A list conflict on forced doc edits (0000792): the queue stop stays and the lane rule goes into Chart-time lanes
+- Complete: P0 (2026-12-15T08:55:34Z)
