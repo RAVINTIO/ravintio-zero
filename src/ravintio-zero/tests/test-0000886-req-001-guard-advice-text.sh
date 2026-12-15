@@ -32,4 +32,14 @@ echo ""
 echo "=== REQ-004 AC-1 and AC-2: start action 4 puts the output in a temp folder ==="
 assert_rule p0-start-baseline '`mktemp -d`' '`$TMPDIR`' '`gate-write`' "before the design exists"
 
+echo ""
+echo "=== REQ-004 AC-3: gate-write still blocks a worktree path before the design exists ==="
+GW_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ravintio-0000886-gw-XXXXXX")"
+require_workspace "$GW_DIR"
+trap 'rm -rf "$GW_DIR"' EXIT
+mkdir -p "$GW_DIR/.t" "$GW_DIR/plan"
+GW_CODE="$(cd "$GW_DIR" && node -e 'console.log(JSON.stringify({tool_name:"Bash",cwd:process.cwd(),tool_input:{command:"echo x > .t/baseline.out"}}))' \
+  | node "$ZERO_DIR/hooks/enforcement/gate-write.mjs" >/dev/null 2>&1; echo $?)"
+assert_equals "2" "$GW_CODE" "REQ-004 AC-3: gate-write exits 2 for .t/baseline.out with no design"
+
 print_summary
