@@ -80,3 +80,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - No ADR. The six rules follow the existing rule file pattern and no decision is costly to reverse.
 - Complete: P1 (2026-12-15T05:17:28Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T05:18:01Z` |
+| End | `{{timestamp, filled when the phase completes}}` |
+| Wall clock | `{{whole minutes from Start to End}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Two inline units. U1 holds the suite and the edits. U2 holds the docs. |
+- RED: U1 (content, 2026-12-15T05:18:09Z)
