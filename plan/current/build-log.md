@@ -70,14 +70,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T03:21:54Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T03:23:38Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | The agent writes the artifacts inline, because the change is one file. |
+
+- ADR 0405 proposed. The scan cap stays at 25.
+- Complete: P1 (2026-12-15T03:23:38Z)
 
 ---
 
