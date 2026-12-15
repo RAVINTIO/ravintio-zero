@@ -96,6 +96,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002 REQ-003: test-0000895-req-002-003-build-log-checks.sh, test-0000248-req-002-build-log-wall-clock-check.sh, test-0000358-req-002-003-build-log-checks.sh, test-0000617-req-004-clean-log-passes.sh, test-0000746-req-001-check-13-range.sh (2026-12-15T18:06:51Z)
 - Lint: u1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T18:06:51Z)
 - Done: u1 (content, inline, none, 2026-12-15T18:06:51Z)
+- RED: u2 (2026-12-15T18:07:11Z)
+- GREEN: u2 (2026-12-15T18:07:28Z)
+- Tests run: REQ-004: test-0000895-req-004-ci-baseline.sh, test-0000385-req-002-baseline-failures.sh, test-0000390-req-002-baseline-ratchet.sh (2026-12-15T18:07:34Z)
+- Lint: u2: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T18:07:34Z)
+- Done: u2 (content, inline, none, 2026-12-15T18:07:34Z)
 
 ---
 

@@ -7,7 +7,8 @@
 //
 // The input is the output of run-tests.sh, read from a file or from stdin when
 // the argument is "-". The script reads the suite names listed under
-// "Failed suites:" (ADR-001: match by suite name).
+// "Failed suites:" (ADR-001: match by suite name). A CI log works too. The script
+// strips the ISO-8601 timestamp that starts each CI line (0000668).
 //   record  writes the names to plan/current/baseline-failures.md and exits 0.
 //           If the input has no "Feature suites:" totals line, the run did not
 //           finish. record then exits 2 and writes no file (0000549 REQ-001).
@@ -25,6 +26,13 @@ const DEFAULT_FILE = path.join('plan', 'current', 'baseline-failures.md');
 function fail(message) {
   process.stderr.write(`baseline-failures: ${message}\n`);
   process.exit(2);
+}
+
+const CI_STAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z /;
+
+/** Removes the timestamp that starts each line of a CI log. A line with none stays as it is. */
+export function stripCiStamps(text) {
+  return text.split(/\r?\n/).map((line) => line.replace(CI_STAMP, '')).join('\n');
 }
 
 export function parseFailedSuites(text) {
@@ -72,7 +80,7 @@ function main(argv) {
     } else fail(`unknown argument ${rest[i]}`);
   }
   if (mode !== 'record' && mode !== 'check') fail('first argument must be record or check');
-  const text = readInput(input);
+  const text = stripCiStamps(readInput(input));
   const current = parseFailedSuites(text);
 
   if (mode === 'record') {
