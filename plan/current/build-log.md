@@ -103,3 +103,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): the full local suite run goes to CI. The agent ran the 24 suites that the plan names and the pack checks.
 - Complete: P2 (2026-12-15T16:56:44Z)
 - Baseline run ended 2026-12-15 17:24 local. 664 feature and 19 regression suites passed, 0 failed. Output: tmp.WfazABsLLQ/baseline.out
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T17:25:04Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | none |
+
