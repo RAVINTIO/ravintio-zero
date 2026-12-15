@@ -65,10 +65,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T06:59:56Z` |
+| End | `2026-12-15T07:02:28Z` |
+| Wall clock | `4` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Pin: none, no new dependency |
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T07:02:28Z` |
 | End | `` |
 | Wall clock | `` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
