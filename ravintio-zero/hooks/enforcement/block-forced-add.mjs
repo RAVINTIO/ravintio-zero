@@ -25,6 +25,14 @@
  * `git -C {dir} add -f` form, because the check does not assume `add` is the
  * first word after `git`.
  *
+ * Quoted text in a gh pr or gh issue call (feature 0000886, ADR-0409). A segment whose
+ * first words are `gh pr` or `gh issue` loses each inert quoted span before any check. A
+ * span is inert when it holds no `$(` and no backtick, and a single-quoted span is always
+ * inert. An unterminated quote stays. A segment that holds a `$'` or `$"` quote keeps every
+ * quote, because a backslash can end that kind of quote early and hide a command. No other first word gets the skip, so `sh -c`,
+ * `eval`, and `gh api` keep every quote in view. The split on separators runs first, so a
+ * quoted title that holds `;` or `&&` still splits and can block.
+ *
  * The hook never runs the command text. A form it misses is caught by the CI
  * check on `git ls-files -ci --exclude-standard`.
  *
@@ -99,6 +107,43 @@ function forcesAdd(segment) {
   return false;
 }
 
+// A gh pr or gh issue call, as the first words of a segment.
+const GH_CALL = /^\s*gh\s+(pr|issue)(\s|$)/;
+
+// Removes each inert quoted span. A double-quoted span that holds a command substitution
+// stays, because the shell runs it. An unterminated quote stays too.
+function stripInertQuotes(text) {
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (c === "\\") {
+      out += text.slice(i, i + 2);
+      i += 2;
+    } else if (c === "'") {
+      const end = text.indexOf("'", i + 1);
+      if (end < 0) return out + text.slice(i);
+      out += " ";
+      i = end + 1;
+    } else if (c === '"') {
+      let j = i + 1;
+      let active = false;
+      while (j < text.length && text[j] !== '"') {
+        if (text[j] === "\\") { j += 2; continue; }
+        if (text[j] === "`" || (text[j] === "$" && text[j + 1] === "(")) active = true;
+        j++;
+      }
+      if (j >= text.length) return out + text.slice(i);
+      out += active ? text.slice(i, j + 1) : " ";
+      i = j + 1;
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+}
+
 let command = "";
 try {
   const input = JSON.parse(await readStdin());
@@ -110,7 +155,10 @@ try {
 }
 
 try {
-  for (const outer of command.split(/&&|\|\||[;&|\n]/)) {
+  for (const raw of command.split(/&&|\|\||[;&|\n]/)) {
+    // A $' or $" quote lets a backslash escape its closing quote, so the scan can misread
+    // where a span ends. Such a segment keeps every quote in view.
+    const outer = GH_CALL.test(raw) && !/\$['"]/.test(raw) ? stripInertQuotes(raw) : raw;
     // A variable glued to git, as in git${IFS}add, hides the subcommand.
     if (/\bgit\$/.test(outer.replace(/["'\\]/g, ""))) {
       block("A git command built from a variable is blocked, because the guard can't read it. Write the command out. The literal-path rule applies: every git add path is a literal path, with no variable, glob, or brace group. ");

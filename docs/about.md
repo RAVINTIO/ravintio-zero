@@ -1,6 +1,6 @@
 ---
-version: "0.220.0"
-feature: "0000884-adr-renumber-covers-every-reference"
+version: "0.221.0"
+feature: "0000886-guard-advice-and-hook-false-positives"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.220.0` |
-| Last feature | `0000884-adr-renumber-covers-every-reference` |
+| Version | `0.221.0` |
+| Last feature | `0000886-guard-advice-and-hook-false-positives` |
 | Updated | `2026-12-15` |
 
 ## What this is
