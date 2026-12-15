@@ -95,11 +95,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Two inline units. U1 holds the suite and the edit. U2 holds the docs. |
+
 - RED: U1 (2026-12-15T03:24:34Z)
 - GREEN: U1 (2026-12-15T03:26:32Z)
 - Tests run: REQ-001 to REQ-006: test-0000887-req-001-006-plan-scan-causes.sh and 21 pinning suites for the reference file (2026-12-15T03:26:32Z)
 - Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T03:26:32Z)
 - Done: U1 (content, inline, none, 2026-12-15T03:26:32Z)
+- RED: U2 (2026-12-15T03:26:46Z)
+- GREEN: U2 (2026-12-15T03:28:14Z)
+- Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T03:28:14Z)
+- Done: U2 (docs, inline, none, 2026-12-15T03:28:14Z)
 
 ---
 
