@@ -1,0 +1,54 @@
+---
+title: "Build Log - 0000890-plan-rules-for-guards-and-p3-runs"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000890-plan-rules-for-guards-and-p3-runs
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000890-plan-rules-for-guards-and-p3-runs` |
+| Pipeline start | `2026-12-15T16:50:30Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `haiku` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T16:50:30Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | initiative 0000876 step 14 |
+
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no `Setup:` stop so far
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict so far
+- Decision applied (initiative chart): When to write `ready`: after every PR check passes and ship archived `plan/current/`
+- Decision not applicable (initiative chart): A base merge brings an ADR number or backlog id that the step also took: no merge so far
+- Decision applied (initiative chart): A test pins text that the step edits: update the pin in the same step and log it
+- Decision applied (initiative chart): Pack edits: edit `src/ravintio-zero/` and mirror to `ravintio-zero/`
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time: plan them as one unit
+- Decision applied (initiative chart): A docs unit has no failing test: log `RED:` and `GREEN:` lines that say so
+- Decision applied (initiative chart): A build-log time: read the clock with `date` before each line
+- Decision applied (initiative chart): A full local suite run passes the tool time limit: run touched suites, leave the full run to CI
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: `mktemp` worked
+- Decision not applicable (initiative chart): A hook blocks a command: no block so far
+- Decision applied (initiative chart): A pinned dependency: use the latest release
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check: take the option that widens nothing
+- Decision applied (initiative chart): An entry is already done: close it in P0 with the fixing commit
+- Decision applied (initiative chart): A step adds skill lines past the cap: free the lines in the same skill first
+- Baseline run started 2026-12-15T16:50:40Z. Output in the `mktemp` folder named in `/tmp/claude-step14-baseline-dir`.
