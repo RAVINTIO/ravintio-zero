@@ -92,3 +92,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U-001 (content, inline, none, 2026-12-15T07:03:45Z)
 - Tests run: REQ-001: test-0000894-req-001-003-docs-pass-and-validate-order.sh (2026-12-15T07:03:56Z)
 - Lint: U-001: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T07:03:56Z)
+- RED: U-002 (2026-12-15T07:05:13Z)
+- GREEN: U-002 (2026-12-15T07:05:36Z)
+- Done: U-002 (content, inline, none, 2026-12-15T07:05:36Z)
+- Tests run: REQ-004, REQ-005: test-0000894-req-004-005-suite-reuse-gaps.sh, test-0000747-req-003-suite-reuse.sh (2026-12-15T07:05:43Z)
+- Lint: U-002: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T07:05:43Z)
