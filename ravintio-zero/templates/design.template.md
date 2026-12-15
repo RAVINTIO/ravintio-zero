@@ -32,6 +32,7 @@
 
 ## Component Paths
 <!-- List every folder the plan writes. gate-write blocks writes outside this list. -->
+<!-- If the run bumps a component version, also list that component.yml. -->
 - {folder the plan writes}/
 
 ## Scope
