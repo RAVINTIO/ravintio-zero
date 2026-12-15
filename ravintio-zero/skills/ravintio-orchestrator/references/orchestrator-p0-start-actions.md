@@ -20,6 +20,8 @@ Perform in order, before coaching begins:
    - Wait for the suite on its end marker or on the process id that the launch returned. End the command with `; echo done` so the output file holds an end marker. Never wait with `pgrep -f`, because the pattern also matches the shell that runs the loop.
    - Run the suite as the background command itself. The harness wakes the step when the command exits, so no wait can expire. Never run it in a subshell that you send to the background, because the call then ends at once.
    - A Monitor expires after 10 minutes with no event, also in persistent mode. If you watch the end marker with a Monitor, re-arm it on the same marker until the suite ends.
+   - When the background command exits, read the clock with `date` and log `Suite run: baseline ended ({ISO-8601 timestamp}, {minutes} minutes)`. `build-log-check.mjs` reads the line format.
+   - CI route: if the initiative branch has a CI log for the base commit, save that CI log outside the repo and run `node ravintio-zero/scripts/baseline-failures.mjs record {log}`. The script strips the CI timestamps. Then skip the local run. If no CI log exists, run the local suite as above.
 
 5. <!-- rule: p0-start-stale-run-mode --> **Stale run-mode** (fresh starts only): if `plan/.run-mode` exists with no `plan/current/` artifacts, it is stale from an incomplete ship. Warn, delete it, continue.
 
@@ -27,6 +29,7 @@ Perform in order, before coaching begins:
    - Write the sentinel in a call of its own, before any `plan/` artifact. The `gate-write` hook checks the sentinel before a command runs, so it blocks a command that also writes an artifact.
    - Write `design.md` in a call of its own before any write outside `plan/` and `docs/`. The `gate-write` hook blocks those writes while no design exists.
    - Write each path from the repo root, never a bare name after `cd`. The hook resolves a bare name against the call's folder, so it reads the name as a path outside the design.
+   - Write `plan/.feature-id`, `plan/.run-mode`, and `plan/.run-speed` each in a call of their own, before any file under `plan/current/`. Use the Write tool, because a compound shell command fails as a whole when the hook blocks one part.
 
 7. <!-- rule: p0-start-build-log --> **Create the build log** from `ravintio-zero/templates/build-log.template.md`. Fill the header. On resume, append rather than overwrite. Append a `### P0: Discovery` block before any discovery work (Hard Limit 9). At ship, complete the summary table.
    - <!-- rule: p0-start-stop-build-log-first --> If a step stops at P0, write the build log first, with the stop line in it. The driver reads the stop from the log. It also records a stop line that ends the session result, but the log is the source.

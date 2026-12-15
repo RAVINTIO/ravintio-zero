@@ -101,6 +101,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-004: test-0000895-req-004-ci-baseline.sh, test-0000385-req-002-baseline-failures.sh, test-0000390-req-002-baseline-ratchet.sh (2026-12-15T18:07:34Z)
 - Lint: u2: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T18:07:34Z)
 - Done: u2 (content, inline, none, 2026-12-15T18:07:34Z)
+- RED: u3 (2026-12-15T18:07:53Z)
+- GREEN: u3 (2026-12-15T18:08:14Z)
+- Tests run: REQ-001 REQ-003 REQ-004: test-0000895-req-001-p0-text.sh, test-0000631-req-001-sentinel-own-call.sh, test-0000632-req-001-design-first-root-paths.sh, test-0000557-req-001-safe-suite-wait.sh, test-0000626-req-001-baseline-timeout.sh, test-0000633-req-001-monitor-expiry-rearm.sh, test-0000634-req-002-phase-text.sh, test-0000151-req-011-orchestrator-references-split.sh, test-0000493-req-004-handoff-text.sh (2026-12-15T18:08:36Z)
+- Lint: u3: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T18:08:36Z)
+- Done: u3 (content, inline, none, 2026-12-15T18:08:36Z)
 
 ---
 
