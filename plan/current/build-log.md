@@ -42,7 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): A test pins text that the step edits: update the pin in the same step and log it
 - Decision applied (initiative chart): Pack edits: edit `src/ravintio-zero/` and mirror to `ravintio-zero/`
 - Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time: plan them as one unit
-- Decision applied (initiative chart): A docs unit has no failing test: log `RED:` and `GREEN:` lines that say so
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it. Log `RED:` and `GREEN:` at the real time.
 - Decision applied (initiative chart): A build-log time: read the clock with `date` before each line
 - Decision applied (initiative chart): A full local suite run passes the tool time limit: run touched suites, leave the full run to CI
 - Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: `mktemp` worked
@@ -60,6 +60,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard-iterative, assumed from the signal source in src/ beside plan/_archive/
 - Version: plan with 0.223.0 (minor bump on 0.222.0)
 - Backlog pull-in: 0000796, 0000805, 0000809, 0000816, 0000821 folded into the brief and deleted
+- Complete: P0 (2026-12-15T16:52:04Z)
 
 ### P1: Plan
 
@@ -110,7 +111,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-15T17:25:04Z` |
 | End | `2026-12-15T17:25:47Z` |
-| Wall clock | `2` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -125,12 +126,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T17:25:54Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-15T17:26:09Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | none |
+- Complete: P4 (2026-12-15T17:26:09Z)
 
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `36` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `1` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `0` |
+| Phases skipped | `none` |
