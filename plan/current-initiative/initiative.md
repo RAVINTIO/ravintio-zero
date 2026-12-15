@@ -121,7 +121,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 8 | 0000884-adr-renumber-covers-every-reference | ADR renumber covers every reference | 0000836, 0000800, 0000810 | minor | | pending | ids | 1 |
 | 9 | 0000885-refused-writes-and-strict-mode | Refused writes and strict mode | 0000803, 0000789, 0000802, 0000769 | minor | 0.215.0 | merged | guards | 1 |
 | 10 | 0000886-guard-advice-and-hook-false-positives | Guard advice and hook false positives | 0000766, 0000779, 0000682, 0000683 | minor | | pending | guards | 1 |
-| 11 | 0000887-plan-scan-causes-for-anchors-and-living-docs | Plan scan causes for anchors and living docs | 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 | minor | | pending | scan | 1 |
+| 11 | 0000887-plan-scan-causes-for-anchors-and-living-docs | Plan scan causes for anchors and living docs | 0000757, 0000762, 0000768, 0000783, 0000784, 0000849 | minor | 0.216.0 | merged | scan | 1 |
 | 12 | 0000888-plan-scan-causes-for-doc-readers-and-pins | Plan scan causes for doc readers and pins | 0000828, 0000856, 0000864, 0000676, 0000700 | minor | | pending | scan | 1 |
 | 13 | 0000889-plan-rules-for-inputs-and-permissions | Plan rules for inputs and permissions | 0000755, 0000765, 0000770, 0000782, 0000774, 0000786 | minor | | pending | plan | 1 |
 | 14 | 0000890-plan-rules-for-guards-and-p3-runs | Plan rules for guards and P3 runs | 0000796, 0000805, 0000809, 0000816, 0000821 | minor | | pending | plan | 1 |
@@ -151,3 +151,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 4 | #345 | tag v0.213.0 | 0.213.0 | 2026-12-13T12:44:03Z |
 | 7 | #348 | tag v0.214.0 | 0.214.0 | 2026-12-13T13:22:13Z |
 | 9 | #346 | tag v0.215.0 | 0.215.0 | 2026-12-13T13:37:36Z |
+| 11 | #350 | tag v0.216.0 | 0.216.0 | 2026-12-15T05:03:45Z |
