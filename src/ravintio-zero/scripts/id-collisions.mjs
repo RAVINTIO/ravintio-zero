@@ -5,9 +5,14 @@
 //   With no refs, it reads HEAD and MERGE_HEAD during a merge, and otherwise the two parents of a merge
 //   commit at HEAD. It prints one `renumbered:` line for each change, or `renumbered: none`. It stages
 //   every change and never commits. Exit 0 after a read of both refs, 2 on bad usage or a refused state,
-//   and 1 if the renumber fails (0000748).
+//   and 1 if the renumber fails (0000748). After the `renumbered:` lines it prints one line for each
+//   `warning: {file}:{line}: still holds {id}`, `skipped: {kind} {id}`, and `unresolved: {kind} {id}: {reason}`.
+//   An unresolved collision makes the exit code 1 and its line is the last line (0000884).
 //
-// Usage (module): renumberCollisions({ root, ours, theirs }) -> [{ kind, from, to }]
+// Usage (module): renumberCollisions({ root, ours, theirs }) -> [{ kind, from, to }] with three more properties:
+//   warnings    [{ file, line, id }], the added Markdown lines that still hold an old id
+//   skipped     [{ kind, from }], the collisions whose PR file the agent already renamed
+//   unresolved  [{ kind, from, reason }], the collisions that `git mv` could not fix
 //   root    the repository folder with the base merge done. Default is the current folder.
 //   ours    the PR head before the merge. Default is HEAD^1.
 //   theirs  the base head. Default is HEAD^2.
@@ -79,11 +84,19 @@ function addedLines(root, base, ours, file) {
   return added;
 }
 
-/** Apply `replace` to every line when `only` is null, or to the lines in `only`. */
-function rewrite(root, file, only, replace) {
+/**
+ * Apply `replace` to every line when `only` is null, or to the lines in `only`. `miss` receives the number of each
+ * added line that `replace` leaves unchanged and that still holds the old id (0000800).
+ */
+function rewrite(root, file, only, replace, miss = null) {
   const text = readText(root, file);
   if (text === null) return false;
-  const next = text.split('\n').map((line) => (only === null || only.has(line) ? replace(line) : line)).join('\n');
+  const next = text.split('\n').map((line, i) => {
+    if (only !== null && !only.has(line)) return line;
+    const done = replace(line);
+    if (miss && done === line && miss(line)) miss.report(i + 1);
+    return done;
+  }).join('\n');
   if (next === text) return false;
   fs.writeFileSync(path.join(root, file), next);
   return true;
@@ -131,7 +144,17 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
     .filter((file) => file.endsWith('.md'));
   const tree = lines(git(root, ['ls-files', '-z']).stdout);
   const changes = [];
+  changes.warnings = [];
+  changes.skipped = [];
+  changes.unresolved = [];
   const touched = new Set();
+  const inTree = new Set(tree);
+  /** A line test for `rewrite` that records a warning for each added line that still holds the old id. */
+  const missed = (file, from, re) => {
+    const test = (line) => new RegExp(re.source).test(line);
+    test.report = (line) => changes.warnings.push({ file, line, id: from });
+    return test;
+  };
 
   const adrCounter = readCounter(root, ADR_COUNTER);
   const adrCounterWidth = adrCounter ? adrCounter.length : 0;
@@ -141,22 +164,34 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
     let next = Math.max(adrCounter ? Number(adrCounter) : 0, ...tree.map((f) => (ADR_FILE.exec(f) ? Number(ADR_FILE.exec(f)[1]) + 1 : 0)));
     for (const entry of adrCollisions) {
       const from = entry.id;
-      const to = String(next++).padStart(from.length, '0');
-      adrWidth = Math.max(adrWidth, to.length);
       const oldFile = entry.files[0];
+      if (!inTree.has(oldFile)) {
+        changes.skipped.push({ kind: 'adr', from });
+        continue;
+      }
+      const to = String(next).padStart(from.length, '0');
       const newFile = `docs/adr/${to}-${entry.slug}.md`;
-      git(root, ['mv', '--', oldFile, newFile]);
+      try {
+        git(root, ['mv', '--', oldFile, newFile]);
+      } catch (e) {
+        changes.unresolved.push({ kind: 'adr', from, reason: e.message.replace(/^git mv failed: (fatal: )?/, '') });
+        continue;
+      }
+      next++;
+      adrWidth = Math.max(adrWidth, to.length);
       const slugOld = new RegExp(`(?<!\\d)${from}-${escapeRe(entry.slug)}`, 'g');
-      const numRef = new RegExp(`ADR-${from}(?!\\d)`, 'g');
+      const numRef = new RegExp(`ADR([- ])(0*)${Number(from)}(?!\\d)`, 'g');
+      const missRe = new RegExp(`(?<!\\d)${from}(?!\\d)`);
       const title = new RegExp(`^(title: "ADR )(0*)${Number(from)}(:)`);
       const titleId = (pad) => (pad === '' ? String(Number(to)) : to);
-      const replace = (line) => line.replace(slugOld, `${to}-${entry.slug}`).replace(numRef, `ADR-${to}`).replace(title, (_m, head, pad, tail) => `${head}${titleId(pad)}${tail}`);
+      const replace = (line) => line.replace(slugOld, `${to}-${entry.slug}`).replace(numRef, (_m, sep, pad) => `ADR${sep}${pad === '' ? String(Number(to)) : to}`).replace(title, (_m, head, pad, tail) => `${head}${titleId(pad)}${tail}`);
       rewrite(root, newFile, null, replace);
       touched.add(newFile);
       for (const file of changed) {
         if (file === oldFile || file === newFile || file === BACKLOG_INDEX || file === ADR_COUNTER) continue;
         const only = addedLines(root, base, oursRef, file);
-        if (only.size > 0 && rewrite(root, file, only, replace)) touched.add(file);
+        const miss = missed(file, from, missRe);
+        if (only.size > 0 && rewrite(root, file, only, replace, miss)) touched.add(file);
       }
       changes.push({ kind: 'adr', from, to });
     }
@@ -172,10 +207,20 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
     let next = Math.max(backlogCounter ? Number(backlogCounter) : 0, highest);
     for (const entry of backlogCollisions) {
       const from = entry.id;
-      const to = String(next++).padStart(backlogWidth, '0');
+      const to = String(next).padStart(backlogWidth, '0');
       const oldDir = `plan/backlog/${from}-${entry.slug}`;
       const newDir = `plan/backlog/${to}-${entry.slug}`;
-      git(root, ['mv', '--', oldDir, newDir]);
+      if (!entry.files.some((f) => inTree.has(f))) {
+        changes.skipped.push({ kind: 'backlog', from });
+        continue;
+      }
+      try {
+        git(root, ['mv', '--', oldDir, newDir]);
+      } catch (e) {
+        changes.unresolved.push({ kind: 'backlog', from, reason: e.message.replace(/^git mv failed: (fatal: )?/, '') });
+        continue;
+      }
+      next++;
       const idRef = new RegExp(`(?<!\\d)${from}(?!\\d)`, 'g');
       const replace = (line) => line.replace(idRef, to);
       for (const file of entry.files) {
@@ -186,7 +231,8 @@ export function renumberCollisions({ root = process.cwd(), ours, theirs } = {}) 
       for (const file of changed) {
         if (file.startsWith(`${oldDir}/`) || file === BACKLOG_INDEX || file === BACKLOG_COUNTER) continue;
         const only = addedLines(root, base, oursRef, file);
-        if (only.size > 0 && rewrite(root, file, only, replace)) touched.add(file);
+        const miss = missed(file, from, idRef);
+        if (only.size > 0 && rewrite(root, file, only, replace, miss)) touched.add(file);
       }
       changes.push({ kind: 'backlog', from, to });
     }
@@ -252,6 +298,10 @@ function main() {
   if (changes.length === 0) process.stdout.write('renumbered: none\n');
   for (const c of changes) process.stdout.write(`renumbered: ${c.kind} ${c.from} -> ${c.to}\n`);
   if (changes.length > 0) process.stdout.write('The changes are staged. Commit them before the push.\n');
+  for (const w of changes.warnings) process.stdout.write(`warning: ${w.file}:${w.line}: still holds ${w.id}\n`);
+  for (const k of changes.skipped) process.stdout.write(`skipped: ${k.kind} ${k.from}\n`);
+  for (const u of changes.unresolved) process.stdout.write(`unresolved: ${u.kind} ${u.from}: ${u.reason}\n`);
+  if (changes.unresolved.length > 0) process.exitCode = 1;
 }
 
 // Both paths are resolved, so a run through a symlink still runs the command.

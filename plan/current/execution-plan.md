@@ -79,8 +79,10 @@ The edited files are `ravintio-zero/scripts/id-collisions.mjs`, `ravintio-zero/s
 | `ravintio-zero/scripts/id-collisions.mjs` | 2a22df80 | U1 |
 | `src/ravintio-zero/scripts/merge-queue.mjs` | 0d90ea72 | U1 |
 | `ravintio-zero/scripts/merge-queue.mjs` | 0d90ea72 | U1 |
-| `src/ravintio-zero/tests/test-0000884-req-001-005-renumber-reports.sh` | new | U1 |
-| `ravintio-zero/tests/test-0000884-req-001-005-renumber-reports.sh` | new | U1 |
+| `src/ravintio-zero/tests/test-0000884-req-001-004-renumber-reports.sh` | new | U1 |
+| `ravintio-zero/tests/test-0000884-req-001-004-renumber-reports.sh` | new | U1 |
+| `src/ravintio-zero/tests/test-0000884-req-005-queue-stop.sh` | new | U1 |
+| `ravintio-zero/tests/test-0000884-req-005-queue-stop.sh` | new | U1 |
 | `src/ravintio-zero/standards/roadmap-standards.md` | d52c1f51 | U2 |
 | `ravintio-zero/standards/roadmap-standards.md` | d52c1f51 | U2 |
 | `docs/how-zero-works.md` | d52c1f51 | U2 |

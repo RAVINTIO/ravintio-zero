@@ -83,6 +83,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - ADR 0408 proposed. The script returns its warnings, skips, and unresolved collisions as properties of the result array.
 - Complete: P1 (2026-12-15T10:49:52Z)
 
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T10:50:45Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Two inline units. U1 holds the script, the queue, and the suites. U2 holds the docs. |
+- RED: U1 (2026-12-15T10:50:45Z)
+- GREEN: U1 (2026-12-15T10:51:44Z)
+- Tests run: REQ-001 to REQ-005: test-0000884-req-001-004-renumber-reports.sh, test-0000884-req-005-queue-stop.sh, and 10 suites on the script and the queue (2026-12-15T10:52:30Z)
+- Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T10:52:30Z)
+- Done: U1 (content, inline, none, 2026-12-15T10:52:31Z)
+
 ---
 
 ## Summary (filled at ship, P4)
