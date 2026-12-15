@@ -151,3 +151,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `0` |
 | Phases skipped | `none` |
+- CI duration: 501s (run 49602477951, 2026-12-15T17:35:55Z)
