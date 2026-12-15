@@ -95,3 +95,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001 to REQ-005: test-0000890-req-001-005-plan-guard-and-p3-rules.sh and the 17 pinned suites (2026-12-15T16:55:29Z)
 - Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T16:55:29Z)
 - Done: U1 (content, inline, none, 2026-12-15T16:55:29Z)
+- RED: U2 (docs, 2026-12-15T16:56:35Z)
+- GREEN: U2 (docs, 2026-12-15T16:56:35Z)
+- Tests run: U2: how-zero-works, trace, prefixes, prose, and living docs suites (2026-12-15T16:56:35Z)
+- Lint: U2: docs-check.mjs check, sync-installed.mjs --check: clean (2026-12-15T16:56:35Z)
+- Done: U2 (content, inline, none, 2026-12-15T16:56:35Z)

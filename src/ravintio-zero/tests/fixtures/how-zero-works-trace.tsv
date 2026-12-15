@@ -3,7 +3,7 @@ run	2	p0-start-baseline	874f0fba03ab1f16	532c3ec274ad9ff4
 run	3	p0-start-discovery-md	2794e302bc9ed70b	d3af8bdd5227055e
 run	4	records-audit-trail	8f4d75f006df1ca4	649a735863cbb556
 run	5	p0-gate-confirm	46beb82c773a7f3b	0d7d0510785ba44e
-run	6	piv-plan-impact-scan	64e9fcce9a43189a	e7ab12c1a645e51a
+run	6	piv-plan-impact-scan	bfa3199b3196b347	e7ab12c1a645e51a
 run	7	piv-story-map-order	076b61e1249afba5	a7796bc04619016b
 run	8	piv-artifacts-default	7725e651c40432cc	305b51df16d3a732
 run	9	shp-plan-adr-write	7fba4d6363d2509d	1a6a9c870edfb197
