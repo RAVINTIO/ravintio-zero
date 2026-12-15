@@ -82,3 +82,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - No ADR. The causes follow the existing scan pattern and no decision is costly to reverse.
 - Audit: no requirement targets an advisory or a dependency version.
 - Complete: P1 (2026-12-15T15:02:58Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T15:03:21Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Two inline units. U1 holds the suite and the edits. U2 holds the docs. |
+- RED: U1 (content, 2026-12-15T15:03:41Z)
+- GREEN: U1 (content, 2026-12-15T15:04:09Z)
+- Tests run: REQ-001 to REQ-003: test-0000888-req-001-003-plan-scan-doc-reader-causes.sh and 15 pinning suites (2026-12-15T15:04:36Z)
+- Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T15:04:36Z)
+- Done: U1 (content, inline, none, 2026-12-15T15:04:36Z)
