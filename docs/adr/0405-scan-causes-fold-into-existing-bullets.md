@@ -1,7 +1,7 @@
 ---
 title: "ADR 0405: Scan causes fold into existing bullets"
 summary: "Five new plan scan causes join existing bullets as sub-labels, so the scan keeps its 25 line cap."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 feature: "0000887-plan-scan-causes-for-anchors-and-living-docs"
