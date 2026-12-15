@@ -65,6 +65,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision not applicable (initiative chart): An entry is already done: no entry has a fix in the tree. A grep of the reference file found none.
 - Decision applied (initiative chart): A step adds skill lines past the cap: the step adds no `SKILL.md` line. The scan keeps 25 lines.
 
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-15T03:21:54Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | The agent writes the artifacts inline, because the change is one file. |
+
 ---
 
 ## Summary (filled at ship, P4)
