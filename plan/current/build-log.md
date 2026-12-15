@@ -101,3 +101,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001 to REQ-003: test-0000888-req-001-003-plan-scan-doc-reader-causes.sh and 15 pinning suites (2026-12-15T15:04:36Z)
 - Lint: U1: prose-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T15:04:36Z)
 - Done: U1 (content, inline, none, 2026-12-15T15:04:36Z)
+- RED: U2 (docs, 2026-12-15T15:05:03Z)
+- GREEN: U2 (docs, 2026-12-15T15:05:09Z)
+- Lint: U2: prose-check.mjs check, docs-check.mjs check, pack-facts.mjs --check, sync-installed.mjs --check: clean (2026-12-15T15:06:46Z)
+- Done: U2 (docs, inline, none, 2026-12-15T15:06:46Z)
