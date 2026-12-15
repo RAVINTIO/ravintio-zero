@@ -1,6 +1,6 @@
 ---
-version: "0.223.0"
-feature: "0000890-plan-rules-for-guards-and-p3-runs"
+version: "0.224.0"
+feature: "0000895-p0-start-order-and-baseline-timing"
 updated: "2026-12-15"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.223.0` |
-| Last feature | `0000890-plan-rules-for-guards-and-p3-runs` |
+| Version | `0.224.0` |
+| Last feature | `0000895-p0-start-order-and-baseline-timing` |
 | Updated | `2026-12-15` |
 
 ## What this is

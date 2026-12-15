@@ -129,7 +129,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 16 | 0000892-build-log-check-ranges-and-suite-output | Build log check ranges and suite output | 0000764, 0000857, 0000865 | minor | | pending | buildlog | 1 |
 | 17 | 0000893-implement-units-log-one-by-one | Implement units log one by one | 0000850, 0000871, 0000873, 0000788 | minor | | pending | buildlog | 1 |
 | 18 | 0000894-docs-pass-and-validate-order | Docs pass and validate order | 0000793, 0000814, 0000785, 0000773, 0000776 | minor | 0.218.0 | merged | phases | 1 |
-| 19 | 0000895-p0-start-order-and-baseline-timing | P0 start order and baseline timing | 0000668, 0000685, 0000714, 0000790 | minor | | pending | phases | 1 |
+| 19 | 0000895-p0-start-order-and-baseline-timing | P0 start order and baseline timing | 0000668, 0000685, 0000714, 0000790 | minor | 0.224.0 | merged | phases | 1 |
 | 20 | 0000896-prose-check-friction | Prose check friction | 0000686, 0000703, 0000695, 0000705, 0000727 | minor | | pending | prose | 1 |
 | 21 | 0000897-ship-template-and-test-writer-text | Ship, template, and test writer text | 0000820, 0000852, 0000851, 0000874, 0000781, 0000778 | minor | | pending | text | 1 |
 | 22 | 0000898-chart-checks | Chart checks | 0000819, 0000853, 0000713, 0000792 | minor | 0.219.0 | merged | chart | 1 |
@@ -159,3 +159,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 10 | #355 | tag v0.221.0 | 0.221.0 | 2026-12-15T14:47:25Z |
 | 12 | #356 | tag v0.222.0 | 0.222.0 | 2026-12-15T16:40:14Z |
 | 14 | #357 | tag v0.223.0 | 0.223.0 | 2026-12-15T17:46:05Z |
+| 19 | #358 | tag v0.224.0 | 0.224.0 | 2026-12-15T19:09:42Z |
