@@ -134,8 +134,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-15T04:38:46Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-15T04:54:37Z` |
+| Wall clock | `16` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | 0 |
@@ -145,6 +145,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Rework: REQ-006: CI shard 4 failed `test-0000753`, because step 6 of `docs/how-zero-works.md` changed. The agent recorded the new step hash in both trees (2026-12-15T04:45:48Z)
 - Postmortem: plan/postmortems/2026-12-15-ci-failed-on-how-zero-works-trace-again.md REQ-006 (2026-12-15T04:46:33Z)
+- Complete: P4 (2026-12-15T04:54:37Z)
 
 ---
 
@@ -153,7 +154,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | 5 |
-| Total wall clock | `81` minutes |
+| Total wall clock | `97` minutes |
 | Total agents spawned | 1 |
 | Total MCP calls | 0 |
 | Phases using parallelism | 0 |
