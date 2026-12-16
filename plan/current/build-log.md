@@ -132,3 +132,5 @@ Scope Lock (continuity): the change holds no run state.
 | Notes | none |
 
 - Rework: REQ-001: a failed split left a Bash shard empty and green (2026-12-16T04:51:59Z)
+- Docs edit pass: cycle 1 fixed one sentence each in ADR-0284 and the architecture overview, and two in the tests README.
+- OS gap: local macos, CI ubuntu, windows
