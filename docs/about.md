@@ -1,6 +1,6 @@
 ---
-version: "0.229.0"
-feature: "0000901-suite-fixes"
+version: "0.230.0"
+feature: "0000902-powershell-suites-and-ci-duration"
 updated: "2026-12-16"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-16"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.229.0` |
-| Last feature | `0000901-suite-fixes` |
+| Version | `0.230.0` |
+| Last feature | `0000902-powershell-suites-and-ci-duration` |
 | Updated | `2026-12-16` |
 
 ## What this is
