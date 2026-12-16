@@ -162,3 +162,25 @@ Deviation: the baseline output folder sits under `/tmp`, because `gate-write` bl
 
 Complete: P2 (2026-12-16T03:34:23Z)
 
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T03:35:15Z` |
+| End | `2026-12-16T03:36:23Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Docs edit pass agent on `claude-sonnet-5-5`, primary tier. |
+
+docs-edit cycle 1: `docs/how-zero-works.md` line 14 now says "bypass forms" (2026-12-16T03:36:23Z)
+
+Full suite: not rerun locally after the P2 fix, per the chart row on long runs. CI runs it.
+
+A hook refused a manual probe write under `.t/`, so the step made no probe there.
+
+Complete: P3 (2026-12-16T03:36:23Z)
+
