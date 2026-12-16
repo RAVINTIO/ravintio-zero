@@ -1,6 +1,6 @@
 ---
-version: "0.227.0"
-feature: "0000899-archived-chart-paths-and-activation"
+version: "0.228.0"
+feature: "0000900-doc-trigger-guards"
 updated: "2026-12-16"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-16"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.227.0` |
-| Last feature | `0000899-archived-chart-paths-and-activation` |
+| Version | `0.228.0` |
+| Last feature | `0000900-doc-trigger-guards` |
 | Updated | `2026-12-16` |
 
 ## What this is
