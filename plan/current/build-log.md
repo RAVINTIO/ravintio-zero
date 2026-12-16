@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T04:05:00Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-16T04:07:09Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | 0 |
@@ -59,3 +59,15 @@ Decision applied (initiative chart): Two or more units run in one inline batch w
 ```
 
 P0 exchange (scope): no human questions. The chart row fixes the four entries.
+
+Version: minor, planned 0.230.0 (chart row).
+
+Scope Lock (happy path): CI passes within 420 seconds with every suite in one shard.
+
+Scope Lock (first run): with no weights file, the runners keep the modulo split.
+
+Scope Lock (error path): an unlisted suite gets the default weight. A setup crash prints its exit code.
+
+Scope Lock (continuity): the change holds no run state.
+
+- Complete: P0 (2026-12-16T04:07:09Z)
