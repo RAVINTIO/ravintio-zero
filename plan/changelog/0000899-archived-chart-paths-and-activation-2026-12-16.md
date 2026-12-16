@@ -2,7 +2,7 @@
 
 **Feature:** Archived chart paths and activation
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #361
 
 ## What changed
 
