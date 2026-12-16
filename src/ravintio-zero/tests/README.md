@@ -167,6 +167,12 @@ CI splits the suites into shards that run in parallel. Both runners read
 RAVINTIO_SHARD=2/4 bash ravintio-zero/tests/run-tests.sh
 ```
 
+Each runner places suites from heaviest to lightest, each on the shard with the
+least total time (ADR-0413). `run-tests.sh` reads the seconds from
+`shard-weights.tsv`, and `run-tests.ps1` reads `shard-weights-windows.tsv`. A
+suite with no line gets the `default` weight. If a shard takes much longer than
+the others, update its file from the logs of recent green CI runs.
+
 The `windows-powershell-shard` job in `.github/workflows/ravintio.yml` runs
 `run-tests.ps1` on `windows-latest` under Windows PowerShell 5.1, in 4 shards.
 
