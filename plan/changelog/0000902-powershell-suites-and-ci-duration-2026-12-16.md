@@ -2,7 +2,7 @@
 
 **Feature:** PowerShell suites and CI duration
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #364
 
 ## What changed
 
