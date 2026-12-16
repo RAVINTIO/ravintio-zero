@@ -77,11 +77,27 @@ Scope Lock (continuity): the change holds no run state.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T04:07:49Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-16T04:08:29Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | 0 |
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | none |
+
+- Complete: P1 (2026-12-16T04:08:29Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T04:08:29Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | Units run inline, because each change is small. |
