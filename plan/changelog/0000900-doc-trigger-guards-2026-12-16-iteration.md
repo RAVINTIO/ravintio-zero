@@ -22,7 +22,7 @@ None.
 
 ## Self-Correct Log
 
-The docs check failed once, because the architecture overview passed its word limit. The agent cut text from the overview and kept the limit.
+The docs check failed once, because the architecture overview went over its word limit. The agent cut text from the overview and kept the limit.
 
 ## Quirks
 
@@ -30,4 +30,4 @@ A `.mjs` suite runs only through a `.sh` wrapper and an entry in `run-tests.sh`.
 
 ## Recommended Improvements
 
-The Ready check does not read a PR number written as words, such as `pull request 9`.
+The Ready check reads a number only after `PR` or `#`. It misses `pull request 9`.
