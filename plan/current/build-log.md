@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T06:22:00Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-16T06:25:07Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -61,3 +61,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a failed setup or a skill that differs scores 0 with no command. [source: draft-accepted (initiative)]
 - Scope Lock (cross-session continuity): a signal stops the process group, and each run uses new clones. [source: draft-accepted (initiative)]
 - Design confirmation: draft-accepted (initiative) (2026-12-16T06:24:30Z)
+- Complete: P0 (2026-12-16T06:25:07Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T06:25:07Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `artifacts written inline: each is short and they cite each other` |
+
