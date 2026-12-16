@@ -52,7 +52,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Decision applied (initiative chart): An entry is already done
 - Decision applied (initiative chart): A step adds skill lines past the cap
 - Decision applied (initiative chart): A live paid eval run (0000771, 0000772)
-- Suite run: baseline started (2026-12-16T06:22:50Z), clean clone of f97b61d2
+- Baseline start: 2026-12-16T06:22:50Z, clean clone of f97b61d2
 - Baseline route: local, because the base commit push run shows `skipped` and has no CI log
 - Backlog pickup: 0000771 and 0000772 pulled in from the step row
 - Backlog filed: 0000934, the live eval run that the chart bars
@@ -120,8 +120,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T07:12:37Z` |
-| End |  |
-| Wall clock |  |
+| End | `2026-12-16T07:50:46Z` |
+| Wall clock | `38` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
@@ -136,3 +136,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-27/4e67a5ce-af61-49dd-b8c0-b4457de2127b/tasks/b8d3nmgan.output
 - Tests run: full suite: 704 passed, 0 failed (2026-12-16T07:50:46Z)
 - Complete: P3 (2026-12-16T07:50:46Z)
+- Postmortem: plan/postmortems/2026-12-16-stub-and-signal-gaps-in-the-eval-runner.md REQ-001 REQ-002 (2026-12-16T07:51:45Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T07:50:46Z` |
+| End | `2026-12-16T07:51:59Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `step ends at ready` |
+
+- Complete: P4 (2026-12-16T07:51:59Z)
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `90` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |

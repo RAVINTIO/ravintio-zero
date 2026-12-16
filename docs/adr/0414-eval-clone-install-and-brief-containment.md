@@ -1,7 +1,7 @@
 ---
 title: "ADR 0414: Eval clone install and brief containment"
 summary: "The eval runner installs the pack in each clone. It passes listed variables only. It stops each brief's process group."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
