@@ -1,0 +1,58 @@
+---
+title: "Build Log - 0000904-codex-setup-in-a-fresh-project"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000904-codex-setup-in-a-fresh-project
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000904-codex-setup-in-a-fresh-project` |
+| Pipeline start | `2026-12-16T08:25:13Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T08:25:13Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Light track, accepted by the chart. |
+
+- Run mode: autonomous (2026-12-16T08:25:13Z)
+- Suite run: baseline started (2026-12-16T08:25:13Z), output `.t/base.*/baseline.out`
+- The CI route failed. The log of run 49751765637 holds no suite totals.
+- Decision applied (initiative chart): Confirmation: setup rerun at each `Setup:` stop
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A hook blocks a command
+- Decision applied (initiative chart): A pinned dependency
+- Decision applied (initiative chart): Confirmation: Codex model calls and the trust record (0000846)
+
+```text
+Decision applied (initiative chart): The step PR conflicts after ship archived the run
+Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+Decision applied (initiative chart): A test pins text that the step edits
+Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+Decision applied (initiative chart): A full local suite run passes the tool time limit
+Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+Decision applied (initiative chart): An entry offers an option that widens a guard or a check
+Decision applied (initiative chart): An entry is already done
+Decision applied (initiative chart): A step adds skill lines past the cap
+```
