@@ -71,3 +71,17 @@ Scope Lock (error path): an unlisted suite gets the default weight. A setup cras
 Scope Lock (continuity): the change holds no run state.
 
 - Complete: P0 (2026-12-16T04:07:09Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T04:07:49Z` |
+| End | |
+| Wall clock | |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | none |
