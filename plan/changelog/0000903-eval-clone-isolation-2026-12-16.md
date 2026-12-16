@@ -2,7 +2,7 @@
 
 **Feature:** Eval clone isolation
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #365
 
 ## What changed
 
