@@ -21,6 +21,8 @@ theme: "plan"
 
 In step 27, the eval suites used a stub `setup.sh`. The real setup makes an empty `plan/current/` folder, and the runner then scored every brief 0. No planned check ran the real script. The record is `plan/postmortems/2026-12-16-stub-and-signal-gaps-in-the-eval-runner.md`.
 
+The retrospective is `plan/retrospectives/0000903-eval-clone-isolation-2026-12-16.md`.
+
 ## Suggested Action
 
 Add a rule to the plan rules reference: when a suite stubs a pack script, plan one case that runs the real script.

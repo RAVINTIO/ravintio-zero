@@ -21,6 +21,8 @@ theme: "plan"
 
 In step 27, the runner moved each brief to its own process group. A closed terminal then left the brief running. The rule `plan-contained-process-cases` does not name signals. The record is `plan/postmortems/2026-12-16-stub-and-signal-gaps-in-the-eval-runner.md`.
 
+The retrospective is `plan/retrospectives/0000903-eval-clone-isolation-2026-12-16.md`.
+
 ## Suggested Action
 
 Extend `plan-contained-process-cases`: for a detached child, name each signal that the parent passes on, `SIGHUP` included.
