@@ -149,6 +149,19 @@ wait "$RUNNER"
 assert_equals "1" "$?" "REQ-002 AC-3: the runner exits 1"
 assert_equals "no" "$(alive "$(seen j pid)")" "REQ-002 AC-3: the command no longer runs"
 
+# REQ-002 AC-3: a closed terminal sends SIGHUP, and a detached group gets no copy of it.
+make_stub p 'echo $$ > "$SEEN/pid"; sleep 60'
+node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-p" --claude "$TMP_ROOT/stub-p" --yes >/dev/null 2>&1 &
+RUNNER=$!
+for _ in $(seq 1 200); do
+  [ -s "$TMP_ROOT/seen-p/pid" ] && break
+  sleep 0.1
+done
+kill -HUP "$RUNNER"
+wait "$RUNNER"
+assert_equals "1" "$?" "REQ-002 AC-3: the runner exits 1 on SIGHUP"
+assert_equals "no" "$(alive "$(seen p pid)")" "REQ-002 AC-3: the command no longer runs after SIGHUP"
+
 # REQ-003 AC-1: a variable outside the list reaches neither setup nor the command.
 REPO="$TMP_ROOT/repo-env"
 make_repo "$REPO"

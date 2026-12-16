@@ -80,7 +80,7 @@ Setup and each command lead their own process group. The runner stops the whole 
 
 - the command exits
 - the `--timeout` limit ends
-- the runner gets `SIGINT` or `SIGTERM`
+- the runner gets `SIGINT`, `SIGTERM`, `SIGHUP`, or `SIGQUIT`
 
 A process that starts a new session leaves the group and keeps running. Windows has no process group, so only the command itself stops there.
 
@@ -191,4 +191,5 @@ In the pack repo, the `eval-langfuse-client` CI job installs these packages and 
 
 - The option `--langfuse-module {path}` imports and runs that file as code, with both keys in its environment. Name only a file you trust. The tests use it.
 - Treat the briefs folder as trusted input. The runner skips a brief that is a symlink or has an empty or dot name. It exits 2 if it skips every brief.
+- Name only a `--ref` that you trust. Its setup script runs on your machine outside the sandbox.
 - Treat the `--repo` project as trusted input. The runner runs `claude` in a clone of it, with that project's own settings, hooks, and `CLAUDE.md`.

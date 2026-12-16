@@ -17,7 +17,7 @@ As a maintainer, I get results only after the brief's processes stop, so that no
 ## Functional Requirements
 
 - The runner starts setup and each brief as the leader of a process group.
-- The runner stops the group on exit, on timeout, and on `SIGINT` or `SIGTERM`.
+- The runner stops the group on exit, on timeout, and on `SIGINT`, `SIGTERM`, `SIGHUP`, or `SIGQUIT`.
 
 ## Acceptance Criteria
 

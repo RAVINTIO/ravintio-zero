@@ -68,14 +68,30 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T06:25:07Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-16T06:26:15Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `artifacts written inline: each is short and they cite each other` |
+- Complete: P1 (2026-12-16T06:26:15Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T06:26:15Z` |
+| End | `2026-12-16T07:12:37Z` |
+| Wall clock | `46` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `two inline units` |
+
 - RED: U1 (2026-12-16T06:27:54Z)
 - GREEN: U1 (2026-12-16T06:30:45Z)
 - Done: U1 (content, inline, none, 2026-12-16T06:30:45Z)
@@ -94,3 +110,24 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (docs, inline, none, 2026-12-16T06:33:33Z)
 - Lint: U2: prose-check, docs-check, sync-installed --check: clean (2026-12-16T06:33:33Z)
 - Rework: REQ-001: the real setup makes plan/current, so the run state check moved (2026-12-16T06:34:45Z)
+- Suite run: baseline ended (2026-12-16T06:59:23Z, 37 minutes)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-27/4e67a5ce-af61-49dd-b8c0-b4457de2127b/tasks/b91nxb5rn.output
+- Tests run: full suite: 704 passed, 0 failed (2026-12-16T07:12:37Z)
+- Complete: P2 (2026-12-16T07:12:37Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T07:12:37Z` |
+| End |  |
+| Wall clock |  |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+
+- Rework: REQ-002: security review found that SIGHUP left a detached brief running (2026-12-16T07:13:31Z)
+- Tests run: REQ-002: test-0000903-req-001-eval-clone-isolation.sh (2026-12-16T07:13:31Z)

@@ -30,7 +30,7 @@
  * times out, or the brief created no run folder.
  *
  * Setup and each command lead their own process group. The runner stops the group when the leader
- * exits, when the time limit ends, and on SIGINT or SIGTERM. It reads results after that. A process
+ * exits, when the time limit ends, and on SIGINT, SIGTERM, SIGHUP, or SIGQUIT. It reads results after that. A process
  * that starts a new session leaves the group.
  *
  * Options:
@@ -600,7 +600,7 @@ async function main() {
   }
 
   // A detached group gets no terminal signal, so the runner passes the stop on.
-  for (const signal of ["SIGINT", "SIGTERM"]) {
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP", "SIGQUIT"]) {
     process.on(signal, () => {
       for (const child of groups) stopGroup(child);
       process.exit(1);
