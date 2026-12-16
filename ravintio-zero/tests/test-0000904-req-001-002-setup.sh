@@ -84,7 +84,10 @@ for tool in codex claude-code; do
   run_setup "$ws" "$tool"; rc=$?
   assert_equals "0" "$rc" "req-002: setup $tool exits 0"
   files=()
-  while IFS= read -r f; do files+=("$f"); done < <(new_markdown "$ws")
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    files+=("$f")
+  done <<< "$(new_markdown "$ws")"
   assert_contains "plan/feature-structure.md" "${files[*]}" "req-002: the file list holds the setup output"
   out="$(cd "$ws" && node ravintio-zero/scripts/prose-check.mjs check --files "${files[@]}" 2>&1)"; rc=$?
   [ "$rc" -eq 0 ] || printf '%s\n' "$out"
@@ -105,7 +108,10 @@ if command -v pwsh >/dev/null 2>&1; then
   (cd "$ws" && GIT_CEILING_DIRECTORIES="$TMP" pwsh -NoProfile -File ravintio-zero/setup.ps1 codex >"$ws.out" 2>&1); rc=$?
   assert_equals "0" "$rc" "req-002: setup.ps1 codex exits 0"
   files=()
-  while IFS= read -r f; do files+=("$f"); done < <(new_markdown "$ws")
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    files+=("$f")
+  done <<< "$(new_markdown "$ws")"
   out="$(cd "$ws" && node ravintio-zero/scripts/prose-check.mjs check --files "${files[@]}" 2>&1)"; rc=$?
   [ "$rc" -eq 0 ] || printf '%s\n' "$out"
   assert_equals "0" "$rc" "req-002 AC-1: the Markdown that setup.ps1 wrote passes the prose check"

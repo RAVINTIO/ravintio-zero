@@ -109,3 +109,6 @@ Decision applied (initiative chart): A step adds skill lines past the cap
 - GREEN: U4 (2026-12-16T08:36:11Z)
 - Done: U4 (docs, inline, none, 2026-12-16T08:36:12Z)
 - Lint: U4: prose-check, docs-check: clean (2026-12-16T08:36:12Z)
+- Suite run: baseline ended (2026-12-16T09:02:19Z, 37 minutes)
+- Tests run: full suite: 686 passed, 1 failed (2026-12-16T09:14:30Z)
+- Rework: REQ-001: the new suite used a banned process-substitution loop (2026-12-16T09:14:30Z)
