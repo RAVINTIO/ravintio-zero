@@ -25,18 +25,30 @@ The runner reads every `*.md` file in `ravintio-zero/scripts/eval-briefs/`, in n
 | `--claude {command}` | Names the command to run. The default is `claude`. |
 | `--claude-args "{args}"` | Adds arguments after the prompt and the runner's own flags. An argument here can widen what a brief may do. |
 | `--timeout {seconds}` | Fails a brief that runs longer. The default is 3600. |
+| `--pass-env {name}` | Gives setup and the command one more variable. Repeat it for more. |
 
 ## The brief clone
 
-Before a brief starts, the runner prepares its clone (ADR-0384):
+Before a brief starts, the runner prepares its clone (ADR-0384, ADR-0414):
 
 1. It removes the run state of the source repo and commits the removal:
    - `plan/current/`
    - `plan/current-initiative/`
    - the sentinels `.orchestrator-active`, `.orchestrator-ack`, `.run-mode`, `.run-speed`, and `.feature-id` in `plan/`
 2. After a removal, `main` is the only local branch and points at that commit.
-3. It removes the `origin` remote, so a brief has no remote to push to. It also clears the reflog, which names your repo path.
-4. It writes `.claude/settings.local.json` and tells git to ignore it.
+3. It removes the `origin` remote, so a brief has no remote to push to.
+4. It runs `bash ravintio-zero/setup.sh claude-code` in the clone, so the skills and hooks come from `--ref`. It commits what setup changes.
+5. It checks that the installed skill under test starts with the text of the source skill.
+6. It clears the reflog, which names your repo path.
+7. It writes `.claude/settings.local.json` and tells git to ignore it.
+
+A brief starts no command in these cases, and scores 0 with the note:
+
+| Note | Cause |
+|------|-------|
+| `no pack setup` | The ref holds no `ravintio-zero/setup.sh`. |
+| `pack setup failed` | Setup exits non-zero or runs past `--timeout`. |
+| `skill not installed from ref` | The installed skill is absent, or its text differs from the source. |
 
 | Setting in the clone | Effect |
 |----------------------|--------|
@@ -60,7 +72,17 @@ Managed settings on the machine still apply. A brief can still read other files 
 
 The runner removes any link that a brief plants at a result file. It fails a brief whose output folder is a link. It counts a run folder only if it is a plain folder in the clone with a new build log.
 
-The clone holds only the files that git tracks. If git ignores your installed skills and hooks, a brief runs without them.
+The clone holds only the files that git tracks. Setup then installs the pack from those files, so your own installed skills never reach a brief.
+
+## Brief processes
+
+Setup and each command lead their own process group. The runner stops the whole group in these cases, and reads results only after that:
+
+- the command exits
+- the `--timeout` limit ends
+- the runner gets `SIGINT` or `SIGTERM`
+
+A process that starts a new session leaves the group and keeps running. Windows has no process group, so only the command itself stops there.
 
 ## Local only
 
@@ -146,12 +168,18 @@ The runner reads the keys from the environment only. It never prints or writes a
 
 If Langfuse rejects any event or an upload fails, the runner prints one line with the server message and exits 1. The score table and `results.json` stay in the output folder.
 
-The runner gives the `claude` command a copy of the environment. The copy leaves out these variables:
+Setup and the `claude` command get only these variables:
 
-- each `LANGFUSE_`, `RAVINTIO_INITIATIVE_`, or `RAVINTIO_STEP_` variable
-- `GH_TOKEN`, `GITHUB_TOKEN`, `NPM_TOKEN`, and `SSH_AUTH_SOCK`
-- git location variables, such as `GIT_DIR`
-- an `OTEL_` variable that holds a key
+- the shell basics: `HOME`, `PATH`, `USER`, `LOGNAME`, `SHELL`, `TERM`, `TMPDIR`, `TZ`, `LANG`, and each `LC_` variable
+- the Windows profile and system variables
+- the proxy and certificate variables, such as `HTTPS_PROXY` and `NODE_EXTRA_CA_CERTS`
+- each `ANTHROPIC_` and `CLAUDE_` variable, and `XDG_CONFIG_HOME`, for your model login
+- each `AWS_` variable, only if you set `CLAUDE_CODE_USE_BEDROCK`
+- each `GOOGLE_` variable and `CLOUD_ML_REGION`, only if you set `CLAUDE_CODE_USE_VERTEX`
+- each `OTEL_` variable that holds no Langfuse key
+- each name that you give to `--pass-env`
+
+`--pass-env` exits 2 for a `LANGFUSE_`, `RAVINTIO_INITIATIVE_`, or `RAVINTIO_STEP_` name. It does the same for `GH_TOKEN`, `GITHUB_TOKEN`, `NPM_TOKEN`, `SSH_AUTH_SOCK`, and git location names. If your login needs another variable, pass it by name.
 
 The command runs as your user, so it could still read the runner process or the Langfuse `.env` file. The runner also scrubs the key text from `claude-output.txt`. Redaction matches the exact key text, so it does not cover an encoded key.
 

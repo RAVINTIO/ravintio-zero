@@ -89,3 +89,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Pin update: test-0000734-req-001-eval-own-run.sh: stub pack and --pass-env (2026-12-16T06:30:45Z)
 - Pin update: run-tests.sh: helpers/eval-pack.sh joins the helper list (2026-12-16T06:30:45Z)
 - Lint: U1: prose-check, pack-facts --check, sync-installed --check, node --check: clean (2026-12-16T06:30:45Z)
+- RED: U2 (2026-12-16T06:30:58Z)
+- GREEN: U2 (2026-12-16T06:33:32Z)
+- Done: U2 (docs, inline, none, 2026-12-16T06:33:33Z)
+- Lint: U2: prose-check, docs-check, sync-installed --check: clean (2026-12-16T06:33:33Z)

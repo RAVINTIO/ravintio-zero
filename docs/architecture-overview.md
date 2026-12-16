@@ -156,25 +156,11 @@ Ship adds the resulting `## Workflow governance` section to `build-report.md` an
 
 ### Skill evaluation
 
-A maintainer scores a skill change with `scripts/eval-run.mjs`. The runner clones the repo once for each fixed brief in `scripts/eval-briefs/` and runs `claude -p` in the clone. Before the run, it removes the inherited run state and the `origin` remote. It also writes sandbox and permission settings in the clone (ADR-0384). It scores only the run folder that the brief created. The score uses the output of `workflow-metrics.mjs`.
+A maintainer scores a skill change with `scripts/eval-run.mjs`. The runner clones the repo once for each fixed brief in `scripts/eval-briefs/` and runs `claude -p` in the clone. Before the run, it removes the inherited run state and the `origin` remote. It installs the pack in the clone and checks the skill under test. It also writes sandbox and permission settings in the clone (ADR-0384). It passes listed variables only, and it stops each brief's process group (ADR-0414). It scores only the run folder that the brief created. The score uses the output of `workflow-metrics.mjs`.
 
 The score is 100 minus 20 for each breach, with a floor of 0. A failed run scores 0. The suite runs locally on request, on the maintainer's Claude account. It exits 2 without `--yes`, or when the environment sets `CI` or `GITHUB_ACTIONS`. No workflow job runs it. `standards/skill-evaluation-standards.md` documents the options and the score (ADR-0374).
 
-The runner also writes `results.json` in its output folder. The file holds these fields:
-
-- the skill
-- the skill commit
-- the model
-- the ref
-- one row per brief
-
-Each row holds these values:
-
-- the score
-- the criteria met
-- the tool calls
-- the tokens
-- the cost
+The runner also writes `results.json` in its output folder. It holds one row per brief.
 
 `scripts/eval-compare.mjs` reads two of those folders and prints each rubric item for both side by side. It needs no server. With `--langfuse`, the runner also sends one trace per brief to a Langfuse v4 server on the maintainer's machine. The reporter in `scripts/eval-langfuse/` holds the Langfuse JavaScript SDK and OpenTelemetry packages. It sends traces over OpenTelemetry and scores over the score API. The runner reads the keys from the environment and redacts them in errors. If Langfuse rejects an upload or the upload fails, the runner exits 1 (ADR-0377). The [local install guide](langfuse-local-install.md) shows how to start Langfuse with Docker Compose.
 
