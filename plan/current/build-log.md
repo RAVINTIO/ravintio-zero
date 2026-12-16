@@ -93,7 +93,7 @@ Complete: P0 (2026-12-16T02:47:04Z)
 |-------|-------|
 | Start | `2026-12-16T02:48:03Z` |
 | End | `2026-12-16T02:48:10Z` |
-| Wall clock | `2` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -146,7 +146,7 @@ Lint: U-2: sync-installed, pack-facts, and prose-check: clean (2026-12-16T02:56:
 
 Lint: U-3: prose-check: clean (2026-12-16T02:56:19Z)
 
-Pin update: how-zero-works-trace.tsv: step 6 of how Zero works changed (2026-12-16T02:57:06Z)
+Rework: REQ-006: the how Zero works trace pins step 6, which the plan did not name (2026-12-16T02:57:06Z)
 
 Suite run: baseline ended (2026-12-16T03:20:55Z, 36 minutes)
 
@@ -184,3 +184,38 @@ A hook refused a manual probe write under `.t/`, so the step made no probe there
 
 Complete: P3 (2026-12-16T03:36:23Z)
 
+Postmortem: plan/postmortems/2026-12-16-new-suite-broke-style-checks.md REQ-001 REQ-003 (2026-12-16T03:37:04Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T03:37:04Z` |
+| End | `2026-12-16T03:37:18Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | End is the time of the build log check. The PR and CI wait follow. |
+
+Postmortem: plan/postmortems/2026-12-16-doc-step-pin-missed.md REQ-006 (2026-12-16T03:37:18Z)
+
+Complete: P4 (2026-12-16T03:37:18Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `51` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | none |
