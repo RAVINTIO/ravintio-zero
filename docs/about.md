@@ -1,7 +1,7 @@
 ---
-version: "0.226.0"
-feature: "0000897-ship-template-and-test-writer-text"
-updated: "2026-12-15"
+version: "0.227.0"
+feature: "0000899-archived-chart-paths-and-activation"
+updated: "2026-12-16"
 ---
 # About
 
@@ -10,9 +10,9 @@ updated: "2026-12-15"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.226.0` |
-| Last feature | `0000897-ship-template-and-test-writer-text` |
-| Updated | `2026-12-15` |
+| Version | `0.227.0` |
+| Last feature | `0000899-archived-chart-paths-and-activation` |
+| Updated | `2026-12-16` |
 
 ## What this is
 
