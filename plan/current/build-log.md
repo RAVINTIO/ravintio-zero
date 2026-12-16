@@ -149,6 +149,9 @@ Postmortem: plan/postmortems/2026-12-16-rule-edit-broke-process-trace.md REQ-001
 | Notes | initiative step, merge queue merges |
 
 - Complete: P4 (2026-12-16T00:26:06Z)
+- CI duration: 242s (run 49683503205, 2026-12-16T00:39:50Z)
+- CI rerun: one timing suite failed, and the failed jobs passed on a rerun (2026-12-16T00:39:50Z)
+- Postmortem: plan/postmortems/2026-12-16-watcher-restore-check-failed-in-ci.md (2026-12-16T00:39:50Z)
 
 ---
 
