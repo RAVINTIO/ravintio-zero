@@ -135,7 +135,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 22 | 0000898-chart-checks | Chart checks | 0000819, 0000853, 0000713, 0000792 | minor | 0.219.0 | merged | chart | 1 |
 | 23 | 0000899-archived-chart-paths-and-activation | Archived chart paths and activation | 0000835, 0000870, 0000795, 0000707 | minor | 0.227.0 | merged | chart | 1 |
 | 24 | 0000900-doc-trigger-guards | Doc trigger guards | 0000807, 0000808, 0000804 | minor | 0.228.0 | merged | docs | 1 |
-| 25 | 0000901-suite-fixes | Suite fixes | 0000760, 0000767, 0000761, 0000663, 0000666, 0000875, 0000797 | minor | | pending | tests | 1 |
+| 25 | 0000901-suite-fixes | Suite fixes | 0000760, 0000767, 0000761, 0000663, 0000666, 0000875, 0000797 | minor | 0.229.0 | merged | tests | 1 |
 | 26 | 0000902-powershell-suites-and-ci-duration | PowerShell suites and CI duration | 0000758, 0000672, 0000679, 0000817 | minor | | pending | ci | 1 |
 | 27 | 0000903-eval-clone-isolation | Eval clone isolation | 0000771, 0000772 | minor | | pending | eval | 1 |
 | 28 | 0000904-codex-setup-in-a-fresh-project | Codex setup in a fresh project | 0000845, 0000868, 0000846 | minor | | pending | setup | 1 |
@@ -164,3 +164,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 21 | #360 | tag v0.226.0 | 0.226.0 | 2026-12-15T22:27:08Z |
 | 23 | #361 | tag v0.227.0 | 0.227.0 | 2026-12-16T00:47:17Z |
 | 24 | #362 | tag v0.228.0 | 0.228.0 | 2026-12-16T02:35:54Z |
+| 25 | #363 | tag v0.229.0 | 0.229.0 | 2026-12-16T03:56:07Z |

@@ -1,6 +1,6 @@
 ---
-version: "0.228.0"
-feature: "0000900-doc-trigger-guards"
+version: "0.229.0"
+feature: "0000901-suite-fixes"
 updated: "2026-12-16"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-16"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.228.0` |
-| Last feature | `0000900-doc-trigger-guards` |
+| Version | `0.229.0` |
+| Last feature | `0000901-suite-fixes` |
 | Updated | `2026-12-16` |
 
 ## What this is
