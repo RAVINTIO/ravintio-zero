@@ -76,8 +76,8 @@ Decision applied (initiative chart): A step adds skill lines past the cap
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T08:27:59Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-16T09:50:55Z` |
+| Wall clock | `83` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `3` |
@@ -112,3 +112,6 @@ Decision applied (initiative chart): A step adds skill lines past the cap
 - Suite run: baseline ended (2026-12-16T09:02:19Z, 37 minutes)
 - Tests run: full suite: 686 passed, 1 failed (2026-12-16T09:14:30Z)
 - Rework: REQ-001: the new suite used a banned process-substitution loop (2026-12-16T09:14:30Z)
+- Tests run: full suite: 687 passed, 0 failed (2026-12-16T09:50:55Z)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-28/612a5abc-f058-4628-994f-52498788d885/tasks/b6e84re77.output
+- Skipped: docs edit pass (no user-facing doc changed after U4)

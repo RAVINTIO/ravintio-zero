@@ -58,7 +58,7 @@ chmod +x ravintio-zero/setup.sh
 .\ravintio-zero\setup.ps1 claude-code
 ```
 
-If git tracks no file in `ravintio-zero/`, setup prints the `git add` and `git commit` commands to run. If a committed pack or `ravintio-overrides/` holds an uncommitted file, setup lists each file. Commit or discard the files, then run setup again. In both cases, setup copies nothing. Setup has no flag to skip this check.
+If the pack is new and uncommitted, setup prints the `git add` and `git commit` commands to run. If you already committed the pack, setup lists each uncommitted file in it or in `ravintio-overrides/`. Commit or discard those files, then run setup again. In both cases, setup copies nothing. Setup has no flag to skip this check.
 
 Setup installs:
 

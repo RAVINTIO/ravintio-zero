@@ -20,7 +20,7 @@ version: "0.1.0"
 
 | Change | Phase Active | Classification | Action Taken |
 |--------|-------------|----------------|-------------|
-| REQ-001 applies only when status lists changes | 2 | cosmetic | A gitignored pack still passes, as before |
+| REQ-001 applies only when `git status` lists changes | 2 | cosmetic | A gitignored pack still passes, as before |
 | REQ-003 also accepts the `setup.ps1` block bytes | 2 | additive | Added a `pwsh` case |
 
 ## Self-Correct Log
