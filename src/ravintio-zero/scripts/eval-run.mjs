@@ -327,12 +327,13 @@ function writeSettings(clone) {
 
 // Prepares a checked-out clone for a brief. Returns a failure note, or null when the clone is ready.
 async function prepareClone(clone, opts) {
-  if (!removeRunState(clone)) return "cannot clear run state";
+  // The check comes before setup, because setup makes an empty plan/current folder.
+  if (!removeRunState(clone) || !runStateGone(clone)) return "cannot clear run state";
   if (git(clone, "remote", "remove", "origin").status !== 0) return "cannot remove origin";
   if (!plainSettingsFolder(clone)) return "unsafe clone settings path";
   const problem = await installPack(clone, opts);
   if (problem) return problem;
-  if (!commitPreparation(clone) || !runStateGone(clone)) return "cannot clear run state";
+  if (!commitPreparation(clone)) return "cannot commit the clone";
   if (!skillInstalled(clone, opts.skill)) return "skill not installed from ref";
   // The clone entry in the reflog names the source path.
   if (git(clone, "reflog", "expire", "--expire=now", "--all").status !== 0) return "cannot clear the reflog";

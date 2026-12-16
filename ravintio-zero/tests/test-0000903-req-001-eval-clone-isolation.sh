@@ -77,6 +77,15 @@ assert_equals "" "$(seen b status)" "REQ-001 AC-1: a change by setup is committe
 assert_equals "refs/heads/main" "$(seen b refs)" "REQ-001 AC-1: main stays the only branch"
 assert_equals "1" "$(seen b heads | sort -u | grep -c .)" "REQ-001 AC-1: main holds the setup commit"
 
+# REQ-001 AC-1: the real setup makes an empty plan/current folder, which is no run state.
+REPO="$TMP_ROOT/repo-folder"
+make_repo "$REPO"
+echo 'mkdir -p plan/current' >> "$REPO/ravintio-zero/setup.sh"
+git -C "$REPO" commit -q -am folder
+make_stub o ""
+run o
+assert_equals "yes" "$(started o)" "REQ-001 AC-1: a setup that makes plan/current still starts the command"
+
 # REQ-001 AC-2: no setup, or a failed setup, starts no command.
 REPO="$TMP_ROOT/repo-bare"
 git init -q -b main "$REPO"

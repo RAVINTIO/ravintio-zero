@@ -93,3 +93,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-16T06:33:32Z)
 - Done: U2 (docs, inline, none, 2026-12-16T06:33:33Z)
 - Lint: U2: prose-check, docs-check, sync-installed --check: clean (2026-12-16T06:33:33Z)
+- Rework: REQ-001: the real setup makes plan/current, so the run state check moved (2026-12-16T06:34:45Z)
