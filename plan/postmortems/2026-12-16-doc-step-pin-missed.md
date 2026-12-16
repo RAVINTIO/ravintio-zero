@@ -17,7 +17,7 @@ An edit to step 6 of `docs/how-zero-works.md` broke its trace pin. The step re-r
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-16T02:56:18Z | The living docs unit logged green | `plan/current/build-log.md` |
+| 2026-12-16T02:56:18Z | The living docs unit logged green | `plan/_archive/0000901-suite-fixes-2026-12-16/build-log.md` |
 | 2026-12-16T02:57:00Z | The trace suite failure led to a new pin | commit `9bd0c505`, `how-zero-works-trace.tsv` |
 
 First missed chance to catch it: the P1 Test impact scan of the living doc edit.

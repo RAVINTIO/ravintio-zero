@@ -17,7 +17,7 @@ A new suite broke the brand guard and the `grep -q` style suite. The run needed 
 
 | Time | Event | Evidence |
 |------|-------|----------|
-| 2026-12-16T02:54:15Z | Unit U-1 logged green | `plan/current/build-log.md` |
+| 2026-12-16T02:54:15Z | Unit U-1 logged green | `plan/_archive/0000901-suite-fixes-2026-12-16/build-log.md` |
 | 2026-12-16T02:54:30Z | The brand guard rejected the push | `Rework: REQ-001` line in the build log |
 | 2026-12-16T03:33:41Z | The full run failed the style suite | build log `Rework: REQ-003`, commit `792b0e8e` |
 
