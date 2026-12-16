@@ -2,7 +2,7 @@
 
 **Feature:** Doc trigger guards
 **Version:** set by the merge queue at merge
-**PR:** pending
+**PR:** #362
 
 ## What changed
 
