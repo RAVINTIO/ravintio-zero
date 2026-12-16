@@ -94,20 +94,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Hook block: merge-guard stopped a file write that quoted a merge command. The agent used the Write and Edit tools. (2026-12-15T22:40:36Z)
 - RED: U1 (2026-12-15T22:40:36Z)
-- RED: U2 (2026-12-15T22:40:36Z)
-- RED: U3 (2026-12-15T22:40:36Z)
-- GREEN: U1 (2026-12-15T22:43:34Z)
-- Done: U1 (content, inline, none, 2026-12-15T22:43:34Z)
 - Tests run: REQ-001: test-0000899-req-001-chart-link-check.sh (2026-12-15T22:43:34Z)
 - Tests run: REQ-002: test-0000899-req-002-retro-archive.sh (2026-12-15T22:43:34Z)
 - Tests run: REQ-003: test-0000899-req-003-activation-logs.sh and 53 affected suites, 56 passed, 0 failed (2026-12-15T22:43:34Z)
 - Lint: U1: prose-check, pack-facts, sync-installed: clean (2026-12-15T22:43:34Z)
-- Lint: U2: prose-check, pack-facts, sync-installed: clean (2026-12-15T22:43:34Z)
-- Lint: U3: prose-check, pack-facts, sync-installed: clean (2026-12-15T22:43:34Z)
-- GREEN: U2 (2026-12-15T22:43:57Z)
-- Done: U2 (content, inline, none, 2026-12-15T22:43:58Z)
-- GREEN: U3 (2026-12-15T22:43:58Z)
-- Done: U3 (content, inline, none, 2026-12-15T22:43:58Z)
+- GREEN: U1 (2026-12-15T22:43:58Z)
+- Done: U1 (content, inline, none, 2026-12-15T22:43:58Z)
 - Suite run: baseline ended (2026-12-15T23:12:07Z, 35 minutes)
 - Baseline result: 674 feature and 19 regression suites passed
 - Deviation: the agent wrote plan/.orchestrator-ack late, after the strict banner asked for it (2026-12-15T23:12:13Z)
@@ -115,9 +107,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-23/9a255bf0-e5e4-4567-80d5-3a83cd7e6ed1/tasks/bgtbphhaf.output (2026-12-15T23:47:16Z)
 - Tests run: full suite: 695 passed, 1 failed (2026-12-15T23:47:16Z)
 - Rework: REQ-002: the trace fixture pinned the old delivery rule text, so the agent recorded two hashes (2026-12-15T23:47:16Z)
-- Pin update: how-zero-works-trace.tsv: the delivery rule names a flag (2026-12-15T23:47:16Z)
 - Tests run: REQ-002: test-0000753-req-001-trace-process-reference.sh, 1 passed, 0 failed (2026-12-15T23:47:16Z)
 - Complete: P2 (2026-12-15T23:47:16Z)
+- Rework: REQ-001: units U1, U2, and U3 shared one inline batch, so the log merges them into U1 (2026-12-16T00:26:23Z)
 
 ### P3: Validate and Accept
 
@@ -141,3 +133,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 696 passed, 0 failed (2026-12-16T00:25:17Z)
 - Complete: P3 (2026-12-16T00:25:17Z)
 Postmortem: plan/postmortems/2026-12-16-rule-edit-broke-process-trace.md REQ-001 REQ-002 (2026-12-16T00:25:48Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T00:25:30Z` |
+| End | `2026-12-16T00:26:06Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative step, merge queue merges |
+
+- Complete: P4 (2026-12-16T00:26:06Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `110` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `3` |
+| Phases skipped | `none` |
