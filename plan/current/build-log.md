@@ -93,8 +93,8 @@ Scope Lock (continuity): the change holds no run state.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T04:08:29Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-16T04:48:36Z` |
+| Wall clock | `37` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -112,3 +112,7 @@ Scope Lock (continuity): the change holds no run state.
 - GREEN: U2 (2026-12-16T04:11:06Z)
 - Lint: U2: prose-check.mjs, pack-facts.mjs, sync-installed.mjs: clean (2026-12-16T04:11:06Z)
 - Done: U2 (content, inline, none, 2026-12-16T04:11:10Z)
+- Suite run: baseline ended (2026-12-16T04:42:04Z, 37 minutes)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-26/6686f152-fdc1-426a-9ec1-09fbd7414009/tasks/bg2ezoab8.output
+- Tests run: full suite: 703 passed, 0 failed (2026-12-16T04:48:36Z)
+- Complete: P2 (2026-12-16T04:48:36Z)
