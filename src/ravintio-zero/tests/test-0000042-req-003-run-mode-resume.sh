@@ -15,7 +15,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-REPO_ROOT="$(cd "$ZERO_DIR/.." && pwd)"
+REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 ORCH="$(orch_combined "$ZERO_DIR/skills/ravintio-orchestrator")"
 REF="$ZERO_DIR/pipeline-reference.md"
 REF_CONTENT="$(cat "$REF")"

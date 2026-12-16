@@ -136,7 +136,7 @@ assert_contains "guard-run" "$OUT9" "the line shows the launcher message"
 
 echo ""
 echo "=== R-001: the installed hook set passes and the repo stays unchanged ==="
-REPO="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+REPO="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 if [ -f "$REPO/.claude/settings.json" ] && git -C "$REPO" rev-parse --git-dir >/dev/null 2>&1; then
   BEFORE="$(git -C "$REPO" status --porcelain)"
   node "$CHECK" --root "$REPO" >/dev/null 2>&1; CODE8=$?

@@ -23,7 +23,7 @@ echo "=== REQ-002 AC-3: the scan stays within 25 lines ==="
 PLAN="$ZERO_DIR/skills/ravintio-plan/SKILL.md"
 SCAN=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN"; cat "$REF")
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "REQ-002 AC-3: the scan holds $LINES lines (cap 25)"
+assert_equals "yes" "$([ "$LINES" -le "$SCAN_LINE_CAP" ] && echo yes || echo no)" "REQ-002 AC-3: the scan holds $LINES lines (cap $SCAN_LINE_CAP)"
 
 echo ""
 echo "=== AC-3 and NFR-001: the two trees match ==="

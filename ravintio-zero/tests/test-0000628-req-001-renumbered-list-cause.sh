@@ -24,7 +24,7 @@ echo ""
 echo "=== REQ-001 AC-2: the scan holds 25 lines or fewer ==="
 SECTION=$(awk '/^## Test impact scan/{f=1;next} /^## /{f=0} f' "$PLAN")
 LINES=$( (printf '%s\n' "$SECTION"; cat "$REF") | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap 25)"
+assert_equals "yes" "$([ "$LINES" -le "$SCAN_LINE_CAP" ] && echo yes || echo no)" "REQ-001 AC-2: the scan holds $LINES lines (cap $SCAN_LINE_CAP)"
 
 echo ""
 echo "=== REQ-001 AC-2: the two trees match ==="

@@ -5,6 +5,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+REPO_TOP="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 
 ZERO_DIR="${ZERO_DIR:-$SCRIPT_DIR/..}"
 STD="$ZERO_DIR/standards/roadmap-standards.md"
@@ -21,9 +22,9 @@ assert_rule "advance-index-rebuild" \
   "validate-branch"
 
 echo "=== req-002: the pack trees match ==="
-if [ -f "$ZERO_DIR/../../ravintio-zero/standards/roadmap-standards.md" ] && [ -d "$ZERO_DIR/../../src" ]; then
+if [ -f "$REPO_TOP/ravintio-zero/standards/roadmap-standards.md" ] && [ -d "$REPO_TOP/src" ]; then
   assert_equals "same" \
-    "$(cmp -s "$ZERO_DIR/standards/roadmap-standards.md" "$ZERO_DIR/../../ravintio-zero/standards/roadmap-standards.md" && echo same || echo differ)" \
+    "$(cmp -s "$REPO_TOP/src/ravintio-zero/standards/roadmap-standards.md" "$REPO_TOP/ravintio-zero/standards/roadmap-standards.md" && echo same || echo differ)" \
     "AC-2: the installed copy holds the same standards text"
 fi
 

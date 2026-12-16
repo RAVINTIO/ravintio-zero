@@ -11,7 +11,7 @@ source "$SCRIPT_DIR/helpers/assert.sh"
 
 WATCH="$SCRIPT_DIR/../scripts/initiative-watch.mjs"
 SKILL="$SCRIPT_DIR/../skills/ravintio-initiative/SKILL.md"
-[ -f "$SKILL" ] || SKILL="$SCRIPT_DIR/../../ravintio-zero/skills/ravintio-initiative/SKILL.md"
+[ -f "$SKILL" ] || SKILL="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)/ravintio-zero/skills/ravintio-initiative/SKILL.md"
 WORK="$(mktemp -d "${RAVINTIO_STEP_TMP:-${TMPDIR:-/tmp}}/ravintio-t840-004.XXXXXX")"
 require_workspace "$WORK"
 trap 'rm -rf "$WORK"' EXIT
