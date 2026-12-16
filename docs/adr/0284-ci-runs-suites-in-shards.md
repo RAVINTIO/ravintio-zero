@@ -44,3 +44,7 @@ Both runners read `RAVINTIO_SHARD=i/n` and run suite k when `k mod n` equals `i 
 **Negative:**
 - A fault that shows only under pwsh on Windows goes unseen.
 - The ruleset on `main` must drop `windows-powershell (pwsh)` from its required checks.
+
+## Revision
+
+ADR-0413 changes how a runner picks the suites of a shard. It uses suite weights instead of `k mod n`.
