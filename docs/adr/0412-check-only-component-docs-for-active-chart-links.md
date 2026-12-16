@@ -1,7 +1,7 @@
 ---
 title: "ADR 0412: Check only component docs for active chart links"
 summary: "The new CI check reads added lines under src/{component}/docs/ only."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
