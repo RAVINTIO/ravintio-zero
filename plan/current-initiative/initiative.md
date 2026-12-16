@@ -137,7 +137,7 @@ The human asked on 2026-12-12 to add the entire backlog. The human confirmed the
 | 24 | 0000900-doc-trigger-guards | Doc trigger guards | 0000807, 0000808, 0000804 | minor | 0.228.0 | merged | docs | 1 |
 | 25 | 0000901-suite-fixes | Suite fixes | 0000760, 0000767, 0000761, 0000663, 0000666, 0000875, 0000797 | minor | 0.229.0 | merged | tests | 1 |
 | 26 | 0000902-powershell-suites-and-ci-duration | PowerShell suites and CI duration | 0000758, 0000672, 0000679, 0000817 | minor | 0.230.0 | merged | ci | 1 |
-| 27 | 0000903-eval-clone-isolation | Eval clone isolation | 0000771, 0000772 | minor | | pending | eval | 1 |
+| 27 | 0000903-eval-clone-isolation | Eval clone isolation | 0000771, 0000772 | minor | 0.231.0 | merged | eval | 1 |
 | 28 | 0000904-codex-setup-in-a-fresh-project | Codex setup in a fresh project | 0000845, 0000868, 0000846 | minor | | pending | setup | 1 |
 | 29 | 0000905-a-zero-run-reads-fewer-input-tokens | A Zero run reads fewer input tokens | 0000844 | minor | | pending | tokens | 1-28 |
 
@@ -166,3 +166,4 @@ The merge queue adds one row for each step it merges. See the merge queue sectio
 | 24 | #362 | tag v0.228.0 | 0.228.0 | 2026-12-16T02:35:54Z |
 | 25 | #363 | tag v0.229.0 | 0.229.0 | 2026-12-16T03:56:07Z |
 | 26 | #364 | tag v0.230.0 | 0.230.0 | 2026-12-16T06:10:28Z |
+| 27 | #365 | tag v0.231.0 | 0.231.0 | 2026-12-16T08:10:14Z |

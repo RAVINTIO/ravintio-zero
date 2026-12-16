@@ -1,6 +1,6 @@
 ---
-version: "0.230.0"
-feature: "0000902-powershell-suites-and-ci-duration"
+version: "0.231.0"
+feature: "0000903-eval-clone-isolation"
 updated: "2026-12-16"
 ---
 # About
@@ -10,8 +10,8 @@ updated: "2026-12-16"
 
 | Field | Value |
 |-------|-------|
-| Version | `0.230.0` |
-| Last feature | `0000902-powershell-suites-and-ci-duration` |
+| Version | `0.231.0` |
+| Last feature | `0000903-eval-clone-isolation` |
 | Updated | `2026-12-16` |
 
 ## What this is
