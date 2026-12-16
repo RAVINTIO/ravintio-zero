@@ -110,7 +110,8 @@ export function globToRegex(glob) {
       return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     })
     .join("");
-  return new RegExp(`^${body}$`);
+  // The s flag lets ** cross a line break, which a file name may hold.
+  return new RegExp(`^${body}$`, "s");
 }
 
 export function stripFrontmatter(text) {

@@ -11,6 +11,7 @@
 // check  Fails a doc with no manifest, an invalid manifest, or a breach. With --files
 //        or --staged it checks the content of those docs only.
 // ship   Fails a doc that an update_when glob triggers and the branch leaves unchanged.
+//        Reads the trigger manifests at HEAD.
 //        Fails a rewrite, a deletion, or a rename of an ADR of the base.
 //        Compares each changed manifest at the merge base and at HEAD. Fails one that
 //        is invalid at HEAD, and a base manifest that gains mode: starter. Prints a
@@ -56,6 +57,12 @@ function walk(root, rel) {
 const docFiles = (root) => walk(root, "docs").filter((f) => manifestRelFor(f) !== null);
 
 const isMarkdown = (rel) => /\.md$/i.test(rel);
+
+// A name with a control character or line break prints escaped, so it adds no output line.
+const shown = (text) =>
+  /[\p{Cc}\u2028\u2029]/u.test(text)
+    ? JSON.stringify(text).replace(/[\u007f-\u009f\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)
+    : text;
 
 // The staged text of a file, or null when the index lacks it.
 function readIndex(root, rel) {
@@ -187,16 +194,28 @@ function committed(root, commit, rel) {
     if (!git(root, ["ls-tree", commit, "--", rel]).startsWith("100")) {
       return { rel, value: {}, errors: ["a manifest must be a regular file"] };
     }
-    return manifestOf(rel, git(root, ["show", `${commit}:${rel}`]));
+    // The ./ keeps the path relative to root, also when root is a subfolder of the repo.
+    return manifestOf(rel, git(root, ["show", `${commit}:./${rel}`]));
   } catch {
-    return fail(`could not read ${rel} at ${commit}`);
+    return fail(`could not read ${shown(rel)} at ${commit}`);
   }
+}
+
+// The trigger manifests that HEAD holds, so an uncommitted edit hides no trigger.
+function headManifests(root) {
+  let listed;
+  try {
+    listed = git(root, ["ls-tree", "-r", "-z", "--name-only", "HEAD", "--", "docs/manifest"]);
+  } catch {
+    return fail("could not list the committed manifests");
+  }
+  return listed.split("\0").filter(isManifest).map((rel) => committed(root, "HEAD", rel));
 }
 
 // Prints a weakened: line for each removed update_when glob and each raised limit. A
 // deleted manifest has no later value, so each of its globs counts as removed.
 function reportWeakenings(file, before, after = {}) {
-  const say = (what) => console.log(`docs-check: ${file} weakened: ${what}`);
+  const say = (what) => console.log(`docs-check: ${shown(file)} weakened: ${what}`);
   const kept = new Set(after.update_when);
   for (const glob of new Set(before.update_when)) {
     if (!kept.has(glob)) say(`removed update_when glob ${JSON.stringify(glob.slice(0, 200))}`);
@@ -215,17 +234,17 @@ function compareManifests(root, mergeBase, changes, reported) {
     const base = status === "A" ? null : committed(root, mergeBase, file);
     const head = status === "D" ? null : committed(root, "HEAD", file);
     if (head?.errors.length) {
-      // The working tree read may have reported this manifest already.
+      // The trigger pass may have reported this manifest already.
       if (!reported.has(file)) {
         bad++;
-        console.log(`${file} invalid-manifest: ${head.errors[0]}`);
+        console.log(`${shown(file)} invalid-manifest: ${shown(head.errors[0])}`);
       }
       continue;
     }
     if (!base) continue;
     if (head?.value.mode === "starter" && base.value.mode !== "starter") {
       bad++;
-      console.log(`${file} starter-added: remove "mode: starter", which turns each breach into a warning`);
+      console.log(`${shown(file)} starter-added: remove "mode: starter", which turns each breach into a warning`);
     }
     reportWeakenings(file, base.value, head?.value);
   }
@@ -255,13 +274,13 @@ function runShip(root, opts) {
   if (!git(root, ["ls-tree", "HEAD", "--", SCHEMA_REL]) && !enabled(root)) return 0;
   let bad = 0;
   let triggered = 0;
-  const manifests = loadManifests(root);
+  const manifests = headManifests(root);
   const reported = new Set();
   for (const m of manifests) {
     if (m.errors.length) {
       bad++;
       reported.add(m.rel);
-      console.log(`${m.rel} invalid-manifest: ${m.errors[0]}`);
+      console.log(`${shown(m.rel)} invalid-manifest: ${shown(m.errors[0])}`);
       continue;
     }
     const inDoc = (f) => (m.doc.endsWith("/") ? f.startsWith(m.doc) : f === m.doc);
@@ -272,7 +291,7 @@ function runShip(root, opts) {
     const updated = changes.some((c) => c.status !== "D" && inDoc(c.file));
     if (!updated) bad++;
     const more = causes.length > 1 ? ` and ${causes.length - 1} more` : "";
-    console.log(`docs-check: ${m.doc} ${updated ? "updated" : "NOT updated"}, triggered by ${causes[0]}${more}`);
+    console.log(`docs-check: ${shown(m.doc)} ${updated ? "updated" : "NOT updated"}, triggered by ${shown(causes[0])}${more}`);
   }
   if (!triggered) console.log("docs-check: no doc is triggered");
   bad += compareManifests(root, mergeBase, changes, reported);
@@ -288,10 +307,10 @@ function runShip(root, opts) {
     const after = status === "D" ? null : git(root, ["show", `HEAD:${file}`]);
     if (after === null) {
       bad++;
-      console.log(`${file} adr-removed: an ADR is never deleted or renamed`);
+      console.log(`${shown(file)} adr-removed: an ADR is never deleted or renamed`);
     } else if (status === "T" || !appendOnly(before, after)) {
       bad++;
-      console.log(`${file} adr-rewritten: keep the original text and add a "## Revision" section`);
+      console.log(`${shown(file)} adr-rewritten: keep the original text and add a "## Revision" section`);
     }
   }
   if (bad) {

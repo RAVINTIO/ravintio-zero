@@ -319,9 +319,9 @@ Boot files are disposable build outputs. Every run regenerates `CLAUDE.md` from 
 
 `docs-rules.mjs` imports the sentence and passive functions of `prose-rules.mjs` (ADR-0410).
 
-The `check-reply-writing` hook also holds the rule `actor-pronoun`. It flags "I", "you", and "your" in a run reply. A run reply opens with `hh:mm` and a run prefix. The hook skips code and `>` lines. The rule lives in the hook, not in `prose-rules.mjs`, because documents keep the second person. The boot templates, the orchestrator skill, and the roadmap standards tell a reply to name each actor by role (ADR-0321).
+The `check-reply-writing` hook also holds the rule `actor-pronoun`. It flags "I", "you", and "your" in a run reply. A run reply opens with `hh:mm` and a run prefix. The hook skips code and `>` lines. The rule lives in the hook, not in `prose-rules.mjs` (ADR-0321).
 
-The `check-reply-writing` hook also holds the Ready check, which can block a stop. In a step session, when a reply claims `I-D Advance: Ready:`, the hook runs `initiative-ready.mjs --check`. The hook blocks the stop unless the check confirms the ready file (ADR-0390).
+The `check-reply-writing` hook also holds the Ready check, which can block a stop. In a step session, when a reply claims `I-D Advance: Ready:`, the hook runs `initiative-ready.mjs --check`. The hook blocks the stop unless the check confirms the ready file (ADR-0390). It also blocks a claim of an unconfirmed PR.
 
 `prose-check.mjs` has three commands. `check` reads the in-scope Markdown files, or the staged files, or one commit message. `update` lowers the baseline. `diff --base <ref>` fails when the baseline holds a higher count than it does at `<ref>`. The scope covers Markdown in these places:
 
@@ -369,7 +369,7 @@ The rules are on in a repo that holds `docs/manifest/manifest.schema.json`.
   - a change word
   - a long sentence
   - passive voice
-- **Ship.** `docs-check.mjs ship --base {ref}` fails a doc that an `update_when` glob triggers and the branch leaves alone. It also fails a rewrite of an ADR. An ADR grows only through a `## Revision` section.
+- **Ship.** `docs-check.mjs ship --base {ref}` fails a doc that an `update_when` glob triggers and the branch leaves alone. Trigger globs come from `HEAD`. It also fails a rewrite of an ADR. An ADR grows only through a `## Revision` section.
 - **Manifest guard.** The ship command compares each manifest that the branch edits with the merge base. It fails a base manifest that gains `mode: starter`. It also fails an edited manifest that is invalid. It prints a `weakened:` line for each removed `update_when` glob and each raised limit. The ship skill copies those lines into the PR body.
 - **Paragraph limit.** A manifest may set `limits.paragraph_words`. The check then fails a paragraph or list item over that many words. This doc sets 120.
 - **History words.** The check flags a history word, such as `used to`, `no longer`, and `formerly`, outside code spans.
