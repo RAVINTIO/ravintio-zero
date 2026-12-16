@@ -219,3 +219,7 @@ Complete: P4 (2026-12-16T03:37:18Z)
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | none |
+
+CI duration: 472s (run 49711605572, 2026-12-16T03:46:02Z)
+
+Tests run: full suite in CI passed on 7963a1a5 (2026-12-16T03:46:02Z)
