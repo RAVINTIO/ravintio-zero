@@ -122,8 +122,8 @@ Scope Lock (continuity): the change holds no run state.
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T04:48:49Z` |
-| End | |
-| Wall clock | |
+| End | `2026-12-16T05:28:41Z` |
+| Wall clock | `40` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -134,3 +134,7 @@ Scope Lock (continuity): the change holds no run state.
 - Rework: REQ-001: a failed split left a Bash shard empty and green (2026-12-16T04:51:59Z)
 - Docs edit pass: cycle 1 fixed one sentence each in ADR-0284 and the architecture overview, and two in the tests README.
 - OS gap: local macos, CI ubuntu, windows
+- Suite run: P3 ended (2026-12-16T05:27:00Z, 35 minutes)
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-26/6686f152-fdc1-426a-9ec1-09fbd7414009/tasks/b88muns10.output
+- Tests run: full suite: 703 passed, 0 failed (2026-12-16T05:28:41Z)
+- Complete: P3 (2026-12-16T05:28:41Z)
