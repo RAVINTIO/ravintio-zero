@@ -9,7 +9,8 @@
 #   RAVINTIO_REQUIRE_PWSH=1     fail the run when pwsh is missing (0000036 ADR-002)
 #   RAVINTIO_PREFLIGHT_ONLY=1   check for stray files, run no suite, and exit
 #   RAVINTIO_TEST_QUIET=1       hide PASS lines and banners, keep every failure and the summary
-#   RAVINTIO_SHARD=i/n          run only shard i of n of the suites (0000409 ADR-0284)
+#   RAVINTIO_SHARD=i/n          run only shard i of n of the suites (0000409 ADR-0284),
+#                               split by the weights in shard-weights.tsv (ADR-0413)
 #
 # Under the totals the runner lists each failed suite by file name, in quiet mode too (0000358).
 #
@@ -199,6 +200,8 @@ KNOWN_NON_SUITES=(
   "e2e/codex-setup-e2e.sh"                # on-demand Codex test with model calls, never run by the runner (0000640)
   "run-tests.sh"                           # this runner
   "run-tests.ps1"                          # the PowerShell-only runner (0000036 ADR-002)
+  "shard-weights.tsv"                      # suite seconds that run-tests.sh splits by (ADR-0413)
+  "shard-weights-windows.tsv"              # suite seconds that run-tests.ps1 splits by (ADR-0413)
   "test-gate-write-windows.mjs"            # called by test-gate-write-windows.sh
   "helpers/gate-write-harness.mjs"         # shared harness for the 0000164 gate-write suites
   "test-0000164-req-001-gate-write-outside-project.mjs"  # called by the req-001 .sh suite
@@ -280,9 +283,11 @@ fi
 
 # ── Shard (0000409) ───────────────────────────────────────────────────────────
 #
-# RAVINTIO_SHARD=i/n runs only shard i of n. Suites are numbered from 0 in run
-# order, feature suites then regression suites, and suite k runs when k mod n
-# is i - 1. CI runs each shard as its own job. Unset, every suite runs.
+# RAVINTIO_SHARD=i/n runs only shard i of n. CI runs each shard as its own job. Unset, every
+# suite runs. Suites are numbered from 0 in run order, feature suites then regression suites.
+# assign_shard places them from heaviest to lightest, each on the shard with the least total
+# (0000902 ADR-0413). With no weights file every suite weighs the same, so suite k runs in
+# shard k mod n plus 1.
 SHARD_I=1
 SHARD_N=1
 if [ -n "${RAVINTIO_SHARD:-}" ]; then
@@ -298,11 +303,35 @@ if [ -n "${RAVINTIO_SHARD:-}" ]; then
 fi
 SUITE_INDEX=0
 
+# assign_shard reads one suite path a line and prints the numbers of the suites in this shard.
+# A weights line is a suite name and whole seconds. "default" covers a suite with no line.
+assign_shard() {
+  awk -v wf="$SCRIPT_DIR/shard-weights.tsv" '
+    BEGIN {
+      dflt = 1
+      while ((getline line < wf) > 0) {
+        sub(/\r$/, "", line)
+        if (length(line) > 200 || split(line, f, /[ \t]+/) != 2) continue
+        if (f[1] !~ /^[A-Za-z0-9._-]+$/ || f[2] !~ /^[1-9][0-9]*$/ || length(f[2]) > 5) continue
+        if (f[1] == "default") dflt = f[2]; else weight[f[1]] = f[2]
+      }
+    }
+    { name = $0; sub(/.*\//, "", name); print ((name in weight) ? weight[name] : dflt), NR - 1 }
+  ' | LC_ALL=C sort -k1,1nr -k2,2n | awk -v n="$SHARD_N" -v want="$SHARD_I" '
+    {
+      best = 1
+      for (s = 2; s <= n; s++) if (load[s] + 0 < load[best] + 0) best = s
+      load[best] += $1
+      if (best == want) print $2
+    }'
+}
+
 # Returns 0 when the next suite in run order belongs to this shard.
 in_shard() {
   local k=$SUITE_INDEX
   SUITE_INDEX=$((SUITE_INDEX + 1))
-  [ $((k % SHARD_N)) -eq $((SHARD_I - 1)) ]
+  case "$SHARD_SUITES" in *" $k "*) return 0 ;; esac
+  return 1
 }
 
 HAVE_PWSH=0
@@ -406,6 +435,29 @@ if [ "$NAMED" -gt 0 ]; then
 else
   FEATURE_TESTS=("$SCRIPT_DIR"/test-*.sh "$SCRIPT_DIR"/test-*.ps1)
 fi
+REGRESSION_TESTS=()
+if [ "$NAMED" -gt 0 ]; then
+  REGRESSION_TESTS=(${NAMED_REGRESSION[@]+"${NAMED_REGRESSION[@]}"})
+else
+  for regression_test in "$REGRESSION_DIR"/test-*.sh "$REGRESSION_DIR"/test-*.ps1; do
+    [ -e "$regression_test" ] && REGRESSION_TESTS+=("$regression_test")
+  done
+fi
+
+ORDERED=()
+for suite in ${FEATURE_TESTS[@]+"${FEATURE_TESTS[@]}"} ${REGRESSION_TESTS[@]+"${REGRESSION_TESTS[@]}"}; do
+  [ -e "$suite" ] && ORDERED+=("$suite")
+done
+SHARD_SUITES=" "
+if [ "${#ORDERED[@]}" -gt 0 ]; then
+  # A failed split would leave the shard empty and green, so it stops the run.
+  if ! picked="$(printf '%s\n' "${ORDERED[@]}" | assign_shard)"; then
+    echo "The shard split failed"
+    exit 2
+  fi
+  SHARD_SUITES=" $(printf '%s' "$picked" | tr '\n' ' ') "
+fi
+
 for suite in ${FEATURE_TESTS[@]+"${FEATURE_TESTS[@]}"}; do
   [ -e "$suite" ] || continue
   in_shard || continue
@@ -419,15 +471,6 @@ REGRESSION_FAIL=0
 
 echo ""
 echo "=== Regression Suite ==="
-
-REGRESSION_TESTS=()
-if [ "$NAMED" -gt 0 ]; then
-  REGRESSION_TESTS=(${NAMED_REGRESSION[@]+"${NAMED_REGRESSION[@]}"})
-else
-  for regression_test in "$REGRESSION_DIR"/test-*.sh "$REGRESSION_DIR"/test-*.ps1; do
-    [ -e "$regression_test" ] && REGRESSION_TESTS+=("$regression_test")
-  done
-fi
 
 if [ "${#REGRESSION_TESTS[@]}" -eq 0 ]; then
   if [ "$NAMED" -gt 0 ]; then echo "  No regression suite named."; else echo "  No regression tests yet."; fi

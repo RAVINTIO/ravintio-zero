@@ -240,6 +240,9 @@ jobs:
   # RAVINTIO_REQUIRE_LANGFUSE a missing package folder fails the suite. Like
   # workflow-lint, it is deliberately NOT mirrored into the consumer template.
   eval-langfuse-client:
+    # A required check names this job, so a red run blocks a merge (0000902). The ruleset
+    # reads the name below. Change both together.
+    name: eval-langfuse-client
     if: github.event_name == 'pull_request' && github.event.action != 'closed'
     runs-on: ubuntu-latest
     permissions:

@@ -419,6 +419,7 @@ Every ADR is a file in `docs/adr/`, named `{NNNN}-{slug}.md`. The map `docs/adr/
 | [ADR-0407](adr/0407-chart-checks-are-standards-rules.md) | Chart checks are standards rules | accepted |
 | [ADR-0408](adr/0408-renumber-reports-what-it-skips-and-misses.md) | The renumber reports what it skips and misses | accepted |
 | [ADR-0412](adr/0412-check-only-component-docs-for-active-chart-links.md) | Check only component docs for active chart links | accepted |
+| [ADR-0413](adr/0413-split-ci-shards-by-suite-weight.md) | Split CI shards by suite weight | accepted |
 | [ADR-0411](adr/0411-name-the-iteration-log-apart-from-the-pr-changelog.md) | Name the iteration log apart from the PR changelog | accepted |
 | [ADR-0410](adr/0410-docs-check-imports-prose-sentence-rules.md) | The docs check imports the prose sentence rules | accepted |
 | [ADR-0409](adr/0409-forced-add-guard-skips-inert-quotes-in-gh-calls.md) | The forced-add guard skips inert quotes in gh pr and gh issue calls | accepted |
