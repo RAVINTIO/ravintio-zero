@@ -10,6 +10,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/eval-pack.sh"
 
 SCRIPT="${EVAL_RUN:-${EVAL_SCRIPTS:-$SCRIPT_DIR/../scripts}/eval-run.mjs}"
 PACKAGES="$(dirname "$SCRIPT")/eval-langfuse/node_modules/@langfuse/client/package.json"
@@ -35,6 +36,7 @@ REPO="$TMP_ROOT/repo"
 git init -q -b main "$REPO"
 echo seed > "$REPO/seed.txt"
 git -C "$REPO" add seed.txt
+seed_eval_pack "$REPO"
 git -C "$REPO" commit -q -m seed
 
 BRIEFS="$TMP_ROOT/briefs"

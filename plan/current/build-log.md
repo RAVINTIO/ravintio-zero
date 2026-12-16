@@ -76,4 +76,16 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `artifacts written inline: each is short and they cite each other` |
-
+- RED: U1 (2026-12-16T06:27:54Z)
+- GREEN: U1 (2026-12-16T06:30:45Z)
+- Done: U1 (content, inline, none, 2026-12-16T06:30:45Z)
+- Tests run: REQ-001: test-0000903-req-001-eval-clone-isolation.sh and the eval suites (2026-12-16T06:30:45Z)
+- Tests run: REQ-002: test-0000903-req-001-eval-clone-isolation.sh (2026-12-16T06:30:45Z)
+- Tests run: REQ-003: test-0000903-req-001-eval-clone-isolation.sh (2026-12-16T06:30:45Z)
+- Pin update: test-0000642-req-001-002-runner.sh: stub pack and --pass-env (2026-12-16T06:30:45Z)
+- Pin update: test-0000643-req-002-runner-options.sh: stub pack, --pass-env, default skill commit (2026-12-16T06:30:45Z)
+- Pin update: test-0000643-req-004-no-key.sh: stub pack and --pass-env (2026-12-16T06:30:45Z)
+- Pin update: test-0000643-req-007-rejected-upload.sh: stub pack (2026-12-16T06:30:45Z)
+- Pin update: test-0000734-req-001-eval-own-run.sh: stub pack and --pass-env (2026-12-16T06:30:45Z)
+- Pin update: run-tests.sh: helpers/eval-pack.sh joins the helper list (2026-12-16T06:30:45Z)
+- Lint: U1: prose-check, pack-facts --check, sync-installed --check, node --check: clean (2026-12-16T06:30:45Z)

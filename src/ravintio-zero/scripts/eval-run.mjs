@@ -4,7 +4,7 @@
  *
  * Usage: node eval-run.mjs --yes [--briefs dir] [--out dir] [--repo dir]
  *                          [--claude command] [--claude-args "args"] [--timeout seconds]
- *                          [--skill name] [--model name] [--ref ref]
+ *                          [--skill name] [--model name] [--ref ref] [--pass-env name]
  *                          [--langfuse] [--langfuse-module path]
  *
  * Each brief file in the briefs folder gets a fresh clone of the repo in {out}/{brief}/repo.
@@ -16,6 +16,8 @@
  *   - after a removal, main is the only local branch and points at that commit
  *   - it removes the origin remote, so the brief has no route back to the source repo
  *   - it clears the reflog, which names the source path
+ *   - it runs the clone's ravintio-zero/setup.sh claude-code and commits what setup changes (0000903)
+ *   - it checks that the installed skill under test starts with the text of the clone's source skill
  *   - it writes .claude/settings.local.json: the sandbox on, no start without it, no network domain,
  *     no web tool, and file edits accepted inside the clone only
  * It runs `claude -p {prompt} --output-format json` there. It adds `--model {name}` when --model is
@@ -27,10 +29,15 @@
  * when the ref does not exist, the runner cannot prepare the clone, the command exits non-zero or
  * times out, or the brief created no run folder.
  *
+ * Setup and each command lead their own process group. The runner stops the group when the leader
+ * exits, when the time limit ends, and on SIGINT or SIGTERM. It reads results after that. A process
+ * that starts a new session leaves the group.
+ *
  * Options:
  *   --skill   the skill under test, default ravintio-orchestrator. It names the skill commit.
  *   --model   a label for the results, default "default". It also goes to claude as --model.
  *   --ref     the commit, branch, or tag to check out in each clone, default HEAD.
+ *   --pass-env         the name of one more variable for setup and the command. Repeat it for more.
  *   --langfuse         report the results to Langfuse after the table prints.
  *   --langfuse-module  a path to the Langfuse client module, in place of the langfuse package.
  *
@@ -58,12 +65,17 @@
  * a file you trust. Without it, the packages load from eval-langfuse/node_modules only.
  *
  * The suite runs locally on request and never in CI. The runner reads and writes no credential
- * of its own. The command gets a copy of the environment without any LANGFUSE_, RAVINTIO_INITIATIVE_,
- * or RAVINTIO_STEP_ variable, without GH_TOKEN, GITHUB_TOKEN, NPM_TOKEN, or SSH_AUTH_SOCK, and
- * without an OTEL_ variable that holds a key. The runner also drops the git location variables,
- * such as GIT_DIR, from its own environment. So it uses the maintainer's own login. It runs as
- * the same user, so it could still read the parent process or the Langfuse .env file. The output
- * scrub is a second layer. It matches the exact key text, so it does not cover an encoded key.
+ * of its own. Setup and the command get only these variables:
+ *   - the shell basics, such as HOME, PATH, and TMPDIR, the LC_ variables, and the proxy variables
+ *   - the ANTHROPIC_ and CLAUDE_ variables and XDG_CONFIG_HOME, so the maintainer's login works
+ *   - the AWS_ variables with CLAUDE_CODE_USE_BEDROCK, the GOOGLE_ variables with CLAUDE_CODE_USE_VERTEX
+ *   - each OTEL_ variable that holds no Langfuse key
+ *   - each name that --pass-env gives. It refuses a LANGFUSE_, RAVINTIO_INITIATIVE_, RAVINTIO_STEP_,
+ *     push token, SSH agent, or git location name.
+ * The runner also drops the git location variables, such as GIT_DIR, from its own environment. The
+ * command runs as the same user, so it could still read the parent process or the Langfuse .env
+ * file. The output scrub is a second layer. It matches the exact key text, so it does not cover an
+ * encoded key.
  *
  * Exit codes:
  *   0 - every brief got a score, a failed run included
@@ -75,7 +87,7 @@
  * Node.js built-ins only. The Langfuse client loads on request.
  */
 
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
@@ -99,6 +111,17 @@ const RUN_STATE = [
   "plan/current", "plan/current-initiative", "plan/.orchestrator-active", "plan/.orchestrator-ack",
   "plan/.run-mode", "plan/.run-speed", "plan/.feature-id",
 ];
+// The variables that setup and a command get. Every other variable stays with the runner.
+const PASSED_NAMES = [
+  "HOME", "PATH", "USER", "LOGNAME", "SHELL", "TERM", "TMPDIR", "TZ", "LANG", "XDG_CONFIG_HOME",
+  "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATHEXT", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "PROGRAMFILES",
+  "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "no_proxy", "all_proxy",
+  "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR",
+];
+const PASSED_PREFIXES = ["LC_", "ANTHROPIC_", "CLAUDE_"];
+const BUFFER_LIMIT = 256 * 1024 * 1024;
+// The wait for a stopped group to end, and for its pipes to close.
+const STOP_WAIT_MS = 2000;
 // Variables that tie a child to the run that started the runner.
 const DROPPED_PREFIXES = ["LANGFUSE_", "RAVINTIO_INITIATIVE_", "RAVINTIO_STEP_"];
 // A brief has no remote, so it needs no push token and no SSH agent.
@@ -149,10 +172,11 @@ function parseArgs(argv) {
     ref: DEFAULT_REF,
     langfuse: false,
     langfuseModule: undefined,
+    passEnv: [],
   };
   const valueFlags = [
     "--briefs", "--out", "--repo", "--claude", "--claude-args", "--timeout",
-    "--skill", "--model", "--ref", "--langfuse-module",
+    "--skill", "--model", "--ref", "--langfuse-module", "--pass-env",
   ];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -165,6 +189,7 @@ function parseArgs(argv) {
       if (value === undefined) refuse(`${arg} needs a value`);
       if (arg === "--claude-args") opts.claudeArgs = value.split(/\s+/).filter(Boolean);
       else if (arg === "--timeout") opts.timeout = Number(value);
+      else if (arg === "--pass-env") opts.passEnv.push(passableName(value));
       else if (arg === "--langfuse-module") opts.langfuseModule = resolve(value);
       else {
         if (arg === "--model") opts.modelGiven = true;
@@ -177,6 +202,16 @@ function parseArgs(argv) {
   if (!Number.isFinite(opts.timeout) || opts.timeout <= 0) refuse("--timeout needs a positive number of seconds");
   if (opts.ref.startsWith("-")) refuse("--ref needs a ref name, not an option");
   return opts;
+}
+
+// Returns a name that --pass-env may add, or refuses. Windows ignores letter case, so the check does too.
+function passableName(name) {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) refuse("--pass-env needs a variable name");
+  const upper = name.toUpperCase();
+  if (DROPPED_NAMES.includes(upper) || GIT_LOCATION_NAMES.includes(upper) || DROPPED_PREFIXES.some((prefix) => upper.startsWith(prefix))) {
+    refuse(`--pass-env never passes ${name}`);
+  }
+  return name;
 }
 
 export function scoreFromBreaches(breaches) {
@@ -238,21 +273,44 @@ function findRunFolder(repo, before, inherited) {
 const git = (clone, ...args) => spawnSync("git", ["-C", clone, ...args], { encoding: "utf8" });
 const lstatOrNull = (path) => lstatSync(path, { throwIfNoEntry: false }) ?? null;
 
-// Removes the inherited run state and commits the removal. main then becomes the only local branch,
-// so a brief that switches branch finds no run state. Returns false if any step fails.
-function clearRunState(clone) {
-  if (git(clone, "rm", "-r", "-q", "--ignore-unmatch", "--", ...RUN_STATE).status !== 0) return false;
-  if (git(clone, "diff", "--cached", "--quiet").status !== 0) {
-    const commit = git(clone, "-c", "user.name=ravintio-eval", "-c", "user.email=eval@localhost", "-c", "commit.gpgsign=false",
-      "-c", "core.hooksPath=/dev/null", "commit", "-q", "--no-verify", "-m", "eval: clear inherited run state");
-    if (commit.status !== 0) return false;
-    const heads = git(clone, "for-each-ref", "--format=%(refname:short)", "refs/heads").stdout.split("\n").filter(Boolean);
-    for (const head of heads.filter((name) => name !== "main")) {
-      if (git(clone, "branch", "-q", "-D", head).status !== 0) return false;
-    }
-    if (git(clone, "branch", "-q", "-f", "main", "HEAD").status !== 0) return false;
+// Commits what the runner or setup changed. main then becomes the only local branch, so a brief that
+// switches branch finds the same files. Returns false if any step fails.
+function commitPreparation(clone) {
+  if (git(clone, "add", "-A").status !== 0) return false;
+  if (git(clone, "diff", "--cached", "--quiet").status === 0) return true;
+  const commit = git(clone, "-c", "user.name=ravintio-eval", "-c", "user.email=eval@localhost", "-c", "commit.gpgsign=false",
+    "-c", "core.hooksPath=/dev/null", "commit", "-q", "--no-verify", "-m", "eval: prepare the clone");
+  if (commit.status !== 0) return false;
+  const heads = git(clone, "for-each-ref", "--format=%(refname:short)", "refs/heads").stdout.split("\n").filter(Boolean);
+  for (const head of heads.filter((name) => name !== "main")) {
+    if (git(clone, "branch", "-q", "-D", head).status !== 0) return false;
   }
-  return RUN_STATE.every((path) => lstatOrNull(join(clone, path)) === null);
+  return git(clone, "branch", "-q", "-f", "main", "HEAD").status === 0;
+}
+
+// Removes the inherited run state from the index and the clone.
+const removeRunState = (clone) => git(clone, "rm", "-r", "-q", "--ignore-unmatch", "--", ...RUN_STATE).status === 0;
+const runStateGone = (clone) => RUN_STATE.every((path) => lstatOrNull(join(clone, path)) === null);
+
+// Setup writes into .claude, so a link or a file there stops the run before setup starts.
+function plainSettingsFolder(clone) {
+  const folder = lstatOrNull(join(clone, ".claude"));
+  return !folder || folder.isDirectory();
+}
+
+// Runs the clone's own setup, so the installed skills and hooks come from the ref. Returns a failure note or null.
+async function installPack(clone, opts) {
+  if (!lstatOrNull(join(clone, "ravintio-zero", "setup.sh"))?.isFile()) return "no pack setup";
+  const ran = await runGroup("bash", ["ravintio-zero/setup.sh", "claude-code"], { cwd: clone, env: childEnvironment(opts), timeout: opts.timeout * 1000 });
+  return ran.error || ran.timedOut || ran.status !== 0 ? "pack setup failed" : null;
+}
+
+// True when the installed skill starts with the source text. Setup appends override blocks after it.
+function skillInstalled(clone, skill) {
+  const read = (path) => (lstatOrNull(path)?.isFile() ? readFileSync(path, "utf8") : null);
+  const source = read(join(clone, "ravintio-zero", "skills", skill, "SKILL.md"));
+  const installed = read(join(clone, ".claude", "skills", skill, "SKILL.md"));
+  return source !== null && installed !== null && installed.startsWith(source);
 }
 
 // Writes the sandbox and permission settings into the clone. It writes nothing through a symlink.
@@ -268,9 +326,14 @@ function writeSettings(clone) {
 }
 
 // Prepares a checked-out clone for a brief. Returns a failure note, or null when the clone is ready.
-function prepareClone(clone) {
-  if (!clearRunState(clone)) return "cannot clear run state";
+async function prepareClone(clone, opts) {
+  if (!removeRunState(clone)) return "cannot clear run state";
   if (git(clone, "remote", "remove", "origin").status !== 0) return "cannot remove origin";
+  if (!plainSettingsFolder(clone)) return "unsafe clone settings path";
+  const problem = await installPack(clone, opts);
+  if (problem) return problem;
+  if (!commitPreparation(clone) || !runStateGone(clone)) return "cannot clear run state";
+  if (!skillInstalled(clone, opts.skill)) return "skill not installed from ref";
   // The clone entry in the reflog names the source path.
   if (git(clone, "reflog", "expire", "--expire=now", "--all").status !== 0) return "cannot clear the reflog";
   if (!writeSettings(clone)) return "unsafe clone settings path";
@@ -353,14 +416,98 @@ function scrubKeys(text) {
   return result;
 }
 
-// The command needs no Langfuse setting and belongs to no initiative step, so the child gets none of
-// those variables. It keeps its own OpenTelemetry settings, except one that holds a key.
-function childEnvironment() {
+// Setup and the command get the listed variables only. An OTEL_ variable that holds a key stays out.
+function childEnvironment(opts) {
   const [publicKey, secretKey] = KEY_VARIABLES.map((name) => process.env[name]);
   const secrets = [publicKey, secretKey].filter(Boolean);
   if (publicKey && secretKey) secrets.push(Buffer.from(`${publicKey}:${secretKey}`).toString("base64"));
-  return Object.fromEntries(Object.entries(process.env).filter(([name, value]) =>
-    !DROPPED_NAMES.includes(name) && !DROPPED_PREFIXES.some((prefix) => name.startsWith(prefix)) && !(name.startsWith("OTEL_") && secrets.some((secret) => value.includes(secret)))));
+  const prefixes = [...PASSED_PREFIXES];
+  if (process.env.CLAUDE_CODE_USE_BEDROCK) prefixes.push("AWS_");
+  const names = [...PASSED_NAMES, ...opts.passEnv];
+  if (process.env.CLAUDE_CODE_USE_VERTEX) {
+    prefixes.push("GOOGLE_");
+    names.push("CLOUD_ML_REGION");
+  }
+  const fold = process.platform === "win32" ? (name) => name.toUpperCase() : (name) => name;
+  const listed = new Set(names.map(fold));
+  return Object.fromEntries(Object.entries(process.env).filter(([name, value]) => {
+    if (listed.has(fold(name)) || prefixes.some((prefix) => fold(name).startsWith(prefix))) return true;
+    return name.startsWith("OTEL_") && !secrets.some((secret) => value.includes(secret));
+  }));
+}
+
+// The leaders of the process groups that still run.
+const groups = new Set();
+
+// Stops a child and every process in its group. Windows has no process group, so only the child stops there.
+function stopGroup(child) {
+  try {
+    if (process.platform === "win32") child.kill("SIGKILL");
+    else process.kill(-child.pid, "SIGKILL");
+  } catch {
+    // The group has already ended.
+  }
+}
+
+// Waits until no process of the group is left, for a short time at most.
+async function groupEnded(pid) {
+  if (process.platform === "win32") return;
+  for (const end = Date.now() + STOP_WAIT_MS; Date.now() < end; ) {
+    try {
+      process.kill(-pid, 0);
+    } catch {
+      return;
+    }
+    await new Promise((done) => setTimeout(done, 20));
+  }
+}
+
+// Runs a command as the leader of its own process group, and stops the group before it returns.
+function runGroup(command, args, { cwd, env, timeout }) {
+  return new Promise((done) => {
+    const child = spawn(command, args, { cwd, env, detached: process.platform !== "win32" });
+    const output = { stdout: [], stderr: [] };
+    let size = 0;
+    let timedOut = false;
+    let error = null;
+    let drain = null;
+    groups.add(child);
+    const limit = setTimeout(() => {
+      timedOut = true;
+      stopGroup(child);
+    }, timeout);
+    for (const name of ["stdout", "stderr"]) {
+      child[name].on("data", (chunk) => {
+        size += chunk.length;
+        if (size <= BUFFER_LIMIT) output[name].push(chunk);
+        else {
+          error = new Error("too much output");
+          stopGroup(child);
+        }
+      });
+    }
+    child.stdin.on("error", () => {});
+    child.stdin.end();
+    child.on("error", (err) => {
+      error = err;
+    });
+    child.on("exit", () => {
+      stopGroup(child);
+      // A process that left the group could hold a pipe open.
+      drain = setTimeout(() => {
+        child.stdout.destroy();
+        child.stderr.destroy();
+      }, STOP_WAIT_MS);
+    });
+    child.on("close", async (status) => {
+      clearTimeout(limit);
+      clearTimeout(drain);
+      if (child.pid) await groupEnded(child.pid);
+      groups.delete(child);
+      const text = (name) => Buffer.concat(output[name]).toString("utf8");
+      done({ status, error, timedOut, stdout: text("stdout"), stderr: text("stderr") });
+    });
+  });
 }
 
 function skillCommitOf(clone, skill) {
@@ -372,7 +519,7 @@ function skillCommitOf(clone, skill) {
 }
 
 // Returns the row items and the skill commit of the clone. The commit is null when the clone has none.
-function runBrief(brief, opts, repoRoot) {
+async function runBrief(brief, opts, repoRoot) {
   const dir = join(opts.out, brief.name);
   const clone = join(dir, "repo");
   const fail = (note, skillCommit = null) => ({ score: 0, note, ...EMPTY_ITEMS, skillCommit });
@@ -390,22 +537,16 @@ function runBrief(brief, opts, repoRoot) {
   if (checkout.status !== 0) return fail("ref not found");
   const skillCommit = skillCommitOf(clone, opts.skill);
   const inherited = new Set(buildLogsIn(clone));
-  const problem = prepareClone(clone);
+  const problem = await prepareClone(clone, opts);
   if (problem) return fail(problem, skillCommit);
   const before = archiveNames(clone);
   const prompt = PREAMBLE + readFileSync(brief.path, "utf8");
   const args = ["-p", prompt, "--output-format", "json", ...(opts.modelGiven ? ["--model", opts.model] : []),
     "--settings", JSON.stringify(BRIEF_SETTINGS), "--strict-mcp-config", "--setting-sources", "project,local", ...opts.claudeArgs];
-  const childEnv = childEnvironment();
-  const ran = spawnSync(opts.claude, args, {
-    cwd: clone,
-    env: childEnv,
-    encoding: "utf8",
-    timeout: opts.timeout * 1000,
-    maxBuffer: 256 * 1024 * 1024,
-  });
-  writeOutput(join(dir, "claude-output.txt"), scrubKeys(`${ran.stdout || ""}${ran.stderr || ""}`));
-  if (ran.error) return fail(ran.error.code === "ETIMEDOUT" ? "timed out" : "command failed to start", skillCommit);
+  const ran = await runGroup(opts.claude, args, { cwd: clone, env: childEnvironment(opts), timeout: opts.timeout * 1000 });
+  writeOutput(join(dir, "claude-output.txt"), scrubKeys(`${ran.stdout}${ran.stderr}`));
+  if (ran.timedOut) return fail("timed out", skillCommit);
+  if (ran.error) return fail("command failed to start", skillCommit);
   if (ran.status !== 0) return fail(`command exited ${ran.status}`, skillCommit);
   const runFolder = findRunFolder(clone, before, inherited);
   if (!runFolder) return fail("no run folder", skillCommit);
@@ -457,12 +598,20 @@ async function main() {
     refuse(`cannot write ${opts.out}: ${err.message}`, 1);
   }
 
+  // A detached group gets no terminal signal, so the runner passes the stop on.
+  for (const signal of ["SIGINT", "SIGTERM"]) {
+    process.on(signal, () => {
+      for (const child of groups) stopGroup(child);
+      process.exit(1);
+    });
+  }
   let skillCommit = null;
-  const rows = briefs.map((brief) => {
-    const { skillCommit: commit, ...row } = runBrief(brief, opts, repoRoot);
+  const rows = [];
+  for (const brief of briefs) {
+    const { skillCommit: commit, ...row } = await runBrief(brief, opts, repoRoot);
     if (skillCommit === null) skillCommit = commit;
-    return { name: brief.name, ...row };
-  });
+    rows.push({ name: brief.name, ...row });
+  }
   const table = [
     "| Brief | Score | Result |",
     "|-------|-------|--------|",
