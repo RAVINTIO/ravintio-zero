@@ -131,3 +131,12 @@ Tests run: REQ-004: test-0000901-req-001-005-suite-fixes.sh and the edited suite
 Tests run: REQ-005: test-0000901-req-001-005-suite-fixes.sh and the edited suites (2026-12-16T02:54:15Z)
 
 Lint: U-1: sync-installed, pack-facts, and prose-check: clean (2026-12-16T02:54:15Z)
+- RED: U-2 (2026-12-16T02:54:30Z)
+- GREEN: U-2 (2026-12-16T02:56:01Z)
+- Done: U-2 (content, inline, none, 2026-12-16T02:56:01Z)
+
+Tests run: REQ-006: test-0000901-req-006-scan-record-causes.sh and the scan suites (2026-12-16T02:56:02Z)
+
+Rework: REQ-001: the brand guard rejected a push, so the suite now reads the retired name from the rename suite (2026-12-16T02:56:02Z)
+
+Lint: U-2: sync-installed, pack-facts, and prose-check: clean (2026-12-16T02:56:02Z)
