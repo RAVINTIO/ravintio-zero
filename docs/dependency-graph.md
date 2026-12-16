@@ -100,7 +100,7 @@ graph TD
 
 **Every enforcement hook imports `read-stdin.mjs`.** All eight hooks share the one module. Setup copies `hooks/enforcement/` as a unit, so the import always resolves.
 
-**`gate-write.mjs` and `docs-check.mjs` share `docs-rules.mjs`.** The module parses doc manifests and holds each content rule.
+**`gate-write.mjs` and `docs-check.mjs` share `docs-rules.mjs`.** The module parses doc manifests and holds each content rule. `docs-check.mjs ship` reads the trigger manifests at `HEAD` through `git`.
 
 **`docs-rules.mjs` imports `prose-rules.mjs`.** The docs check and the prose check use one sentence splitter, one word limit function, and one passive function (ADR-0410).
 
@@ -110,7 +110,7 @@ graph TD
 
 **`scratch-repo.sh` sources `git-isolation.sh`.** The helper builds a scratch repo in the suite scratch folder and shares the runner's git config isolation (ADR-0409).
 
-**`check-reply-writing.mjs` runs `initiative-ready.mjs`.** In a step session, a reply can claim `I-D Advance: Ready:`. The hook then starts the project root's copy of the script as a Node child process.
+**`check-reply-writing.mjs` runs `initiative-ready.mjs`.** In a step session, a reply can claim `I-D Advance: Ready:`. The hook then starts the project root's copy of the script as a Node child process. It compares the PR number that the script prints with each PR number on the claim line.
 
 **Two components make network calls, both on request.** `merge-guard` runs `gh pr view` to read a PR base before a merge. `initiative-run.mjs` starts `claude`, `gh`, and `git` child processes, and runs `merge-queue.mjs`, which calls `gh` and runs `git ls-tree` on the PR head. The queue stops before the merge when the head holds `plan/current/` or no archived build report. No other hook or script makes an outbound network call. `node` is the only dependency of the pack itself.
 
