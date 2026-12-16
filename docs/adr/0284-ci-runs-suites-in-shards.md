@@ -47,4 +47,4 @@ Both runners read `RAVINTIO_SHARD=i/n` and run suite k when `k mod n` equals `i 
 
 ## Revision
 
-ADR-0413 changes how a runner picks the suites of a shard. It uses suite weights instead of `k mod n`.
+ADR-0413 replaces the `k mod n` pick with a split by suite weight.
