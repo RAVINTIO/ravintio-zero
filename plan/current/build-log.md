@@ -140,3 +140,8 @@ Tests run: REQ-006: test-0000901-req-006-scan-record-causes.sh and the scan suit
 Rework: REQ-001: the brand guard rejected a push, so the suite now reads the retired name from the rename suite (2026-12-16T02:56:02Z)
 
 Lint: U-2: sync-installed, pack-facts, and prose-check: clean (2026-12-16T02:56:02Z)
+- RED: U-3 (docs, 2026-12-16T02:56:18Z)
+- GREEN: U-3 (docs, 2026-12-16T02:56:18Z)
+- Done: U-3 (docs, inline, none, 2026-12-16T02:56:18Z)
+
+Lint: U-3: prose-check: clean (2026-12-16T02:56:19Z)
