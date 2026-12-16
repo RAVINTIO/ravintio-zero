@@ -107,8 +107,8 @@ Complete: P1 (2026-12-16T02:48:10Z)
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T02:49:40Z` |
-| End | `{{end}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-16T03:34:23Z` |
+| Wall clock | `44` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -147,3 +147,18 @@ Lint: U-2: sync-installed, pack-facts, and prose-check: clean (2026-12-16T02:56:
 Lint: U-3: prose-check: clean (2026-12-16T02:56:19Z)
 
 Pin update: how-zero-works-trace.tsv: step 6 of how Zero works changed (2026-12-16T02:57:06Z)
+
+Suite run: baseline ended (2026-12-16T03:20:55Z, 36 minutes)
+
+Suite output: `/private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-25/d43e5002-a394-42f3-b950-9c0d4117f93a/tasks/b57nrb8ei.output`
+
+Tests run: full suite: 699 passed, 1 failed (2026-12-16T03:34:23Z)
+
+Rework: REQ-003: the guard suite piped into `grep -q` under `pipefail`, which the style suite rejects (2026-12-16T03:34:23Z)
+
+Tests run: REQ-003: test-0000901-req-001-005-suite-fixes.sh and test-0000639-req-001-grep-q-pipefail-style.sh (2026-12-16T03:34:23Z)
+
+Deviation: the baseline output folder sits under `/tmp`, because `gate-write` blocks a worktree path before a design exists.
+
+Complete: P2 (2026-12-16T03:34:23Z)
+

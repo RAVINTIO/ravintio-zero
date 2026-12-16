@@ -45,7 +45,7 @@ suites_matching() {
   for f in "$1"/*.sh; do
     [ -f "$f" ] || continue
     [ "$(basename "$f")" = "$(basename "$0")" ] && continue
-    grep -v "^assert_" "$f" | grep -Eq -- "$2" && printf '%s\n' "$(basename "$f")"
+    [ -z "$(grep -v "^assert_" "$f" | grep -E -- "$2")" ] || printf '%s\n' "$(basename "$f")"
   done
   return 0
 }
