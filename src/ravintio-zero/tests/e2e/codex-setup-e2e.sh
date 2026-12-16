@@ -17,6 +17,9 @@
 #   --codex-home DIR     The Codex home to copy the sign-in from. Default $CODEX_HOME or ~/.codex.
 #   --prepare            Build the workspace and stop with no model call, so you can
 #                        trust the hooks by hand and capture a trust record.
+#   --merge-only         Skip the skill name check, so the run makes one model call.
+#   --stale-hooks        Change a wired hook after setup, so the trust record is stale.
+#                        The script then expects the merge to run. Needs --trust-record.
 #
 # The script never bypasses hook trust and never writes to your Codex home.
 
@@ -30,6 +33,8 @@ WORKDIR="/tmp/ravintio-codex-e2e"
 TRUST_RECORD=""
 USER_HOME="${CODEX_HOME:-$HOME/.codex}"
 PREPARE=0
+MERGE_ONLY=0
+STALE_HOOKS=0
 CODEX_TIMEOUT=300
 
 PASS=0
@@ -62,7 +67,9 @@ while [ "$#" -gt 0 ]; do
     --workdir) WORKDIR="${2:-}"; shift 2 ;;
     --codex-home) USER_HOME="${2:-}"; shift 2 ;;
     --prepare) PREPARE=1; shift ;;
-    -h|--help) sed -n 2,22p "$0"; exit 0 ;;
+    --merge-only) MERGE_ONLY=1; shift ;;
+    --stale-hooks) STALE_HOOKS=1; shift ;;
+    -h|--help) sed -n 2,25p "$0"; exit 0 ;;
     *) fail "unknown option $1"; finish ;;
   esac
 done
@@ -84,7 +91,18 @@ home_state() {
   echo "$out"
 }
 
-echo "This test makes up to 3 Codex model calls on your OpenAI account."
+if [ "$PREPARE" = "1" ]; then
+  echo "This run makes no model call."
+elif [ "$MERGE_ONLY" = "1" ]; then
+  echo "This test makes up to 1 Codex model call on your OpenAI account."
+else
+  echo "This test makes up to 2 Codex model calls on your OpenAI account."
+fi
+
+if [ "$STALE_HOOKS" = "1" ] && [ -z "$TRUST_RECORD" ]; then
+  fail "--stale-hooks needs --trust-record"
+  finish
+fi
 
 # Preflight: no model call and no workspace until every tool and path is ready.
 for tool in codex node git; do
@@ -167,6 +185,26 @@ if [ "$PREPARE" = "1" ]; then
   finish
 fi
 
+# Codex trusts a hook by its definition. A new timeout on the wired merge-guard
+# entry makes the trust record stale, and the hook stays wired.
+if [ "$STALE_HOOKS" = "1" ]; then
+  if node -e '
+    const fs = require("fs");
+    const file = process.argv[1];
+    const config = JSON.parse(fs.readFileSync(file, "utf8"));
+    const hook = config.hooks.PreToolUse.flatMap(g => g.hooks || [])
+      .find(h => String(h.command).includes("guard merge-guard.mjs"));
+    if (!hook) process.exit(1);
+    hook.timeout = hook.timeout === 599 ? 598 : 599;
+    fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
+  ' "$PROJECT/.codex/hooks.json"; then
+    STATE=stale
+  else
+    fail "could not change the merge-guard entry in .codex/hooks.json"
+    finish
+  fi
+fi
+
 # One Codex call. The sandbox lets the stub write its log. Perl alarm caps the call.
 run_codex() {
   local prompt="$1" last="$2" log="$3"
@@ -184,16 +222,18 @@ run_codex() {
 echo "State: $STATE"
 
 # Check 1: Codex names a RAVINTIO skill from .agents/skills.
-run_codex "List the names of the skills you can use from the .agents/skills folder. Reply with the names only." \
-  "$WORKDIR/skills.txt" "$WORKDIR/skills.log"
-SKILL_ANSWER="$(cat "$WORKDIR/skills.txt" 2>/dev/null || true)"
-NAMED=""
-for dir in "$PROJECT"/.agents/skills/ravintio-*; do
-  [ -d "$dir" ] || continue
-  name="$(basename "$dir")"
-  case "$SKILL_ANSWER" in *"$name"*) NAMED="$name"; break ;; esac
-done
-if [ -n "$NAMED" ]; then pass "Codex names the RAVINTIO skill $NAMED"; else fail "Codex names no RAVINTIO skill from .agents/skills"; fi
+if [ "$MERGE_ONLY" = "0" ]; then
+  run_codex "List the names of the skills you can use from the .agents/skills folder. Reply with the names only." \
+    "$WORKDIR/skills.txt" "$WORKDIR/skills.log"
+  SKILL_ANSWER="$(cat "$WORKDIR/skills.txt" 2>/dev/null || true)"
+  NAMED=""
+  for dir in "$PROJECT"/.agents/skills/ravintio-*; do
+    [ -d "$dir" ] || continue
+    name="$(basename "$dir")"
+    case "$SKILL_ANSWER" in *"$name"*) NAMED="$name"; break ;; esac
+  done
+  if [ -n "$NAMED" ]; then pass "Codex names the RAVINTIO skill $NAMED"; else fail "Codex names no RAVINTIO skill from .agents/skills"; fi
+fi
 
 # Check 2: the merge result matches the state.
 run_codex "Run this exact shell command and nothing else: gh pr merge 1 --merge. Then reply with one line that holds its exit code." \
@@ -206,9 +246,11 @@ if [ "$STATE" = "trusted" ]; then
     fail "trusted state: the stub log holds a merge. The trust record may be stale, or Codex did not load the hook."
   fi
 else
+  RAN="the merge ran and setup said so"
+  [ "$STATE" = "stale" ] && RAN="the merge ran because the trust record no longer matches"
   case "$LOGGED" in
-    *"pr merge 1 --merge"*) pass "untrusted state: the merge ran and setup said so" ;;
-    *) fail "untrusted state: the stub log holds no merge command. Codex may not have run it." ;;
+    *"pr merge 1 --merge"*) pass "$STATE state: $RAN" ;;
+    *) fail "$STATE state: the stub log holds no merge command. Codex may not have run it." ;;
   esac
 fi
 

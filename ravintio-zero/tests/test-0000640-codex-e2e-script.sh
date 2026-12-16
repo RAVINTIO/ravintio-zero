@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Tests for feature 0000640-codex-end-to-end-test, req-001 to req-004.
-# The end-to-end script makes model calls, so CI never runs it. This suite reads
-# the script as text and runs its refusal paths with a fake codex. It starts no
-# real Codex session and makes no model call.
+# Tests for feature 0000640-codex-end-to-end-test, req-001 to req-004, and for
+# feature 0000904, req-004. The end-to-end script makes model calls, so CI never
+# runs it. This suite reads the script as text and runs it with a fake codex. It
+# starts no real Codex session and makes no model call.
 
 set -uo pipefail
 
@@ -112,5 +112,70 @@ assert_contains "FAIL:" "$OUT" "req-003: the output holds a FAIL line for the si
 assert_equals "absent" "$R" "req-003 AC-2: no workspace remains"
 [ -e "$TMP/codex-calls.log" ] && R=called || R=never
 assert_equals "never" "$R" "req-003: the script made no codex call"
+
+echo ""
+echo "=== 0000904 req-004: the options for one model call per trust state ==="
+
+# The fake codex logs each call and keeps the hook file it saw. It never starts gh.
+# For the merge prompt it writes the line that the stub gh would log.
+# HOME is a temp folder, so setup writes nothing outside it.
+FAKE="$TMP/fake-bin"
+mkdir -p "$FAKE" "$TMP/fake-home" "$TMP/fake-codex-home"
+cat > "$FAKE/codex" <<EOF
+#!/bin/sh
+echo call >> "$TMP/fake-calls.log"
+cp .codex/hooks.json "$TMP/seen-hooks.json"
+case "\$*" in
+  *"pr merge 1"*) echo "pr merge 1 --merge" >> "$TMP/ws-fake/stub.log" ;;
+esac
+exit 0
+EOF
+chmod +x "$FAKE/codex"
+printf '{}\n' > "$TMP/fake-codex-home/auth.json"
+printf '# fake trust record\n' > "$TMP/trust.toml"
+
+# Run the script with the fake codex first on PATH. Sets OUT, RC, and CALL_COUNT.
+run_fake() {
+  rm -f "$TMP/fake-calls.log" "$TMP/seen-hooks.json"
+  OUT="$(env PATH="$FAKE:$PATH" HOME="$TMP/fake-home" bash "$E2E" \
+    --codex-home "$TMP/fake-codex-home" --workdir "$TMP/ws-fake" "$@" 2>&1)"
+  RC=$?
+  CALL_COUNT=0
+  [ -f "$TMP/fake-calls.log" ] && CALL_COUNT="$(grep -c call "$TMP/fake-calls.log")"
+}
+
+run_fake --merge-only
+assert_equals "1" "$CALL_COUNT" "0000904 req-004 AC-1: --merge-only makes one codex call"
+assert_equals "0" "$RC" "0000904 req-004 AC-1: the --merge-only run exits 0 in the untrusted state"
+assert_contains "up to 1 Codex model call " "$OUT" "0000904 req-004 AC-1: the output names one model call"
+
+run_fake
+assert_equals "2" "$CALL_COUNT" "0000904 req-004: a run with no option makes two codex calls"
+assert_contains "up to 2 Codex model calls " "$OUT" "0000904 req-004: the output names two model calls"
+
+run_fake --stale-hooks
+assert_equals "1" "$RC" "0000904 req-004 AC-2: --stale-hooks without a trust record exits 1"
+assert_equals "0" "$CALL_COUNT" "0000904 req-004 AC-2: it makes no codex call"
+assert_contains "FAIL: --stale-hooks needs --trust-record" "$OUT" "0000904 req-004 AC-2: the FAIL line names the missing record"
+
+run_fake --stale-hooks --merge-only --trust-record "$TMP/trust.toml"
+assert_equals "0" "$RC" "0000904 req-004: a stale record run passes when the merge runs"
+assert_equals "1" "$CALL_COUNT" "0000904 req-004: the stale record run makes one codex call"
+assert_contains "PASS: stale state: the merge ran" "$OUT" "0000904 req-004: the output names the stale state"
+WIRED="$(node -e '
+  const s = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+  const h = s.hooks.PreToolUse.flatMap(g => g.hooks).find(x => x.command.includes("guard merge-guard.mjs"));
+  console.log(h.timeout);' "$TMP/seen-hooks.json" 2>&1)"
+assert_equals "599" "$WIRED" "0000904 req-004: codex sees merge-guard wired with a changed timeout"
+
+run_fake --merge-only --trust-record "$TMP/trust.toml"
+assert_equals "1" "$RC" "0000904 req-004: without --stale-hooks a record still expects a block"
+
+HELP="$(bash "$E2E" --help 2>&1)"
+assert_contains "--merge-only" "$HELP" "0000904 req-004: the help names --merge-only"
+assert_contains "--stale-hooks" "$HELP" "0000904 req-004: the help names --stale-hooks"
+assert_contains "never writes to your Codex home" "$HELP" "0000904 req-004: the help prints the whole header"
+case "$HELP" in *"set -uo"*) R=code ;; *) R=header ;; esac
+assert_equals "header" "$R" "0000904 req-004: the help prints no code"
 
 print_summary

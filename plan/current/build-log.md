@@ -70,3 +70,28 @@ Decision applied (initiative chart): A step adds skill lines past the cap
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | No ADR. Each choice stays inside one script. |
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T08:27:59Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `3` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | Batch 1 runs three units in parallel. |
+
+- In progress: U1 (2026-12-16T08:27:59Z)
+- In progress: U2 (2026-12-16T08:27:59Z)
+- In progress: U3 (2026-12-16T08:27:59Z)
+- RED: U2 (2026-12-16T08:29:21Z)
+- RED: U3 (2026-12-16T08:29:24Z)
+- RED: U1 (2026-12-16T08:30:05Z)
+- GREEN: U3 (2026-12-16T08:30:18Z)
+- Done: U3 (code, primary, medium, 2026-12-16T08:30:19Z)
+- Tests run: REQ-004: ravintio-zero/tests/test-0000640-codex-e2e-script.sh (2026-12-16T08:30:22Z)
+- Lint: U3: sync-installed --check: clean (2026-12-16T08:30:22Z)
