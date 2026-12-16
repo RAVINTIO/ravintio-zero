@@ -171,3 +171,4 @@ Scope Lock (continuity): the change holds no run state.
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+CI duration: 436s (run 49726977436, 2026-12-16T05:52:53Z)
