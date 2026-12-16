@@ -140,3 +140,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Suite run: P3 ended (2026-12-16T00:25:17Z, 35 minutes)
 - Tests run: full suite: 696 passed, 0 failed (2026-12-16T00:25:17Z)
 - Complete: P3 (2026-12-16T00:25:17Z)
+Postmortem: plan/postmortems/2026-12-16-rule-edit-broke-process-trace.md REQ-001 REQ-002 (2026-12-16T00:25:48Z)
