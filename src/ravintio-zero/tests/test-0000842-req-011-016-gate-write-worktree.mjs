@@ -6,6 +6,7 @@ import {
   existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync,
   writeFileSync, copyFileSync, readdirSync,
 } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,8 +29,10 @@ function checkHas(text, needle, label) {
   check(true, text.includes(needle), `${label} (message names ${needle})`);
 }
 
-// The temp folder must sit outside /tmp, /private/tmp, /var/folders, and os.tmpdir(), which the
-// rule allows. A step session offers RAVINTIO_STEP_TMP. Any other session uses the repo's _temp.
+// The temp folder must sit outside /tmp, /private/tmp, /var/folders, and /dev, which the rule
+// allows. A step session offers RAVINTIO_STEP_TMP. Any other session uses the repo's _temp. If that
+// folder sits under an allowed folder, as in a clean clone on macOS, the suite uses its own folder
+// under the home folder and removes it at exit (0000901).
 function repoRoot() {
   let d = here;
   for (;;) {
@@ -39,15 +42,17 @@ function repoRoot() {
     d = up;
   }
 }
+const ALLOWED = ["/tmp/", "/private/tmp/", "/var/folders/", "/private/var/folders/", "/dev/"];
+const allowed = (p) => ALLOWED.some((a) => p.startsWith(a));
 const stepTmp = process.env.RAVINTIO_STEP_TMP;
 const base = stepTmp && existsSync(stepTmp) ? stepTmp : join(repoRoot(), "_temp");
 mkdirSync(base, { recursive: true });
-const T = realpathSync(mkdtempSync(join(base, "gw842-")));
+const underSystem = allowed(`${realpathSync(base)}/`);
+const T = realpathSync(mkdtempSync(underSystem ? join(homedir(), ".ravintio-gw842-") : join(base, "gw842-")));
 process.on("exit", () => {
   try { rmSync(T, { recursive: true, force: true }); } catch {}
 });
-check(false, ["/tmp/", "/private/tmp/", "/var/folders/", "/dev/"].some((p) => T.startsWith(p)),
-  "setup: the temp folder sits outside the allowed system folders");
+check(false, allowed(T), "setup: the temp folder sits outside the allowed system folders");
 
 const MAIN = join(T, "main");
 const WT = join(T, "wt");

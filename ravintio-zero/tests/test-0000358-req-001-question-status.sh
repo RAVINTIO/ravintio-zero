@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-REPO_ROOT="$ZERO_DIR/.."
+REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 ORCH="$ZERO_DIR/skills/ravintio-orchestrator/SKILL.md"
 REFS="$ZERO_DIR/skills/ravintio-orchestrator/references"
 

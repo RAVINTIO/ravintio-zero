@@ -9,7 +9,7 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
-REFRESH="$SCRIPT_DIR/../../refresh-ravintio-zero-dir.ps1"
+REFRESH="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)/refresh-ravintio-zero-dir.ps1"
 
 if [ ! -f "$REFRESH" ]; then
   echo "  SKIP: no refresh script next to ravintio-zero/, so this is a consumer copy"

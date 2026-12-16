@@ -9,7 +9,7 @@ source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
 REF="$ZERO_DIR/skills/ravintio-orchestrator/references/orchestrator-resume-detection.md"
-OVERVIEW="$ZERO_DIR/../docs/architecture-overview.md"
+OVERVIEW="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)/docs/architecture-overview.md"
 FINDING="untracked P3 report: no P3 block"
 
 echo ""

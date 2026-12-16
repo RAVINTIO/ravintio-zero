@@ -28,7 +28,7 @@ ok=1
 grep -qxF '## Functional Requirements' "$TPL" && grep -qxF '## Acceptance Criteria' "$TPL" && ok=0
 for t in "$SCRIPT_DIR"/test-0000010-*.sh; do
   [ -f "$t" ] || continue
-  (cd "$ZERO_DIR/.." && bash "$t" >/dev/null 2>&1) || ok=1
+  (cd "$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)" && bash "$t" >/dev/null 2>&1) || ok=1
 done
 check "req-002 AC-3: headings stay and 0000010 tests pass" "$ok"
 

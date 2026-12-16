@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
 ZERO_DIR="$SCRIPT_DIR/.."
-REPO_ROOT="$ZERO_DIR/.."
+REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 OVERRIDE="$REPO_ROOT/ravintio-overrides/instructions/custom-004-ship-push-and-raise-pr.md"
 SHIP_SKILL="$ZERO_DIR/skills/ravintio-ship/SKILL.md"
 

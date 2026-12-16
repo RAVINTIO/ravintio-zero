@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ZERO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
-BACKLOG="$ZERO_DIR/../plan/backlog"
+BACKLOG="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)/plan/backlog"
 
 echo ""
 echo "=== 0000189 req-008 open-backlog-entries ==="

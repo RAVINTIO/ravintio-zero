@@ -368,3 +368,6 @@ print_summary() {
     exit 1
   fi
 }
+
+# The line cap of the plan skill's Test impact scan (0000901). Change it here only.
+SCAN_LINE_CAP=25

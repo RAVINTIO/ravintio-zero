@@ -21,7 +21,7 @@ As a maintainer, I run either test tree, so that each suite reads the real repo 
 ## Acceptance Criteria
 
 - [ ] AC-1: no depth-based path
-  - Given the suites of both trees
+  - Given the top-level suites of both trees, because `regression/` suites use depth to find the pack folder
   - When the guard suite searches them
   - Then none builds a path from `$ZERO_DIR/..` or `$SCRIPT_DIR/../..`
 - [ ] AC-2: guard names the file

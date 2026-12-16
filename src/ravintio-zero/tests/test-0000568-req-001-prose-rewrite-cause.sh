@@ -23,7 +23,7 @@ assert_rule piv-cause-prose-rewrite "Prose rewrite"
 echo ""
 echo "=== REQ-001 AC-4: the scan stays within 25 lines ==="
 LINES=$(printf '%s\n' "$SCAN" | grep -c . || true)
-assert_equals "yes" "$([ "$LINES" -le 25 ] && echo yes || echo no)" "REQ-001 AC-4: the scan holds $LINES lines (cap 25)"
+assert_equals "yes" "$([ "$LINES" -le "$SCAN_LINE_CAP" ] && echo yes || echo no)" "REQ-001 AC-4: the scan holds $LINES lines (cap $SCAN_LINE_CAP)"
 
 echo ""
 echo "=== REQ-001 AC-5: the two trees match ==="

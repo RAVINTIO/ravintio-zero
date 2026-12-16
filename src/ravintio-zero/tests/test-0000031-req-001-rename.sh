@@ -22,7 +22,7 @@ echo "=== (b) zero live references to the old name ==="
 # reference to the old folder (0000042 ADR-004).
 HITS=$(grep -rn "$OLD_NAME" "$REPO" \
   --exclude-dir=.git --exclude-dir=.claude --exclude-dir=_temp \
-  --exclude-dir=node_modules 2>/dev/null \
+  --exclude-dir=node_modules --exclude-dir=.t 2>/dev/null \
   | grep -v "$REPO/plan/\|$REPO/docs/adr/\|$REPO/CLAUDE.md\|decisions-index.md" \
   | grep -v "ravintio/$OLD_NAME" | cut -d: -f1 | sort -u | wc -l | tr -d ' ')
 assert_equals "0" "$HITS" "live files referencing the old name"

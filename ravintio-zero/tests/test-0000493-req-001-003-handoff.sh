@@ -10,6 +10,9 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
 
+# The cases that start the driver directly need the limit too, as run_sched sets it (0000901).
+export RAVINTIO_TEMP_PATH_LIMIT="${RAVINTIO_TEMP_PATH_LIMIT:-4096}"
+
 DRIVER="$SCRIPT_DIR/../scripts/initiative-run.mjs"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"; [ -n "${SLEEPER:-}" ] && kill "$SLEEPER" 2>/dev/null' EXIT

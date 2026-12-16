@@ -5,6 +5,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+REPO_TOP="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 
 ZERO_DIR="${ZERO_DIR:-$SCRIPT_DIR/..}"
 STD="$ZERO_DIR/standards/roadmap-standards.md"
@@ -76,9 +77,9 @@ assert_rule rm-advance-rename-title \
 assert_rule orc-init-queue-item '**Chart title:** {title}' "before you clear the item"
 
 echo "=== the pack trees match ==="
-if [ -d "$ZERO_DIR/../../src" ] && [ -d "$ZERO_DIR/../../ravintio-zero" ]; then
+if [ -d "$REPO_TOP/src" ] && [ -d "$REPO_TOP/ravintio-zero" ]; then
   for f in standards/roadmap-standards.md skills/ravintio-ship/SKILL.md skills/ravintio-initiative/SKILL.md; do
-    assert_equals "same" "$(cmp -s "$ZERO_DIR/$f" "$ZERO_DIR/../../ravintio-zero/$f" && echo same || echo differ)" "REQ-003 AC-3: $f matches"
+    assert_equals "same" "$(cmp -s "$REPO_TOP/src/ravintio-zero/$f" "$REPO_TOP/ravintio-zero/$f" && echo same || echo differ)" "REQ-003 AC-3: $f matches"
   done
 fi
 
