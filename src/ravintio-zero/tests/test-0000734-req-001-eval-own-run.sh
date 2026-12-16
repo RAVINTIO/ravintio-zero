@@ -6,6 +6,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/eval-pack.sh"
 
 SCRIPT="${EVAL_RUN:-$SCRIPT_DIR/../scripts/eval-run.mjs}"
 
@@ -31,6 +32,7 @@ echo old > "$REPO/plan/.feature-id"
 echo old > "$REPO/plan/.orchestrator-active"
 echo old > "$REPO/plan/.orchestrator-ack"
 git -C "$REPO" add plan
+seed_eval_pack "$REPO"
 git -C "$REPO" commit -q -m seed
 refs_before="$(git -C "$REPO" for-each-ref)"
 
@@ -75,7 +77,8 @@ STUB
 chmod +x "$STUB"
 
 run() {
-  STUB_SEEN="$TMP_ROOT/seen-$1" node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" --yes "${@:2}" > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
+  STUB_SEEN="$TMP_ROOT/seen-$1" node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" --yes \
+    --pass-env STUB_SEEN --pass-env STUB_MODE --pass-env STUB_TARGET "${@:2}" > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
   echo $? > "$TMP_ROOT/code"
 }
 seen() { cat "$TMP_ROOT/seen-$1/$2" 2>/dev/null; }

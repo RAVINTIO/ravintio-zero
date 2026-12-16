@@ -237,6 +237,7 @@ KNOWN_NON_SUITES=(
   "helpers/queue-archive.sh"             # queue archive helper for the merge queue suites
   "helpers/pipeline-wait-stub.sh"          # stub pipeline wait for the queue suites (0000880)
   "helpers/scratch-repo.sh"                # scratch repo helper for units and suites (0000886)
+  "helpers/eval-pack.sh"                   # stub pack for the eval runner suites (0000903)
   "helpers/assert.ps1"                     # PowerShell assert helpers (0000036 ADR-002)
   "helpers/setup-workspace.ps1"            # temporary projects for the setup.ps1 suites
   "fixtures/0000038-hook-filter/README.md"              # what the 0000038 fixtures hold

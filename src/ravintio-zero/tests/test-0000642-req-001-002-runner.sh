@@ -7,6 +7,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/eval-pack.sh"
 
 SCRIPT="${EVAL_RUN:-$SCRIPT_DIR/../scripts/eval-run.mjs}"
 
@@ -23,6 +24,7 @@ REPO="$TMP_ROOT/repo"
 git init -q -b main "$REPO"
 echo seed > "$REPO/seed.txt"
 git -C "$REPO" add seed.txt
+seed_eval_pack "$REPO"
 git -C "$REPO" commit -q -m seed
 
 BRIEFS="$TMP_ROOT/briefs"
@@ -55,7 +57,8 @@ chmod +x "$STUB"
 
 run() {
   : > "$TMP_ROOT/log"
-  STUB_LOG="$TMP_ROOT/log" node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" "${@:2}" > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
+  STUB_LOG="$TMP_ROOT/log" node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" \
+    --pass-env STUB_LOG --pass-env FAIL_ON --pass-env NOFOLDER_ON --pass-env BLOCK_ON "${@:2}" > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
   echo $? > "$TMP_ROOT/code"
 }
 calls() { wc -l < "$TMP_ROOT/log" | tr -d ' '; }

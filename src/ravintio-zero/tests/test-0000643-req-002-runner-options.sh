@@ -10,6 +10,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/eval-pack.sh"
 
 SCRIPT="${EVAL_RUN:-$SCRIPT_DIR/../scripts/eval-run.mjs}"
 
@@ -28,6 +29,7 @@ mkdir -p "$REPO/ravintio-zero/skills/s"
 echo one > "$REPO/ravintio-zero/skills/s/SKILL.md"
 echo seed > "$REPO/seed.txt"
 git -C "$REPO" add ravintio-zero/skills/s/SKILL.md seed.txt
+seed_eval_pack "$REPO" ravintio-orchestrator
 git -C "$REPO" commit -q -m c1
 C1="$(git -C "$REPO" rev-parse HEAD)"
 echo two > "$REPO/seed.txt"
@@ -36,7 +38,8 @@ git -C "$REPO" commit -q -m c2
 git -C "$REPO" tag r
 C2="$(git -C "$REPO" rev-parse HEAD)"
 echo three > "$REPO/seed.txt"
-git -C "$REPO" add seed.txt
+echo changed >> "$REPO/ravintio-zero/skills/ravintio-orchestrator/SKILL.md"
+git -C "$REPO" add seed.txt ravintio-zero/skills/ravintio-orchestrator/SKILL.md
 git -C "$REPO" commit -q -m c3
 C3="$(git -C "$REPO" rev-parse HEAD)"
 
@@ -125,7 +128,8 @@ run() {
   reset_logs
   STUB_LOG="$TMP_ROOT/log" STUB_ARGS="$TMP_ROOT/args" STUB_HEADS="$TMP_ROOT/heads" \
     FAKE_LOG="$TMP_ROOT/fakelog" FAKE_LOADED="$TMP_ROOT/loaded" \
-    node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" "${@:2}" > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
+    node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" \
+    --pass-env STUB_LOG --pass-env STUB_ARGS --pass-env STUB_HEADS --pass-env STUB_PLAIN --pass-env STUB_NOREPORT "${@:2}" > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
   echo $? > "$TMP_ROOT/code"
 }
 calls() { wc -l < "$TMP_ROOT/log" | tr -d ' '; }
@@ -167,7 +171,7 @@ assert_equals "HEAD" "$(results b "r.ref")" "defaults: the ref is HEAD"
 assert_equals "false" "$(stub_args "a.includes('--model')")" "defaults: no --model argument without --model"
 assert_equals "true" "$(stub_args "a.includes('--output-format')")" "defaults: --output-format json still goes in"
 assert_equals "$C3" "$(head -n 1 "$TMP_ROOT/heads")" "defaults: the clone runs at HEAD"
-assert_equals "$C3" "$(results b "r.skillCommit")" "defaults: a skill with no commit falls back to HEAD of the clone"
+assert_equals "$C3" "$(results b "r.skillCommit")" "defaults: the skill commit of the default skill is its last commit"
 
 # A ref that does not exist scores every brief 0.
 run c --yes --ref no-such-ref

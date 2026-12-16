@@ -8,6 +8,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/helpers/assert.sh"
+source "$SCRIPT_DIR/helpers/eval-pack.sh"
 
 SCRIPT="${EVAL_RUN:-$SCRIPT_DIR/../scripts/eval-run.mjs}"
 ROOT="$(repo_root "$SCRIPT_DIR")"
@@ -24,6 +25,7 @@ REPO="$TMP_ROOT/repo"
 git init -q -b main "$REPO"
 echo seed > "$REPO/seed.txt"
 git -C "$REPO" add seed.txt
+seed_eval_pack "$REPO"
 git -C "$REPO" commit -q -m seed
 
 BRIEFS="$TMP_ROOT/briefs"
@@ -31,7 +33,7 @@ mkdir -p "$BRIEFS"
 printf '# Brief 1\n\nMARKER-1\n' > "$BRIEFS/01-brief.md"
 
 # The stub prints every LANGFUSE_ variable it sees, so a key that the runner passes on would reach claude-output.txt.
-# It also prints KEEP_ME and STUB_ECHO. The first shows that other variables still pass. The second feeds the output scrub.
+# It also prints KEEP_ME and STUB_ECHO. The first shows that a named variable still passes. The second feeds the output scrub.
 STUB="$TMP_ROOT/claude-stub"
 cat > "$STUB" <<'STUB'
 #!/usr/bin/env bash
@@ -74,7 +76,7 @@ SK="sk-lf-""89ef0123-abcd"
 
 run() {
   LANGFUSE_PUBLIC_KEY="$PK" LANGFUSE_SECRET_KEY="$SK" LANGFUSE_BASE_URL="http://localhost:37300" LANGFUSE_BASEURL="http://localhost:37300" KEEP_ME=yes \
-    node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" --yes --langfuse --langfuse-module "$FAKE" \
+    node "$SCRIPT" --repo "$REPO" --briefs "$BRIEFS" --out "$TMP_ROOT/out-$1" --claude "$STUB" --pass-env KEEP_ME --pass-env STUB_ECHO --yes --langfuse --langfuse-module "$FAKE" \
     > "$TMP_ROOT/stdout" 2> "$TMP_ROOT/stderr"
   echo $? > "$TMP_ROOT/code"
 }
@@ -98,7 +100,7 @@ assert_not_contains "$(printf '%s:%s' "$PK" "$SK" | base64 | tr -d '\n')" "$LEAK
 # S-004: the child sees no LANGFUSE_ variable, and it still sees other variables.
 CHILD_OUT="$(cat "$TMP_ROOT/out-a/01-brief/claude-output.txt")"
 assert_not_contains "LANGFUSE_" "$CHILD_OUT" "S-004: the child process sees no LANGFUSE_ variable"
-assert_contains "KEEP_ME=yes" "$CHILD_OUT" "S-004: the child process still sees other variables"
+assert_contains "KEEP_ME=yes" "$CHILD_OUT" "S-004: the child process still sees a named variable"
 LANGFUSE_INIT_PROJECT_SECRET_KEY="$SK" OTEL_EXPORTER_OTLP_HEADERS="authorization=$SK" OTEL_SERVICE_NAME=kept run d
 CHILD_OUT="$(cat "$TMP_ROOT/out-d/01-brief/claude-output.txt")"
 assert_not_contains "LANGFUSE_" "$CHILD_OUT" "F-05: the child sees no other LANGFUSE_ variable"
