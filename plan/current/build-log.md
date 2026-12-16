@@ -118,8 +118,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T01:39:00Z` |
-| End | `` |
-| Wall clock | `` |
+| End | `2026-12-16T02:17:33Z` |
+| Wall clock | `39` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | 1 |
@@ -128,3 +128,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | docs edit pass by one subagent at the primary tier (sonnet) |
 
 - Docs edit pass: five wording fixes in the overview, the dependency graph, and the iteration log, one cycle (2026-12-16T01:40:58Z)
+- Note: block-forced-add blocked a P3 scratch-repo command that passed variables to git add. The agent used the planned suite cases.
+- Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-24/5a0c5cd2-1f9f-4979-b615-faedce618f03/tasks/bd73ugozr.output (2026-12-16T02:17:33Z)
+- Suite run: P3 ended (2026-12-16T02:17:05Z, 35 minutes)
+- Tests run: full suite: 698 passed, 0 failed (2026-12-16T02:17:33Z)
+- OS gap: local macos, CI ubuntu, windows
+- Complete: P3 (2026-12-16T02:17:33Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T02:17:33Z` |
+| End | `` |
+| Wall clock | `` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative step, the merge queue sets the version |
