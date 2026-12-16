@@ -55,6 +55,11 @@ jobs:
           printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.txt"
           node src/ravintio-zero/scripts/check-attribution.mjs "$RUNNER_TEMP/pr-body.txt"
 
+      - name: Check for links to the active chart
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node src/ravintio-zero/scripts/chart-link-check.mjs --base "origin/$BASE_REF"
+
       - name: Check the backlog index
         run: node src/ravintio-zero/scripts/backlog-index.mjs --check
 

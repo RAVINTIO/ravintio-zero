@@ -8,18 +8,48 @@
 // a file in the retrospectives folder starts with its feature id. Prints one line for each
 // step with none and exits 1. Exits 0 when every step has a record. A gap never blocks
 // delivery, so the caller reports the list and carries on.
+//
+// With no --initiative flag and no active chart, it reads the newest archived chart with
+// status delivered (0000899 REQ-002).
 
 import fs from 'node:fs';
 import path from 'node:path';
+
+const ACTIVE = 'plan/current-initiative/initiative.md';
+const ARCHIVE = 'plan/_archive';
 
 function fail(message) {
   process.stderr.write(`initiative-retro-check: ${message}\n`);
   process.exit(2);
 }
 
+// The delivered chart with the latest date in its folder name, or the active path.
+function defaultChart() {
+  if (fs.existsSync(ACTIVE)) return ACTIVE;
+  let names = [];
+  try {
+    names = fs.readdirSync(ARCHIVE);
+  } catch {
+    return ACTIVE;
+  }
+  const dated = names
+    .map((name) => ({ name, date: (name.match(/-initiative-(\d{4}-\d{2}-\d{2})$/) || [])[1] }))
+    .filter((e) => e.date)
+    .sort((a, b) => b.date.localeCompare(a.date) || b.name.localeCompare(a.name));
+  for (const { name } of dated) {
+    const file = path.join(ARCHIVE, name, 'initiative.md');
+    try {
+      if (/^status:\s*"?delivered\b/m.test(fs.readFileSync(file, 'utf8'))) return file;
+    } catch {
+      // A feature archive with a matching name holds no chart.
+    }
+  }
+  return ACTIVE;
+}
+
 function parse(argv) {
   const opts = {
-    initiative: 'plan/current-initiative/initiative.md',
+    initiative: null,
     retros: 'plan/retrospectives',
   };
   for (let i = 0; i < argv.length; i++) {
@@ -31,6 +61,7 @@ function parse(argv) {
 }
 
 const opts = parse(process.argv.slice(2));
+opts.initiative ??= defaultChart();
 
 let text;
 try {
