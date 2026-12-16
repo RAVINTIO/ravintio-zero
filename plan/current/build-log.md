@@ -24,8 +24,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-16T08:25:13Z` |
-| End | `{{timestamp}}` |
-| Wall clock | `{{minutes}}` |
+| End | `2026-12-16T08:26:51Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -56,3 +56,17 @@ Decision applied (initiative chart): An entry offers an option that widens a gua
 Decision applied (initiative chart): An entry is already done
 Decision applied (initiative chart): A step adds skill lines past the cap
 ```
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T08:26:51Z` |
+| End | `{{timestamp}}` |
+| Wall clock | `{{minutes}}` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | No ADR. Each choice stays inside one script. |
