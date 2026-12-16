@@ -136,7 +136,7 @@ No counter commit lands directly on an initiative branch. In an active initiativ
 
 ### Install lifecycle
 
-`setup.sh` and `setup.ps1` carry three lifecycle flags. `--doctor` checks the install and exits 1 on a problem. `--update {source}` copies the pack from a local folder, commits it, and reruns setup with the flags in `plan/state/{tool}.md`. `--uninstall` reverses the setup changes, keeps the developer's own entries and every `plan/` record, and refuses while `plan/.orchestrator-active` or `plan/.initiative-runner.lock` exists. All three run through `scripts/install-lifecycle.mjs`, so both shells share one implementation.
+`setup.sh` and `setup.ps1` carry three lifecycle flags. `--doctor` checks the install and exits 1 on a problem. Its skill comparison skips setup's instruction block. An uncommitted fresh pack copy stops setup with a one-line fix. `--update {source}` copies the pack from a local folder, commits it, and reruns setup with the flags in `plan/state/{tool}.md`. `--uninstall` reverses the setup changes, keeps the developer's own entries and every `plan/` record, and refuses while `plan/.orchestrator-active` or `plan/.initiative-runner.lock` exists. Both shells run all three through `scripts/install-lifecycle.mjs`.
 
 Setup copies only committed files in `ravintio-zero/` and `ravintio-overrides/`, and fails outside a git repository. Strict mode stays on across re-runs and goes off only with `--no-strict-orchestrator`. `scripts/pack-facts.mjs` writes `ravintio-zero/pack-facts.json`, the single list of flags, hooks, skills, and phases, and CI fails when the file is stale.
 
@@ -494,7 +494,7 @@ The file `skills/ravintio-plan/references/plan-rules.md` holds the plan rules fo
 - A human stop lists the edits for each answer.
 - A guard lists free-text forms and working tree reads.
 
-`ravintio-zero/tests/e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes model calls, so a person runs it on request. The runner lists it as a known non-suite file and never runs it. CI never names it, and `test-0000640-codex-e2e-script.sh` checks both rules. The script copies the sign-in into a temp `CODEX_HOME`. It reaches the trusted state only with a trust record that the person made by hand. It never bypasses hook trust (ADR-0375, ADR-0376). No real run has verified its four criteria, so no record shows a hook refusal.
+`ravintio-zero/tests/e2e/codex-setup-e2e.sh` runs a real Codex session against the files that `setup.sh codex` writes. It makes model calls, so only a person runs it. `test-0000640-codex-e2e-script.sh` checks that neither the runner nor CI does. The script copies the sign-in into a temp `CODEX_HOME`. Its trusted state needs a hand-made trust record. It never bypasses hook trust (ADR-0375, ADR-0376). `--merge-only` makes one model call, not two. `--stale-hooks` tests a stale trust record. No real run has shown a hook refusal.
 
 The PowerShell suites run `setup.ps1` in temporary projects. Both runners read `RAVINTIO_SHARD=i/n` and run only shard i of n. The suite times in `shard-weights*.tsv` balance the shards (ADR-0413). In CI, the `windows-powershell-shard` job runs the `.ps1` suites under Windows PowerShell 5.1 in 4 parallel shards, and no shard cancels another. Helpers print per-case timing. `run-tests.ps1` also prints `[timing] setup.ps1 total: {ms} ms over {n} cases` before its summary. Suites append each setup time to the file that `RAVINTIO_TIMING_FILE` names, and the runner deletes it at the end.
 

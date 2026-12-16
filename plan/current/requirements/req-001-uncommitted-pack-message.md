@@ -14,7 +14,7 @@ version: "0.1.0"
 As a new user, I run setup on a fresh pack copy, so that I learn the one command that fixes the stop.
 
 ## Functional Requirements
-- If git tracks no file under `ravintio-zero/`, setup prints one fix line and no file list, then exits 1.
+- If git tracks no file under `ravintio-zero/` and status lists changes, setup prints one fix line and no file list, then exits 1.
 - The fix line names `git add` and `git commit`. It names `ravintio-overrides` only if that folder exists.
 - If git tracks a pack file, setup keeps the current list.
 - `setup.sh` and `setup.ps1` behave the same.

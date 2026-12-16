@@ -104,3 +104,8 @@ Decision applied (initiative chart): A step adds skill lines past the cap
 - Tests run: REQ-001: test-0000904-req-001-002-setup.sh, test-0000382-req-002, req-004, req-005, req-006, test-0000025-req-004, test-0000042-req-008, test-0000644-req-005, test-0000382-req-001-004-powershell-lifecycle.ps1 (2026-12-16T08:33:10Z)
 - Tests run: REQ-002: test-0000904-req-001-002-setup.sh, test-0000382-req-002, req-004, req-005, req-006, test-0000025-req-004, test-0000042-req-008, test-0000644-req-005, test-0000382-req-001-004-powershell-lifecycle.ps1 (2026-12-16T08:33:10Z)
 - Lint: U1: prose-check, pack-facts --check, sync-installed --check: clean (2026-12-16T08:33:10Z)
+- In progress: U4 (2026-12-16T08:35:55Z)
+- RED: U4 (2026-12-16T08:35:55Z)
+- GREEN: U4 (2026-12-16T08:36:11Z)
+- Done: U4 (docs, inline, none, 2026-12-16T08:36:12Z)
+- Lint: U4: prose-check, docs-check: clean (2026-12-16T08:36:12Z)

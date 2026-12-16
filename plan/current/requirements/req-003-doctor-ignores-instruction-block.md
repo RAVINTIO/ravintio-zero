@@ -16,6 +16,8 @@ As a user, I run the doctor, so that it reports only real differences.
 ## Functional Requirements
 - The doctor removes each `ravintio-overrides:instructions` block from a `SKILL.md` before it compares.
 - It removes the block the same way that setup does. It compares every other byte.
+- It also accepts the exact bytes that `setup.ps1` adds, which hold one more line break.
+- So it does not report one blank line that a user adds directly before a `setup.sh` block.
 - A start marker with no end marker stays in the text, so it counts as a difference.
 
 ## Acceptance Criteria
