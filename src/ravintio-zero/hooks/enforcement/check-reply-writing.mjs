@@ -24,6 +24,10 @@
  * { decision: "block", reason } on stdout. The hook blocks each such stop, also
  * when stop_hook_active is true. The reason is fixed text.
  *
+ * A confirmed claim still blocks when it names another PR number (feature
+ * 0000900). Each "PR {n}" or "#{n}" after the status on its line must equal the
+ * number in the confirmation line.
+ *
  * Writing check (feature 0000390, REQ-005, ADR-0285). It checks two rules of the
  * writing standard: sentence-length and blocklist. A reply that opens with a run
  * prefix also gets the rule actor-pronoun (feature 0000521, ADR-0321). That
@@ -63,12 +67,20 @@ const READY_LINE_RE = new RegExp(
   "imu",
 );
 const READY_PR_RE = new RegExp(`${STATUS}[^\\p{L}\\d]*PR[^\\p{L}\\d]*\\d`, "iu");
-const CONFIRMED_RE = /^initiative-ready: ready holds PR #[1-9]\d{0,6}$/m;
+const CONFIRMED_RE = /^initiative-ready: ready holds PR #([1-9]\d{0,6})$/m;
+// A claim from its status to the end of the line. The first group reaches a PR
+// number that sits on a later line.
+const CLAIM_TAIL_RE = new RegExp(`${STATUS}(?:[^\\p{L}\\d]*PR[^\\p{L}\\d]*\\d+)?[^\\r\\n]*`, "giu");
+const CLAIMED_PR_RE = /(?:(?<!\p{L})PR[^\p{L}\d]*|#[^\p{L}\d\s]*)(\d+)/giu;
 const CHECK_TIMEOUT_MS = 10000;
 const BLOCK_REASON =
   "[RAVINTIO] Ready check: this reply claims Ready, but the ready file check did not pass. " +
   "After the closing push is green, run " +
   "`node ravintio-zero/scripts/initiative-ready.mjs --pr {k}`, where {k} is the PR number. " +
+  "If you can't, reply with a `Blocked:` line instead.";
+const MISMATCH_REASON =
+  "[RAVINTIO] Ready check: this reply names a PR number that the ready file does not hold. " +
+  "Run `node ravintio-zero/scripts/initiative-ready.mjs --check` and name only that PR on the Ready line. " +
   "If you can't, reply with a `Blocked:` line instead.";
 
 // A run reply opens with hh:mm and a run prefix. The tail "-" guard keeps the
@@ -152,23 +164,33 @@ function replyOf(input) {
   return null;
 }
 
-function readyCheckPasses(root) {
+// The PR number that the ready check confirms, or null.
+function confirmedPr(root) {
   const script = join(root, "ravintio-zero", "scripts", "initiative-ready.mjs");
   const result = spawnSync(process.execPath, [script, "--check"], {
     encoding: "utf-8",
     timeout: CHECK_TIMEOUT_MS,
     killSignal: "SIGKILL",
   });
-  return result.status === 0 && CONFIRMED_RE.test(result.stdout);
+  const match = result.status === 0 ? CONFIRMED_RE.exec(result.stdout) : null;
+  return match ? Number(match[1]) : null;
 }
 
-// True for a Ready claim that the check does not confirm. An error also counts.
-function falseReadyClaim(reply, root) {
+function claimsOtherPr(reply, confirmed) {
+  return [...reply.matchAll(CLAIM_TAIL_RE)].some(([tail]) =>
+    [...tail.matchAll(CLAIMED_PR_RE)].some((m) => Number(m[1]) !== confirmed),
+  );
+}
+
+// The block reason for a Ready claim that does not hold, or null. An error also blocks.
+function readyBlockReason(reply, root) {
   try {
-    if (!READY_LINE_RE.test(reply) && !READY_PR_RE.test(reply)) return false;
-    return !readyCheckPasses(root);
+    if (!READY_LINE_RE.test(reply) && !READY_PR_RE.test(reply)) return null;
+    const confirmed = confirmedPr(root);
+    if (confirmed === null) return BLOCK_REASON;
+    return claimsOtherPr(reply, confirmed) ? MISMATCH_REASON : null;
   } catch {
-    return true;
+    return BLOCK_REASON;
   }
 }
 
@@ -178,11 +200,12 @@ try {
   const reply = replyOf(input);
   if (reply === null) process.exit(0);
 
-  if (
-    process.env.RAVINTIO_INITIATIVE_STEP === "1" &&
-    falseReadyClaim(reply, process.env.CLAUDE_PROJECT_DIR || cwd)
-  ) {
-    process.stdout.write(JSON.stringify({ decision: "block", reason: BLOCK_REASON }));
+  const reason =
+    process.env.RAVINTIO_INITIATIVE_STEP === "1"
+      ? readyBlockReason(reply, process.env.CLAUDE_PROJECT_DIR || cwd)
+      : null;
+  if (reason !== null) {
+    process.stdout.write(JSON.stringify({ decision: "block", reason }));
     process.exit(0);
   }
 
