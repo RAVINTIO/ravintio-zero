@@ -36,7 +36,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard-iterative (assumed, `plan/_archive/` and `src/` are present).
 - Run mode: autonomous (2026-12-16T04:05:59Z)
 - Run speed: standard (2026-12-16T04:05:59Z)
-- Suite run: baseline started (2026-12-16T04:05:21Z). Output: the harness output file of the background task.
+- Baseline start: (2026-12-16T04:05:21Z). Output: the harness output file of the background task.
 - Decision applied (initiative chart): Confirmation: the required Langfuse client check (0000817)
 - Decision applied (initiative chart): When to write `ready`
 - Decision applied (initiative chart): A test pins text that the step edits
@@ -94,7 +94,7 @@ Scope Lock (continuity): the change holds no run state.
 |-------|-------|
 | Start | `2026-12-16T04:08:29Z` |
 | End | `2026-12-16T04:48:36Z` |
-| Wall clock | `37` |
+| Wall clock | `40` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | 0 |
@@ -138,3 +138,36 @@ Scope Lock (continuity): the change holds no run state.
 - Suite output: /private/tmp/claude-501/-Users-martinmayer-d-ravintio-zero-plan--initiative-worktrees-step-26/6686f152-fdc1-426a-9ec1-09fbd7414009/tasks/b88muns10.output
 - Tests run: full suite: 703 passed, 0 failed (2026-12-16T05:28:41Z)
 - Complete: P3 (2026-12-16T05:28:41Z)
+- Postmortem: plan/postmortems/2026-12-16-shard-split-failure-passed.md REQ-001 (2026-12-16T05:29:41Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T05:28:00Z` |
+| End | `2026-12-16T05:29:41Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship, ravintio-postmortem, ravintio-retrospective |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | CI wait and archive follow. |
+
+- Complete: P4 (2026-12-16T05:29:47Z)
+
+---
+
+## Summary (filled at ship, P4)
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `84` |
+| Total agents spawned | `1` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `1` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
