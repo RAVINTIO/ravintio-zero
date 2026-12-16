@@ -450,7 +450,12 @@ for suite in ${FEATURE_TESTS[@]+"${FEATURE_TESTS[@]}"} ${REGRESSION_TESTS[@]+"${
 done
 SHARD_SUITES=" "
 if [ "${#ORDERED[@]}" -gt 0 ]; then
-  SHARD_SUITES=" $(printf '%s\n' "${ORDERED[@]}" | assign_shard | tr '\n' ' ') "
+  # A failed split would leave the shard empty and green, so it stops the run.
+  if ! picked="$(printf '%s\n' "${ORDERED[@]}" | assign_shard)"; then
+    echo "The shard split failed"
+    exit 2
+  fi
+  SHARD_SUITES=" $(printf '%s' "$picked" | tr '\n' ' ') "
 fi
 
 for suite in ${FEATURE_TESTS[@]+"${FEATURE_TESTS[@]}"}; do

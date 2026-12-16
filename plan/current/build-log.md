@@ -131,3 +131,4 @@ Scope Lock (continuity): the change holds no run state.
 | Parallel task batches | 0 |
 | Notes | none |
 
+- Rework: REQ-001: a failed split left a Bash shard empty and green (2026-12-16T04:51:59Z)

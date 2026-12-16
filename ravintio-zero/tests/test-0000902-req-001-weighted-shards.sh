@@ -66,6 +66,14 @@ else
   echo "  SKIP: pwsh not found"
 fi
 
+# A split that fails must fail the run, never pass with no suite.
+world w-broken sh
+mkdir -p "$WORK/bin"
+printf '#!/usr/bin/env bash\nexit 3\n' > "$WORK/bin/awk"
+chmod +x "$WORK/bin/awk"
+PATH="$WORK/bin:$PATH" run w-broken sh 1/2
+assert_equals "2 " "$CODE $RAN" "req-001 AC-2: a failed split exits 2 and runs no suite ($OUT)"
+
 for file in shard-weights.tsv shard-weights-windows.tsv; do
   assert_equals "yes" "$([ -s "$SCRIPT_DIR/$file" ] && echo yes || echo no)" "req-001: $file ships with weights"
 done
