@@ -95,3 +95,7 @@ Decision applied (initiative chart): A step adds skill lines past the cap
 - Done: U3 (code, primary, medium, 2026-12-16T08:30:19Z)
 - Tests run: REQ-004: ravintio-zero/tests/test-0000640-codex-e2e-script.sh (2026-12-16T08:30:22Z)
 - Lint: U3: sync-installed --check: clean (2026-12-16T08:30:22Z)
+- GREEN: U2 (2026-12-16T08:31:05Z)
+- Done: U2 (code, primary, medium, 2026-12-16T08:31:05Z)
+- Tests run: REQ-003: test-0000904-req-003-doctor.sh, test-0000382-req-001-update-and-doctor.sh, test-0000382-req-001-004-powershell-lifecycle.ps1 (2026-12-16T08:31:05Z)
+- Lint: U2: sync-installed --check, pack-facts --check: clean (2026-12-16T08:31:05Z)

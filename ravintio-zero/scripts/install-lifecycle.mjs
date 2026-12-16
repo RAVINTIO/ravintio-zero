@@ -108,6 +108,24 @@ function listDir(p) {
   try { return fs.readdirSync(p); } catch (_) { return []; }
 }
 
+// The pattern that strip_override_block in setup.sh uses. A start marker with no
+// end marker does not match, so it stays in the text.
+const OVERRIDE_BLOCK = /\n?<!-- ravintio-overrides:instructions:start -->[\s\S]*?<!-- ravintio-overrides:instructions:end -->\n?/g;
+
+// The exact bytes that setup.ps1 adds: two line breaks before the block and one
+// after it, which is CRLF on Windows. The lookbehind keeps the pack's own last
+// line break.
+const PS1_OVERRIDE_BLOCK = /(?<=\n)\n\n<!-- ravintio-overrides:instructions:start -->[\s\S]*?<!-- ravintio-overrides:instructions:end -->\r?\n/g;
+
+// True when the installed SKILL.md equals the pack's without the instruction
+// block of either setup script. latin1 keeps every byte (0000904 REQ-003).
+function sameSkillText(packFile, installedFile) {
+  if (!isFile(installedFile) || isLink(installedFile)) return false;
+  const read = f => fs.readFileSync(f, "latin1");
+  const want = read(packFile).replace(OVERRIDE_BLOCK, ""), installed = read(installedFile);
+  return [OVERRIDE_BLOCK, PS1_OVERRIDE_BLOCK].some(re => installed.replace(re, "") === want);
+}
+
 // Map of relative file path to a content hash. Skips macOS metadata files.
 function treeHash(dir, base = dir, out = new Map()) {
   for (const name of listDir(dir)) {
@@ -216,7 +234,8 @@ function doctor(o) {
       const dest = path.join(root, t.skills, name);
       if (!isDir(dest)) { bad(`skill ${name} is missing from ${t.skills}. Rerun setup`); continue; }
       const a = treeHash(src), b = treeHash(dest);
-      const diff = [...a.keys()].filter(k => b.get(k) !== a.get(k));
+      const diff = [...a.keys()].filter(k => b.get(k) !== a.get(k)
+        && !(k === "SKILL.md" && sameSkillText(path.join(src, k), path.join(dest, k))));
       if (diff.length) bad(`skill ${name} differs from the pack (${diff[0]}). Rerun setup`);
     }
     if (!results.some(r => !r.ok && r.msg.startsWith("skill "))) ok(`${t.skills} matches the pack`);
