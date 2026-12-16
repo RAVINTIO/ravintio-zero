@@ -11,6 +11,7 @@
 // check  Fails a doc with no manifest, an invalid manifest, or a breach. With --files
 //        or --staged it checks the content of those docs only.
 // ship   Fails a doc that an update_when glob triggers and the branch leaves unchanged.
+//        Reads the trigger manifests at HEAD.
 //        Fails a rewrite, a deletion, or a rename of an ADR of the base.
 //        Compares each changed manifest at the merge base and at HEAD. Fails one that
 //        is invalid at HEAD, and a base manifest that gains mode: starter. Prints a
@@ -187,10 +188,22 @@ function committed(root, commit, rel) {
     if (!git(root, ["ls-tree", commit, "--", rel]).startsWith("100")) {
       return { rel, value: {}, errors: ["a manifest must be a regular file"] };
     }
-    return manifestOf(rel, git(root, ["show", `${commit}:${rel}`]));
+    // The ./ keeps the path relative to root, also when root is a subfolder of the repo.
+    return manifestOf(rel, git(root, ["show", `${commit}:./${rel}`]));
   } catch {
     return fail(`could not read ${rel} at ${commit}`);
   }
+}
+
+// The trigger manifests that HEAD holds, so an uncommitted edit hides no trigger.
+function headManifests(root) {
+  let listed;
+  try {
+    listed = git(root, ["ls-tree", "-r", "-z", "--name-only", "HEAD", "--", "docs/manifest"]);
+  } catch {
+    return fail("could not list the committed manifests");
+  }
+  return listed.split("\0").filter(isManifest).map((rel) => committed(root, "HEAD", rel));
 }
 
 // Prints a weakened: line for each removed update_when glob and each raised limit. A
@@ -215,7 +228,7 @@ function compareManifests(root, mergeBase, changes, reported) {
     const base = status === "A" ? null : committed(root, mergeBase, file);
     const head = status === "D" ? null : committed(root, "HEAD", file);
     if (head?.errors.length) {
-      // The working tree read may have reported this manifest already.
+      // The trigger pass may have reported this manifest already.
       if (!reported.has(file)) {
         bad++;
         console.log(`${file} invalid-manifest: ${head.errors[0]}`);
@@ -255,7 +268,7 @@ function runShip(root, opts) {
   if (!git(root, ["ls-tree", "HEAD", "--", SCHEMA_REL]) && !enabled(root)) return 0;
   let bad = 0;
   let triggered = 0;
-  const manifests = loadManifests(root);
+  const manifests = headManifests(root);
   const reported = new Set();
   for (const m of manifests) {
     if (m.errors.length) {
