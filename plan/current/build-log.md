@@ -1,0 +1,58 @@
+---
+title: "Build Log - 0000900-doc-trigger-guards"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000900-doc-trigger-guards
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000900-doc-trigger-guards` |
+| Pipeline start | `2026-12-16T00:54:00Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T00:54:00Z` |
+| End | `2026-12-16T00:55:53Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | 0 |
+| MCP calls | 0 |
+| Parallel task batches | 0 |
+| Notes | initiative 0000876 step 24, light track |
+
+- Run mode: autonomous (2026-12-16T00:55:53Z)
+- Run speed: standard (2026-12-16T00:55:53Z)
+- Baseline started: clean clone suite, output in the background task file (2026-12-16T00:55:00Z)
+- Design confirmed: draft-accepted (initiative) (2026-12-16T00:55:53Z)
+- Backlog pull-in: 0000807, 0000808, 0000804 folded into the brief and deleted
+- Queue: no item names step 24
+- Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no stop at P0
+- Decision not applicable (initiative chart): The step PR conflicts after ship archived the run: no conflict at P0
+- Decision applied (initiative chart): When to write `ready`
+- Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+- Decision applied (initiative chart): A test pins text that the step edits
+- Decision applied (initiative chart): Pack edits
+- Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+- Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+- Decision applied (initiative chart): A build-log time
+- Decision applied (initiative chart): A full local suite run passes the tool time limit
+- Decision not applicable (initiative chart): `mktemp` fails or a suite workspace path is empty: no workspace failure
+- Decision applied (initiative chart): A hook blocks a command
+- Decision not applicable (initiative chart): A pinned dependency: the step adds no dependency
+- Decision applied (initiative chart): An entry offers an option that widens a guard or a check
+- Decision applied (initiative chart): An entry is already done
+- Decision not applicable (initiative chart): A step adds skill lines past the cap: the step adds no skill line
+- Complete: P0 (2026-12-16T00:55:53Z)
