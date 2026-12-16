@@ -1,7 +1,7 @@
 ---
 title: "ADR 413: Split CI shards by suite weight"
 summary: "Both test runners give each suite to the shard with the least recorded time, so the shards finish close together."
-status: "proposed"
+status: "accepted"
 component: "ravintio-zero"
 version: "0.1.0"
 ---
