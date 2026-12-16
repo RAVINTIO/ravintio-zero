@@ -1,0 +1,88 @@
+---
+title: "Build Log - 0000901-suite-fixes"
+summary: "Working record of the pipeline run for initiative 0000876 step 25."
+---
+# Build Log - 0000901-suite-fixes
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000901-suite-fixes` |
+| Pipeline start | `2026-12-16T02:45:07Z` |
+| Tool | `claude-code` |
+| Primary model | `claude-sonnet-5-5` |
+| Cheaper model | `claude-haiku-5-5` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-16T02:45:07Z` |
+| End | `2026-12-16T02:47:04Z` |
+| Wall clock | `2` |
+| Model tier | primary |
+| Skills loaded | ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | Initiative step 25. Baseline started at 2026-12-16T02:45:07Z, output in `/tmp/step25-0000901.aJcHw9/baseline.out`. |
+
+Run mode: autonomous (2026-12-16T02:45:07Z)
+
+Adoption mode: standard-iterative (archive under `plan/_archive/`)
+
+Decision not applicable (initiative chart): Confirmation: setup rerun at each `Setup:` stop: no `Setup:` stop so far
+
+Decision applied (initiative chart): The step PR conflicts after ship archived the run
+
+Decision applied (initiative chart): When to write `ready`
+
+Decision applied (initiative chart): A base merge brings an ADR number or backlog id that the step also took
+
+Decision applied (initiative chart): A test pins text that the step edits
+
+Decision applied (initiative chart): Pack edits
+
+```text
+Decision applied (initiative chart): Two or more units run in one inline batch with one `RED:` time
+```
+
+```text
+Decision applied (initiative chart): A docs unit has no failing test, so `build-log-check.mjs` finds no `RED:` or `GREEN:` for it
+```
+
+Decision applied (initiative chart): A build-log time
+
+Decision applied (initiative chart): A full local suite run passes the tool time limit
+
+Decision applied (initiative chart): `mktemp` fails or a suite workspace path is empty
+
+Decision applied (initiative chart): A hook blocks a command
+
+Decision applied (initiative chart): A pinned dependency
+
+Decision applied (initiative chart): An entry offers an option that widens a guard or a check
+
+Decision applied (initiative chart): An entry is already done
+
+Decision applied (initiative chart): A step adds skill lines past the cap
+
+Version: minor bump, planned as 0.229.0.
+
+Scope Lock (happy path): The full suite passes in a step worktree and in a clean clone. [source: draft-accepted (initiative)]
+
+Scope Lock (first-run path): A fresh clone with no `.t/` and no archive gives the same results. [source: draft-accepted (initiative)]
+
+Scope Lock (error path): A new literal scan cap or depth-based root fails a guard suite that names the file. [source: draft-accepted (initiative)]
+
+Scope Lock (cross-session continuity): Each unit commits alone, and the build log shows the next unit. [source: draft-accepted (initiative)]
+
+Design confirmation: draft-accepted (initiative)
+
+Complete: P0 (2026-12-16T02:47:04Z)
