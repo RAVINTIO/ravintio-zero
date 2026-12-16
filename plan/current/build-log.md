@@ -131,3 +131,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Rework: REQ-002: security review found that SIGHUP left a detached brief running (2026-12-16T07:13:31Z)
 - Tests run: REQ-002: test-0000903-req-001-eval-clone-isolation.sh (2026-12-16T07:13:31Z)
+- Docs edit pass: ADR-0414 summary and decision wording fixed, 1 cycle, prose-check exit 0 (2026-12-16T07:15:01Z)

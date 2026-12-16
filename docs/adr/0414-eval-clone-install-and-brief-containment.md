@@ -1,6 +1,6 @@
 ---
 title: "ADR 0414: Eval clone install and brief containment"
-summary: "The eval runner installs the pack in each clone, stops each brief's process group, and passes listed variables only."
+summary: "The eval runner installs the pack in each clone. It passes listed variables only. It stops each brief's process group."
 status: "proposed"
 component: "ravintio-zero"
 version: "0.1.0"
@@ -17,9 +17,9 @@ Git ignores the installed skills and hooks, so a brief clone held none. A brief 
 
 ## Decision
 
-- The runner runs the clone's own `setup.sh claude-code` before each brief. It fails the brief if the installed skill under test differs from the source.
+- The runner runs the clone's own `setup.sh claude-code` before each brief. It fails the brief if the installed skill under test does not start with the source text.
 - The runner stops the process group of setup and of each brief before it reads results.
-- Setup and each brief get an allowlist of variables. `--pass-env` adds one by name.
+- Setup and each brief get only the variables on an allowlist. `--pass-env` adds one by name.
 
 ## Alternatives Considered
 
