@@ -91,3 +91,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1 REQ-001 (code, inline, none, 2026-12-16T00:58:46Z)
 - Tests run: REQ-001: test-0000900-req-001-002, test-0000644-req-004, test-0000750-req-001-003, test-0000842-req-007 (2026-12-16T00:58:56Z)
 - Lint: U1 REQ-001: prose-check, pack-facts, sync-installed: clean (2026-12-16T00:58:56Z)
+- RED: U2 REQ-002 (code, 2026-12-16T00:59:00Z)
+- GREEN: U2 REQ-002 (code, 2026-12-16T00:59:57Z)
+- Done: U2 REQ-002 (code, inline, none, 2026-12-16T00:59:57Z)
+- Tests run: REQ-002: test-0000900-req-001-002, test-0000644-req-004, test-0000750-req-001-003, test-0000842-req-002-004-005, test-0000842-req-007 (2026-12-16T01:00:01Z)
+- Lint: U2 REQ-002: prose-check, pack-facts, sync-installed: clean (2026-12-16T01:00:01Z)

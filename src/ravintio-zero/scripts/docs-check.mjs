@@ -58,6 +58,12 @@ const docFiles = (root) => walk(root, "docs").filter((f) => manifestRelFor(f) !=
 
 const isMarkdown = (rel) => /\.md$/i.test(rel);
 
+// A name with a control character or line break prints escaped, so it adds no output line.
+const shown = (text) =>
+  /[\p{Cc}\u2028\u2029]/u.test(text)
+    ? JSON.stringify(text).replace(/[\u007f-\u009f\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)
+    : text;
+
 // The staged text of a file, or null when the index lacks it.
 function readIndex(root, rel) {
   try {
@@ -191,7 +197,7 @@ function committed(root, commit, rel) {
     // The ./ keeps the path relative to root, also when root is a subfolder of the repo.
     return manifestOf(rel, git(root, ["show", `${commit}:./${rel}`]));
   } catch {
-    return fail(`could not read ${rel} at ${commit}`);
+    return fail(`could not read ${shown(rel)} at ${commit}`);
   }
 }
 
@@ -209,7 +215,7 @@ function headManifests(root) {
 // Prints a weakened: line for each removed update_when glob and each raised limit. A
 // deleted manifest has no later value, so each of its globs counts as removed.
 function reportWeakenings(file, before, after = {}) {
-  const say = (what) => console.log(`docs-check: ${file} weakened: ${what}`);
+  const say = (what) => console.log(`docs-check: ${shown(file)} weakened: ${what}`);
   const kept = new Set(after.update_when);
   for (const glob of new Set(before.update_when)) {
     if (!kept.has(glob)) say(`removed update_when glob ${JSON.stringify(glob.slice(0, 200))}`);
@@ -231,14 +237,14 @@ function compareManifests(root, mergeBase, changes, reported) {
       // The trigger pass may have reported this manifest already.
       if (!reported.has(file)) {
         bad++;
-        console.log(`${file} invalid-manifest: ${head.errors[0]}`);
+        console.log(`${shown(file)} invalid-manifest: ${shown(head.errors[0])}`);
       }
       continue;
     }
     if (!base) continue;
     if (head?.value.mode === "starter" && base.value.mode !== "starter") {
       bad++;
-      console.log(`${file} starter-added: remove "mode: starter", which turns each breach into a warning`);
+      console.log(`${shown(file)} starter-added: remove "mode: starter", which turns each breach into a warning`);
     }
     reportWeakenings(file, base.value, head?.value);
   }
@@ -274,7 +280,7 @@ function runShip(root, opts) {
     if (m.errors.length) {
       bad++;
       reported.add(m.rel);
-      console.log(`${m.rel} invalid-manifest: ${m.errors[0]}`);
+      console.log(`${shown(m.rel)} invalid-manifest: ${shown(m.errors[0])}`);
       continue;
     }
     const inDoc = (f) => (m.doc.endsWith("/") ? f.startsWith(m.doc) : f === m.doc);
@@ -285,7 +291,7 @@ function runShip(root, opts) {
     const updated = changes.some((c) => c.status !== "D" && inDoc(c.file));
     if (!updated) bad++;
     const more = causes.length > 1 ? ` and ${causes.length - 1} more` : "";
-    console.log(`docs-check: ${m.doc} ${updated ? "updated" : "NOT updated"}, triggered by ${causes[0]}${more}`);
+    console.log(`docs-check: ${shown(m.doc)} ${updated ? "updated" : "NOT updated"}, triggered by ${shown(causes[0])}${more}`);
   }
   if (!triggered) console.log("docs-check: no doc is triggered");
   bad += compareManifests(root, mergeBase, changes, reported);
@@ -301,10 +307,10 @@ function runShip(root, opts) {
     const after = status === "D" ? null : git(root, ["show", `HEAD:${file}`]);
     if (after === null) {
       bad++;
-      console.log(`${file} adr-removed: an ADR is never deleted or renamed`);
+      console.log(`${shown(file)} adr-removed: an ADR is never deleted or renamed`);
     } else if (status === "T" || !appendOnly(before, after)) {
       bad++;
-      console.log(`${file} adr-rewritten: keep the original text and add a "## Revision" section`);
+      console.log(`${shown(file)} adr-rewritten: keep the original text and add a "## Revision" section`);
     }
   }
   if (bad) {
