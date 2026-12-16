@@ -101,3 +101,10 @@ Scope Lock (continuity): the change holds no run state.
 | MCP calls | 0 |
 | Parallel task batches | 0 |
 | Notes | Units run inline, because each change is small. |
+- RED: U1 (2026-12-16T04:09:04Z)
+- GREEN: U1 (2026-12-16T04:10:43Z)
+- Tests run: REQ-001: test-0000902-req-001-weighted-shards.sh, test-0000409-req-001-runner-shards.sh (2026-12-16T04:10:47Z)
+- Tests run: REQ-002: test-0000902-req-002-setup-crash-name.ps1 (2026-12-16T04:10:47Z)
+- Tests run: REQ-003: test-0000902-req-003-langfuse-check-name.sh (2026-12-16T04:10:47Z)
+- Lint: U1: prose-check.mjs, pack-facts.mjs, sync-installed.mjs: clean (2026-12-16T04:10:47Z)
+- Done: U1 (content, inline, none, 2026-12-16T04:10:47Z)

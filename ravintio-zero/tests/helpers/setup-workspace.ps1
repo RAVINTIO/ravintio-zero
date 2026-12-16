@@ -88,6 +88,12 @@ function Invoke-Setup {
         $setupTimer = [System.Diagnostics.Stopwatch]::StartNew()
         $output = & $global:HostExe -NoProfile -ExecutionPolicy Bypass -File $setup @SetupArgs 2>&1 | Out-String
         $code = $LASTEXITCODE
+        # A code of 128 or more, or below 0, marks a crash of the process (0000902 req-002).
+        if ($code -ge 128 -or $code -lt 0) {
+            $crash = "setup.ps1 crashed: exit $code, PowerShell $($PSVersionTable.PSVersion)"
+            Write-Host $crash
+            $output += "`r`n$crash`r`n"
+        }
         Write-Host ("[timing] setup.ps1: {0} ms" -f $setupTimer.ElapsedMilliseconds)
         # The runner totals these lines from the file it names (0000171 req-003).
         if ($env:RAVINTIO_TIMING_FILE) {

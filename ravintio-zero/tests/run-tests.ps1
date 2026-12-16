@@ -5,7 +5,8 @@
 #
 # Environment:
 #   RAVINTIO_TEST_QUIET=1   hide PASS lines and banners, keep every failure and the summary
-#   RAVINTIO_SHARD=i/n      run only shard i of n of the suites
+#   RAVINTIO_SHARD=i/n      run only shard i of n of the suites, split by the weights in
+#                           shard-weights-windows.tsv (ADR-0413)
 #   RAVINTIO_TIMING_FILE    set by this script (0000171 req-003). Invoke-Setup appends
 #                           one setup.ps1 time per run, and the total prints before the summary.
 #
@@ -23,8 +24,8 @@ $ErrorActionPreference = 'Stop'
 $quiet = ($env:RAVINTIO_TEST_QUIET -eq '1')
 
 # RAVINTIO_SHARD=i/n runs only shard i of n (0000409 ADR-0284). Suites are numbered from 0 in run
-# order, feature suites then regression suites, and suite k runs when k mod n is i - 1. Read it
-# before the loop below removes it from the environment.
+# order, feature suites then regression suites. Read it before the loop below removes it from the
+# environment.
 $shardI = 1
 $shardN = 1
 $shardValue = $env:RAVINTIO_SHARD
@@ -130,8 +131,32 @@ if ($suites.Count -eq 0) {
     exit 1
 }
 
+# Suites go from heaviest to lightest, each to the shard with the least total (0000902 ADR-0413).
+# With no weights file every suite weighs the same, so suite k runs in shard k mod n plus 1.
 if ($shardN -gt 1) {
-    $suites = @(for ($k = 0; $k -lt $suites.Count; $k++) { if (($k % $shardN) -eq ($shardI - 1)) { $suites[$k] } })
+    $defaultWeight = 1
+    $weights = @{}
+    $weightsFile = Join-Path $here 'shard-weights-windows.tsv'
+    if (Test-Path -LiteralPath $weightsFile -PathType Leaf) {
+        foreach ($line in @(Get-Content -LiteralPath $weightsFile)) {
+            if ($line.Length -gt 200 -or $line -notmatch '^([A-Za-z0-9._-]+)[ \t]+([1-9][0-9]{0,4})$') { continue }
+            if ($Matches[1] -eq 'default') { $defaultWeight = [int]$Matches[2] } else { $weights[$Matches[1]] = [int]$Matches[2] }
+        }
+    }
+    $ranked = @(for ($k = 0; $k -lt $suites.Count; $k++) {
+        $w = $defaultWeight
+        if ($weights.ContainsKey($suites[$k].Name)) { $w = $weights[$suites[$k].Name] }
+        [PSCustomObject]@{ Index = $k; Weight = $w }
+    })
+    $load = New-Object 'long[]' $shardN
+    $mine = @{}
+    foreach ($item in @($ranked | Sort-Object -Property @{ Expression = 'Weight'; Descending = $true }, @{ Expression = 'Index'; Descending = $false })) {
+        $best = 0
+        for ($s = 1; $s -lt $shardN; $s++) { if ($load[$s] -lt $load[$best]) { $best = $s } }
+        $load[$best] += $item.Weight
+        if ($best -eq ($shardI - 1)) { $mine[$item.Index] = $true }
+    }
+    $suites = @(for ($k = 0; $k -lt $suites.Count; $k++) { if ($mine.ContainsKey($k)) { $suites[$k] } })
 }
 
 $timingFile = Join-Path ([System.IO.Path]::GetTempPath()) ("ravintio-timing-" + [guid]::NewGuid().ToString('N') + ".txt")
