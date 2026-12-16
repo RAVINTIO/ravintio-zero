@@ -23,7 +23,7 @@ Uneven shards kept a green CI run above the 420-second target.
 
 - Full suite: 703 passed, 0 failed.
 - Security: one High finding, fixed in the run.
-- CI, three attempts: 436, 402, and 371 seconds. The Windows shards spread by up to 170 seconds (entry 0000933).
+- CI, three attempts: 436, 402, and 371 seconds. A fourth run took 475 seconds, with one Windows shard at 463 (entry 0000933).
 - After delivery, a repository admin adds `eval-langfuse-client` to the required checks.
 
 ## Skipped phases

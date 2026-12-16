@@ -1,6 +1,6 @@
 ---
 title: "Backlog Entry: 0000933 - Windows shards still finish more than 60 seconds apart"
-summary: "Weighted shards meet the 420-second target for each Windows shard, but runner speed spreads them by up to 170 seconds."
+summary: "A slow Windows runner can push one weighted shard past 420 seconds, and shards spread by up to 240 seconds."
 status: "open"
 priority: "low"
 theme: "ci"
@@ -19,12 +19,12 @@ theme: "ci"
 
 ## Problem
 
-Three attempts of CI run 49726977436 on PR 364 took 436, 402, and 371 seconds. The Windows shards spread by 170, 127, and 65 seconds. Shard 4 took 405 seconds in one attempt and 265 in the next, with the same suites. A fixed split cannot remove that variance.
+Three attempts of CI run 49726977436 on PR 364 took 436, 402, and 371 seconds. The Windows shards spread by 170, 127, and 65 seconds, each within 420 seconds. Run 49730126730 took 475 seconds. Windows shard 1 took 463 seconds there, against 223 to 342 for the others. Its suites each ran about twice as slowly as in an earlier attempt. A fixed split cannot remove that variance.
 
 ## Suggested Action
 
-After several more runs, update `tests/shard-weights-windows.tsv` if one shard stays the slowest. Otherwise drop the 60-second goal.
+Add Windows shards, up to 6, so a slow runner still finishes within 420 seconds. Then drop the 60-second goal. Observable condition: several runs keep every Windows shard within 420 seconds.
 
 ## Why Deferred
 
-It needs more runs than one step can take.
+It adds runner minutes, and the step had archived its run.
