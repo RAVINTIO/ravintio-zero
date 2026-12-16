@@ -145,3 +145,5 @@ Lint: U-2: sync-installed, pack-facts, and prose-check: clean (2026-12-16T02:56:
 - Done: U-3 (docs, inline, none, 2026-12-16T02:56:18Z)
 
 Lint: U-3: prose-check: clean (2026-12-16T02:56:19Z)
+
+Pin update: how-zero-works-trace.tsv: step 6 of how Zero works changed (2026-12-16T02:57:06Z)
